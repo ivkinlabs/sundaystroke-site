@@ -112,7 +112,7 @@ const GOLF: WorkedTutorial = {
       blocks: [
         figures([
           { label: 'Clip', value: '10 seconds at 30 frames a second, filmed from behind the golfer' },
-          { label: 'Strike', value: 'Frame 6, 0.2 seconds in, found by Tracer' },
+          { label: 'Strike', value: 'Frame 6, 0.2 seconds in' },
           { label: 'Landing', value: '5.6 seconds in, on the fairway' },
           { label: 'Carry typed in', value: '247 yards' },
         ]),
@@ -126,7 +126,7 @@ const GOLF: WorkedTutorial = {
           'In Settings, check that Shot type says Golf.',
           'On the home screen, tap Trace a shot and pick the swing from Photos.',
         ]),
-        p('Tracer finds the strike on its own and starts the line there. On the example drive it found frame 6.'),
+        p('Tracer finds the strike on its own and starts the line there. On the example drive the strike is frame 6.'),
         p('The first time you import a clip, Tracer asks for access to your photos, so it can read a slow-motion clip at the speed it was filmed. A clip can be up to 60 seconds or 3,600 frames long, whichever comes first: 15 seconds at 240 frames a second. From a longer clip, Tracer keeps the first part that fits.'),
       ],
     },
@@ -198,7 +198,7 @@ const GOLF: WorkedTutorial = {
           [mark(12, 82, 'The saved video plays in Photos.'), mark(12, 94.5, 'Share it from here, or from Tracer before you leave.')],
         ),
         p('Tap the Export chip at the top of the effects editor. The finished video plays, and the X in the corner takes you back to editing. Tap Save to put it in Photos, or Share to send it on.'),
-        p('On the free plan, a new user\'s first free save comes 7 days after they start, then one a week, with a small watermark and an end card. Premium saves without them and has no free trial.'),
+        p('On the free plan, a new user\'s first free save comes 7 days after they start, then one a week, with a small watermark and an end card. Premium saves without them.'),
       ],
     },
     {
@@ -258,7 +258,7 @@ export const TUTORIALS: readonly Tutorial[] = [
     category: 'disc-golf',
     title: 'How to trace a disc golf flight on iPhone',
     pageTitle: 'How to Trace a Disc Golf Flight on iPhone · SundayStroke',
-    description: 'Add a flight line to a disc golf throw with the Any sport shot type. Put the cursor on the disc at release, let Tracer follow it, fix the points where the line drifts, then save the video.',
+    description: 'Trace a disc golf throw on iPhone with the Any sport shot type: track the disc from release, fix the points where it drifts, then save the video.',
     summary: 'Track the disc from release and correct the line point by point.',
     intro: [
       'SundayStroke Tracer handles discs with its Any sport shot type: put the cursor on the disc at release and Tracer can follow it, then you add or move points wherever the line needs help.',
