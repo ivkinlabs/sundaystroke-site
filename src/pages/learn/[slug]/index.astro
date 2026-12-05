@@ -34,47 +34,10 @@ const related: readonly Tutorial[] = tutorial === null ? [] : relatedTutorials(t
   banner={TRACER_HOWTO_TARGET}
   calls={TRACER_HOWTO_CALLS}
 >
-  {tutorial.shape === 'worked' && tutorial.answer.map((paragraph) => <p>{paragraph}</p>)}
-  {tutorial.shape === 'worked' && <ClipPair clips={[tutorial.clips.before, tutorial.clips.after]} />}
-  {tutorial.shape === 'classic' && tutorial.intro.map((paragraph) => <p>{paragraph}</p>)}
-
-  {tutorial.shape === 'classic' && tutorial.hero !== null && (
-    <figure class="not-prose mx-auto my-10 flex max-w-sm flex-col gap-2">
-      <img class="ss-media h-auto w-full" src={sitePath(tutorial.hero.src)} alt={tutorial.hero.alt} width={tutorial.hero.width} height={tutorial.hero.height} />
-      <figcaption class="ss-tag text-mist">{tutorial.hero.caption}</figcaption>
-    </figure>
-  )}
-
-  {tutorial.shape === 'classic' && tutorial.clips.length > 0 && <ClipPair clips={tutorial.clips} />}
+  {tutorial.answer.map((paragraph) => <p>{paragraph}</p>)}
+  <ClipPair clips={[tutorial.clips.before, tutorial.clips.after]} />
 
   {tutorial.sections.map((section) => <TutorialSectionBody section={section} />)}
-
-  {tutorial.shape === 'classic' && tutorial.settings.length > 0 && (
-    <>
-      <h2>Settings to start with</h2>
-      <table>
-        <thead><tr><th>Setting</th><th>Try</th><th>When</th></tr></thead>
-        <tbody>
-          {tutorial.settings.map((setting) => (
-            <tr><td><strong>{setting.name}</strong></td><td>{setting.value}</td><td>{setting.when}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  )}
-
-  {tutorial.shape === 'classic' && tutorial.troubleshooting.length > 0 && (
-    <>
-      <h2>Troubleshooting</h2>
-      {tutorial.troubleshooting.map((item) => (
-        <>
-          <h3>{item.problem}</h3>
-          <p><strong>Possible cause:</strong> {item.cause}</p>
-          <p><strong>Fix:</strong> {item.fix}</p>
-        </>
-      ))}
-    </>
-  )}
 
   {tutorial.faqs.length > 0 && (
     <>

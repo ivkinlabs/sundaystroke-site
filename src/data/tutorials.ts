@@ -14,11 +14,8 @@ import type {
   TipsBlock,
   Tutorial,
   TutorialCategory,
-  TutorialCategoryGroup,
   TutorialImage,
   TutorialLink,
-  TutorialSetting,
-  WorkedTutorial,
 } from '../types/tutorial';
 
 export const TUTORIALS_PUBLISHED: string = '29 October 2026';
@@ -79,15 +76,13 @@ const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/m
 const DISTANCE_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s');
 const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip of Style, Landing, Line, Motion, Distance and Segments under the clip');
 
-const STABILIZATION: TutorialSetting = {
-  name: 'Stabilization',
-  value: 'Smart, Fast or Off',
-  when: 'If the camera was still, turning it off speeds things up. If the line jumps suddenly, try changing from Smart to Fast.',
-};
+const RANGE_LANDING: TutorialImage = phoneCapture(
+  'golf-step-landing',
+  'Tracer trajectory step on a range drive at dusk: a pink line, the landing pin, 3.2 s on the timeline and the Start, Landing and Camera tilt tools',
+);
 
-const GOLF: WorkedTutorial = {
+const GOLF: Tutorial = {
   slug: 'film-a-golf-ball-flight',
-  shape: 'worked',
   category: 'golf',
   title: 'How to trace a golf shot on an iPhone video',
   pageTitle: 'How to Trace a Golf Shot on iPhone Video · SundayStroke',
@@ -101,6 +96,7 @@ const GOLF: WorkedTutorial = {
     before: { src: '/media/learn/golf-original.mp4', poster: '/media/learn/golf-original.jpg', label: 'Before: the raw swing, 10 seconds' },
     after: { src: '/media/learn/golf-result.mp4', poster: '/media/learn/golf-result.jpg', label: 'After: the flight traced in Tracer' },
   },
+  card: { src: '/media/learn/golf-result.jpg', alt: 'A drive on a sunny fairway with the ball flight drawn as a red line', width: 720, height: 900 },
   sections: [
     {
       heading: 'The example drive in numbers',
@@ -137,10 +133,7 @@ const GOLF: WorkedTutorial = {
       heading: 'Step 3: check where the ball lands',
       blocks: [
         screenshot(
-          phoneCapture(
-            'golf-step-landing',
-            'Tracer trajectory step on a range drive at dusk: a pink line, the landing pin, 3.2 s on the timeline and the Start, Landing and Camera tilt tools',
-          ),
+          RANGE_LANDING,
           'The landing check on a range drive at dusk. This ball comes down 3.2 seconds after the strike.',
           [
             mark(58, 39, 'The landing pin. Drag it onto the spot where the ball comes down.'),
@@ -159,7 +152,7 @@ const GOLF: WorkedTutorial = {
         screenshot(
           TOOL_STRIP_CAPTURE,
           'The effects editor on the example drive, with a gold line. The 247 YD tag comes in Step 5.',
-          [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.'), mark(91.5, 80, 'Segments, for hiding part of the line.')],
+          [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.')],
         ),
         p('Tap Next to open the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments.'),
         p('Style holds ten looks: Floodlit, single colors such as White, Volt, Gold, Flare and Lime, three blue gradients, and Custom as the last tile. Custom blends any two colors: tap Start and End under the looks to pick them.'),
@@ -226,9 +219,8 @@ const GOLF: WorkedTutorial = {
   productLink: TRACER_LINK,
 };
 
-const DISC: WorkedTutorial = {
+const DISC: Tutorial = {
   slug: 'film-a-disc-flight',
-  shape: 'worked',
   category: 'disc-golf',
   title: 'How to trace a disc golf throw or a putt on iPhone',
   pageTitle: 'How to Trace a Disc Golf Throw on iPhone · SundayStroke',
@@ -242,6 +234,7 @@ const DISC: WorkedTutorial = {
     before: { src: '/media/learn/disc-golf-original.mp4', poster: '/media/learn/disc-golf-original.jpg', label: 'Before: the raw throw, 3.6 seconds' },
     after: { src: DISC_AFTER.src, poster: DISC_AFTER.poster, label: 'After: the flight traced in Tracer' },
   },
+  card: { src: DISC_AFTER.poster, alt: 'A disc golf throw over a lake with the start of the flight drawn in blue', width: 716, height: 1232 },
   sections: [
     {
       heading: 'The example throw in numbers',
@@ -260,7 +253,7 @@ const DISC: WorkedTutorial = {
         steps([
           'Open Settings, tap Shot type and pick Any sport. It stays set for your next throws.',
           'On the home screen, tap Trace a shot and pick the throw from Photos.',
-          'On the Start frame screen, drag the timeline to the frame where the disc has just left the hand and is clear of the arm, then tap Next.',
+          'On the Start frame screen, drag the timeline to the frame where the disc has left the hand and is clear of the arm, then tap Next.',
         ]),
         p('Golf looks for a golf ball in the air, so it cannot follow a disc. Any sport draws the line through points on whatever you put the cursor on.'),
       ],
@@ -349,250 +342,156 @@ const DISC: WorkedTutorial = {
     { question: 'How many key points does a throw need?', answer: 'One at the release, one at each change of direction and one at the landing. Add more only where the line leaves the disc.' },
     { question: 'What if the disc leaves the picture?', answer: 'Put the last point where it leaves. Nothing in the video shows where it went after that, so the line should end there.' },
   ],
-  relatedSlugs: ['fix-a-trace-by-hand', 'trace-behind-trees', 'film-a-golf-ball-flight'],
+  relatedSlugs: ['fix-a-trace-by-hand', 'film-a-golf-ball-flight'],
   productLink: DISC_LINK,
 };
 
-export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
-  {
-    category: 'golf',
-    heading: 'Golf: start with your first golf video',
-    intro: 'Tracer follows a golf ball on its own from the frame where the club meets it. Start here if you have a swing on your phone.',
+const FIX: Tutorial = {
+  slug: 'fix-a-trace-by-hand',
+  category: 'editing',
+  title: 'How to fix a tracer line that drifts, stops early or crosses a tree',
+  pageTitle: 'Fix a Golf or Disc Tracer Line by Hand · SundayStroke',
+  description: 'Move the start and the landing, draw the flight by hand when tracking fails, remove wrong tracking and hide the line behind a tree. Worked on a real range drive.',
+  summary: 'Move the start and landing, draw by hand, remove wrong tracking and hide the line behind a tree.',
+  answer: [
+    'Most bad lines come from a wrong start or landing. On the trajectory step, tap Start or Landing, drag it onto the ball and scrub to the right frame. When tracking fails, tap Draw by hand in Golf mode, or move the key points in Any sport mode. For a ball that passes behind a tree, cut the line where it goes in and where it comes out, then make the middle part see-through.',
+    'The clips show a gray disc thrown into fog, as filmed and then traced. The steps use a golf drive on a range, and Fix 2 returns to discs.',
+  ],
+  clips: {
+    before: { src: '/media/learn/fix-original.mp4', poster: '/media/learn/fix-original.jpg', label: 'Before: a disc thrown into fog, 7.5 seconds' },
+    after: { src: '/media/learn/fix-result.mp4', poster: '/media/learn/fix-result.jpg', label: 'After: the flight traced in Tracer' },
   },
-  {
-    category: 'disc-golf',
-    heading: 'Disc golf: trace a disc flight',
-    intro: 'Discs use the Any sport shot type. Put the cursor on the disc at release and Tracer can follow it, then you add or move points wherever the line needs help.',
-  },
-  {
-    category: 'editing',
-    heading: 'Editing: fix and finish a trace',
-    intro: 'These guides work on a trace you have already made, in either mode: repair a line that drifts and hide the line behind trees.',
-  },
-];
+  card: { src: '/media/learn/fix-result.jpg', alt: 'A disc throw in fog with a cyan flight line', width: 540, height: 960 },
+  sections: [
+    {
+      heading: 'The example: a range drive that lands at 3.2 seconds',
+      blocks: [
+        figures([
+          { label: 'Shot', value: 'A drive on a range at dusk, filmed from behind the golfer' },
+          { label: 'Strike to landing', value: '3.2 seconds' },
+          { label: 'Landing pin', value: 'On the turf where the ball comes down, at 3.2 s on the timeline' },
+          { label: 'Pin left at 2.5 s', value: 'The line would stop 0.7 seconds early, in mid-air' },
+        ]),
+        p('A line that ends in the sky or keeps going into the ground almost always has the landing at the wrong time. Fix that first, then look at the start.'),
+      ],
+    },
+    {
+      heading: 'Find what went wrong',
+      blocks: [
+        p('Play the trace once at normal speed, then scrub it slowly. Most bad lines fall into one of four groups:'),
+        tips([
+          'The line ends in the air or runs into the ground. The landing is on the wrong frame: Fix 1.',
+          'The line starts off the ball, or tracking lost the ball and there is no line at all: Fix 1 or Fix 2.',
+          'The line jumps sideways onto another ball, a bird, a flag or a player: Fix 3.',
+          'The line is drawn across a tree the ball flew behind: Fix 4.',
+        ]),
+      ],
+    },
+    {
+      heading: 'Fix 1: move the start or the landing',
+      blocks: [
+        screenshot(
+          RANGE_LANDING,
+          'The trajectory step on the range drive, with its three tools.',
+          [
+            mark(37, 95, 'Start: where the flight begins.'),
+            mark(50, 95, 'Landing: drag the pin and set the time.'),
+            mark(63, 95, 'Camera tilt: how steeply the line climbs.'),
+            mark(39, 87, 'The landing time, 3.2 s.'),
+          ],
+        ),
+        steps([
+          'Tap Landing and drag the pin onto the spot where the ball comes down.',
+          'Scrub the timeline to the frame it lands on. On this drive, 3.2 s.',
+          'If the line starts too early or too late, tap Start, then Change start frame, and move to the frame where the club meets the ball.',
+          'Play it back, then tap Next.',
+        ]),
+        p('When Tracer did not see the ball come down, Landing also shows a diamond on the highest point of the line. Drag it up or down until the line sits on the ball through the flight.'),
+        p('When the whole trace has gone wrong, open the menu at the top, tap Reset trace and confirm with Reset. Tracer runs its automatic detection again.'),
+      ],
+    },
+    {
+      heading: 'Fix 2: draw the flight by hand',
+      blocks: [
+        sub('Golf mode: Draw by hand'),
+        p('When tracking loses the ball, the app offers Change impact frame, Try again and Draw by hand. Draw by hand starts a rough curve from your start point. Shape it with Start, Landing, Shape and Speed until it sits on the ball, then play it back.'),
+        sub('Any sport mode: move a key point'),
+        screenshot(
+          editingFrame('fix-step-keypoint', 'An Any sport line over a lake, the cursor on a key point and its yellow dot on the timeline'),
+          'An Any sport line: the cursor moves the key point at the current frame.',
+          [mark(57, 27.8, 'The cursor on the disc at this frame.'), mark(13, 85, 'That key point on the timeline.')],
+        ),
+        p('An Any sport line is a smooth curve through key points. When it drifts, move or add a point where it goes wrong instead of redrawing everything.'),
+        steps([
+          'Scroll the timeline to the first frame where the line leaves the ball or disc.',
+          'Zoom in with two fingers and drag the cursor back onto it. Tap Add to place a point where the cursor already sits.',
+          'Move on to the next place it drifts and repeat. Points matter most where the flight bends.',
+          'Prev and Next step between points, and Delete removes the one you are on.',
+        ]),
+        screenshot(
+          learnImage('fix-step-fog', 'A disc throw in fog with a cyan line leaving the thrower toward the gray sky', 540, 960),
+          'The fog throw from the clips, one second in.',
+          [mark(54, 27.5, 'The head of the line, on a disc the eye can barely see.')],
+        ),
+        p('Fog, a pale sky and bright cloud are where the camera loses the ball most. Put the points where you saw it fly.'),
+      ],
+    },
+    {
+      heading: 'Fix 3: remove wrong tracking',
+      blocks: [
+        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On an Any sport line, step to the wrong points with Prev and Next and tap Delete.'),
+      ],
+    },
+    {
+      heading: 'Fix 4: hide the line behind a tree',
+      blocks: [
+        screenshot(
+          phoneCapture('fix-step-segments', 'Tracer effects editor on the range drive with the tool strip Style, Landing, Line, Motion, Distance and Segments'),
+          'The effects editor on the range drive.',
+          [mark(92, 88, 'Segments, the last tool in the strip.'), mark(8, 88, 'Style sets the color of the whole line.')],
+        ),
+        steps([
+          'Tap Next to open the effects editor, then tap Segments.',
+          'Scrub to the frame where the ball goes behind the tree and tap Cut.',
+          'Scrub to the frame where it comes out and tap Cut again. The line is now in three segments.',
+          'Select the middle segment, tap Color and drag its opacity to 0.',
+          'Play it back. The line stops at the trunk and carries on past it.',
+        ]),
+        p('For a ball hidden from 1.8 seconds to 2.3, the cuts go at those two times and the hidden part lasts half a second. A cut a few frames off makes the line pop out of the trunk. Merge joins a segment back to its neighbor, and Clear takes off a segment\'s own color. Coloring a segment, see-through included, is part of Premium.'),
+        p('The camera never saw the ball behind the tree, so the line through that part is your estimate. If the ball never comes back into view, end the line where it went out of sight instead of drawing a landing you did not see.'),
+      ],
+    },
+    {
+      heading: 'If the line jumps when the camera moves',
+      blocks: [
+        p('Camera shake causes it. Settings has Stabilization: Smart, Fast or Off. If the line jumps with Smart, change it to Fast and trace the clip again. If the phone sat still, Off is quickest.'),
+      ],
+    },
+    {
+      heading: 'Check the repair before you save',
+      blocks: [
+        p('Play the repaired part twice. The line should grow with the ball, not ahead of it, and end where the ball or disc lands. Then tap Next and save from the Export chip.'),
+        linked('For every button and gesture in both modes, see the ', MANUAL_LINK, '.'),
+      ],
+    },
+  ],
+  faqs: [
+    { question: 'Do I have to start again?', answer: 'Usually not. Correct the start, landing or points first. When the whole Golf line is wrong, Reset trace runs the automatic detection again.' },
+    { question: 'Can I switch a golf trace to Any sport?', answer: 'Shot type in Settings sets the mode before you trace. Set it to Any sport and trace the same video again to draw the flight through key points.' },
+    { question: 'Does hiding part of the line work for discs too?', answer: 'Yes. Segments work on the traced line in both modes.' },
+  ],
+  relatedSlugs: ['film-a-golf-ball-flight', 'film-a-disc-flight'],
+  productLink: TRACER_LINK,
+};
 
-export const TUTORIALS: readonly Tutorial[] = [
-  GOLF,
-  DISC,
-  {
-    slug: 'fix-a-trace-by-hand',
-    shape: 'classic',
-    category: 'editing',
-    title: 'Fix a missing or drifting tracer line',
-    pageTitle: 'Fix a Missing or Drifting Tracer Line · SundayStroke',
-    description: 'Repair a golf or disc trace that misses the flight. Fix the start, landing and height, or the points, remove wrong tracking, and review the line where the camera moves.',
-    summary: 'Repair the start, landing, height or points, and remove wrong tracking.',
-    intro: [
-      'When a trace misses the flight, start with the part that is wrong: the start, the landing or the height of a golf line, or the points of an Any sport line. It may be a landing point in the wrong place, a line that slipped as the camera moved, or a few frames where Tracer followed something else.',
-      'This guide starts with the symptom you can see, explains the likely cause, and shows the repair for both shot types. The clip shows a finished disc line.',
-    ],
-    hero: null,
-    clips: [DISC_AFTER],
-    sections: [
-      {
-        heading: 'Identify what went wrong',
-        blocks: [
-          p('Play the trace back once at normal speed and once while scrubbing slowly. Most problems fall into one of three groups, and each has a different fix.'),
-          sub('Tracking follows the wrong object'),
-          p('The line jumps sideways or suddenly heads somewhere the ball or disc never went. Something crossed the flight: another ball on the range, a bird, a flag or a player. Remove the wrong part, below.'),
-          sub('The line drifts when the camera moves'),
-          p('If the line slips as the camera moves, camera movement may be contributing to the error. Check whether the line still follows the visible ball or disc, then adjust the golf line\'s landing or the Any sport points as needed. If the line jumps suddenly, try changing Stabilization from Smart to Fast in Settings.'),
-          sub('Part of the flight is missing'),
-          p('The line stops early or never starts. The ball was lost against the sky, hidden by a tree, or too small and fast for those frames. Fill the gap with the landing pin on a golf line, or with points on an Any sport line.'),
-        ],
-      },
-      {
-        heading: 'Correct a golf line',
-        blocks: [
-          p('With the Golf shot type you rarely need to start over. The tools above the timeline are Start, Landing and Camera tilt.'),
-          steps([
-            'If the line starts too early or too late, tap Start, then Change start frame, and move to the frame where the club meets the ball.',
-            'Tap Landing, scroll to the frame where the ball lands and drag the pin onto it.',
-            'When Tracer did not see the ball come down, Landing also shows a diamond on the highest point of the line. Drag it up or down until the line sits on the ball through the flight.',
-            'If tracking missed the ball entirely, tap Draw by hand: place the start on the ball, then shape the line with Start, Landing, Shape and Speed.',
-            'Play the clip and check the line against the ball from start to finish.',
-          ]),
-          p('When the whole trace has gone wrong, open the menu at the top and tap Reset trace and confirm with Reset. Tracer runs its automatic detection again.'),
-        ],
-      },
-      {
-        heading: 'Repair an Any sport line point by point',
-        blocks: [
-          p('An Any sport line is a smooth line through points. When it drifts, you add or move a point where it went wrong rather than redrawing everything.'),
-          steps([
-            'Scroll the timeline to the first frame where the line leaves the ball or disc.',
-            'Zoom in with two fingers, move the cursor onto the ball or disc and tap Add.',
-            'Move forward to the next place it drifts and repeat. Points matter most where the flight bends.',
-            'If a point is in the wrong place, move it rather than adding another right next to it. Prev and Next step between points, and Delete removes one.',
-          ]),
-          p('Start with the points where the line clearly leaves the ball or disc. Add others only where the line needs them.'),
-        ],
-      },
-      {
-        heading: 'Remove unwanted tracking',
-        blocks: [
-          p('When tracking picked up something that is not your ball or disc, end the line before the wrong object appears. On a golf line, move the landing pin back to where the ball really comes down. On an Any sport line, step to the wrong points with Prev and Next and tap Delete. That is quicker than fighting a track that is following the wrong thing.'),
-        ],
-      },
-      {
-        heading: 'Check the repaired section before saving',
-        blocks: [
-          p('Play the part you repaired at least twice. Check that the line grows with the ball rather than ahead of it, that it does not wobble between points, and that it ends where the ball or disc lands. Then tap Next, and save from the Export chip.'),
-          linked('For every button and gesture with both shot types, see the full ', MANUAL_LINK, '.'),
-        ],
-      },
-    ],
-    settings: [
-      { name: 'Shot type', value: 'The one the trace was made with', when: 'Repair a golf trace with Start and Landing; repair a disc or putt trace with its points.' },
-      STABILIZATION,
-      { name: 'Points', value: 'A few to start', when: 'Add more only where the line departs from the visible flight.' },
-    ],
-    troubleshooting: [
-      {
-        problem: 'The line wobbles between points',
-        cause: 'Two points may sit very close together.',
-        fix: 'Move one of them so the points are spread along the flight.',
-      },
-      {
-        problem: 'The line runs ahead of the ball',
-        cause: 'A point is placed on the right spot but on the wrong frame.',
-        fix: 'Scroll to the frame where the ball is really at that spot and move the point there.',
-      },
-      {
-        problem: 'The line jumps when the camera pans',
-        cause: 'Camera movement may have displaced the line.',
-        fix: 'If Stabilization is Off, set it to Smart in Settings. If the line jumps with Smart, try Fast, and play the clip again.',
-      },
-      {
-        problem: 'The ball cannot be seen in part of the clip',
-        cause: 'The ball is not visible in those frames at all.',
-        fix: 'Use the visible flight before and after the gap to guide a manual correction. The hidden section is an estimate. If the ball never reappears, avoid presenting an invented landing as observed flight.',
-      },
-    ],
-    faqs: [
-      { question: 'Do I have to start again?', answer: 'Usually not. Correct the start, landing or points first. When the whole golf line is wrong, Reset trace runs the automatic detection again.' },
-      { question: 'Why does my golf ball trace stop in the wrong place?', answer: 'Tracking lost the ball or followed something else near the end. Move the landing point to where the ball really lands.' },
-      { question: 'Can I switch a golf trace to Any sport?', answer: 'The shot type is set in Settings before you trace. Set it to Any sport and trace the same video again if you want to draw the flight with points instead.' },
-      { question: 'Which Stabilization setting should I use?', answer: 'If the camera was still, you can speed things up by setting it to Off. If the line is jumping suddenly, try changing from Smart to Fast.' },
-    ],
-    relatedSlugs: ['film-a-golf-ball-flight', 'film-a-disc-flight', 'trace-behind-trees'],
-    productLink: TRACER_LINK,
-  },
-  {
-    slug: 'trace-behind-trees',
-    shape: 'classic',
-    category: 'editing',
-    title: 'How to show a ball or disc flight behind trees',
-    pageTitle: 'Show a Tracer Line Behind Trees and Obstacles · SundayStroke',
-    description: 'Hide part of your flight line behind trees, poles and players with Segments, and how to handle the frames the camera could not see.',
-    summary: 'Hide the line behind an obstacle and handle the unseen part.',
-    intro: [
-      'A flight line drawn straight across a tree looks wrong. The eye knows the ball went behind the branches, so a line painted over them breaks the effect. In SundayStroke Tracer Premium, Segments lets you cut the line around an obstacle and turn that section transparent, to show the flight behind trees, poles and people.',
-      'This guide covers when to use it, how to get it right, and the honest limit: the camera never saw the ball behind the tree, so any line through that part is an estimate.',
-    ],
-    hero: null,
-    clips: [DISC_AFTER],
-    sections: [
-      {
-        heading: 'When the flight goes behind something',
-        blocks: [
-          p('Three situations come up again and again:'),
-          tips([
-            'Disc golf drives through a wooded fairway, where the disc passes behind trunks and branches.',
-            'Golf shots that curve round or over a tree line, filmed from behind the golfer.',
-            'Anything with a person, flagstick, pole or net between the camera and part of the flight.',
-          ]),
-          p('In each case the clip looks best when the obstacle stays in front of the line for the frames where it was really in front of the ball.'),
-        ],
-      },
-      {
-        heading: 'Trace the visible flight first',
-        blocks: [
-          p('Get the line right where you can see the ball or disc before dealing with the hidden part.'),
-          steps([
-            'Trace the shot with the Golf shot type, or the throw with Any sport.',
-            'Make sure the line meets the ball or disc where it goes behind the obstacle and where it comes out again. With Any sport, add a point on each of those two frames.',
-            'Shape the line between those two points so it follows a believable path: the same curve the flight had before and after.',
-            'Play the clip and check the line joins up smoothly on both sides of the obstacle.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Keep the obstacle in front of the line',
-        blocks: [
-          steps([
-            'Tap Next to open the effects editor, then tap Segments.',
-            'Scroll to the frame where the ball goes behind the obstacle and tap Cut.',
-            'Scroll to the frame where it comes out again and tap Cut once more.',
-            'Select the middle segment, tap Color and set its opacity to 0.',
-          ]),
-          p('That part of the line turns transparent. The tree or pole then appears in front, and the line picks up again on the other side. Clear does not do this: it only takes a segment\'s own color off, so the segment goes back to the line\'s style.'),
-          tips([
-            'Start the hidden section exactly where the ball goes behind the obstacle, and end it where it comes out. A few frames off and the line pops out of the trunk.',
-            'Scrub through those frames slowly to check the edges.',
-            'For a thin branch or a pole, a short transparent section reads better than a long one.',
-            'For a whole stand of trees, hiding the line in that section and letting it reappear past the trees tells the story clearly.',
-          ]),
-        ],
-      },
-      {
-        heading: 'What the camera could not see',
-        blocks: [
-          p('The camera does not show the flight while the ball or disc is hidden. It may curve, strike a branch or deflect out of view, so a smooth join between the visible sections is only an estimate. Do not present that join as a measured path.'),
-          p('If the ball or disc never comes back into view, for example a drive that disappears into the woods, end the line where it went out of sight. Inventing a landing you did not see is the quickest way to make a clip look fake.'),
-        ],
-      },
-      {
-        heading: 'Fix timing around the obstacle',
-        blocks: [
-          p('If the line seems to jump when the ball reappears, the point after the obstacle is on the wrong frame. Scroll to the first frame where the ball is clearly visible again and move the point there. If the line runs ahead behind the tree, move the point on the frame where the ball disappeared.'),
-          linked('More repair steps are in ', { href: sitePath('/learn/fix-a-trace-by-hand/'), label: 'fix a missing or drifting tracer line' }, '.'),
-        ],
-      },
-    ],
-    settings: [
-      { name: 'Shot type', value: 'Golf or Any sport, as for the shot', when: 'Obstacle handling works on the line you already traced.' },
-      { name: 'Hidden segment', value: 'Cut where the ball goes behind and where it comes out, opacity 0', when: 'Trees, poles, players and nets between the camera and the flight.' },
-      { name: 'Points', value: 'One on each side of the obstacle', when: 'With Any sport, so the line joins up where the flight reappears.' },
-    ],
-    troubleshooting: [
-      {
-        problem: 'The line pops out of the tree trunk',
-        cause: 'The hidden section starts or ends a few frames off.',
-        fix: 'Scrub through those frames slowly and line up the start and end of the hidden section with the trunk.',
-      },
-      {
-        problem: 'The line jumps where the ball reappears',
-        cause: 'The point after the obstacle is on the wrong frame.',
-        fix: 'Move it to the first frame where the ball is clearly visible again.',
-      },
-      {
-        problem: 'Tracking followed a branch',
-        cause: 'Moving leaves near the flight looked like the ball or disc.',
-        fix: 'Correct the start and landing on a golf line, or add, move and delete points on an Any sport line.',
-      },
-      {
-        problem: 'The flight never comes back into view',
-        cause: 'The ball or disc went out of sight and stayed there.',
-        fix: 'End the line where it disappeared rather than guessing a landing.',
-      },
-    ],
-    faqs: [
-      { question: 'Can Tracer trace a disc hidden by a tree?', answer: 'You can hide the section of the line that passes behind an obstacle: in Segments, cut on both sides of it, select the middle segment and set its Color opacity to 0. Any flight drawn through an unseen section is your estimate.' },
-      { question: 'Can I make only part of the line transparent?', answer: 'Yes. With Premium, cut that part off in Segments and set its Color opacity to 0.' },
-      { question: 'Does it work when the camera moved?', answer: 'Yes. The line stays in place when the camera moves. Scrub through the hidden segment\'s edges after any big camera movement.' },
-      { question: 'Does it work for golf and disc golf?', answer: 'Yes. Segments work on the traced line with either shot type.' },
-    ],
-    relatedSlugs: ['fix-a-trace-by-hand', 'film-a-disc-flight', 'film-a-golf-ball-flight'],
-    productLink: TRACER_LINK,
-  },
-];
+export const TUTORIALS: readonly Tutorial[] = [GOLF, DISC, FIX];
 
 export const MOVED_GUIDES: readonly MovedGuide[] = [
   { slug: 'trace-golf-video-without-tripod', target: 'film-a-golf-ball-flight' },
   { slug: 'add-distance-label-to-golf-video', target: 'film-a-golf-ball-flight' },
   { slug: 'trace-a-putt', target: 'film-a-disc-flight' },
   { slug: 'add-tracer-to-disc-golf-video', target: 'film-a-disc-flight' },
+  { slug: 'trace-behind-trees', target: 'fix-a-trace-by-hand' },
 ];
 
 export function tutorialBySlug(slug: string): Tutorial {
@@ -605,6 +504,8 @@ export function relatedTutorials(tutorial: Tutorial): readonly Tutorial[] {
   return tutorial.relatedSlugs.map(tutorialBySlug);
 }
 
-export function tutorialsIn(category: TutorialCategory): readonly Tutorial[] {
-  return TUTORIALS.filter((tutorial) => tutorial.category === category);
-}
+export const CATEGORY_LABELS: Readonly<Record<TutorialCategory, string>> = {
+  golf: 'Golf',
+  'disc-golf': 'Disc golf',
+  editing: 'Fixing a line',
+};
