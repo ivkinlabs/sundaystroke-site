@@ -133,12 +133,7 @@ const GOLF: WorkedTutorial = {
     {
       heading: 'Step 2: let Tracer follow the ball',
       blocks: [
-        screenshot(
-          learnImage('golf-step-tracking', 'Tracer following a golf ball after the strike, a yellow box around the ball and Tracking in progress at the bottom', 540, 858),
-          'The example drive half a second after the strike.',
-          [mark(69, 37.6, 'The yellow box sits on the ball as it climbs past the trees.'), mark(49, 89.6, 'Tracking in progress shows until the run ends.')],
-        ),
-        p('Tracking takes a few seconds. If it loses the ball, the app offers Change impact frame, Try again and Draw by hand.'),
+        p('Tracking takes a few seconds. While it runs, the bar at the bottom says Tracking ball and counts up to 100%. If it loses the ball, the app offers Change impact frame, Try again and Draw by hand.'),
         linked('When the line comes out wrong, see how to ', FIX_LINK, '.'),
       ],
     },
