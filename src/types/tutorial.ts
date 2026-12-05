@@ -4,12 +4,32 @@ export interface Clip {
   label: string;
 }
 
+export interface BeforeAfterClips {
+  before: Clip;
+  after: Clip;
+}
+
 export interface TutorialImage {
   src: string;
   alt: string;
-  caption: string;
   width: number;
   height: number;
+}
+
+export interface CaptionedImage extends TutorialImage {
+  caption: string;
+}
+
+export interface ScreenMark {
+  x: number;
+  y: number;
+  label: string;
+}
+
+export interface MarkedScreenshot {
+  image: TutorialImage;
+  caption: string;
+  marks: readonly ScreenMark[];
 }
 
 export interface TutorialSetting {
@@ -58,7 +78,22 @@ export interface LinkedBlock {
   after: string;
 }
 
-export type TutorialBlock = ParagraphBlock | SubheadingBlock | StepsBlock | TipsBlock | LinkedBlock;
+export interface ScreenshotBlock {
+  kind: 'screenshot';
+  shot: MarkedScreenshot;
+}
+
+export interface FigureRow {
+  label: string;
+  value: string;
+}
+
+export interface FiguresBlock {
+  kind: 'figures';
+  rows: readonly FigureRow[];
+}
+
+export type TutorialBlock = ParagraphBlock | SubheadingBlock | StepsBlock | TipsBlock | LinkedBlock | ScreenshotBlock | FiguresBlock;
 
 export interface TutorialSection {
   heading: string;
@@ -76,22 +111,39 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface Tutorial {
+interface TutorialBase {
   slug: string;
   category: TutorialCategory;
   title: string;
   pageTitle: string;
   description: string;
   summary: string;
-  intro: readonly string[];
-  hero: TutorialImage | null;
-  clips: readonly Clip[];
   sections: readonly TutorialSection[];
-  settings: readonly TutorialSetting[];
-  troubleshooting: readonly TroubleshootingItem[];
   faqs: readonly FaqItem[];
   relatedSlugs: readonly string[];
   productLink: TutorialLink;
+}
+
+export interface ClassicTutorial extends TutorialBase {
+  shape: 'classic';
+  intro: readonly string[];
+  hero: CaptionedImage | null;
+  clips: readonly Clip[];
+  settings: readonly TutorialSetting[];
+  troubleshooting: readonly TroubleshootingItem[];
+}
+
+export interface WorkedTutorial extends TutorialBase {
+  shape: 'worked';
+  answer: readonly string[];
+  clips: BeforeAfterClips;
+}
+
+export type Tutorial = ClassicTutorial | WorkedTutorial;
+
+export interface MovedGuide {
+  slug: string;
+  target: string;
 }
 
 export interface TracingModeRow {
