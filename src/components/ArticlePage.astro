@@ -28,7 +28,6 @@ const seo: PageSeo = dates === null
           <p class="ss-tag text-mist">
             By <span class="byline">{CONTENT_BYLINE}</span> · Published <time datetime={isoDate(dates.published)}>{dates.published}</time>
             {dates.modified !== dates.published && <> · Updated <time datetime={isoDate(dates.modified)}>{dates.modified}</time></>}
-            · {AI_ASSISTED_NOTE}
           </p>
         )}
       </header>
@@ -38,6 +37,8 @@ const seo: PageSeo = dates === null
       </Prose>
 
       <StoreCalls calls={calls} />
+
+      {dates !== null && <footer class="ss-tag mt-12 border-t border-line pt-6 text-mist">{AI_ASSISTED_NOTE}</footer>}
     </article>
   </main>
   <SiteFooter />

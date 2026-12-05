@@ -1,87 +1,60 @@
 ---
 import ArticlePage from '../../../components/ArticlePage.astro';
 import ClipPair from '../../../components/ClipPair.astro';
+import MovedGuidePage from '../../../components/MovedGuidePage.astro';
 import TutorialSectionBody from '../../../components/TutorialSectionBody.astro';
 import TracerFaqList from '../../../components/TracerFaqList.astro';
-import { TUTORIALS, TUTORIALS_PUBLISHED, TUTORIALS_UPDATED, relatedTutorials } from '../../../data/tutorials';
+import { MOVED_GUIDES, TUTORIALS, TUTORIALS_PUBLISHED, TUTORIALS_UPDATED, relatedTutorials, tutorialBySlug } from '../../../data/tutorials';
 import { sitePath } from '../../../utils/paths';
+import type { LearnRoute } from '../../../types/learnRoute';
 import type { Tutorial } from '../../../types/tutorial';
 import type { GetStaticPaths } from 'astro';
 import { TRACER_HOWTO_CALLS, TRACER_HOWTO_TARGET } from '../../../data/storeCalls';
 
-interface Props {
-  tutorial: Tutorial;
-}
+export const getStaticPaths = (() => [
+  ...TUTORIALS.map((tutorial) => ({ params: { slug: tutorial.slug }, props: { kind: 'guide' as const, tutorial } })),
+  ...MOVED_GUIDES.map((moved) => ({ params: { slug: moved.slug }, props: { kind: 'moved' as const, moved, target: tutorialBySlug(moved.target) } })),
+]) satisfies GetStaticPaths;
 
-export const getStaticPaths = (() =>
-  TUTORIALS.map((tutorial) => ({ params: { slug: tutorial.slug }, props: { tutorial } }))) satisfies GetStaticPaths;
+type Props = LearnRoute;
 
-const { tutorial } = Astro.props;
-const related: readonly Tutorial[] = relatedTutorials(tutorial);
+const route: Props = Astro.props;
+const tutorial: Tutorial | null = route.kind === 'guide' ? route.tutorial : null;
+const related: readonly Tutorial[] = tutorial === null ? [] : relatedTutorials(tutorial);
 ---
-<ArticlePage
-  pageTitle={tutorial.pageTitle}
-  description={tutorial.description}
-  eyebrow="Learn · Tracer"
-  heading={tutorial.title}
-  dates={{ published: TUTORIALS_PUBLISHED, modified: TUTORIALS_UPDATED }}
-  banner={TRACER_HOWTO_TARGET}
-  calls={TRACER_HOWTO_CALLS}
->
-  {tutorial.intro.map((paragraph) => <p>{paragraph}</p>)}
+{route.kind === 'moved' ? (
+  <MovedGuidePage moved={route.moved} target={route.target} />
+) : tutorial !== null && (
+  <ArticlePage
+    pageTitle={tutorial.pageTitle}
+    description={tutorial.description}
+    eyebrow="Learn · Tracer"
+    heading={tutorial.title}
+    dates={{ published: TUTORIALS_PUBLISHED, modified: TUTORIALS_UPDATED }}
+    banner={TRACER_HOWTO_TARGET}
+    calls={TRACER_HOWTO_CALLS}
+  >
+    {tutorial.answer.map((paragraph) => <p>{paragraph}</p>)}
 
-  {tutorial.hero !== null && (
-    <figure class="not-prose mx-auto my-10 flex max-w-sm flex-col gap-2">
-      <img class="ss-media h-auto w-full" src={sitePath(tutorial.hero.src)} alt={tutorial.hero.alt} width={tutorial.hero.width} height={tutorial.hero.height} />
-      <figcaption class="ss-tag text-mist">{tutorial.hero.caption}</figcaption>
-    </figure>
-  )}
+    <ClipPair clips={[tutorial.clips.before, tutorial.clips.after]} />
 
-  {tutorial.clips.length > 0 && <ClipPair clips={tutorial.clips} />}
+    {tutorial.sections.map((section) => <TutorialSectionBody section={section} />)}
 
-  {tutorial.sections.map((section) => <TutorialSectionBody section={section} />)}
+    {tutorial.faqs.length > 0 && (
+      <>
+        <h2>Questions</h2>
+        <TracerFaqList faqs={tutorial.faqs} />
+      </>
+    )}
 
-  {tutorial.settings.length > 0 && (
-    <>
-      <h2>Settings to start with</h2>
-      <table>
-        <thead><tr><th>Setting</th><th>Try</th><th>When</th></tr></thead>
-        <tbody>
-          {tutorial.settings.map((setting) => (
-            <tr><td><strong>{setting.name}</strong></td><td>{setting.value}</td><td>{setting.when}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  )}
-
-  {tutorial.troubleshooting.length > 0 && (
-    <>
-      <h2>Troubleshooting</h2>
-      {tutorial.troubleshooting.map((item) => (
-        <>
-          <h3>{item.problem}</h3>
-          <p><strong>Possible cause:</strong> {item.cause}</p>
-          <p><strong>Fix:</strong> {item.fix}</p>
-        </>
+    <h2>More guides</h2>
+    <ul>
+      {related.map((guide) => (
+        <li><a href={sitePath(`/learn/${guide.slug}/`)}>{guide.title}</a>: {guide.summary}</li>
       ))}
-    </>
-  )}
+      <li><a href={tutorial.productLink.href}>{tutorial.productLink.label}</a>: what the app does, and what is free.</li>
+    </ul>
 
-  {tutorial.faqs.length > 0 && (
-    <>
-      <h2>Questions</h2>
-      <TracerFaqList faqs={tutorial.faqs} />
-    </>
-  )}
-
-  <h2>Related guides</h2>
-  <ul>
-    {related.map((guide) => (
-      <li><a href={sitePath(`/learn/${guide.slug}/`)}>{guide.title}</a>: {guide.summary}</li>
-    ))}
-    <li><a href={tutorial.productLink.href}>{tutorial.productLink.label}</a>: what the app does, and what is free.</li>
-  </ul>
-
-  <p><a href={sitePath('/learn/')}>All Tracer tutorials</a></p>
-</ArticlePage>
+    <p><a href={sitePath('/learn/')}>All Tracer guides</a></p>
+  </ArticlePage>
+)}

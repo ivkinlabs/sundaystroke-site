@@ -4,18 +4,28 @@ export interface Clip {
   label: string;
 }
 
+export interface BeforeAfterClips {
+  before: Clip;
+  after: Clip;
+}
+
 export interface TutorialImage {
   src: string;
   alt: string;
-  caption: string;
   width: number;
   height: number;
 }
 
-export interface TutorialSetting {
-  name: string;
-  value: string;
-  when: string;
+export interface ScreenMark {
+  x: number;
+  y: number;
+  label: string;
+}
+
+export interface MarkedScreenshot {
+  image: TutorialImage;
+  caption: string;
+  marks: readonly ScreenMark[];
 }
 
 export interface TutorialLink {
@@ -24,12 +34,6 @@ export interface TutorialLink {
 }
 
 export type TutorialCategory = 'golf' | 'disc-golf' | 'editing';
-
-export interface TutorialCategoryGroup {
-  category: TutorialCategory;
-  heading: string;
-  intro: string;
-}
 
 export interface ParagraphBlock {
   kind: 'paragraph';
@@ -58,7 +62,22 @@ export interface LinkedBlock {
   after: string;
 }
 
-export type TutorialBlock = ParagraphBlock | SubheadingBlock | StepsBlock | TipsBlock | LinkedBlock;
+export interface ScreenshotBlock {
+  kind: 'screenshot';
+  shot: MarkedScreenshot;
+}
+
+export interface FigureRow {
+  label: string;
+  value: string;
+}
+
+export interface FiguresBlock {
+  kind: 'figures';
+  rows: readonly FigureRow[];
+}
+
+export type TutorialBlock = ParagraphBlock | SubheadingBlock | StepsBlock | TipsBlock | LinkedBlock | ScreenshotBlock | FiguresBlock;
 
 export interface TutorialSection {
   heading: string;
@@ -83,15 +102,19 @@ export interface Tutorial {
   pageTitle: string;
   description: string;
   summary: string;
-  intro: readonly string[];
-  hero: TutorialImage | null;
-  clips: readonly Clip[];
+  answer: readonly string[];
+  clips: BeforeAfterClips;
+  card: TutorialImage;
   sections: readonly TutorialSection[];
-  settings: readonly TutorialSetting[];
-  troubleshooting: readonly TroubleshootingItem[];
   faqs: readonly FaqItem[];
   relatedSlugs: readonly string[];
   productLink: TutorialLink;
+}
+
+export interface MovedGuide {
+  slug: string;
+  target: string;
+  title: string;
 }
 
 export interface TracingModeRow {

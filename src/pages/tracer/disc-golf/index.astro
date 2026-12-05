@@ -10,9 +10,9 @@ import type { Clip, FaqItem, TroubleshootingItem } from '../../../types/tutorial
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
-    tag: 'Free curve',
+    tag: 'Any sport',
     title: 'Follows your disc',
-    body: 'Select the disc at release and Tracer can follow it through the flight. Add or move key points wherever the line drifts.',
+    body: 'Put the cursor on the disc at release, tap Track Disc and Tracer can follow it through the flight. Add or move key points wherever the line drifts.',
   },
   {
     tag: 'Any throw',
@@ -29,7 +29,7 @@ const HIGHLIGHTS: readonly Highlight[] = [
 const MEDIA: readonly MediaItem[] = [
   { src: '/media/learn/disc-golf-flight.jpg', alt: 'A disc golf throw with its whole flight drawn from release to landing', caption: 'The whole flight' },
   { src: '/media/learn/disc-golf-result.jpg', alt: 'A disc golf throw with the disc flight drawn', caption: 'Traced throw' },
-  { src: '/media/learn/disc-golf-editing.jpg', alt: 'Adding key points along the disc flight in Free curve', caption: 'Adding points' },
+  { src: '/media/learn/disc-golf-editing.jpg', alt: 'Adding key points along the disc flight in Any sport mode', caption: 'Adding points' },
 ];
 
 const DISC_CLIPS: readonly Clip[] = [
@@ -50,7 +50,7 @@ const FIXES: readonly TroubleshootingItem[] = [
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Does Tracer follow a disc automatically?',
-    answer: 'Yes, in Free curve. Select the disc at release and Tracer can follow it. You add or move key points by hand where the line drifts.',
+    answer: 'Yes, in Any sport mode. Put the cursor on the disc at release, tap Track Disc and Tracer can follow it. You add or move key points by hand where the line drifts.',
   },
   {
     question: 'Can it trace a disc hidden by a tree?',
@@ -66,13 +66,13 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Is it free?',
-    answer: 'Free curve and the disc tracking are free, with the Floodlit and white lines and some free saves with a small watermark. Premium adds unlimited saves with no watermark, more styles, the effects, color segments and the distance label.',
+    answer: 'Any sport mode and the disc tracking are free, with the Floodlit and white lines and some free saves with a small watermark. Premium adds unlimited saves with no watermark, more styles, the effects, color segments and the distance label.',
   },
 ];
 ---
 <FeaturePage
   pageTitle="Disc Golf Tracer App for iPhone | SundayStroke"
-  description="Add a flight line to disc golf videos on iPhone. Free curve follows the disc after you select it at release; add or move key points, then style and save."
+  description="Add a flight line to disc golf videos on iPhone. Any sport mode follows the disc from the release with Track Disc; add or move key points, then style and save."
   eyebrow="SundayStroke Tracer · Disc golf"
   headline="Disc golf tracer"
   accent="for your iPhone videos."
@@ -92,11 +92,11 @@ const FAQS: readonly FaqItem[] = [
     </Prose>
   </PageSection>
 
-  <PageSection heading="How Free curve follows a disc's changing flight">
+  <PageSection heading="How Any sport mode follows a disc's changing flight">
     <Prose>
       <p>
-        Disc throws use Free curve rather than the golf mode. Tap Free curve on the home screen, pick your throw,
-        scroll to the frame just after release and select the disc with the cursor. Tracer can follow it from there.
+        Disc throws use Any sport rather than Golf. In Settings, set Shot type to Any sport, then tap Trace a shot and pick your throw.
+        Scroll to the frame just after release, put the cursor on the disc and tap Track Disc. Tracer can follow it from there.
       </p>
       <h3>Mark release, turns and landing</h3>
       <p>
@@ -138,7 +138,7 @@ const FAQS: readonly FaqItem[] = [
         <li>Keep recording until the disc lands.</li>
       </ul>
       <p>
-        On your own on the course? <a href={sitePath('/learn/add-tracer-to-disc-golf-video/')}>How to film disc golf on iPhone when playing solo</a> covers
+        On your own on the course? <a href={sitePath('/learn/film-a-disc-flight/')}>How to trace a disc golf throw on iPhone</a> covers
         where to prop the phone for each kind of throw.
       </p>
     </Prose>
@@ -148,7 +148,7 @@ const FAQS: readonly FaqItem[] = [
     <Prose>
       <p>
         When the disc passes behind a trunk, Style > Color segments with the clear style (Premium) makes that section of the line transparent.
-        Place a key point where the disc goes behind and one where it comes out, then hide the part in between. See <a href={sitePath('/learn/trace-behind-trees/')}>how to show a flight behind trees</a>.
+        Place a key point where the disc goes behind and one where it comes out, then hide the part in between. See <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line by hand</a>.
       </p>
     </Prose>
   </PageSection>

@@ -39,7 +39,7 @@ export const APP_IMAGES: Readonly<Record<AppKey, SocialImage>> = {
 export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
   tracer: {
     name: 'SundayStroke Tracer',
-    description: 'Draws the flight of a golf ball or disc onto the videos you film on iPhone, with automatic golf ball tracking and a free curve mode for discs and putts.',
+    description: 'Draws the flight of a golf ball or disc onto the videos you film on iPhone, with automatic golf ball tracking and an Any sport mode for discs and putts.',
     category: 'MultimediaApplication',
     pagePath: '/tracer/',
     image: TRACER_IMAGE,

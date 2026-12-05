@@ -1,0 +1,27 @@
+---
+import { SITE_URL } from '../data/site';
+import { sitePath } from '../utils/paths';
+import type { MovedGuide, Tutorial } from '../types/tutorial';
+
+interface Props {
+  moved: MovedGuide;
+  target: Tutorial;
+}
+
+const { moved, target } = Astro.props;
+const path: string = sitePath(`/learn/${target.slug}/`);
+const canonical: string = new URL(path, SITE_URL).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0; url=${path}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <title>{moved.title} · SundayStroke</title>
+  </head>
+  <body>
+    <p>Moved into <a href={path}>{target.title}</a>.</p>
+  </body>
+</html>

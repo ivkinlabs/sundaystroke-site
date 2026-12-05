@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { STORE_LINK, promotionReasons } from '../sunday/promotion.ts';
+import { aiTellsIn } from '../src/utils/aiTells.ts';
 
 const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
@@ -14,6 +15,8 @@ const COPY_RULES = [
 const CURRENCY = /[$€£¥]\s?\d|\d\s?(?:USD|EUR|GBP)\b/;
 const CHECKED_ON = /Checked on \d{1,2} [A-Z][a-z]+ \d{4}/;
 const NEWS_PREFIX = 'sunday/';
+const GUIDE_PREFIX = 'learn/';
+const MOVED_PAGE = /<meta http-equiv="refresh" content="0; url=([^"]+)"/;
 const ARTICLE = /<article\b[^>]*>([\s\S]*?)<\/article>/;
 const TRACER_DISTANCE = /\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i;
 
@@ -27,6 +30,16 @@ function htmlFiles(dir) {
 
 function visibleText(html) {
   return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+}
+
+function decodedText(html) {
+  return visibleText(html)
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&quot;|&#34;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
 }
 
 function metaContent(html, attribute, name) {
@@ -77,6 +90,21 @@ function newsProblems(page, html) {
   return found;
 }
 
+function guideProblems(page, html) {
+  const article = html.match(ARTICLE);
+  if (article === null) return [`${page}: no article`];
+  return aiTellsIn(decodedText(article[1])).map((tell) => `${page}: the guide keeps ${tell}`);
+}
+
+function movedProblems(page, html, target) {
+  const found = [];
+  if (!target.startsWith('/') || !resolveInternal(target)) found.push(`${page}: moves to a missing page ${target}`);
+  const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
+  if (canonical === null || canonical[1] !== `https://${SITE_HOST}${target}`) found.push(`${page}: a moved page without a canonical on its target`);
+  if (!html.includes('name="robots" content="noindex"')) found.push(`${page}: a moved page without noindex`);
+  return found;
+}
+
 function resolveInternal(href) {
   const path = href.split(/[?#]/)[0];
   if (path === '') return true;
@@ -86,7 +114,38 @@ function resolveInternal(href) {
 }
 
 const problems = [];
-const files = htmlFiles(DIST).filter((file) => !file.endsWith('404.html') && !file.endsWith('faq.html'));
+const movedFiles = new Set();
+for (const file of htmlFiles(DIST)) {
+  const page = relative(DIST, file);
+  if (!page.startsWith(GUIDE_PREFIX)) continue;
+  const html = readFileSync(file, 'utf8');
+  const moved = html.match(MOVED_PAGE);
+  if (moved === null) continue;
+  movedFiles.add(file);
+  problems.push(...movedProblems(page, html, moved[1]));
+}
+const files = htmlFiles(DIST).filter((file) => !file.endsWith('404.html') && !file.endsWith('faq.html') && !movedFiles.has(file));
+
+function contentProblems(page, html) {
+  const found = [];
+  for (const rule of COPY_RULES) {
+    if (rule.pattern.test(html)) found.push(`${page}: contains ${rule.name}`);
+  }
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    const ourStoreLink = href.includes('apps.apple.com') && OUR_APP_IDS.some((id) => href.includes(`id${id}`));
+    if (ourStoreLink && (!/[?&]ct=web-[a-z-]+/.test(href) || !href.includes('mt=8'))) {
+      found.push(`${page}: untagged App Store link ${href}`);
+    }
+    if (href.startsWith('/') && !href.startsWith('//') && !resolveInternal(href)) found.push(`${page}: broken link ${href}`);
+    if (href.startsWith(`https://${SITE_HOST}/`) && !resolveInternal(new URL(href).pathname)) found.push(`${page}: broken link ${href}`);
+  }
+  for (const [, src] of html.matchAll(/<(?:source|img)[^>]+src="(\/[^"]+)"/g)) {
+    if (!resolveInternal(src)) found.push(`${page}: missing media ${src}`);
+  }
+  return found;
+}
+
+for (const file of movedFiles) problems.push(...contentProblems(relative(DIST, file), readFileSync(file, 'utf8')));
 
 for (const file of files) {
   const page = relative(DIST, file);
@@ -95,30 +154,16 @@ for (const file of files) {
   const frozen = FROZEN_PAGES.some((name) => page === `${name}.html`);
 
   problems.push(...headProblems(page, html, frozen));
-
-  for (const rule of COPY_RULES) {
-    if (rule.pattern.test(html)) problems.push(`${page}: contains ${rule.name}`);
-  }
+  problems.push(...contentProblems(page, html));
   if (PRODUCT_PREFIXES.some((prefix) => page === prefix || page.startsWith(prefix)) && CURRENCY.test(text)) {
     problems.push(`${page}: shows a currency amount`);
   }
   if (page.startsWith(NEWS_PREFIX)) problems.push(...newsProblems(page, html));
+  if (page.startsWith(GUIDE_PREFIX)) problems.push(...guideProblems(page, html));
   if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
   if (page.startsWith('compare/') && !CHECKED_ON.test(text)) problems.push(`${page}: no "Checked on" date`);
   if (!html.includes('static.cloudflareinsights.com/beacon.min.js') || !html.includes('data-cf-beacon')) problems.push(`${page}: no analytics beacon`);
   if (!html.includes('name="google-site-verification"')) problems.push(`${page}: no verification meta`);
-
-  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
-    const ourStoreLink = href.includes('apps.apple.com') && OUR_APP_IDS.some((id) => href.includes(`id${id}`));
-    if (ourStoreLink && (!/[?&]ct=web-[a-z-]+/.test(href) || !href.includes('mt=8'))) {
-      problems.push(`${page}: untagged App Store link ${href}`);
-    }
-    if (href.startsWith('/') && !href.startsWith('//') && !resolveInternal(href)) problems.push(`${page}: broken link ${href}`);
-    if (href.startsWith(`https://${SITE_HOST}/`) && !resolveInternal(new URL(href).pathname)) problems.push(`${page}: broken link ${href}`);
-  }
-  for (const [, src] of html.matchAll(/<(?:source|img)[^>]+src="(\/[^"]+)"/g)) {
-    if (!resolveInternal(src)) problems.push(`${page}: missing media ${src}`);
-  }
 }
 
 for (const page of FROZEN_PAGES) {
@@ -133,6 +178,10 @@ const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc
 for (const file of files) {
   const page = `/${relative(DIST, file)}`.replace(/index\.html$/, '').replace(/\.html$/, '');
   if (!listed.has(page)) problems.push(`sitemap does not list ${page}`);
+}
+for (const file of movedFiles) {
+  const page = `/${relative(DIST, file)}`.replace(/index\.html$/, '');
+  if (listed.has(page)) problems.push(`sitemap lists a moved page ${page}`);
 }
 if (!readFileSync(join(DIST, 'robots.txt'), 'utf8').includes(`https://${SITE_HOST}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
 
