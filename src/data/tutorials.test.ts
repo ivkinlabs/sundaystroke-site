@@ -71,8 +71,24 @@ describe('tutorials', () => {
     }
   });
 
-  it('move the tripod and distance label guides into the worked golf guide', () => {
+  it('move old guides only into worked guides', () => {
     for (const moved of MOVED_GUIDES) expect(tutorialBySlug(moved.target).shape).toBe('worked');
+  });
+
+  it('fold the putt and solo filming guides into the disc guide, which covers both', () => {
+    const disc: string = tutorialText(tutorialBySlug('film-a-disc-flight'));
+    for (const slug of ['trace-a-putt', 'add-tracer-to-disc-golf-video']) {
+      expect(MOVED_GUIDES.find((moved) => moved.slug === slug)?.target, slug).toBe('film-a-disc-flight');
+    }
+    expect(disc).toMatch(/A golf putt on the green/);
+    expect(disc).toMatch(/Filming yourself/);
+  });
+
+  it('teach the disc guide as key points that define the curve, without picking an apex or hiding segments', () => {
+    const disc: string = tutorialText(tutorialBySlug('film-a-disc-flight'));
+    expect(disc).toMatch(/key points?/i);
+    expect(disc).not.toMatch(/\bapex\b|top of the arc|highest point/i);
+    expect(disc).not.toMatch(/\bSegments\b/);
   });
 
   it('fail loudly on an unknown slug', () => {
@@ -142,7 +158,7 @@ describe('tutorials', () => {
   it('never use wording the app has dropped', () => {
     for (const tutorial of TUTORIALS) {
       const text: string = tutorialText(tutorial);
-      for (const retired of [/free curve/i, /trace golf/i, /3D look/i, /\bPreview\b/, /clear style/i, /color segments/i, /key points?/i, /DGPT/, /Impact frame screen/i]) {
+      for (const retired of [/free curve/i, /trace golf/i, /3D look/i, /\bPreview\b/, /clear style/i, /color segments/i, /DGPT/, /Impact frame screen/i]) {
         expect(text, tutorial.slug).not.toMatch(retired);
       }
     }
