@@ -37,10 +37,10 @@ export const TRACER_RIVALS = {
 } as const;
 
 export const TRACER_ADVANTAGES: readonly string[] = [
-  'Free curve automatically follows a disc after you select it at release, so one app covers golf and disc golf.',
+  'With the Any sport shot type, Tracer follows a disc once you put the cursor on it at release, so one app covers golf and disc golf.',
   'Automatic golf ball tracking is included in the free version.',
   'No tripod is required: the line stays in place when the camera moves.',
-  'Adjust a golf trace’s landing point and arc, or add and move Free curve key points.',
+  'Adjust a golf trace’s start and landing, or add, move and delete the points of a disc line.',
 ];
 
 export const TRACER_TABLE: ComparisonTableData = {

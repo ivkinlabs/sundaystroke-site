@@ -14,28 +14,35 @@ import { sitePath } from '../utils/paths';
     always draw the flight by hand instead.
   </p>
 
-  <h2>Golf: trace manually</h2>
+  <h2>Golf: draw by hand</h2>
   <ol>
-    <li>Scroll the timeline to the frame where the ball starts moving, and place the start point on the ball. Zoom in with two fingers to be precise.</li>
-    <li>When automatic tracking misses, choose to trace manually. Tracer draws a rough curve from your start point.</li>
-    <li>Scroll the timeline to the frame where the ball lands, and move the landing point to where it lands.</li>
-    <li>Move the diamond to shape the arc so the line follows the ball.</li>
-    <li>Tap Preview to check the result, and adjust any point again if needed.</li>
+    <li>In Settings, check that Shot type says Golf, then tap Trace a shot and pick your video.</li>
+    <li>Tap Draw by hand on the first step, or when Tracer says it lost the ball.</li>
+    <li>Scroll the timeline to the frame where the club meets the ball, and place the start on the ball. Zoom in with two fingers to be precise.</li>
+    <li>Tap Landing, scroll to the frame where the ball lands, and drag the pin to where it lands.</li>
+    <li>Use Shape and Speed to bend the line and time it so it follows the ball.</li>
+    <li>Play the clip to check the result, adjust again if needed, then tap Next.</li>
   </ol>
+  <p>
+    When Tracer tracked the ball but did not see it come down, Landing also shows a diamond on the highest point of the
+    line: drag it to set how high the ball flew. To start a golf trace over, open the menu at the top, tap Reset
+    trace and confirm with Reset; Tracer runs its automatic detection again.
+  </p>
 
-  <h2>Disc golf and anything else: free curve</h2>
+  <h2>Disc golf and anything else: Any sport</h2>
   <ol>
-    <li>Choose the free curve mode and pick your video.</li>
-    <li>Scroll the timeline to the frame where the throw begins and move the cursor onto the disc.</li>
-    <li>Scroll forward and add key points along the flight; 4 to 10 points are usually enough.</li>
-    <li>Tracer draws a smooth line through your points. Tap Preview, then move points to fine-tune it.</li>
+    <li>In Settings, under Shot type, pick Any sport. Then tap Trace a shot and pick your video.</li>
+    <li>On the Start frame step, scroll to the frame where the throw begins, then tap Next.</li>
+    <li>Move the cursor onto the disc. Tap Track Disc, then Start tracking, to let Tracer follow it, or place the points yourself.</li>
+    <li>Scroll forward and tap Add to put points along the flight; 4 to 10 points are usually enough. Prev and Next step between points, Delete removes one, and Full Editor gives the clip more room.</li>
+    <li>Tracer draws a smooth line through your points. Play the clip, then move points to fine-tune it.</li>
   </ol>
 
   <h2>Tips</h2>
   <ul>
     <li>Use two fingers to zoom in on the video for precise point placement.</li>
     <li>Add more points where the flight curves sharply.</li>
-    <li>If the line jumps while the camera moves, try a different stabilization setting in the app's Settings.</li>
+    <li>If the line jumps while the camera moves, try a different Stabilization setting in the app's Settings.</li>
   </ul>
   <p>Still stuck? See <a href={sitePath('/support')}>Support</a>.</p>
 </ContentPage>

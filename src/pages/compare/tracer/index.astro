@@ -26,10 +26,10 @@ const GOLF_TRACER_URL: string = listingUrl(TRACER_RIVALS.golfTracer);
 >
   <h2>One app for golf and disc golf</h2>
   <p>
-    Tracer opens on two modes. <strong>Trace golf</strong> is for golf balls: you put the cursor on the ball at the start of the
-    flight and Tracer follows it through the air. <strong>Free curve</strong> is for everything else: drives and putts with a disc,
-    a chip you want to draw by hand, any flight at all. In Free curve, Tracer follows a disc on its own once you select it at
-    release, and you add or move key points wherever the line drifts.
+    Tracer has two shot types, set in Settings. <strong>Golf</strong> is for golf balls: tap Trace a shot, pick the swing, and
+    Tracer finds the strike and follows the ball through the air. <strong>Any sport</strong> is for everything else: drives and
+    putts with a disc, a chip you want to draw by hand, any flight at all. With Any sport, Tracer follows a disc on its own once you
+    put the cursor on it at release, and you add or move points wherever the line drifts.
   </p>
   <p>
     If you play both games, or you film a disc golf card on Saturday and a golf round on Sunday, you only need one app. Our <a href={sitePath('/tracer/disc-golf/')}>disc golf page</a>
@@ -43,9 +43,9 @@ const GOLF_TRACER_URL: string = listingUrl(TRACER_RIVALS.golfTracer);
     lets you correct it instead of starting again:
   </p>
   <ul>
-    <li><strong>Move the landing point and the arc</strong> by hand in Trace golf, so the line ends where the ball came down.</li>
-    <li><strong>Trim the track</strong> in the timeline to leave out frames where tracking picked up something else.</li>
-    <li><strong>Add or move key points</strong> in Free curve where a disc line drifts.</li>
+    <li><strong>Move the start and the landing</strong> of a golf line by hand, so the line starts at the strike and ends where the ball came down.</li>
+    <li><strong>Reset the trace</strong> to run the automatic detection again when a golf line has gone wrong.</li>
+    <li><strong>Add, move or delete points</strong> where a disc line drifts.</li>
   </ul>
   <p>
     Tracer gives you the automatic pass and the manual fixes in the free download. The Golf Tracer's listing describes a manual tracer
@@ -66,18 +66,19 @@ const GOLF_TRACER_URL: string = listingUrl(TRACER_RIVALS.golfTracer);
   <h2>Make the line look the way you want</h2>
   <p>Once the flight is traced, you choose how it looks:</p>
   <ul>
-    <li>A single color or a gradient, with the width you like and a 3D look.</li>
-    <li>Effects such as electricity and wave, a tail length, and landing effects.</li>
-    <li>Color segments: with the clear style, a section of the line turns transparent, to show the flight behind an obstacle.</li>
+    <li>Ten looks, from a single color to a gradient or your own two colors, with the width, fade, light or depth and tail you like.</li>
+    <li>Nine motion effects such as electricity and wave, and landing effects.</li>
+    <li>Segments: cut the line around an obstacle and set that section's opacity to 0, to show the flight behind it.</li>
     <li>A distance label: you type the distance and a counter runs up during the flight. Tracer does not measure distance, so use a number you measured separately.</li>
   </ul>
   <p>When you're happy, save the video to Photos and share it wherever you post your clips.</p>
 
   <h2>What you get without paying</h2>
   <p>
-    Tracer is a free download. The free version includes automatic ball tracking, Free curve, the Floodlit and white lines with
-    width and 3D look, and some free saves with a small watermark. Premium adds unlimited saves with no watermark, more line
-    styles, colors and gradients, color segments, the distance label and the effects.
+    Tracer is a free download. The free version includes automatic ball tracking, the Any sport shot type, the Floodlit and White
+    lines with their width, fade, light or depth, the None and Ping landing effects, and one free save a week, starting 7 days after you begin,
+    with a small watermark and an end card. Premium adds unlimited saves with neither, more line styles, colors and gradients, the tail,
+    segments, the distance label and the motion effects. There is no free trial.
   </p>
   <p>With Tracer you can trace your own clips first and decide on Premium after you've seen the result.</p>
 
@@ -92,17 +93,17 @@ const GOLF_TRACER_URL: string = listingUrl(TRACER_RIVALS.golfTracer);
   <h2>Questions golfers ask</h2>
   <h3>Does automatic tracking mean no editing?</h3>
   <p>
-    No. Watch the result before you share it. If the line strays, move the landing point and
-    arc, or trim the frames where tracking picked up something else.
+    No. Watch the result before you share it. If the line strays, move the start or the landing, or reset the trace
+    and let Tracer detect it again.
   </p>
   <h3>Can I trace a disc golf putt?</h3>
-  <p>Yes. Use Free curve. Select the disc at release and Tracer follows it, or place the points by hand for a short putt.</p>
+  <p>Yes. Set Shot type to Any sport. Put the cursor on the disc at release and tap Track Disc, or place the points by hand for a short putt.</p>
   <h3>Do I need a tripod?</h3>
   <p>No. The line stays in place when the camera moves. Reasonably steady footage still makes tracing easier.</p>
   <h3>Does Tracer know how far the ball went?</h3>
   <p>No. You type the distance and Tracer shows it as a counter that runs up during the flight.</p>
   <h3>Is Tracer free?</h3>
-  <p>Tracer is free to download and try, with some free saves that carry a small watermark. Premium removes the watermark and adds styles and effects.</p>
+  <p>Tracer is free to download and try, with one free save a week, starting 7 days after you begin, that carries a small watermark and an end card. Premium removes them and adds styles and effects.</p>
 
   <p>
     See everything Tracer does on the <a href={sitePath('/tracer/')}>Tracer page</a>, or compare
