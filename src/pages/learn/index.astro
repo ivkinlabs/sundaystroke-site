@@ -7,16 +7,16 @@ import { TRACER_HOWTO_CALLS } from '../../data/storeCalls';
 import type { FaqItem, TracingModeRow } from '../../types/tutorial';
 
 const MODE_ROWS: readonly TracingModeRow[] = [
-  { clip: 'A golf shot in the air: drive, iron, wedge or chip', mode: 'Trace golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Add a golf ball tracer' },
-  { clip: 'A golf putt rolling on the green', mode: 'Free curve', guideSlug: 'trace-a-putt', guideLabel: 'Trace a putt' },
-  { clip: 'A disc golf drive, approach or putt', mode: 'Free curve', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a disc flight' },
+  { clip: 'A golf shot in the air: drive, iron, wedge or chip', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Trace a golf shot' },
+  { clip: 'A golf putt rolling on the green', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a putt' },
+  { clip: 'A disc golf drive, approach or putt', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a disc flight' },
   { clip: 'A trace that drifts or follows the wrong thing', mode: 'The mode you traced it in', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Fix a tracer line' },
 ];
 
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Which guide should I start with?',
-    answer: 'Use the golf guide for automatic golf ball tracing, the disc guide for Free curve, and the repair guide when an existing trace needs correcting.',
+    answer: 'Use the golf guide for automatic golf ball tracing, the disc guide for Any sport, and the repair guide when an existing trace needs correcting.',
   },
   {
     question: 'Do I need a tripod or a computer?',
@@ -35,12 +35,12 @@ const FAQS: readonly FaqItem[] = [
 >
   <p>
     Start with a tracing guide for your clip, or choose a specific editing task below. In
-    <a href={sitePath('/tracer/')}>SundayStroke Tracer</a>, Trace golf automatically follows golf balls in flight. Free curve automatically
-    follows discs and lets you place key points by hand for putts and other paths.
+    <a href={sitePath('/tracer/')}>SundayStroke Tracer</a>, the Golf shot type follows golf balls in flight. Any sport follows discs
+    with Track Disc and lets you place key points by hand for putts and other paths.
   </p>
 
   <h2>Choose the right tracing mode</h2>
-  <p>Tracer has two modes on its home screen. Pick by what is in your clip:</p>
+  <p>Tracer has two modes, set in Settings under Shot type. Pick by what is in your clip:</p>
   <table>
     <thead><tr><th>Your clip</th><th>Mode</th><th>Guide</th></tr></thead>
     <tbody>
