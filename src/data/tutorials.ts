@@ -1,20 +1,28 @@
 import { sitePath } from '../utils/paths';
 import type {
   Clip,
+  FigureRow,
+  FiguresBlock,
   LinkedBlock,
+  MarkedScreenshot,
+  MovedGuide,
   ParagraphBlock,
+  ScreenMark,
+  ScreenshotBlock,
   StepsBlock,
   SubheadingBlock,
   TipsBlock,
   Tutorial,
   TutorialCategory,
   TutorialCategoryGroup,
+  TutorialImage,
   TutorialLink,
   TutorialSetting,
+  WorkedTutorial,
 } from '../types/tutorial';
 
 export const TUTORIALS_PUBLISHED: string = '29 October 2026';
-export const TUTORIALS_UPDATED: string = '30 October 2026';
+export const TUTORIALS_UPDATED: string = '5 December 2026';
 
 function p(text: string): ParagraphBlock {
   return { kind: 'paragraph', text };
@@ -36,12 +44,32 @@ function linked(before: string, link: TutorialLink, after: string): LinkedBlock 
   return { kind: 'linked', before, link, after };
 }
 
+function figures(rows: readonly FigureRow[]): FiguresBlock {
+  return { kind: 'figures', rows };
+}
+
+function mark(x: number, y: number, label: string): ScreenMark {
+  return { x, y, label };
+}
+
+function screenshot(image: TutorialImage, caption: string, marks: readonly ScreenMark[]): ScreenshotBlock {
+  const shot: MarkedScreenshot = { image, caption, marks };
+  return { kind: 'screenshot', shot };
+}
+
+function learnImage(name: string, alt: string, width: number, height: number): TutorialImage {
+  return { src: `/media/learn/${name}.jpg`, alt, width, height };
+}
+
+function phoneCapture(name: string, alt: string): TutorialImage {
+  return learnImage(name, alt, 540, 1173);
+}
+
 const TRACER_LINK: TutorialLink = { href: sitePath('/tracer/'), label: 'SundayStroke Tracer for golf' };
 const DISC_LINK: TutorialLink = { href: sitePath('/tracer/disc-golf/'), label: 'SundayStroke Tracer for disc golf' };
 const MANUAL_LINK: TutorialLink = { href: sitePath('/manual-tracing'), label: 'manual tracing reference' };
-const GOLF_GPS_LINK: TutorialLink = { href: sitePath('/golf-gps/'), label: 'SundayStroke Golf GPS' };
+const FIX_LINK: TutorialLink = { href: sitePath('/learn/fix-a-trace-by-hand/'), label: 'fix a tracer line by hand' };
 
-const GOLF_AFTER: Clip = { src: '/media/learn/golf-result.mp4', poster: '/media/learn/golf-result.jpg', label: 'The traced ball flight' };
 const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' };
 const DISC_EDITING: Clip = { src: '/media/learn/disc-golf-editing.mp4', poster: '/media/learn/disc-golf-editing.jpg', label: 'Editing: key points placed along a Free curve line' };
 
@@ -61,11 +89,147 @@ const LINE_WIDTH: TutorialSetting = {
   when: 'Preview on your phone and choose a width that stays visible without covering the ball or disc.',
 };
 
+const GOLF: WorkedTutorial = {
+  slug: 'film-a-golf-ball-flight',
+  shape: 'worked',
+  category: 'golf',
+  title: 'How to trace a golf shot on an iPhone video',
+  pageTitle: 'How to Trace a Golf Shot on iPhone Video · SundayStroke',
+  description: 'Trace a golf ball on iPhone: set the strike frame, let Tracer follow the ball, check the landing, pick a line and add the carry. Worked on a real 247-yard drive.',
+  summary: 'Set the strike frame, let Tracer follow the ball, check the landing, add the carry and save.',
+  answer: [
+    'Open Tracer, tap Trace a shot and pick your swing from Photos. Set the frame where the club meets the ball and Tracer follows the ball into the air. Check where it lands, pick a line, type the carry if you know it, and save to Photos.',
+    'The two clips are the same drive: as it came off the phone, then traced in Tracer.',
+  ],
+  clips: {
+    before: { src: '/media/learn/golf-original.mp4', poster: '/media/learn/golf-original.jpg', label: 'Before: the raw swing, 10 seconds' },
+    after: { src: '/media/learn/golf-result.mp4', poster: '/media/learn/golf-result.jpg', label: 'After: the flight traced in Tracer' },
+  },
+  sections: [
+    {
+      heading: 'The example drive in numbers',
+      blocks: [
+        figures([
+          { label: 'Clip', value: '10 seconds at 30 frames a second, filmed from behind the golfer' },
+          { label: 'Strike', value: 'Frame 6, 0.2 seconds in' },
+          { label: 'Landing', value: '5.6 seconds in, on the fairway' },
+          { label: 'Carry typed in', value: '247 yards' },
+        ]),
+        p('The ball is in the air for 5.4 seconds, and that is the part Tracer draws. The 247 came from the golfer. Tracer shows the number you type and does not work out how far the ball went.'),
+      ],
+    },
+    {
+      heading: 'Step 1: pick the clip and the strike',
+      blocks: [
+        steps([
+          'In Settings, check that Shot type says Golf.',
+          'On the home screen, tap Trace a shot and pick the swing from Photos.',
+          'On the Impact frame screen, drag the timeline to the frame where the club meets the ball. On the example drive that is frame 6.',
+          'Tap Next.',
+        ]),
+        p('A start a few frames late cuts the launch off the line. When in doubt, pick the earlier frame.'),
+      ],
+    },
+    {
+      heading: 'Step 2: let Tracer follow the ball',
+      blocks: [
+        p('Tracking takes a few seconds. While it runs, the bar at the bottom says Tracking ball and counts up to 100%. If it loses the ball, the app offers Change impact frame, Try again and Draw by hand.'),
+        linked('When the line comes out wrong, see how to ', FIX_LINK, '.'),
+      ],
+    },
+    {
+      heading: 'Step 3: check where the ball lands',
+      blocks: [
+        screenshot(
+          phoneCapture(
+            'golf-step-landing',
+            'Tracer trajectory step on a range drive at dusk: a pink line, the landing pin, 3.2 s on the timeline and the Start, Landing and Camera tilt tools',
+          ),
+          'The landing check on a range drive at dusk. This ball comes down 3.2 seconds after the strike.',
+          [
+            mark(58, 39, 'The landing pin. Drag it onto the spot where the ball comes down.'),
+            mark(39, 87, 'The landing time on the timeline: 3.2 s.'),
+            mark(50, 95, 'The Landing tool, between Start and Camera tilt.'),
+            mark(92, 94, 'Next, once the line sits on the ball.'),
+          ],
+        ),
+        p('The trajectory step shows the whole line. Tap Landing, drag the pin to where the ball lands and scrub the timeline to the frame it lands on. On the example drive that is 5.6 seconds.'),
+      ],
+    },
+    {
+      heading: 'Step 4: pick a line',
+      blocks: [
+        screenshot(
+          phoneCapture('golf-step-style', 'Tracer Style sheet over the example drive with eleven line looks, Floodlit selected'),
+          'The Style sheet on the example drive.',
+          [mark(11, 87, 'Floodlit, the look picked here.'), mark(11, 94, 'Single colors, such as Volt, Flare, White, Gold and Lime.'), mark(93, 81.5, 'The check closes the sheet.')],
+        ),
+        p('Next opens the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments. Style holds the looks: Floodlit, gradients and single colors, with a Custom gradient of any two colors as the last tile.'),
+        p('Against a blue sky, Floodlit and Gold read best. Against gray cloud, pick Volt or Flare. Line sets the width, how long the line stays after the landing, and the tail. Motion adds a wave or electricity.'),
+      ],
+    },
+    {
+      heading: 'Step 5: add the carry',
+      blocks: [
+        screenshot(
+          phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s'),
+          'The example drive with its carry on screen.',
+          [mark(31, 38, 'The distance tag: 247 YD.'), mark(62, 51, 'The landing, tagged at 5.6 s.'), mark(75, 80, 'Distance in the tool strip.')],
+        ),
+        steps([
+          'Tap Distance. The Flight distance editor opens.',
+          'Type the number. The example uses 247.',
+          'Pick yards or meters with the Units switch.',
+          'Tap Set. Clear takes the tag off again.',
+        ]),
+        p('Use a yardage you trust: a rangefinder or the yardage marker on the course. The distance tag is part of Premium.'),
+      ],
+    },
+    {
+      heading: 'Step 6: save it',
+      blocks: [
+        screenshot(
+          phoneCapture('golf-step-saved', 'The traced drive saved in Photos, with a cyan line and the Photos share button'),
+          'The saved drive in Photos.',
+          [mark(12, 82, 'The saved video plays in Photos.'), mark(12, 94.5, 'Share it from here, or from Tracer before you leave.')],
+        ),
+        p('Tap Export, then Save to put the video in Photos, or Share to send it on. The free version saves one video a week, with a small watermark and an end card.'),
+      ],
+    },
+    {
+      heading: 'Film the next one so it traces first time',
+      blocks: [
+        tips([
+          'Stand 10 to 12 feet (3 to 4 meters) behind the golfer and a step to the side, so the body does not hide the ball at the strike.',
+          'Hold the phone at hip to chest height and leave the top two thirds of the picture for sky.',
+          'Use the 1x lens. The 0.5x lens makes the ball tiny, and zoom softens it.',
+          'Touch and hold on the golfer before you record to lock focus and exposure.',
+          'Start recording a couple of seconds before the swing and stop after the ball lands.',
+          'Trees or a hill behind the early flight help. A white ball against pale gray cloud is the hardest case.',
+        ]),
+      ],
+    },
+    {
+      heading: 'No tripod? Hold the phone',
+      blocks: [
+        p('Hold the phone in both hands with your elbows in, or lean it on a bag. When the camera moves, Tracer keeps the line on the flight.'),
+        p('Settings has Stabilization: Smart, Fast or Off. Off is quickest when the phone sat still. If the line jumps on a handheld clip, try Fast.'),
+      ],
+    },
+  ],
+  faqs: [
+    { question: 'Does it work on irons, wedges and chips?', answer: 'Yes. Any golf ball in the air traces the same way. On a chip, stand closer so the ball stays big in the picture.' },
+    { question: 'What about a putt?', answer: 'A putt rolls on the green instead of flying, so you draw its line by hand through a few points. The putt guide has the steps.' },
+  ],
+  relatedSlugs: ['fix-a-trace-by-hand', 'trace-a-putt', 'film-a-disc-flight'],
+  productLink: TRACER_LINK,
+};
+
 export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
   {
     category: 'golf',
     heading: 'Golf: start with your first golf video',
-    intro: 'Trace golf follows a golf ball on its own once you select it at the start of the flight. Start here if you have a swing on your phone.',
+    intro: 'Tracer follows a golf ball on its own from the frame where the club meets it. Start here if you have a swing on your phone.',
   },
   {
     category: 'disc-golf',
@@ -74,120 +238,16 @@ export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
   },
   {
     category: 'editing',
-    heading: 'Editing: fix, label and finish a trace',
-    intro: 'These guides work on a trace you have already made, in either mode: repair a line that drifts, add a distance label, and hide the line behind trees.',
+    heading: 'Editing: fix and finish a trace',
+    intro: 'These guides work on a trace you have already made, in either mode: repair a line that drifts and hide the line behind trees.',
   },
 ];
 
 export const TUTORIALS: readonly Tutorial[] = [
-  {
-    slug: 'film-a-golf-ball-flight',
-    category: 'golf',
-    title: 'How to add a golf ball tracer to an iPhone video',
-    pageTitle: 'How to Add a Golf Ball Tracer to iPhone Video · SundayStroke',
-    description: 'Film a clear golf shot, select the ball, review automatic tracking and save the result. An iPhone tutorial with a real traced clip.',
-    summary: 'Film a swing, select the ball in Trace golf, check the arc, save.',
-    intro: [
-      'To add a golf ball flight line, open Trace golf, select your video and select the ball at the start of its flight. Review the automatic trace, adjust the arc or landing point, then save to Photos. You do it all in SundayStroke Tracer on the phone you filmed with.',
-      'This guide covers filming, the steps in the app, the line settings and the fixes when a trace goes wrong. The clip below is a real swing traced in the app.',
-    ],
-    hero: null,
-    clips: [GOLF_AFTER],
-    sections: [
-      {
-        heading: 'What you need before filming',
-        blocks: [
-          p('An iPhone with Tracer, a golfer and somewhere you can see the ball fly. No tripod is required: the line stays in place when the camera moves. Wipe the lens first, because a clear view of the ball helps automatic tracking.'),
-        ],
-      },
-      {
-        heading: 'Position the iPhone and keep the flight in frame',
-        blocks: [
-          sub('Choose a clear viewpoint and background'),
-          p('Film from behind the golfer, looking down the target line. The ball climbs away from the camera and a draw or fade shows clearly.'),
-          tips([
-            'Stand about 3 to 4 meters (10 to 12 feet) behind the golfer and a little to the side, so the body does not hide the ball at impact.',
-            'Hold the phone at hip to chest height; lower makes the flight look higher.',
-            'Frame the golfer in the lower third of the picture and leave the top two thirds for sky and the flight.',
-            'Choose a background that contrasts with the ball and has as little visual clutter as possible. Keep the ball visible just after impact. A white ball against a pale grey sky is hard to follow.',
-            'Keep the sun behind you or to the side.',
-          ]),
-          sub('Camera settings that help'),
-          tips([
-            'Use the 1x lens. Zoom softens the ball and 0.5x makes it tiny.',
-            'Touch and hold on the golfer before recording to lock focus and exposure (AE/AF Lock), so the camera does not refocus on the sky mid-swing.',
-            'In good light, normal video at 60 frames per second is a useful starting point. Higher frame rates capture more moments of the flight but do not guarantee a sharper ball. Check a short test clip, especially in low light.',
-          ]),
-          sub('Film handheld with controlled movement'),
-          p('Start recording two or three seconds before the swing and keep filming until the ball lands or disappears. Hold still through impact, then follow the ball slowly if it leaves the frame. A smooth, slow pan is fine; a fast whip is what loses the ball.'),
-        ],
-      },
-      {
-        heading: 'Import the video and select the starting ball',
-        blocks: [
-          steps([
-            'Open Tracer and tap Trace golf on the home screen.',
-            'Pick your video from Photos.',
-            'Scroll the timeline to the frame where the ball has just left the club. The ball should be clearly visible and separated from the clubhead.',
-            'Zoom in with two fingers and move the cursor onto the golf ball to select it.',
-            'Let Tracer follow the ball through the flight on its own.',
-          ]),
-          p('Choose an early frame in which the ball is clearly separated from the clubhead.'),
-        ],
-      },
-      {
-        heading: 'Review tracking and correct the arc',
-        blocks: [
-          p('Tap Preview and watch the line against the ball. When something is off:'),
-          tips([
-            'Landing point: scroll to the frame where the ball lands and move the landing point onto it.',
-            'Arc: drag the diamond on the curve to make the flight higher, lower or more curved until the line sits on the ball.',
-            'Wrong object: if tracking jumped to a bird or another ball, resize the track in the timeline to leave those frames out.',
-          ]),
-          linked('When tracking misses the ball completely, you can trace it by hand. The ', MANUAL_LINK, ' covers every control.'),
-        ],
-      },
-      {
-        heading: 'Choose the line style and export',
-        blocks: [
-          p('Pick a color or gradient, the width and the 3D look. Floodlit and white lines are free; Premium adds more styles, gradients and effects such as electricity, wave, tail length and landing effects.'),
-          p('When it looks right, save the video to Photos and share it from there. Free saves carry a small watermark; Premium saves have none.'),
-        ],
-      },
-    ],
-    settings: [{ name: 'Mode', value: 'Trace golf', when: 'Any golf shot that flies through the air: drives, irons, wedges and chips.' }, STABILIZATION, RENDER_3D, LINE_WIDTH],
-    troubleshooting: [
-      {
-        problem: 'The line drifts away from the ball',
-        cause: 'Camera movement, motion blur or lost tracking.',
-        fix: 'Move the landing point and the diamond to pull the arc back onto the ball. If the line jumps suddenly, try changing stabilization from Smart to Fast in Settings.',
-      },
-      {
-        problem: 'Tracking picks up the wrong object',
-        cause: 'Another ball, a bird or a flag crossed the flight.',
-        fix: 'Resize the track in the timeline so it ends before the wrong object appears, then set the landing point by hand.',
-      },
-      {
-        problem: 'The ball is lost against the sky',
-        cause: 'A white ball against a pale sky has almost no contrast.',
-        fix: 'Set the landing point and shape the arc by hand for the part you cannot see. Next time, film with trees or a hill behind the early flight.',
-      },
-      {
-        problem: 'The camera was shaky',
-        cause: 'Fast, jerky movement blurs the ball across several frames.',
-        fix: 'Check the line through the shakiest part, then correct it with the landing point and arc. A ball that never shows clearly cannot be recovered.',
-      },
-    ],
-    faqs: [
-      { question: 'Must the camera be perfectly still?', answer: 'No. The line stays in place when the camera moves, but keeping the ball in view and avoiding sudden movement gives Tracer better footage to work with.' },
-      { question: 'Can I trace a shot hit into a net or a simulator screen?', answer: 'Tracer needs to see the ball fly, so a net only gives it the first few feet. You can still draw a flight with the landing point and arc, but it is your picture of the shot, not the ball\'s real path.' },
-      { question: 'Do I have to start again if the trace is wrong?', answer: 'No. Move the landing point, drag the diamond or trim the track first, before redoing anything.' },
-    ],
-    relatedSlugs: ['trace-golf-video-without-tripod', 'fix-a-trace-by-hand', 'add-distance-label-to-golf-video'],
-    productLink: TRACER_LINK,
-  },
+  GOLF,
   {
     slug: 'film-a-disc-flight',
+    shape: 'classic',
     category: 'disc-golf',
     title: 'How to trace a disc golf flight on iPhone',
     pageTitle: 'How to Trace a Disc Golf Flight on iPhone · SundayStroke',
@@ -284,6 +344,7 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     slug: 'fix-a-trace-by-hand',
+    shape: 'classic',
     category: 'editing',
     title: 'Fix a missing or drifting tracer line',
     pageTitle: 'Fix a Missing or Drifting Tracer Line · SundayStroke',
@@ -380,106 +441,12 @@ export const TUTORIALS: readonly Tutorial[] = [
       { question: 'Can I switch a golf trace to Free curve?', answer: 'Free curve is a separate mode you start from the home screen. Open the same video there if you want to draw the flight with key points instead.' },
       { question: 'Which stabilization setting should I use?', answer: 'If the camera was still, you can speed things up by turning stabilization off. If the line is jumping suddenly, try changing from Smart to Fast.' },
     ],
-    relatedSlugs: ['film-a-golf-ball-flight', 'film-a-disc-flight', 'trace-golf-video-without-tripod'],
-    productLink: TRACER_LINK,
-  },
-  {
-    slug: 'trace-golf-video-without-tripod',
-    category: 'golf',
-    title: 'How to trace a golf video without a tripod',
-    pageTitle: 'Golf Ball Tracer Without a Tripod: Handheld iPhone Guide · SundayStroke',
-    description: 'Film your golf swing handheld and still get a flight line that stays on the ball. How to hold the phone, keep the ball in view and correct a line that slips.',
-    summary: 'Film handheld; the line stays in place when the camera moves.',
-    intro: [
-      'You may have a playing partner holding a phone on the tee, or a phone propped on your bag. The worry with a tracer is that the line slides around when the camera moves, because the picture moved but the line did not.',
-      'SundayStroke Tracer keeps the line in place when the camera moves, so no tripod is required. This guide covers how to film handheld, how to review the part with the most movement, and what to do about a line that still slips. For import and export, see the main golf tutorial.',
-    ],
-    hero: null,
-    clips: [GOLF_AFTER],
-    sections: [
-      {
-        heading: 'What a moving camera means for the line',
-        blocks: [
-          p('A flight line is drawn over the video. If the phone tilts up as the ball climbs, the picture moves with it. Tracer keeps the line in place when that happens, which is why you do not need a tripod.'),
-          p('You still make tracing easier with footage that is clear and reasonably steady, with the ball visible.'),
-        ],
-      },
-      {
-        heading: 'How to hold the phone for a handheld trace',
-        blocks: [
-          tips([
-            'Hold the phone in both hands with your elbows tucked against your body. That helps reduce shake.',
-            'Stand 3 to 4 meters (10 to 12 feet) behind the golfer on the target line, at about chest height.',
-            'Plant your feet before the backswing starts.',
-            'Lock focus and exposure by touching and holding on the golfer before you record, so the camera does not hunt when the ball leaves.',
-            'Keep the 1x lens and do not zoom while recording. Zooming mid-clip changes the whole picture at once.',
-          ]),
-          sub('Following the ball'),
-          p('Keep the phone still through impact. If the ball is about to leave the top of the frame, tilt up slowly and smoothly. A slow follow is fine; a fast whip can blur the ball and the background together.'),
-          sub('Propping the phone instead'),
-          p('No partner? Lean the phone against your bag, a range basket or a bench, angled up slightly so the flight fits in the frame. It will not be perfectly level and that is fine. If the phone stayed still, you can speed things up by turning stabilization off in Settings.'),
-        ],
-      },
-      {
-        heading: 'Review the line during camera movement',
-        blocks: [
-          p('No tripod is required: Tracer keeps the line in place when the camera moves. Review the section with the most movement. If the trace leaves the visible ball, correct the arc or landing point. A blurred or missing ball cannot be recovered from footage that never captured it clearly.'),
-          p('Stabilization is in Tracer\'s Settings, with Smart, Fast and Off. If the line is jumping suddenly, try changing from Smart to Fast. If the camera was still, turning it off speeds things up.'),
-        ],
-      },
-      {
-        heading: 'Trace the handheld clip step by step',
-        blocks: [
-          steps([
-            'Tap Trace golf and pick your video.',
-            'Scroll to the frame just after impact and select the ball with the cursor.',
-            'Let Tracer follow the ball, then tap Preview.',
-            'Watch the line during the part where the camera moved most. If it jumps suddenly, try changing from Smart to Fast in Settings and preview again.',
-            'Move the landing point or drag the diamond on the arc to finish, then save to Photos.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Realistic limits of handheld footage',
-        blocks: [
-          p('Tracer cannot bring back detail that was never recorded. If the phone swung so fast that everything blurred, or the ball left the frame for good, there is nothing to follow. You can shape that part by hand, but it is your drawing of the flight.'),
-          linked('When a handheld trace needs a hand-made repair, ', { href: sitePath('/learn/fix-a-trace-by-hand/'), label: 'fix a missing or drifting tracer line' }, ' walks through each fix.'),
-        ],
-      },
-    ],
-    settings: [STABILIZATION, { name: 'Lens', value: '1x, no zoom while recording', when: 'Every handheld clip. The main lens is the sharpest and zooming mid-clip is hard to steady.' }, RENDER_3D, LINE_WIDTH],
-    troubleshooting: [
-      {
-        problem: 'The line drifts as the camera follows the ball',
-        cause: 'Camera movement, motion blur or lost tracking may have displaced the line.',
-        fix: 'Correct the arc and landing point. If the line jumps suddenly, try changing stabilization from Smart to Fast in Settings and preview again.',
-      },
-      {
-        problem: 'The line shakes even though the ball is clear',
-        cause: 'Small, quick hand movement may be contributing.',
-        fix: 'Try the other stabilization type in Settings and compare. Next time, tuck your elbows in and brace against something.',
-      },
-      {
-        problem: 'Tracking picks up the wrong object while panning',
-        cause: 'As the camera moved, a tree top or a bird passed where the ball was expected.',
-        fix: 'Resize the track in the timeline to leave those frames out, then finish with the landing point.',
-      },
-      {
-        problem: 'The ball is lost against the sky after the camera tilts up',
-        cause: 'Tilting up puts the ball against bright sky with nothing behind it.',
-        fix: 'Shape the rest of the arc with the diamond and set the landing point by hand. Tilt less next time, or stand further back so the flight fits without tilting.',
-      },
-    ],
-    faqs: [
-      { question: 'Do I need a tripod for a golf ball tracer?', answer: 'No. The line stays in place when the camera moves. Clear, reasonably steady footage still makes tracing easier.' },
-      { question: 'Should I use iPhone Action mode?', answer: 'You do not need it for Tracer. Try normal video held in two hands first, and check a test clip if you want to compare.' },
-      { question: 'Why does my tracer line jump when the camera moves?', answer: 'Check that stabilization is on in Settings. If the line is jumping suddenly, try changing from Smart to Fast, then correct the arc or landing point.' },
-    ],
-    relatedSlugs: ['film-a-golf-ball-flight', 'fix-a-trace-by-hand', 'trace-behind-trees'],
+    relatedSlugs: ['film-a-golf-ball-flight', 'film-a-disc-flight', 'trace-behind-trees'],
     productLink: TRACER_LINK,
   },
   {
     slug: 'trace-a-putt',
+    shape: 'classic',
     category: 'golf',
     title: 'How to add a tracer line to a putting video',
     pageTitle: 'How to Add a Tracer to a Putting Video on iPhone · SundayStroke',
@@ -574,13 +541,14 @@ export const TUTORIALS: readonly Tutorial[] = [
       { question: 'Can Tracer follow a putt on its own?', answer: 'Automatic golf ball tracking is part of Trace golf, which is built for balls in the air. For putts, place a few key points in Free curve.' },
       { question: 'What is the best angle to film a putt?', answer: 'Film from behind the ball with the start and cup visible. Choose enough height to see the rolling path clearly. Keep the camera position consistent when comparing putts.' },
       { question: 'Does it work for disc golf putts?', answer: 'Yes. Disc putts use Free curve too, and Tracer can follow a disc after you select it at release.' },
-      { question: 'Can I add how long the putt was?', answer: 'Yes, with Premium. You type a distance and a counter runs up during the roll. See the guide to adding a distance label.' },
+      { question: 'Can I add how long the putt was?', answer: 'Yes, with Premium. You type a distance and a counter runs up during the roll.' },
     ],
-    relatedSlugs: ['fix-a-trace-by-hand', 'add-distance-label-to-golf-video', 'film-a-golf-ball-flight'],
+    relatedSlugs: ['fix-a-trace-by-hand', 'film-a-disc-flight', 'film-a-golf-ball-flight'],
     productLink: TRACER_LINK,
   },
   {
     slug: 'add-tracer-to-disc-golf-video',
+    shape: 'classic',
     category: 'disc-golf',
     title: 'How to Film Disc Golf on iPhone When Playing Solo',
     pageTitle: 'How to Film Disc Golf on iPhone When Playing Solo · SundayStroke',
@@ -699,107 +667,8 @@ export const TUTORIALS: readonly Tutorial[] = [
     productLink: DISC_LINK,
   },
   {
-    slug: 'add-distance-label-to-golf-video',
-    category: 'editing',
-    title: 'How to add a distance label to a golf video',
-    pageTitle: 'Add a Yardage or Distance Label to a Golf Video · SundayStroke',
-    description: 'Add a distance counter to your traced golf or disc golf video. Where the number comes from, how to type it in Tracer, and how the counter runs with the flight.',
-    summary: 'Type the distance; a counter runs up to it during the flight.',
-    intro: [
-      'A number on screen makes a clip: 287 on a drive, 142 on a seven-iron that finished by the pin. SundayStroke Tracer Premium lets you add a distance label to a traced flight. You type the distance in Effects, under Distance, and a counter runs up during the flight.',
-      'The important part is where the number comes from. Tracer does not work out how far a shot went. The label shows what you type, so this guide covers where to get a number, how to add it, and how to make it read well.',
-    ],
-    hero: null,
-    clips: [GOLF_AFTER],
-    sections: [
-      {
-        heading: 'Where the distance comes from',
-        blocks: [
-          p('A video alone does not say how far a ball flew. Use a distance measured separately from Tracer. A launch monitor may report carry and total, although total can be modeled. A GPS app can estimate how far the finishing position is from the starting position; that does not identify carry unless the landing point is known. A laser needs a visible, reliable target. For a short putt, use a tape, or label a paced length as approximate.'),
-          linked('If you already play with ', GOLF_GPS_LINK, ' Pro, marking the shot during the round gives you a number to type in later.'),
-        ],
-      },
-      {
-        heading: 'Add the distance label step by step',
-        blocks: [
-          steps([
-            'Trace the golf ball or disc flight and review the line.',
-            'Open Text > Distance and type the distance.',
-            'Preview the counter as it runs up during the flight.',
-            'Save the finished video to Photos.',
-          ]),
-          p('Check that the count finishes where you expect. If it looks too early or too late, move the landing point to the frame where the ball really lands and preview again.'),
-        ],
-      },
-      {
-        heading: 'Yards or meters, carry or total',
-        blocks: [
-          p('The distance editor lets you choose feet, meters, yards or no unit. Use the one your audience uses and stay consistent across a series of clips.'),
-          p('Decide too whether you are showing carry, how far the ball flew in the air, or total, including the roll. State the unit and whether the number is carry or total distance in your caption. For example: "Carry: 142 yards, measured separately."'),
-        ],
-      },
-      {
-        heading: 'Choosing a number for different clips',
-        blocks: [
-          tips([
-            'On the range, a launch monitor reading is the simplest source. Check whether the figure you are typing is carry or total.',
-            'On the course, a GPS distance from where you hit to where the ball finished is closer to total than carry, so say so.',
-            'For a disc throw, a GPS distance or a paced distance from the tee pad to where the disc finished works the same way. Label a paced number as approximate.',
-            'For a series of clips, use the same source each time, so the numbers can be compared fairly.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Make the label read well',
-        blocks: [
-          tips([
-            'Round the number. 287 reads better than 286.6.',
-            'Keep the clip long enough after landing for the final number to sit on screen for a moment.',
-            'Pick a line color that also leaves the label easy to read against the background.',
-            'For putts, a distance label works too: type the length of the putt, measured or labelled as approximate if you paced it.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Be honest with the number',
-        blocks: [
-          p('A distance label is a caption, not a measurement. If you guessed, the label is a guess. If you are posting a long drive, say where the number came from.'),
-        ],
-      },
-    ],
-    settings: [
-      { name: 'Distance label', value: 'On, with the distance you typed', when: 'Any clip where the number is the point: drives, approaches, holed putts.' },
-      { name: 'Units', value: 'Feet, meters, yards or none', when: 'Stay consistent across a series of clips.' },
-      { name: 'Landing point', value: 'On the frame the ball lands', when: 'The count finishes where the line finishes.' },
-    ],
-    troubleshooting: [
-      {
-        problem: 'The count finishes before the ball lands',
-        cause: 'The line ends early, so the counter does too.',
-        fix: 'Move the landing point, or the last key point in Free curve, to the frame where the ball really lands.',
-      },
-      {
-        problem: 'The number looks wrong on screen',
-        cause: 'A typo, or a total typed where carry was meant.',
-        fix: 'Open the label again, retype the number and preview.',
-      },
-      {
-        problem: 'The label is hard to read',
-        cause: 'It sits over a bright sky or a busy background.',
-        fix: 'Try a different line color or style, and preview against the brightest part of the clip.',
-      },
-    ],
-    faqs: [
-      { question: 'Does Tracer measure how far my shot went?', answer: 'No. You type the distance, and a counter runs up during the flight. Use a number you measured separately.' },
-      { question: 'How do I know how far my drive went?', answer: 'A launch monitor may report carry and total, although total can be modeled. On the course, a GPS app can estimate the distance from start to finish; that is not carry unless the landing point is known.' },
-      { question: 'Can I add a distance label to a disc golf throw?', answer: 'Yes. Trace the throw in Free curve, then add the label and type the distance.' },
-      { question: 'Can I change the number after saving?', answer: 'Edit the trace again, retype the number and save a new video.' },
-    ],
-    relatedSlugs: ['film-a-golf-ball-flight', 'trace-a-putt', 'trace-behind-trees'],
-    productLink: TRACER_LINK,
-  },
-  {
     slug: 'trace-behind-trees',
+    shape: 'classic',
     category: 'editing',
     title: 'How to show a ball or disc flight behind trees',
     pageTitle: 'Show a Tracer Line Behind Trees and Obstacles · SundayStroke',
@@ -899,6 +768,11 @@ export const TUTORIALS: readonly Tutorial[] = [
     relatedSlugs: ['fix-a-trace-by-hand', 'add-tracer-to-disc-golf-video', 'film-a-disc-flight'],
     productLink: TRACER_LINK,
   },
+];
+
+export const MOVED_GUIDES: readonly MovedGuide[] = [
+  { slug: 'trace-golf-video-without-tripod', target: 'film-a-golf-ball-flight' },
+  { slug: 'add-distance-label-to-golf-video', target: 'film-a-golf-ball-flight' },
 ];
 
 export function tutorialBySlug(slug: string): Tutorial {

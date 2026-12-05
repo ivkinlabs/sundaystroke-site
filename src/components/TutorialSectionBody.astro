@@ -1,4 +1,5 @@
 ---
+import MarkedScreenshot from './MarkedScreenshot.astro';
 import type { TutorialSection } from '../types/tutorial';
 
 interface Props {
@@ -20,6 +21,14 @@ const { section } = Astro.props;
       return <ul>{block.items.map((item) => <li>{item}</li>)}</ul>;
     case 'linked':
       return <p>{block.before}<a href={block.link.href}>{block.link.label}</a>{block.after}</p>;
+    case 'screenshot':
+      return <MarkedScreenshot shot={block.shot} />;
+    case 'figures':
+      return (
+        <table>
+          <tbody>{block.rows.map((row) => <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody>
+        </table>
+      );
     default: {
       const unhandled: never = block;
       throw new Error(`Unhandled tutorial block: ${JSON.stringify(unhandled)}`);

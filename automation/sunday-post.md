@@ -22,7 +22,7 @@ Write a golf newsletter people read for its own sake, in the shape the golf news
 1. Read `paths.candidates`. Golf stories come from the golf feeds; disc golf stories come from the PDGA and DGPT feeds and go only in the Disc golf section.
 2. Choose the week's stories (results, rule or tour news, a practical playing idea; skip live blogs, betting, gear deals and listicles), each source used once across the whole issue:
    - the **lead**: the one golf story of the week a club golfer would talk about at the bar, from a page that has a picture;
-   - up to 4 more **stories** for the cards. A thin week gets fewer, down to none; never pad it;
+   - up to 4 more **stories** for the cards, so the lead and the cards make 3 to 5 stories. `validate` refuses fewer than 3; if the week truly has fewer worth telling, stop. Never pad it;
    - 3 to 5 **quick hits**: news worth one line that doesn't need a card;
    - one **For your Sunday round** item: a rule, a practice drill or a course-management idea a club golfer can use this weekend, from a story collected this week;
    - the **This week** events: every men's and women's tour event that starts between Monday and next Sunday, from the week's collected stories and the tours' schedules (PGA Tour https://www.pgatour.com/schedule, DP World Tour https://www.europeantour.com/dpworld-tour/schedule/, LPGA Tour https://www.lpga.com/tournaments, LIV Golf https://www.livgolf.com/schedule), at most 4, the biggest first. A week no tour plays is an empty list. Events may share a tour's schedule page, but an event never cites a story the lead, a card, a quick hit or the Sunday round item already uses; cite the schedule instead.

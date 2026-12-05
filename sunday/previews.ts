@@ -3,6 +3,7 @@ import { validated } from './issueCheck.ts';
 import { previewFrom } from './openGraph.ts';
 import { shapeProblems } from './rules.ts';
 import { sourcePage } from './site.ts';
+import { MIN_DRAFT_ITEMS } from './sources.ts';
 import { statePaths, writeJson } from './state.ts';
 import { parseIssue } from '../src/lib/sundayIssue.ts';
 import type { SundayItem } from '../src/types/sunday.ts';
@@ -21,5 +22,5 @@ export async function commandPreview(issueDate: string): Promise<void> {
   const lead = issue.lead === null ? null : await withPreview(issue.lead);
   const sections = await Promise.all(issue.sections.map(async (section) => ({ ...section, items: await Promise.all(section.items.map(withPreview)) })));
   writeJson(issueFile, { ...issue, lead, sections });
-  validated(issueDate);
+  validated(issueDate, MIN_DRAFT_ITEMS);
 }

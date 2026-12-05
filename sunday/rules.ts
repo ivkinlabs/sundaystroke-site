@@ -26,6 +26,7 @@ import type { SourceCredit, SundayEvent, SundayIssue, SundayItem, SundayPreview,
 export interface RuleContext {
   earlierIssues: readonly SundayIssue[];
   candidates: CandidateFile;
+  minItems: number;
 }
 
 interface ItemWindow {
@@ -291,7 +292,7 @@ export function issueProblems(issue: SundayIssue, context: RuleContext): readonl
   const ordered = SECTION_ORDER.filter((key) => keys.some((present) => present === key));
   if (new Set(keys).size !== keys.length || keys.join() !== ordered.join()) problems.push(`sections must be Golf, then ${DISC_GOLF_SECTION}, each at most once`);
   const stories = (issue.lead === null ? 0 : 1) + issue.sections.reduce((sum, section) => sum + section.items.length, 0);
-  if (stories < 1 || stories > MAX_ITEMS) problems.push(`${stories} stories with the lead; 1 to ${MAX_ITEMS} allowed`);
+  if (stories < context.minItems || stories > MAX_ITEMS) problems.push(`${stories} stories with the lead; ${context.minItems} to ${MAX_ITEMS} allowed`);
   const sources: Sources = {
     byUrl: new Map(context.candidates.candidates.map((candidate) => [candidate.link, candidate])),
     seen: new Set<string>(),

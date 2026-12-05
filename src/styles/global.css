@@ -243,6 +243,39 @@
     overflow: hidden;
   }
 
+  .ss-mark {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-pill);
+    border: 3px solid var(--flare);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+
+  .ss-mark-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--flare);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ice);
+  }
+
+  .ss-mark > .ss-mark-badge {
+    position: absolute;
+    top: -13px;
+    right: -15px;
+    border: 1.5px solid var(--ice);
+  }
+
   .ss-tracer {
     fill: none;
     stroke-width: 5;
