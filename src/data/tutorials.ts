@@ -82,7 +82,7 @@ const GOLF: Tutorial = {
   description: 'Trace a golf ball on iPhone: set the strike frame, let Tracer follow the ball, check the landing, pick a line and add the carry. Worked on a real 247-yard drive.',
   summary: 'Set the strike frame, let Tracer follow the ball, check the landing, add the carry and save.',
   answer: [
-    'Open Tracer, tap Trace a shot and pick your swing from Photos. Set the frame where the club meets the ball and Tracer follows the ball up the sky. Check where it lands, pick a line, type the carry if you know it, and save to Photos.',
+    'Open Tracer, tap Trace a shot and pick your swing from Photos. Set the frame where the club meets the ball and Tracer follows the ball into the air. Check where it lands, pick a line, type the carry if you know it, and save to Photos.',
     'Every step uses the drive in these two clips: the swing as it came off the phone, then the same swing traced in Tracer.',
   ],
   clips: {
@@ -150,10 +150,10 @@ const GOLF: Tutorial = {
         screenshot(
           phoneCapture('golf-step-style', 'Tracer Style sheet over the example drive with eleven line looks, Floodlit selected'),
           'The Style sheet on the example drive.',
-          [mark(11, 87, 'Floodlit, the look picked here.'), mark(11, 94, 'Single colors: Volt, Flare, White, Gold and Lime.'), mark(93, 81.5, 'The check closes the sheet.')],
+          [mark(11, 87, 'Floodlit, the look picked here.'), mark(11, 94, 'Single colors, such as Volt, Flare, White, Gold and Lime.'), mark(93, 81.5, 'The check closes the sheet.')],
         ),
-        p('Next opens the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments. Style holds eleven looks: Floodlit, DGPT and its reverse, three blue gradients and five single colors.'),
-        p('Against a blue sky, pink and gold read best. Against gray cloud, pick Volt or Flare. Line sets the width, how long the line stays after the landing, and the tail. Motion adds a wave or electricity.'),
+        p('Next opens the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments. Style holds the looks: Floodlit, gradients and single colors, with a Custom gradient of any two colors as the last tile.'),
+        p('Against a blue sky, Floodlit and Gold read best. Against gray cloud, pick Volt or Flare. Line sets the width, how long the line stays after the landing, and the tail. Motion adds a wave or electricity.'),
       ],
     },
     {
@@ -170,7 +170,7 @@ const GOLF: Tutorial = {
           'Pick yards or meters with the Units switch.',
           'Tap Set. Clear takes the tag off again.',
         ]),
-        p('Use a yardage you trust: a rangefinder, a GPS app or the marker on the course. The distance tag is part of Premium.'),
+        p('Use a yardage you trust: a rangefinder or the yardage marker on the course. The distance tag is part of Premium.'),
       ],
     },
     {
@@ -181,14 +181,14 @@ const GOLF: Tutorial = {
           'The saved drive in Photos.',
           [mark(12, 82, 'The saved video plays in Photos.'), mark(12, 94.5, 'Share it from here, or from Tracer before you leave.')],
         ),
-        p('Tap Export, then Save to put the video in Photos, or Share to send it on. A free account saves one video a week, with a small watermark and an end card. If the clip uses a Premium look, the free save goes back to the plain line.'),
+        p('Tap Export, then Save to put the video in Photos, or Share to send it on. The free version saves one video a week, with a small watermark and an end card. A clip that uses a Premium look needs Premium to save it with that look.'),
       ],
     },
     {
       heading: 'Film the next one so it traces first time',
       blocks: [
         tips([
-          'Stand 3 to 4 meters (10 to 12 feet) behind the golfer and a step to the side, so the body does not hide the ball at the strike.',
+          'Stand 10 to 12 feet (3 to 4 meters) behind the golfer and a step to the side, so the body does not hide the ball at the strike.',
           'Hold the phone at hip to chest height and leave the top two thirds of the picture for sky.',
           'Use the 1x lens. The 0.5x lens makes the ball tiny, and zoom softens it.',
           'Touch and hold on the golfer before you record to lock focus and exposure.',
@@ -200,7 +200,7 @@ const GOLF: Tutorial = {
     {
       heading: 'No tripod? Hold the phone',
       blocks: [
-        p('A tripod helps, and you can do without one. Hold the phone in both hands with your elbows in, or lean it on a bag. When the camera moves, Tracer keeps the line on the flight.'),
+        p('Hold the phone in both hands with your elbows in, or lean it on a bag. When the camera moves, Tracer keeps the line on the flight.'),
         p('Settings has Stabilization: Smart, Fast or Off. Off is quickest when the phone sat still. If the line jumps on a handheld clip, try Fast.'),
       ],
     },
@@ -255,36 +255,36 @@ const DISC: Tutorial = {
       heading: 'Step 2: mark the release',
       blocks: [
         screenshot(
-          editingFrame('disc-step-release', 'The lake throw in Tracer right after release, the crosshair on the disc and the first red line'),
+          editingFrame('disc-step-release', 'The lake throw in Tracer right after release, the cursor on the disc and the first red line'),
           'The lake throw a moment after the release.',
           [
-            mark(55.5, 26, 'The crosshair on the disc. Drag it there.'),
+            mark(55.5, 26, 'The cursor on the disc. Drag it there.'),
             mark(50, 77.3, 'The hint: scroll the timeline and move the cursor to add key points.'),
             mark(50, 85, 'Each key point shows as a yellow dot on the timeline.'),
           ],
         ),
-        p('Scroll the strip at the bottom to a frame and drag the crosshair onto the disc. That places a key point at that frame.'),
-        p('A faster start: with the crosshair on the disc at the release, tap Track Disc and Tracer follows the disc and adds the key points for you. If it says Tracking stopped early, tap Try again or carry on by hand with the steps below. On a gray sky or a busy treeline, placing the points yourself is often quicker.'),
+        p('Scroll the timeline to a frame and drag the cursor onto the disc. That places a key point at that frame.'),
+        p('A faster start: with the cursor on the disc at the release, tap Track Disc and Tracer follows the disc and adds the key points for you. If it says Tracking stopped early, tap Try again or carry on by hand with the steps below. On a gray sky or a busy treeline, placing the points yourself is often quicker.'),
       ],
     },
     {
       heading: 'Step 3: follow the climb',
       blocks: [
         screenshot(
-          editingFrame('disc-step-follow', 'The crosshair on the disc higher in the sky, the red line trailing back toward the thrower'),
+          editingFrame('disc-step-follow', 'The cursor on the disc higher in the sky, the red line trailing back toward the thrower'),
           'Half a second later, on the way up.',
-          [mark(60, 27.2, 'The crosshair on the disc, higher and further left.'), mark(86, 46.7, 'The line drawn so far, back to the release.')],
+          [mark(60, 27.2, 'The cursor on the disc, higher and farther left.'), mark(86, 46.7, 'The line drawn so far, back to the release.')],
         ),
-        p('Scroll forward a few frames and move the crosshair onto the disc again. The line grows behind it. On the example the disc climbs to the left over the water.'),
+        p('Scroll forward a few frames and move the cursor onto the disc again. The line grows behind it. On the example the disc climbs to the left over the water.'),
       ],
     },
     {
       heading: 'Step 4: catch the top of the arc',
       blocks: [
         screenshot(
-          editingFrame('disc-step-apex', 'The disc flight arc with its peak drawn and the crosshair a little past the top'),
+          editingFrame('disc-step-apex', 'The disc flight arc with its peak drawn and the cursor a little past the top'),
           'A moment after the highest point.',
-          [mark(47, 32.8, 'The crosshair a little past the top.'), mark(60, 27.7, 'The top of the arc.')],
+          [mark(47, 32.8, 'The cursor a little past the top.'), mark(60, 27.7, 'The top of the arc.')],
         ),
         p('Put a point where the disc stops climbing. Skip it and the arc comes out flat.'),
       ],
@@ -293,11 +293,11 @@ const DISC: Tutorial = {
       heading: 'Step 5: set the landing',
       blocks: [
         screenshot(
-          editingFrame('disc-step-landing', 'The whole disc flight drawn as an arc, the crosshair at the landing next to a hut across the lake'),
+          editingFrame('disc-step-landing', 'The whole disc flight drawn as an arc, the cursor at the landing next to a hut across the lake'),
           'The last point, where the disc comes down.',
-          [mark(37, 45, 'The crosshair where the disc lands, by the hut.'), mark(50, 85, 'The key point at this frame on the timeline.')],
+          [mark(37, 45, 'The cursor where the disc lands, by the hut.'), mark(50, 85, 'The key point at this frame on the timeline.')],
         ),
-        p('The last point goes where the disc lands or leaves the picture. Play it back. If the line drifts off the disc anywhere, scroll there and drag the crosshair back onto it.'),
+        p('The last point goes where the disc lands or leaves the picture. Play it back. If the line drifts off the disc anywhere, scroll there and drag the cursor back onto it.'),
       ],
     },
     {
@@ -308,30 +308,30 @@ const DISC: Tutorial = {
           'The Line sheet with the example settings.',
           [mark(89, 79.4, 'Width 92.'), mark(89, 84.4, 'Fade 2.0 s: how long the line stays after the landing.'), mark(89, 94.5, 'Tail 20%.')],
         ),
-        p('Tap Next, then Line. Width 92 keeps the line readable on a phone screen across a whole lake. Pick a color in Style, then tap Export and Save. The tail and the Style looks are part of Premium. A free save uses the plain line.'),
+        p('Tap Next, then Line. Width 92 keeps the line readable on a phone screen across a whole lake. Pick a color in Style, then tap Export and Save. The tail and most Style looks are part of Premium.'),
       ],
     },
     {
       heading: 'Drives, approaches and putts',
       blocks: [
         tips([
-          'Drives: film from 3 to 5 meters behind the tee pad, a step to the side of the run-up.',
-          'Approaches: film from the side, level with the top of the flight, so the height shows.',
-          'Putts: film from behind the putter or beside the basket, with the release and the chains in the picture. Two or three points cover a putt.',
+          'Drives: film from 10 to 15 feet (3 to 5 meters) behind the tee pad, a step to the side of the run-up.',
+          'Approaches: film from the side and far enough back that the whole arc fits in the picture.',
+          'Putts: film from behind the thrower or beside the basket, with the release and the chains in the picture. Two or three points cover a putt.',
+          'Filming yourself: lean the phone on your bag behind the tee pad, start recording, then throw. Use the 1x lens and a bright disc. Orange, pink and yellow stand out against trees, and white disappears against cloud.',
         ]),
         subheading('A golf putt on the green'),
         steps([
-          'Set Shot type to Any sport. Golf mode looks for a ball in the air, and a putt stays on the ground.',
+          'Set Shot type to Any sport, since a putt never leaves the ground.',
           'Film from behind the ball, low, with the hole in the picture.',
           'Put a key point on the ball at the strike, one where the break starts and one where the ball stops or drops.',
           'Set Fade to about 1 second so the line clears soon after the ball drops.',
         ]),
-        p('On your own? Lean the phone on your bag behind the tee pad, start recording, then throw. Use the 1x lens and a bright disc: orange, pink and yellow stand out against trees, and white disappears against cloud.'),
       ],
     },
   ],
   faqs: [
-    { question: 'Why not use Golf mode for a disc?', answer: 'Golf mode looks for a golf ball. Any sport draws the line through key points, so it works for discs, putts and anything else that flies or rolls.' },
+    { question: 'Why not use Golf mode for a disc?', answer: 'Any sport draws the line through key points, so it works for discs, putts and anything else that flies or rolls.' },
   ],
   relatedSlugs: ['fix-a-trace-by-hand', 'film-a-golf-ball-flight'],
   productLink: DISC_LINK,
@@ -346,7 +346,7 @@ const FIX: Tutorial = {
   summary: 'Move the start and landing, draw by hand, and hide the part behind a tree.',
   answer: [
     'Most bad lines come from a wrong start or landing. On the trajectory step, tap Start or Landing, drag it onto the ball and scrub to the right frame. When tracking fails, tap Draw by hand and shape the curve yourself. For a ball that passes behind a tree, cut the line where it goes in and where it comes out, then make the middle part see-through.',
-    'The clips show the hardest case: a gray disc against gray fog, before and after tracing. The worked example is a golf drive on a range. The Any sport part of Fix 2 goes back to the disc.',
+    'The clips show a gray disc thrown into fog. The steps use a golf drive on a range, and Fix 2 returns to the disc.',
   ],
   clips: {
     before: { src: '/media/learn/fix-original.mp4', poster: '/media/learn/fix-original.jpg', label: 'Before: a disc thrown into fog, 7.5 seconds' },
@@ -395,11 +395,11 @@ const FIX: Tutorial = {
         p('When tracking fails, the app offers Change impact frame, Try again and Draw by hand. Draw by hand gives a curve with four handles: the start, two shape handles and the landing. Moving the start or the landing keeps the shape of the curve. A shape handle moves on its own.'),
         subheading('Any sport mode: move a key point'),
         screenshot(
-          editingFrame('fix-step-keypoint', 'An Any sport line over a lake, the crosshair on a key point and its yellow dot on the timeline'),
-          'An Any sport line: the crosshair moves the key point at the current frame.',
-          [mark(57, 27.8, 'The crosshair on the disc at this frame.'), mark(13, 85, 'That key point on the timeline.')],
+          editingFrame('fix-step-keypoint', 'An Any sport line over a lake, the cursor on a key point and its yellow dot on the timeline'),
+          'An Any sport line: the cursor moves the key point at the current frame.',
+          [mark(57, 27.8, 'The cursor on the disc at this frame.'), mark(13, 85, 'That key point on the timeline.')],
         ),
-        p('In Any sport every line is drawn through key points. Scroll to the frame where the line is off the disc and drag the crosshair back onto it.'),
+        p('In Any sport every line is drawn through key points. Scroll to the frame where the line is off the disc and drag the cursor back onto it.'),
         screenshot(
           learnImage('fix-step-fog', 'A disc throw in fog with a cyan line leaving the thrower toward the gray sky', 540, 960),
           'The fog throw from the clips, one second in.',
@@ -429,7 +429,7 @@ const FIX: Tutorial = {
     {
       heading: 'If the line jumps when the camera moves',
       blocks: [
-        p('That comes from camera shake, not from the line. In Settings, change Stabilization from Smart to Fast and trace the clip again.'),
+        p('Camera shake causes it. In Settings, change Stabilization from Smart to Fast and trace the clip again.'),
       ],
     },
   ],

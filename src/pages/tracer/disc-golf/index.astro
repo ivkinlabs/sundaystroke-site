@@ -54,7 +54,7 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Can it trace a disc hidden by a tree?',
-    answer: 'You can hide the section of the line that passes behind an obstacle using Style > Color segments and the clear style. Any flight drawn through an unseen section is your estimate.',
+    answer: 'You can hide the section of the line that passes behind an obstacle with Segments: cut the line where it goes behind and where it comes out, then set the opacity of that part to 0. Any flight drawn through an unseen section is your estimate.',
   },
   {
     question: 'Do I need a tripod?',
@@ -147,8 +147,8 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="Finish the line behind trees and obstacles">
     <Prose>
       <p>
-        When the disc passes behind a trunk, Style > Color segments with the clear style (Premium) makes that section of the line transparent.
-        Place a key point where the disc goes behind and one where it comes out, then hide the part in between. See <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line by hand</a>.
+        When the disc passes behind a trunk, open Segments, tap Cut where it goes behind and again where it comes out, then set the middle
+        segment's opacity to 0 (Premium). See <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line by hand</a>.
       </p>
     </Prose>
   </PageSection>
