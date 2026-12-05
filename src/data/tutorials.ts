@@ -77,8 +77,8 @@ const RANGE_LANDING: TutorialImage = phoneCapture(
 const GOLF: Tutorial = {
   slug: 'film-a-golf-ball-flight',
   category: 'golf',
-  title: 'How to add a golf ball tracer to an iPhone video',
-  pageTitle: 'How to Add a Golf Ball Tracer to iPhone Video · SundayStroke',
+  title: 'How to trace a golf shot on an iPhone video',
+  pageTitle: 'How to Trace a Golf Shot on iPhone Video · SundayStroke',
   description: 'Trace a golf ball on iPhone: set the strike frame, let Tracer follow the ball, check the landing, pick a line and add the carry. Worked on a real 247-yard drive.',
   summary: 'Set the strike frame, let Tracer follow the ball, check the landing, add the carry and save.',
   answer: [
