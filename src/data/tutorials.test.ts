@@ -107,10 +107,10 @@ describe('tutorials', () => {
     }
   });
 
-  it('give worked guides 4 to 6 marked screenshots', () => {
+  it('give worked guides 3 to 6 marked screenshots', () => {
     for (const tutorial of workedGuides()) {
       const shots: readonly MarkedScreenshot[] = screenshots(tutorial);
-      expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(4);
+      expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(3);
       expect(shots.length, tutorial.slug).toBeLessThanOrEqual(6);
       for (const shot of shots) {
         expect(shot.marks.length, shot.image.src).toBeGreaterThan(0);
@@ -162,6 +162,24 @@ describe('tutorials', () => {
         expect(text, tutorial.slug).not.toMatch(retired);
       }
     }
+  });
+
+  it('keep Segments out of the golf guide', () => {
+    expect(tutorialText(tutorialBySlug('film-a-golf-ball-flight'))).not.toMatch(/segment/i);
+  });
+
+  it('teach disc and putt curves with key points, never the apex or the diamond', () => {
+    expect(tutorialText(tutorialBySlug('film-a-disc-flight'))).not.toMatch(/apex|diamond/i);
+  });
+
+  it('keep the apex and the diamond out of the Any sport repair steps', () => {
+    const section = tutorialBySlug('fix-a-trace-by-hand').sections.find((candidate) => /any sport/i.test(candidate.heading));
+    expect(section).toBeDefined();
+    expect(JSON.stringify(section)).not.toMatch(/apex|diamond/i);
+  });
+
+  it('show no Photos app screenshot as the finished save', () => {
+    expect(JSON.stringify(TUTORIALS)).not.toContain('golf-step-saved');
   });
 
   it('let Tracer find the strike in the worked golf guide', () => {
