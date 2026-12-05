@@ -73,7 +73,7 @@ const FIX_LINK: TutorialLink = { href: sitePath('/learn/fix-a-trace-by-hand/'), 
 const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' };
 
 const DISTANCE_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s');
-const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip of Style, Landing, Line, Motion, Distance and Segments under the clip');
+const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip under the clip');
 
 const STABILIZATION: TutorialSetting = {
   name: 'Stabilization',
@@ -165,9 +165,9 @@ const GOLF: WorkedTutorial = {
         screenshot(
           TOOL_STRIP_CAPTURE,
           'The effects editor on the example drive, with a gold line. The 247 YD tag comes in Step 5.',
-          [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.'), mark(91.5, 80, 'Segments, for hiding part of the line.')],
+          [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.')],
         ),
-        p('Tap Next to open the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments.'),
+        p('Tap Next to open the effects editor. The tool strip under the clip starts with Style, Landing, Line, Motion and Distance.'),
         p('Style holds ten looks: Floodlit, single colors such as White, Volt, Gold, Flare and Lime, three blue gradients, and Custom as the last tile. Custom blends any two colors: tap Start and End under the looks to pick them.'),
         p('Floodlit and White are free; the rest need Premium. Against a blue sky, Floodlit and Gold read best. Against gray cloud, pick Volt or Flare.'),
         p('On a tracked golf shot the Line sheet has Width, Fade, Light and Tail. Fade sets how long the line stays after the ball lands, and Light moves the light that casts the line\'s shadow from side to side. Landing sets the effect where the ball comes down: None and Ping are free. Motion has nine moving effects: Wave, Electricity, Sparks, Rings, Twist, Glitch, Vapor Trail, Sparkle and Heat.'),
@@ -193,11 +193,6 @@ const GOLF: WorkedTutorial = {
     {
       heading: 'Step 6: save it',
       blocks: [
-        screenshot(
-          phoneCapture('golf-step-saved', 'The traced drive saved in Photos, with a cyan line and the Photos share button'),
-          'The saved drive in Photos.',
-          [mark(12, 82, 'The saved video plays in Photos.'), mark(12, 94.5, 'Share it from here, or from Tracer before you leave.')],
-        ),
         p('Tap the Export chip at the top of the effects editor. The finished video plays, and the X in the corner takes you back to editing. Tap Save to put it in Photos, or Share to send it on.'),
         p('On the free plan, a new user\'s first free save comes 7 days after they start, then one a week, with a small watermark and an end card. Premium saves without them.'),
       ],
@@ -246,7 +241,7 @@ export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
   {
     category: 'editing',
     heading: 'Editing: fix and finish a trace',
-    intro: 'These guides work on a trace you have already made, in either mode: repair a line that drifts and hide the line behind trees.',
+    intro: 'These guides work on a trace you have already made: repair a golf line or an Any sport curve that drifts, and hide the line behind trees.',
   },
 ];
 
@@ -358,7 +353,7 @@ export const TUTORIALS: readonly Tutorial[] = [
     description: 'Repair a golf or disc trace that misses the flight. Fix the start, landing and height, or the points, remove wrong tracking, and review the line where the camera moves.',
     summary: 'Repair the start, landing, height or points, and remove wrong tracking.',
     intro: [
-      'When a trace misses the flight, start with the part that is wrong: the start, the landing or the height of a golf line, or the points of an Any sport line. It may be a landing point in the wrong place, a line that slipped as the camera moved, or a few frames where Tracer followed something else.',
+      'When a trace misses the flight, start with the part that is wrong: the start, the landing or the height of a golf line, or the key points that define an Any sport curve. It may be a landing point in the wrong place, a line that slipped as the camera moved, or a few frames where Tracer followed something else.',
       'This guide starts with the symptom you can see, explains the likely cause, and shows the repair for both shot types. The clip shows a finished disc line.',
     ],
     hero: null,
@@ -371,9 +366,9 @@ export const TUTORIALS: readonly Tutorial[] = [
           sub('Tracking follows the wrong object'),
           p('The line jumps sideways or suddenly heads somewhere the ball or disc never went. Something crossed the flight: another ball on the range, a bird, a flag or a player. Remove the wrong part, below.'),
           sub('The line drifts when the camera moves'),
-          p('If the line slips as the camera moves, camera movement may be contributing to the error. Check whether the line still follows the visible ball or disc, then adjust the golf line\'s landing or the Any sport points as needed. If the line jumps suddenly, try changing Stabilization from Smart to Fast in Settings.'),
+          p('If the line slips as the camera moves, camera movement may be contributing to the error. Check whether the line still follows the visible ball or disc, then adjust the golf line\'s landing or the Any sport key points as needed. If the line jumps suddenly, try changing Stabilization from Smart to Fast in Settings.'),
           sub('Part of the flight is missing'),
-          p('The line stops early or never starts. The ball was lost against the sky, hidden by a tree, or too small and fast for those frames. Fill the gap with the landing pin on a golf line, or with points on an Any sport line.'),
+          p('The line stops early or never starts. The ball was lost against the sky, hidden by a tree, or too small and fast for those frames. Fill the gap with the landing pin on a golf line, or with key points on an Any sport curve.'),
         ],
       },
       {
@@ -391,22 +386,22 @@ export const TUTORIALS: readonly Tutorial[] = [
         ],
       },
       {
-        heading: 'Repair an Any sport line point by point',
+        heading: 'Repair an Any sport curve with key points',
         blocks: [
-          p('An Any sport line is a smooth line through points. When it drifts, you add or move a point where it went wrong rather than redrawing everything.'),
+          p('On an Any sport clip, the key points you place define the curve, and Tracer draws the line through them. There is no landing pin or diamond here. When the curve drifts, add a key point or move one where it went wrong rather than redrawing everything.'),
           steps([
             'Scroll the timeline to the first frame where the line leaves the ball or disc.',
-            'Zoom in with two fingers, move the cursor onto the ball or disc and tap Add.',
+            'Zoom in with two fingers, move the cursor onto the ball or disc and tap Add to place a key point.',
             'Move forward to the next place it drifts and repeat. Points matter most where the flight bends.',
-            'If a point is in the wrong place, move it rather than adding another right next to it. Prev and Next step between points, and Delete removes one.',
+            'If a key point is in the wrong place, move it rather than adding another right next to it. Prev and Next step between key points, and Delete removes one.',
           ]),
-          p('Start with the points where the line clearly leaves the ball or disc. Add others only where the line needs them.'),
+          p('Start with the key points where the curve clearly leaves the ball or disc. Add others only where the curve needs them.'),
         ],
       },
       {
         heading: 'Remove unwanted tracking',
         blocks: [
-          p('When tracking picked up something that is not your ball or disc, end the line before the wrong object appears. On a golf line, move the landing pin back to where the ball really comes down. On an Any sport line, step to the wrong points with Prev and Next and tap Delete. That is quicker than fighting a track that is following the wrong thing.'),
+          p('When tracking picked up something that is not your ball or disc, end the line before the wrong object appears. On a golf line, move the landing pin back to where the ball really comes down. On an Any sport curve, step to the wrong key points with Prev and Next and tap Delete. That is quicker than fighting a track that is following the wrong thing.'),
         ],
       },
       {
@@ -418,9 +413,9 @@ export const TUTORIALS: readonly Tutorial[] = [
       },
     ],
     settings: [
-      { name: 'Shot type', value: 'The one the trace was made with', when: 'Repair a golf trace with Start and Landing; repair a disc or putt trace with its points.' },
+      { name: 'Shot type', value: 'The one the trace was made with', when: 'Repair a golf trace with Start and Landing; repair a disc or putt trace with its key points.' },
       STABILIZATION,
-      { name: 'Points', value: 'A few to start', when: 'Add more only where the line departs from the visible flight.' },
+      { name: 'Key points', value: 'A few to start', when: 'Add more only where the curve departs from the visible flight.' },
     ],
     troubleshooting: [
       {

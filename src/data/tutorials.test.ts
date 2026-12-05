@@ -91,10 +91,10 @@ describe('tutorials', () => {
     }
   });
 
-  it('give worked guides 4 to 6 marked screenshots', () => {
+  it('give worked guides 3 to 6 marked screenshots', () => {
     for (const tutorial of workedGuides()) {
       const shots: readonly MarkedScreenshot[] = screenshots(tutorial);
-      expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(4);
+      expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(3);
       expect(shots.length, tutorial.slug).toBeLessThanOrEqual(6);
       for (const shot of shots) {
         expect(shot.marks.length, shot.image.src).toBeGreaterThan(0);
@@ -142,10 +142,24 @@ describe('tutorials', () => {
   it('never use wording the app has dropped', () => {
     for (const tutorial of TUTORIALS) {
       const text: string = tutorialText(tutorial);
-      for (const retired of [/free curve/i, /trace golf/i, /3D look/i, /\bPreview\b/, /clear style/i, /color segments/i, /key points?/i, /DGPT/, /Impact frame screen/i]) {
+      for (const retired of [/free curve/i, /trace golf/i, /3D look/i, /\bPreview\b/, /clear style/i, /color segments/i, /DGPT/, /Impact frame screen/i]) {
         expect(text, tutorial.slug).not.toMatch(retired);
       }
     }
+  });
+
+  it('keep Segments out of the golf guide', () => {
+    expect(tutorialText(tutorialBySlug('film-a-golf-ball-flight'))).not.toMatch(/segment/i);
+  });
+
+  it('teach disc and putt curves with key points, never the apex or the diamond', () => {
+    for (const slug of ['film-a-disc-flight', 'trace-a-putt', 'add-tracer-to-disc-golf-video']) {
+      expect(tutorialText(tutorialBySlug(slug)), slug).not.toMatch(/apex|diamond/i);
+    }
+  });
+
+  it('show no Photos app screenshot as the finished save', () => {
+    expect(JSON.stringify(TUTORIALS)).not.toContain('golf-step-saved');
   });
 
   it('let Tracer find the strike in the worked golf guide', () => {
