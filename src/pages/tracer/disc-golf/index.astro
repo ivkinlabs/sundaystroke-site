@@ -10,9 +10,9 @@ import type { Clip, FaqItem, TroubleshootingItem } from '../../../types/tutorial
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
-    tag: 'Free curve',
+    tag: 'Any sport',
     title: 'Follows your disc',
-    body: 'Select the disc at release and Tracer can follow it through the flight. Add or move key points wherever the line drifts.',
+    body: 'Put the cursor on the disc at release, tap Track Disc, and Tracer can follow it through the flight. Add or move points wherever the line drifts.',
   },
   {
     tag: 'Any throw',
@@ -29,32 +29,27 @@ const HIGHLIGHTS: readonly Highlight[] = [
 const MEDIA: readonly MediaItem[] = [
   { src: '/media/learn/disc-golf-flight.jpg', alt: 'A disc golf throw with its whole flight drawn from release to landing', caption: 'The whole flight' },
   { src: '/media/learn/disc-golf-result.jpg', alt: 'A disc golf throw with the disc flight drawn', caption: 'Traced throw' },
-  { src: '/media/learn/disc-golf-editing.jpg', alt: 'Adding key points along the disc flight in Free curve', caption: 'Adding points' },
 ];
 
 const DISC_CLIPS: readonly Clip[] = [
   { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' },
 ];
 
-const EDITING_CLIPS: readonly Clip[] = [
-  { src: '/media/learn/disc-golf-editing.mp4', poster: '/media/learn/disc-golf-editing.jpg', label: 'Placing key points along the flight' },
-];
-
 const FIXES: readonly TroubleshootingItem[] = [
-  { problem: 'The line cuts inside the turn', cause: 'No point at the widest part', fix: 'Add a key point on the disc where the turn is widest' },
+  { problem: 'The line cuts inside the turn', cause: 'No point at the widest part', fix: 'Add a point on the disc where the turn is widest' },
   { problem: 'The line hooks too early', cause: 'The fade point is on the wrong frame', fix: 'Move it to the frame where the disc starts to fade' },
-  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Add or move key points on the disc where the line left it' },
-  { problem: 'The line jumps suddenly', cause: 'The stabilization type may not suit the clip', fix: 'Try changing stabilization from Smart to Fast in Settings' },
+  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Delete the points on the wrong object and add points on the disc' },
+  { problem: 'The line jumps suddenly', cause: 'The Stabilization setting may not suit the clip', fix: 'Try changing Stabilization from Smart to Fast in Settings' },
 ];
 
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Does Tracer follow a disc automatically?',
-    answer: 'Yes, in Free curve. Select the disc at release and Tracer can follow it. You add or move key points by hand where the line drifts.',
+    answer: 'Yes, with the Any sport shot type. Put the cursor on the disc at release and tap Track Disc. You add or move points by hand where the line drifts.',
   },
   {
     question: 'Can it trace a disc hidden by a tree?',
-    answer: 'You can hide the section of the line that passes behind an obstacle using Style > Color segments and the clear style. Any flight drawn through an unseen section is your estimate.',
+    answer: 'You can hide the section of the line that passes behind an obstacle: in Segments, cut on both sides of it, select the middle segment and set its Color opacity to 0. Any flight drawn through an unseen section is your estimate.',
   },
   {
     question: 'Do I need a tripod?',
@@ -62,21 +57,21 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Can I show how far the throw went?',
-    answer: 'Yes, with Premium. Type the distance under Text > Distance and a counter runs up during the flight. Tracer does not measure it, so use a number you measured separately.',
+    answer: 'Yes, with Premium. Tap Distance, type the number and tap Set, and a counter runs up during the flight. Tracer does not measure it, so use a number you measured separately.',
   },
   {
     question: 'Is it free?',
-    answer: 'Free curve and the disc tracking are free, with the Floodlit and white lines and some free saves with a small watermark. Premium adds unlimited saves with no watermark, more styles, the effects, color segments and the distance label.',
+    answer: 'Any sport and the disc tracking are free, with the Floodlit and White lines and one free save a week, starting 7 days after you begin, with a small watermark and an end card. Premium adds unlimited saves without them, more looks, the motion effects, segments and the distance label. There is no free trial.',
   },
 ];
 ---
 <FeaturePage
   pageTitle="Disc Golf Tracer App for iPhone | SundayStroke"
-  description="Add a flight line to disc golf videos on iPhone. Free curve follows the disc after you select it at release; add or move key points, then style and save."
+  description="Add a flight line to disc golf videos on iPhone. With Any sport, Tracer follows the disc from release; add or move points, then style and save."
   eyebrow="SundayStroke Tracer · Disc golf"
   headline="Disc golf tracer"
   accent="for your iPhone videos."
-  lead="Film your throw, select the disc at release, and Tracer follows it through the flight. Add or move key points by hand wherever the line drifts."
+  lead="Film your throw, put the cursor on the disc at release, and Tracer follows it through the flight. Add or move points by hand wherever the line drifts."
   target={{ app: 'tracer', campaign: 'web-tracer-discgolf' }}
   highlights={HIGHLIGHTS}
   plans={[]}
@@ -92,18 +87,19 @@ const FAQS: readonly FaqItem[] = [
     </Prose>
   </PageSection>
 
-  <PageSection heading="How Free curve follows a disc's changing flight">
+  <PageSection heading="How Tracer follows a disc's changing flight">
     <Prose>
       <p>
-        Disc throws use Free curve rather than the golf mode. Tap Free curve on the home screen, pick your throw,
-        scroll to the frame just after release and select the disc with the cursor. Tracer can follow it from there.
+        Disc throws use the Any sport shot type rather than Golf. In Settings, under Shot type, pick Any sport. Then tap Trace a shot,
+        pick your throw, scroll to the frame just after release on the Start frame step and tap Next. Move the cursor onto the disc,
+        tap Track Disc, then Start tracking, and Tracer can follow it from there.
       </p>
       <h3>Mark release, turns and landing</h3>
       <p>
-        Watch the playback. Where the line leaves the disc, add a key point on it. Start with a few useful points, such as just after release,
-        a clear change of direction and the landing, and add more only where the visible flight needs them.
+        Watch the playback. Where the line leaves the disc, tap Add to put a point on it; Prev and Next step between points, Delete removes
+        one, and Full Editor gives the clip more room. Start with a few useful points, such as just after release, a clear change of
+        direction and the landing, and add more only where the visible flight needs them.
       </p>
-      <ClipPair clips={EDITING_CLIPS} />
       <h3>Adjust points when the line drifts</h3>
       <table>
         <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
@@ -147,8 +143,8 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="Finish the line behind trees and obstacles">
     <Prose>
       <p>
-        When the disc passes behind a trunk, Style > Color segments with the clear style (Premium) makes that section of the line transparent.
-        Place a key point where the disc goes behind and one where it comes out, then hide the part in between. See <a href={sitePath('/learn/trace-behind-trees/')}>how to show a flight behind trees</a>.
+        When the disc passes behind a trunk, place a point where it goes behind and one where it comes out. Then, in Segments (Premium), cut the
+        line at both frames, select the middle segment and set its Color opacity to 0. See <a href={sitePath('/learn/trace-behind-trees/')}>how to show a flight behind trees</a>.
       </p>
     </Prose>
   </PageSection>
@@ -156,9 +152,9 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="Style the line and add a distance">
     <Prose>
       <p>
-        Choose a color that stands out from the trees and sky, set the width and turn on the 3D look. With Premium, add a
-        gradient, electricity or wave effects, a tail length or a landing effect. To show how far the throw went, type the distance under Text &gt; Distance, also with
-        Premium, and a counter runs up as the disc flies. Then save to Photos and post.
+        Tap Next. In Style, choose a look that stands out from the trees and sky; in Line, set Width, Fade and Depth. With Premium, add another
+        color or a gradient, a Motion effect such as Electricity or Wave, the tail or a landing effect beyond Ping. To show how far the throw went, tap Distance,
+        type the number and tap Set, also with Premium, and a counter runs up as the disc flies. Then tap the Export chip, and Save or Share.
       </p>
     </Prose>
   </PageSection>

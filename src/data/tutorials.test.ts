@@ -138,4 +138,19 @@ describe('tutorials', () => {
   it('use the app\'s mode names in worked guides', () => {
     for (const tutorial of workedGuides()) expect(tutorialText(tutorial), tutorial.slug).not.toMatch(/free curve|trace golf/i);
   });
+
+  it('never use wording the app has dropped', () => {
+    for (const tutorial of TUTORIALS) {
+      const text: string = tutorialText(tutorial);
+      for (const retired of [/free curve/i, /trace golf/i, /3D look/i, /\bPreview\b/, /clear style/i, /color segments/i, /key points?/i, /DGPT/, /Impact frame screen/i]) {
+        expect(text, tutorial.slug).not.toMatch(retired);
+      }
+    }
+  });
+
+  it('let Tracer find the strike in the worked golf guide', () => {
+    const text: string = tutorialText(tutorialBySlug('film-a-golf-ball-flight'));
+    expect(text).toContain('Tracer finds the strike');
+    expect(text).toContain('Change start frame');
+  });
 });
