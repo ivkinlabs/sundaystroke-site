@@ -1,0 +1,84 @@
+---
+import { DRAWING_HEIGHT, DRAWING_WIDTH, arrowHead, closedPath, openPath } from '../lib/sundayDrawing';
+import type { SundayIllustration } from '../types/sunday';
+
+interface Props {
+  illustration: SundayIllustration;
+  id: string;
+}
+
+const { illustration, id } = Astro.props;
+const areas = illustration.shapes.filter((shape) => shape.kind === 'area');
+const lines = illustration.shapes.filter((shape) => shape.kind === 'line');
+const marks = illustration.shapes.filter((shape) => shape.kind === 'mark');
+const labels = illustration.shapes.filter((shape) => shape.kind === 'label');
+---
+<figure class="not-prose my-6" data-sunday-illustration>
+  <svg
+    viewBox={`0 0 ${DRAWING_WIDTH} ${DRAWING_HEIGHT}`}
+    role="img"
+    aria-labelledby={`${id}-alt`}
+    class="sunday-drawing w-full rounded-2xl border border-line"
+  >
+    <title id={`${id}-alt`}>{illustration.alt}</title>
+    <rect width={DRAWING_WIDTH} height={DRAWING_HEIGHT} class="ground" />
+    {areas.map((area) => <path d={closedPath(area.points)} class={`surface ${area.surface}`} />)}
+    {lines.map((line) => (
+      <g class={`stroke-${line.style}`}>
+        <path d={openPath(line.points)} class="track" />
+        {line.arrow && <path d={arrowHead(line.points)} class="head" />}
+      </g>
+    ))}
+    {marks.map((mark) => (
+      <g transform={`translate(${mark.at[0]} ${mark.at[1]})`} class={`mark ${mark.mark}`}>
+        {mark.mark === 'ball' && <circle r="4.5" />}
+        {mark.mark === 'peg' && <rect x="-2.5" y="-6" width="5" height="12" rx="2" />}
+        {mark.mark === 'target' && <><circle r="11" class="ring" /><circle r="4" /></>}
+        {mark.mark === 'flag' && <><line x1="0" y1="0" x2="0" y2="-26" class="pole" /><path d="M 0 -26 L 15 -21 L 0 -16 Z" class="cloth" /><circle r="3" class="cup" /></>}
+        {mark.mark === 'player' && <><circle cy="-15" r="5" /><path d="M 0 -10 L 0 4 M -7 -4 L 7 -4 M 0 4 L -5 14 M 0 4 L 5 14" class="limbs" /></>}
+      </g>
+    ))}
+    {labels.map((label) => (
+      <text x={label.at[0]} y={label.at[1]} class="label">{label.text}</text>
+    ))}
+  </svg>
+  <figcaption class="mt-3 text-sm leading-relaxed text-mist">{illustration.caption}</figcaption>
+</figure>
+
+<style>
+  .sunday-drawing .ground { fill: var(--turf); }
+  .sunday-drawing .surface { stroke: var(--drawing-edge); stroke-width: 1; }
+  .sunday-drawing .surface.rough { fill: var(--drawing-rough); }
+  .sunday-drawing .surface.fairway { fill: var(--drawing-fairway); }
+  .sunday-drawing .surface.tee { fill: var(--drawing-tee); }
+  .sunday-drawing .surface.green { fill: var(--drawing-green); }
+  .sunday-drawing .surface.bunker { fill: var(--drawing-sand); }
+  .sunday-drawing .surface.water { fill: var(--drawing-water); }
+  .sunday-drawing .track { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .sunday-drawing .stroke-flight .track { stroke: var(--volt); stroke-width: 2.5; }
+  .sunday-drawing .stroke-flight .head { fill: var(--volt); }
+  .sunday-drawing .stroke-roll .track { stroke: var(--ice); stroke-width: 2; stroke-dasharray: 2 5; }
+  .sunday-drawing .stroke-roll .head { fill: var(--ice); }
+  .sunday-drawing .stroke-aim .track { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 7 5; }
+  .sunday-drawing .stroke-aim .head { fill: var(--gold); }
+  .sunday-drawing .stroke-measure .track { stroke: var(--silver); stroke-width: 1.25; stroke-dasharray: 1 4; }
+  .sunday-drawing .stroke-measure .head { fill: var(--silver); }
+  .sunday-drawing .mark.ball circle { fill: var(--drawing-ball); stroke: var(--drawing-edge); stroke-width: 1; }
+  .sunday-drawing .mark.peg rect { fill: var(--gold); }
+  .sunday-drawing .mark.target .ring { fill: none; stroke: var(--volt); stroke-width: 2; }
+  .sunday-drawing .mark.target circle:not(.ring) { fill: var(--volt); }
+  .sunday-drawing .mark.flag .pole { stroke: var(--ice); stroke-width: 1.5; }
+  .sunday-drawing .mark.flag .cloth { fill: var(--flare); }
+  .sunday-drawing .mark.flag .cup { fill: var(--void); }
+  .sunday-drawing .mark.player circle { fill: var(--ice); }
+  .sunday-drawing .mark.player .limbs { fill: none; stroke: var(--ice); stroke-width: 2.5; stroke-linecap: round; }
+  .sunday-drawing .label {
+    fill: var(--ice);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    paint-order: stroke;
+    stroke: var(--turf);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+</style>

@@ -12,18 +12,44 @@ export const SUNDAY_SOURCES: readonly FeedSource[] = [
 ];
 
 export const PILOT_ISSUES: number = 4;
-export const MIN_DRAFT_ITEMS: number = 3;
-export const MIN_CHECKED_ITEMS: number = 1;
-export const MAX_ITEMS: number = 5;
+export const MIN_DRAFT_QUICK_HITS: number = 3;
+export const MIN_CHECKED_QUICK_HITS: number = 2;
+export const MAX_QUICK_HITS: number = 5;
 
-export interface WordRange {
+export interface Range {
   min: number;
   max: number;
 }
 
-export const NOTE_WORDS: WordRange = { min: 60, max: 120 };
-export const BODY_WORDS: WordRange = { min: 60, max: 150 };
-export const WHY_WORDS: WordRange = { min: 6, max: 35 };
+export const LEAD_WORDS: Range = { min: 280, max: 420 };
+export const TAKE_WORDS: Range = { min: 70, max: 140 };
+export const RULE_WORDS: Range = { min: 140, max: 240 };
+export const DRILL_WORDS: Range = { min: 90, max: 180 };
+export const STEP_WORDS: Range = { min: 4, max: 25 };
+export const DRILL_STEPS: Range = { min: 3, max: 5 };
+export const QUICK_HIT_WORDS: Range = { min: 35, max: 80 };
+export const ISSUE_WORDS: Range = { min: 850, max: 1300 };
+export const CAPTION_WORDS: Range = { min: 6, max: 35 };
+export const ALT_WORDS: Range = { min: 6, max: 40 };
+export const DRAWING_SHAPES: Range = { min: 4, max: 40 };
+export const MAX_DRAWING_LABELS: number = 6;
+export const LABEL_CHARS: number = 24;
+export const RULE_NUMBER: RegExp = /^Rule \d{1,2}(?:\.\d{1,2}[a-z]?)?$/;
+
+export const RULE_SOURCES: Readonly<Record<string, string>> = {
+  'www.randa.org': 'R&A',
+  'randa.org': 'R&A',
+  'www.usga.org': 'USGA',
+  'usga.org': 'USGA',
+};
+
+export const DRILL_SOURCES: Readonly<Record<string, string>> = {
+  ...RULE_SOURCES,
+  'golf.com': 'GOLF.com',
+  'www.golfmonthly.com': 'Golf Monthly',
+  'www.nationalclubgolfer.com': 'National Club Golfer',
+};
+
 export const COPIED_RUN_WORDS: number = 8;
 export const ITEM_WINDOW_DAYS: number = 7;
 export const EXCERPT_CHARS: number = 280;

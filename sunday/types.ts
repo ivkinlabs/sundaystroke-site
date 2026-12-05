@@ -39,13 +39,6 @@ export interface ItemVerdict {
   reason: string;
 }
 
-export type NoteVerdict = Omit<ItemVerdict, 'sourceUrl'>;
-
-export interface CheckReply {
-  editorNote: NoteVerdict;
-  verdicts: readonly ItemVerdict[];
-}
-
 export interface CheckRecord {
   issueDate: string;
   issueHash: string;
@@ -70,6 +63,8 @@ export interface MadridDay {
   hour: number;
 }
 
+export type IssueStage = 'draft' | 'checked';
+
 export type Step = 'find' | 'write' | 'check' | 'open-pr' | 'report';
 
 export type IssueState = 'none' | 'open-pr' | 'merged';
@@ -78,7 +73,6 @@ export interface PlanFacts {
   today: MadridDay;
   issueState: IssueState;
   candidatesCollected: boolean;
-  checkerConfirmedNothing: boolean;
   publishedIssues: number;
   reportSent: boolean;
 }
