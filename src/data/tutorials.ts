@@ -265,7 +265,7 @@ const DISC: WorkedTutorial = {
           'The lake throw a moment after the release.',
           [
             mark(55.5, 26, 'The cursor on the disc. Drag it there.'),
-            mark(50, 77.3, 'The hint: scroll the timeline and move the cursor to add key points.'),
+            mark(50, 77.3, 'The hint above the timeline.'),
             mark(50, 85, 'Each key point shows as a yellow dot on the timeline.'),
           ],
         ),
@@ -279,7 +279,7 @@ const DISC: WorkedTutorial = {
         screenshot(
           editingFrame('disc-step-follow', 'The cursor on the disc higher in the sky, the red line trailing back toward the thrower'),
           'Half a second later, on the way up.',
-          [mark(60, 27.2, 'The cursor on the disc, higher and farther left.'), mark(86, 46.7, 'The line drawn so far, back to the release.')],
+          [mark(60, 27.2, 'The cursor on the disc, climbing toward the hut.'), mark(86, 46.7, 'The line drawn so far, back to the release.')],
         ),
         p('Scroll forward a few frames and move the cursor onto the disc again. The line grows behind it. On the example the disc climbs to the left over the water.'),
       ],
