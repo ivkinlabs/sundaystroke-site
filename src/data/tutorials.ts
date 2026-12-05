@@ -354,7 +354,7 @@ const FIX: Tutorial = {
   description: 'Move the start and the landing, draw the flight by hand when tracking fails, remove wrong tracking and hide the line behind a tree. Worked on a real range drive.',
   summary: 'Move the start and landing, draw by hand, remove wrong tracking and hide the line behind a tree.',
   answer: [
-    'Start with the start and the landing. On the trajectory step, tap Start or Landing, drag it onto the ball and scrub to the right frame. When tracking fails, tap Draw by hand in Golf mode, or move the key points in Any sport mode. For a ball that passes behind a tree, cut the line where it goes in and where it comes out, then make the middle part see-through.',
+    'Check the start and the landing first. On the trajectory step, tap Start or Landing, drag it onto the ball and scrub to the right frame. When tracking fails, tap Draw by hand in Golf mode, or move the key points in Any sport mode. For a ball that passes behind a tree, cut the line where it goes in and where it comes out, then make the middle part see-through.',
     'The clips show a gray disc thrown into fog, as filmed and then traced. The steps use a golf drive on a range, and Fix 2 returns to discs.',
   ],
   clips: {
@@ -464,7 +464,7 @@ const FIX: Tutorial = {
     {
       heading: 'If the line jumps when the camera moves',
       blocks: [
-        p('Camera shake causes it. Settings has Stabilization: Smart, Fast or Off. If the line jumps with Smart, change it to Fast and trace the clip again. If the phone sat still, Off is quickest.'),
+        p('Camera shake can cause it. Settings has Stabilization: Smart, Fast or Off. If the line jumps with Smart, change it to Fast and trace the clip again. If the phone sat still, Off is quickest.'),
       ],
     },
     {
@@ -476,7 +476,7 @@ const FIX: Tutorial = {
     },
   ],
   faqs: [
-    { question: 'Do I have to start again?', answer: 'Usually not. Correct the start, landing or points first. When the whole Golf line is wrong, Reset trace runs the automatic detection again.' },
+    { question: 'Do I have to start again?', answer: 'No. Correct the start, landing or points first. When the whole Golf line is wrong, Reset trace runs the automatic detection again.' },
     { question: 'Can I switch a golf trace to Any sport?', answer: 'Shot type in Settings sets the mode before you trace. Set it to Any sport and trace the same video again to draw the flight through key points.' },
     { question: 'Does hiding part of the line work for discs too?', answer: 'Yes. Segments work on the traced line in both modes.' },
   ],
