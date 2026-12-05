@@ -354,7 +354,7 @@ const FIX: Tutorial = {
   description: 'Move the start and the landing, draw the flight by hand when tracking fails, remove wrong tracking and hide the line behind a tree. Worked on a real range drive.',
   summary: 'Move the start and landing, draw by hand, remove wrong tracking and hide the line behind a tree.',
   answer: [
-    'Most bad lines come from a wrong start or landing. On the trajectory step, tap Start or Landing, drag it onto the ball and scrub to the right frame. When tracking fails, tap Draw by hand in Golf mode, or move the key points in Any sport mode. For a ball that passes behind a tree, cut the line where it goes in and where it comes out, then make the middle part see-through.',
+    'Start with the start and the landing. On the trajectory step, tap Start or Landing, drag it onto the ball and scrub to the right frame. When tracking fails, tap Draw by hand in Golf mode, or move the key points in Any sport mode. For a ball that passes behind a tree, cut the line where it goes in and where it comes out, then make the middle part see-through.',
     'The clips show a gray disc thrown into fog, as filmed and then traced. The steps use a golf drive on a range, and Fix 2 returns to discs.',
   ],
   clips: {
@@ -372,13 +372,13 @@ const FIX: Tutorial = {
           { label: 'Landing pin', value: 'On the turf where the ball comes down, at 3.2 s on the timeline' },
           { label: 'Pin left at 2.5 s', value: 'The line would stop 0.7 seconds early, in mid-air' },
         ]),
-        p('A line that ends in the sky or keeps going into the ground almost always has the landing at the wrong time. Fix that first, then look at the start.'),
+        p('When a line ends in the sky or runs into the ground, check the landing time first, then the start.'),
       ],
     },
     {
       heading: 'Find what went wrong',
       blocks: [
-        p('Play the trace once at normal speed, then scrub it slowly. Most bad lines fall into one of four groups:'),
+        p('Play the trace once at normal speed, then scrub it slowly. Look for one of these four problems:'),
         tips([
           'The line ends in the air or runs into the ground. The landing is on the wrong frame: Fix 1.',
           'The line starts off the ball, or tracking lost the ball and there is no line at all: Fix 1 or Fix 2.',
@@ -433,7 +433,7 @@ const FIX: Tutorial = {
           'The fog throw from the clips, one second in.',
           [mark(54, 27.5, 'The head of the line, on a disc the eye can barely see.')],
         ),
-        p('Fog, a pale sky and bright cloud are where the camera loses the ball most. Put the points where you saw it fly.'),
+        p('Fog, a pale sky and bright cloud make the ball hard to follow. Put the points where you saw it fly.'),
       ],
     },
     {
