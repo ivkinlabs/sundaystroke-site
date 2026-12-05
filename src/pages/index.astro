@@ -18,7 +18,7 @@ const APP_CARDS: readonly AppCard[] = [
     linkLabel: 'Meet Tracer',
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
-    body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. Set the frame where the club meets the ball and it follows the flight; in Any sport mode it follows a disc from release. No tripod needed.',
+    body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. No tripod needed.',
     image: '/media/learn/golf-result.jpg',
     imageAlt: 'A golf swing with the ball flight drawn by Tracer',
   },
@@ -117,15 +117,15 @@ const GUIDES: readonly NavLink[] = [
 
           <h2>See a traced shot</h2>
           <p>
-            A real swing from the app. In Golf mode you set the frame where the club meets the ball and Tracer follows it.
-            If the line slips, move the landing point and the arc by hand, or trim the frames it shouldn't follow. The line stays in place
+            A real swing from the app. Tap Trace a shot and pick the swing: Tracer finds the strike and follows the ball. If the start
+            is wrong, tap Start, then Change start frame; if the line slips, move the landing by hand or reset the trace. The line stays in place
             when the phone moves, so you don't need a tripod.
           </p>
           <ClipPair clips={TRACER_CLIPS} />
           <p>
-            Then choose the look: a single color or a gradient, the width, a 3D line, and, with Premium, a distance label you type in that
-            counts up while the ball flies. Save to Photos and share. The free version includes automatic tracking and some saves with a small
-            watermark; Premium removes the watermark and adds more styles and effects.
+            Then choose the look: one of twelve, the width and depth of the line, and, with Premium, a distance label you type in that
+            counts up while the ball flies. Save to Photos and share. The free version includes automatic tracking and one save a week,
+            starting 7 days after you begin, with a small watermark and an end card; Premium removes them and adds more looks and effects.
           </p>
 
           <h2>Golf GPS on the course</h2>
@@ -150,7 +150,7 @@ const GUIDES: readonly NavLink[] = [
             yardages and the scorecard for free, with no ads; Golf GPS Pro adds an estimated handicap, stats and shot tracking.
           </p>
           <h3>Do they work for disc golf?</h3>
-          <p>Tracer does: its Any sport mode follows a disc once you put the cursor on it at release and tap Track Disc. Golf GPS is for golf courses.</p>
+          <p>Tracer does: with the Any sport shot type it follows a disc once you put the cursor on it at release. Golf GPS is for golf courses.</p>
           <h3>Who makes SundayStroke?</h3>
           <p>SundayStroke apps are made by Ivkin Labs LLC for iPhone.</p>
         </Prose>

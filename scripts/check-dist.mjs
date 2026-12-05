@@ -14,6 +14,8 @@ const COPY_RULES = [
 const CURRENCY = /[$€£¥]\s?\d|\d\s?(?:USD|EUR|GBP)\b/;
 const CHECKED_ON = /Checked on \d{1,2} [A-Z][a-z]+ \d{4}/;
 const NEWS_PREFIX = 'sunday/';
+const GUIDE_PREFIX = 'learn/';
+const MOVED_PAGE = /<meta http-equiv="refresh" content="0; url=([^"]+)"/;
 const ARTICLE = /<article\b[^>]*>([\s\S]*?)<\/article>/;
 const TRACER_DISTANCE = /\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i;
 
@@ -77,6 +79,15 @@ function newsProblems(page, html) {
   return found;
 }
 
+function movedProblems(page, html, target) {
+  const found = [];
+  if (!resolveInternal(target)) found.push(`${page}: moves to a missing page ${target}`);
+  const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
+  if (canonical === null || canonical[1] !== `https://${SITE_HOST}${target}`) found.push(`${page}: a moved page without a canonical on its target`);
+  if (!html.includes('name="robots" content="noindex"')) found.push(`${page}: a moved page without noindex`);
+  return found;
+}
+
 function resolveInternal(href) {
   const path = href.split(/[?#]/)[0];
   if (path === '') return true;
@@ -86,11 +97,18 @@ function resolveInternal(href) {
 }
 
 const problems = [];
+const movedFiles = new Set();
 const files = htmlFiles(DIST).filter((file) => !file.endsWith('404.html') && !file.endsWith('faq.html'));
 
 for (const file of files) {
   const page = relative(DIST, file);
   const html = readFileSync(file, 'utf8');
+  const moved = page.startsWith(GUIDE_PREFIX) ? html.match(MOVED_PAGE) : null;
+  if (moved !== null) {
+    movedFiles.add(file);
+    problems.push(...movedProblems(page, html, moved[1]));
+    continue;
+  }
   const text = visibleText(html);
   const frozen = FROZEN_PAGES.some((name) => page === `${name}.html`);
 
@@ -132,7 +150,7 @@ for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc).pathname));
 for (const file of files) {
   const page = `/${relative(DIST, file)}`.replace(/index\.html$/, '').replace(/\.html$/, '');
-  if (!listed.has(page)) problems.push(`sitemap does not list ${page}`);
+  if (movedFiles.has(file) === listed.has(page)) problems.push(`sitemap ${listed.has(page) ? 'lists a moved page' : 'does not list'} ${page}`);
 }
 if (!readFileSync(join(DIST, 'robots.txt'), 'utf8').includes(`https://${SITE_HOST}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
 
@@ -140,4 +158,4 @@ if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`dist check passed: ${files.length} pages`);
+console.log(`dist check passed: ${files.length - movedFiles.size} pages, ${movedFiles.size} moved`);

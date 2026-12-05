@@ -12,12 +12,12 @@ const HIGHLIGHTS: readonly Highlight[] = [
   {
     tag: 'Golf',
     title: 'Automatic ball tracking',
-    body: 'Set the frame where the club meets the ball and Tracer follows it through the air. Move the landing point and the arc by hand whenever you want.',
+    body: 'Tap Trace a shot and pick the swing. Tracer finds the strike and follows the ball through the air. Move the start and the landing by hand whenever you want.',
   },
   {
     tag: 'Any sport',
     title: 'Draw any flight',
-    body: 'For discs, putts and anything else. Tap Track Disc and Tracer can follow a disc from the release, and you add or move key points wherever the line drifts.',
+    body: 'For discs, putts and anything else. Tracer can follow a disc once you put the cursor on it at release, and you add or move points wherever the line drifts.',
   },
   {
     tag: 'No tripod',
@@ -30,17 +30,17 @@ const PLANS: readonly PlanColumn[] = [
   {
     name: 'Free',
     items: [
-      'Automatic ball tracking and Any sport mode',
-      'Floodlit and white lines, with width and 3D look',
-      'Some free saves, with a small watermark',
+      'Automatic ball tracking, and Any sport for discs and putts',
+      'Floodlit and White lines, with width, fade, light and depth',
+      'One free save a week, starting 7 days after you begin, with a small watermark and an end card',
     ],
   },
   {
     name: 'Premium',
     items: [
-      'Unlimited saves with no watermark',
-      'More line styles, colors and gradients',
-      'Effects: electricity, wave, tail length and landing effects',
+      'Unlimited saves with no watermark or end card',
+      'Ten more looks, including gradients and your own two colors',
+      'Nine motion effects, the tail and more landing effects',
       'Segments and the distance label',
     ],
   },
@@ -49,7 +49,6 @@ const PLANS: readonly PlanColumn[] = [
 const MEDIA: readonly MediaItem[] = [
   { src: '/media/learn/golf-result.jpg', alt: 'A golf swing with the ball flight drawn as a glowing line', caption: 'Golf · traced' },
   { src: '/media/learn/disc-golf-flight.jpg', alt: 'A disc golf throw with its whole flight drawn', caption: 'Disc golf · the whole flight' },
-  { src: '/media/learn/disc-golf-editing.jpg', alt: 'Key points placed along a disc flight in Any sport mode', caption: 'Any sport · key points' },
 ];
 
 const GOLF_CLIPS: readonly Clip[] = [
@@ -60,7 +59,7 @@ const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
   { clip: 'Putts rolling on the green', mode: 'Any sport', guideSlug: 'trace-a-putt', guideLabel: 'Putt guide' },
   { clip: 'Disc golf drives, approaches and putts', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc flight guide' },
-  { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Key points guide' },
+  { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Points guide' },
 ];
 
 const FAQS: readonly FaqItem[] = [
@@ -70,7 +69,7 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Can I fix automatic tracking?',
-    answer: 'Yes. Move the landing point, drag the arc, or trim the track in the timeline where it picked up something else. You can also trace by hand.',
+    answer: 'Yes. Move the start or the landing, or reset the trace to run the automatic detection again. You can also draw it by hand.',
   },
   {
     question: 'Does it work on videos I already have?',
@@ -82,7 +81,7 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Is there a watermark?',
-    answer: 'Free saves carry a small watermark. Premium saves have none and are unlimited.',
+    answer: 'Free saves carry a small watermark and an end card. Premium saves have neither and are unlimited.',
   },
   {
     question: 'Which iPhone videos work best?',
@@ -92,11 +91,11 @@ const FAQS: readonly FaqItem[] = [
 ---
 <FeaturePage
   pageTitle="Golf Ball Tracer App for iPhone | SundayStroke"
-  description="Trace golf videos on iPhone with automatic ball tracking, no tripod required, plus line styles and effects. Use Any sport mode for discs and putts. Free to try."
+  description="Trace your golf videos on iPhone with automatic ball tracking, no tripod required, plus line styles and effects. Use Any sport for discs and putts. Free to try."
   eyebrow="SundayStroke Tracer · iPhone"
   headline="Golf ball tracer"
   accent="for your iPhone videos."
-  lead="Film your swing or your throw, select the ball or disc, and Tracer draws its flight onto your video. No tripod, no computer. Share it straight from your phone."
+  lead="Film your swing or your throw, pick it in Tracer, and it draws the flight onto your video. No tripod, no computer. Share it straight from your phone."
   target={{ app: 'tracer', campaign: 'web-tracer-home' }}
   highlights={HIGHLIGHTS}
   plans={PLANS}
@@ -105,7 +104,7 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="See a traced golf ball flight">
     <Prose>
       <p>
-        A real swing traced in the app. The ball was selected at the start of the flight, and Tracer followed it from there.
+        A real swing traced in the app. Tracer found the strike and followed the ball from there.
       </p>
       <ClipPair clips={GOLF_CLIPS} />
     </Prose>
@@ -113,21 +112,22 @@ const FAQS: readonly FaqItem[] = [
 
   <PageSection heading="How to add a tracer to an iPhone video">
     <Prose>
-      <h3>Import your clip and set the impact frame</h3>
+      <h3>Import your clip</h3>
       <p>
-        Tap Trace a shot on the home screen and pick a video from Photos. On the Impact frame screen, drag the timeline to the frame where
-        the club meets the ball, then tap Next.
+        In Settings, check that Shot type says Golf. On the home screen, tap Trace a shot and pick your swing from Photos. Tracer finds
+        the strike and follows the ball; if the start is wrong, tap Start, then Change start frame. To film in the app instead, tap
+        Record a shot: it keeps recording and cuts each shot into its own clip.
       </p>
       <h3>Review automatic tracking and adjust the flight</h3>
       <p>
-        Tracer follows the ball through the air. Tap Preview and watch the line against the ball. If the landing is off, move the landing
-        point onto the frame where the ball lands; if the height or curve is off, drag the diamond on the arc. When tracking picked up a
-        bird or another ball, resize the track in the timeline to leave those frames out.
+        Play the clip and watch the line against the ball. If the landing is off, tap Landing and move the pin onto the frame where the
+        ball lands. When Tracer did not see the ball come down, Landing also shows a diamond on the highest point: drag it to set the
+        height. If the whole trace went wrong, open the menu at the top and tap Reset trace to run the detection again.
       </p>
       <h3>Style the line and save your video</h3>
       <p>
-        Pick a color or gradient, the width and the 3D look, then save the video to Photos and share it anywhere. The full walkthrough,
-        with filming tips, is in <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to trace a golf shot on an iPhone video</a>.
+        Tap Next, pick a look in Style and set the Line, then tap the Export chip: Save puts the video in Photos and Share sends it on. The full walkthrough,
+        with filming tips, is in <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to add a golf ball tracer to an iPhone video</a>.
       </p>
     </Prose>
   </PageSection>
@@ -151,22 +151,22 @@ const FAQS: readonly FaqItem[] = [
         on the flight.
       </p>
       <p>
-        Settings offers Smart, Fast and Off stabilization. If the camera was still, turning it off speeds things up; if the line jumps suddenly,
+        Settings offers Smart, Fast and Off under Stabilization. If the camera was still, Off speeds things up; if the line jumps suddenly,
         try changing from Smart to Fast.
-        Read more in <a href={sitePath('/learn/trace-golf-video-without-tripod/')}>how to trace a golf video without a tripod</a>.
+        Read more in <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to trace a golf shot on an iPhone video</a>.
       </p>
     </Prose>
   </PageSection>
 
-  <PageSection heading="Trace discs and putts in Any sport mode">
+  <PageSection heading="Trace discs and putts with Any sport">
     <Prose>
       <p>
-        Any sport is the second shot type in Settings, for flights that are not a golf ball in the air. Put the cursor on a disc at the
-        release and tap Track Disc to have Tracer follow it. Where the line drifts, add or move key points on the disc. For a putt or anything else, place a few key points and
-        Tracer draws a smooth line through them.
+        Any sport is the second shot type in Settings, for flights that are not a golf ball in the air. Put the cursor on a disc at release
+        and tap Track Disc, and Tracer can follow it; wherever the line drifts, add or move points on the disc. For a putt or anything else,
+        place a few points and Tracer draws a smooth line through them.
       </p>
       <table>
-        <thead><tr><th>Your clip</th><th>Mode</th><th>Guide</th></tr></thead>
+        <thead><tr><th>Your clip</th><th>Shot type</th><th>Guide</th></tr></thead>
         <tbody>
           {MODE_ROWS.map((row) => (
             <tr><td>{row.clip}</td><td>{row.mode}</td><td><a href={sitePath(`/learn/${row.guideSlug}/`)}>{row.guideLabel}</a></td></tr>
@@ -181,18 +181,18 @@ const FAQS: readonly FaqItem[] = [
     <Prose>
       <h3>Styles</h3>
       <p>
-        A single color or a gradient, the line's width and a 3D look. Premium adds more styles and effects such as electricity and wave, the tail
-        length and landing effects.
+        Twelve looks, from Floodlit and White to gradients and Custom, your own two colors. The Line sheet sets Width, Fade, Light, Depth and
+        Tail. Premium adds the other ten looks, the tail, nine motion effects such as Electricity and Wave, and landing effects beyond None and Ping.
       </p>
       <h3>The distance label</h3>
       <p>
-        In the Distance tool, type a number and a counter runs up during the flight. Tracer does not work out how far the ball went, so use a number
+        Tap Distance, type a number and tap Set; a counter runs up during the flight in feet, meters, yards or no unit. Tracer does not work out how far the ball went, so use a number
         you measured separately. It is a Premium feature.
-        See <a href={sitePath('/learn/add-distance-label-to-golf-video/')}>how to add a distance label to a golf video</a>.
+        See <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to trace a golf shot on an iPhone video</a>.
       </p>
       <h3>Behind trees and obstacles</h3>
       <p>
-        In Segments, cut the line around the obstacle and turn that section's opacity to 0, to show the flight passing behind it.
+        In Segments, cut the line on both sides of an obstacle, select the middle segment and set its Color opacity to 0, to show the flight passing behind it.
         It is a Premium feature. See <a href={sitePath('/learn/trace-behind-trees/')}>how to show a flight behind trees</a>.
       </p>
     </Prose>
