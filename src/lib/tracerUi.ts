@@ -6,18 +6,20 @@ const UI_NOUNS: readonly string[] = [
 const NAMES_OUTSIDE_THE_APP: ReadonlySet<string> = new Set(['Photos', 'Tracer', 'SundayStroke', 'SundayStroke Tracer', 'iPhone', 'App Store', 'Subscriptions', 'Cancel Subscription']);
 const LONGEST_NAME_WORDS = 6;
 const NAME_CHARS = String.raw`[^.;:!?()"“”‘’→<>—–/]`;
+const NAME_CHARS_NO_COMMA = String.raw`[^.;:!?()"“”‘’→<>—–/,]`;
 const ARROW = String.raw`(?:→|\s>\s)`;
 const TAP = String.raw`\b[Tt]ap(?:s|ped|ping)?\s+(?:on\s+)?`;
 const TAP_CUE: RegExp = new RegExp(`${TAP}(${NAME_CHARS}+)`, 'g');
 const QUOTED_TAP_CUE: RegExp = new RegExp(`${TAP}["“‘]([^"”’]+)["”’]`, 'g');
-const AFTER_ARROW_CUE: RegExp = new RegExp(String.raw`${ARROW}\s*(${NAME_CHARS.replace(']', ',]')}+)`, 'g');
-const BEFORE_ARROW_CUE: RegExp = new RegExp(String.raw`(${NAME_CHARS.replace(']', ',]')}+?)\s*${ARROW}`, 'g');
+const AFTER_ARROW_CUE: RegExp = new RegExp(String.raw`${ARROW}\s*(${NAME_CHARS_NO_COMMA}+)`, 'g');
+const BEFORE_ARROW_CUE: RegExp = new RegExp(String.raw`(${NAME_CHARS_NO_COMMA}+?)\s*${ARROW}`, 'g');
 const NOUN_CUE: RegExp = new RegExp(String.raw`\b[Tt]he ([A-Z][\w'’&-]*(?:\s+[\w'’&-]+){0,3}?)\s+(?:${UI_NOUNS.join('|')})\b`, 'g');
 const ALTERNATIVES = /\s*,\s*(?:(?:or|and|then)\s+)?(?=[A-Z0-9])|\s+(?:or|and|then)\s+(?=[A-Z0-9])/;
 const LEADING_THE = /^the\s+/;
 
 export const RETIRED_TRACER_NAMES: readonly string[] = ['Trace golf', 'Free curve', 'Preview', '3D look', 'Color segments', 'DGPT'];
-const RETIRED_NAME: RegExp = new RegExp(String.raw`\b(?:${RETIRED_TRACER_NAMES.join('|')})\b`, 'g');
+const RETIRED_ANYWHERE: readonly string[] = ['Trace golf', 'Free curve', '3D look', 'Color segments'];
+const RETIRED_NAME: RegExp = new RegExp(String.raw`\b(?:${RETIRED_ANYWHERE.join('|')})\b|\bDGPT\b`, 'gi');
 
 function cueMatches(text: string, cue: RegExp): readonly UiNameMatch[] {
   return [...text.matchAll(cue)].map((match) => ({ index: match.index, name: match[1].trim() }));

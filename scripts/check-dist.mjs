@@ -21,7 +21,8 @@ const GUIDE_PREFIX = 'learn/';
 const MOVED_PAGE = /<meta http-equiv="refresh" content="0; url=([^"]+)"/;
 const ARTICLE = /<article\b[^>]*>([\s\S]*?)<\/article>/;
 const TRACER_UI_STRINGS = new Set(TRACER_STRINGS.strings);
-const TRACER_PAGES = ['index.html', 'learn/', 'tracer/', 'compare/tracer/', 'manual-tracing.html', 'support.html', 'community.html'];
+const HUB_PAGES = ['index.html'];
+const TRACER_PAGES = ['learn/', 'tracer/', 'compare/tracer/', 'manual-tracing.html', 'support.html', 'community.html'];
 const KEY_POINT_PAGES = ['tracer/disc-golf/', 'learn/film-a-disc-flight/'];
 const GOLF_ONLY_HANDLES = /\b(?:apex|diamond)\b/i;
 const TRACER_DISTANCE = /\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i;
@@ -38,11 +39,16 @@ function isUnder(page, prefixes) {
   return prefixes.some((prefix) => page === prefix || page.startsWith(prefix));
 }
 
+const TRACER_SNAPSHOT = `${TRACER_STRINGS.repository}@${TRACER_STRINGS.commit.slice(0, 8)}`;
+
+function retiredNameProblems(page, text) {
+  return retiredNamesIn(text).map((name) => `${page}: names "${name}", which ${TRACER_SNAPSHOT} retired`);
+}
+
 function tracerUiProblems(page, text) {
-  const snapshot = `${TRACER_STRINGS.repository}@${TRACER_STRINGS.commit.slice(0, 8)}`;
   return [
-    ...retiredNamesIn(text).map((name) => `${page}: names "${name}", which ${snapshot} retired`),
-    ...missingUiNames(text, TRACER_UI_STRINGS).map((name) => `${page}: names "${name}", which ${snapshot} has no string for (npm run sync:tracer-strings refreshes them)`),
+    ...retiredNameProblems(page, text),
+    ...missingUiNames(text, TRACER_UI_STRINGS).map((name) => `${page}: names "${name}", which ${TRACER_SNAPSHOT} has no string for (npm run sync:tracer-strings refreshes them)`),
   ];
 }
 
@@ -141,6 +147,7 @@ for (const file of files) {
   }
   if (page.startsWith(NEWS_PREFIX)) problems.push(...newsProblems(page, html));
   if (isUnder(page, TRACER_PAGES)) problems.push(...tracerUiProblems(page, decodeEntities(visibleText(html))));
+  if (isUnder(page, HUB_PAGES)) problems.push(...retiredNameProblems(page, decodeEntities(visibleText(html))));
   if (isUnder(page, KEY_POINT_PAGES) && GOLF_ONLY_HANDLES.test(text)) problems.push(`${page}: names the apex or the diamond, which only a golf trace has`);
   if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
   if (page.startsWith('compare/') && !CHECKED_ON.test(text)) problems.push(`${page}: no "Checked on" date`);

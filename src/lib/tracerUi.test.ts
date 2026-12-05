@@ -97,5 +97,10 @@ describe('retiredNamesIn', () => {
 
   it('leaves the lowercase word preview alone', () => {
     expect(retiredNamesIn('A preview of the line plays as you edit.')).toEqual([]);
+    expect(retiredNamesIn('Preview the clip before you share it.')).toEqual([]);
+  });
+
+  it('finds a retired name in lower case', () => {
+    expect(retiredNamesIn('Use the free curve mode for a disc.')).toEqual(['free curve']);
   });
 });

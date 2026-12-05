@@ -76,7 +76,7 @@ function argumentsEnd(code: string, open: number): number {
   return code.length;
 }
 
-export function withoutLogCalls(code: string): string {
+function withoutLogCalls(code: string): string {
   let kept = '';
   let from = 0;
   for (const match of code.matchAll(LOG_CALL)) {
