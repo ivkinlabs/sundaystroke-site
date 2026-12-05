@@ -352,7 +352,7 @@ export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
   {
     category: 'disc-golf',
     heading: 'Disc golf: trace a disc flight',
-    intro: 'Discs use Free curve. Select the disc at release and Tracer can follow it, then you add or move key points wherever the line needs help.',
+    intro: 'Discs use Any sport. Tap Track Disc and Tracer can follow the disc, then you add or move key points wherever the line needs help.',
   },
   {
     category: 'editing',

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MOVED_GUIDES, TUTORIAL_GROUPS, TUTORIALS, relatedTutorials, tutorialBySlug, tutorialsIn } from './tutorials';
@@ -146,5 +146,12 @@ describe('tutorials', () => {
 
   it('use the app\'s mode names in worked guides', () => {
     for (const tutorial of workedGuides()) expect(tutorialText(tutorial), tutorial.slug).not.toMatch(/free curve|trace golf/i);
+  });
+
+  it('use the app\'s mode names on the Tracer and Learn pages', () => {
+    for (const page of ['src/pages/tracer/index.astro', 'src/pages/learn/index.astro']) {
+      expect(readFileSync(join(process.cwd(), page), 'utf8'), page).not.toMatch(/Free curve|Trace golf/);
+    }
+    for (const group of TUTORIAL_GROUPS) expect(group.intro, group.heading).not.toMatch(/Free curve|Trace golf/);
   });
 });

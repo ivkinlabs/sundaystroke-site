@@ -10,14 +10,14 @@ import type { Clip, FaqItem, TracingModeRow } from '../../types/tutorial';
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
-    tag: 'Trace golf',
+    tag: 'Golf',
     title: 'Automatic ball tracking',
     body: 'Select the ball with the cursor at the start of the flight and Tracer follows it through the air. Move the landing point and the arc by hand whenever you want.',
   },
   {
-    tag: 'Free curve',
+    tag: 'Any sport',
     title: 'Draw any flight',
-    body: 'For discs, putts and anything else. Tracer can follow a disc after you select it at release, and you add or move key points wherever the line drifts.',
+    body: 'For discs, putts and anything else. Track Disc can follow a disc for you, and you add or move key points wherever the line drifts.',
   },
   {
     tag: 'No tripod',
@@ -30,7 +30,7 @@ const PLANS: readonly PlanColumn[] = [
   {
     name: 'Free',
     items: [
-      'Automatic ball tracking and Free curve',
+      'Automatic ball tracking and Any sport',
       'Floodlit and white lines, with width and 3D look',
       'Some free saves, with a small watermark',
     ],
@@ -49,7 +49,7 @@ const PLANS: readonly PlanColumn[] = [
 const MEDIA: readonly MediaItem[] = [
   { src: '/media/learn/golf-result.jpg', alt: 'A golf swing with the ball flight drawn as a glowing line', caption: 'Golf · traced' },
   { src: '/media/learn/disc-golf-flight.jpg', alt: 'A disc golf throw with its whole flight drawn', caption: 'Disc golf · the whole flight' },
-  { src: '/media/learn/disc-golf-editing.jpg', alt: 'Key points placed along a disc flight in Free curve', caption: 'Free curve · key points' },
+  { src: '/media/learn/disc-golf-editing.jpg', alt: 'Key points placed along a disc flight in Any sport', caption: 'Any sport · key points' },
 ];
 
 const GOLF_CLIPS: readonly Clip[] = [
@@ -57,10 +57,10 @@ const GOLF_CLIPS: readonly Clip[] = [
 ];
 
 const MODE_ROWS: readonly TracingModeRow[] = [
-  { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Trace golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
+  { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
   { clip: 'Putts rolling on the green', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc and putt guide' },
   { clip: 'Disc golf drives, approaches and putts', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc flight guide' },
-  { clip: 'Anything else you want to draw by hand', mode: 'Free curve', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Key points guide' },
+  { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Key points guide' },
 ];
 
 const FAQS: readonly FaqItem[] = [
@@ -92,7 +92,7 @@ const FAQS: readonly FaqItem[] = [
 ---
 <FeaturePage
   pageTitle="Golf Ball Tracer App for iPhone | SundayStroke"
-  description="Trace golf videos on iPhone with automatic ball tracking, no tripod required, plus line styles and effects. Use Free curve for discs and putts. Free to try."
+  description="Trace your golf videos on iPhone with automatic ball tracking, no tripod required, plus line styles and effects. Use Any sport for discs and putts. Free to try."
   eyebrow="SundayStroke Tracer · iPhone"
   headline="Golf ball tracer"
   accent="for your iPhone videos."
@@ -115,7 +115,7 @@ const FAQS: readonly FaqItem[] = [
     <Prose>
       <h3>Import your clip and select the ball</h3>
       <p>
-        Tap Trace golf on the home screen and pick a video from Photos. Scroll the timeline to the frame where the ball has just left the
+        With Shot type set to Golf in Settings, tap Trace a shot on the home screen and pick a video from Photos. Scroll the timeline to the frame where the ball has just left the
         club, zoom in with two fingers and move the cursor onto the ball.
       </p>
       <h3>Review automatic tracking and adjust the flight</h3>
@@ -158,11 +158,11 @@ const FAQS: readonly FaqItem[] = [
     </Prose>
   </PageSection>
 
-  <PageSection heading="Trace discs and putts with Free curve">
+  <PageSection heading="Trace discs and putts with Any sport">
     <Prose>
       <p>
-        Free curve is the second mode on the home screen, for flights that are not a golf ball in the air. Select a disc at release and Tracer
-        can follow it; wherever the line drifts, add or move key points on the disc. For a putt or anything else, place a few key points and
+        Any sport is the second Shot type in Settings, for flights that are not a golf ball in the air. Tap Track Disc and Tracer can
+        follow the disc; wherever the line drifts, add or move key points on the disc. For a putt or anything else, place a few key points and
         Tracer draws a smooth line through them.
       </p>
       <table>
