@@ -73,7 +73,7 @@ const FIX_LINK: TutorialLink = { href: sitePath('/learn/fix-a-trace-by-hand/'), 
 const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' };
 
 const DISTANCE_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s');
-const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line and the tool strip of Style, Landing, Line, Motion, Distance and Segments under the clip');
+const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip of Style, Landing, Line, Motion, Distance and Segments under the clip');
 
 const STABILIZATION: TutorialSetting = {
   name: 'Stabilization',
@@ -128,7 +128,7 @@ const GOLF: WorkedTutorial = {
           'On the home screen, tap Trace a shot and pick the swing from Photos.',
         ]),
         p('Tracer finds the strike on its own and starts the line there. On the example drive the strike is frame 6.'),
-        p('The first time you import a clip, Tracer asks for access to your photos, so it can read a slow-motion clip at the speed it was filmed. A clip can be up to 60 seconds or 3,600 frames long, whichever comes first: 15 seconds at 240 frames a second. From a longer clip, Tracer keeps the first part that fits.'),
+        p('A clip can be up to 60 seconds or 3,600 frames long, whichever comes first: 15 seconds at 240 frames a second. From a longer clip, Tracer keeps the first part that fits.'),
       ],
     },
     {
@@ -164,13 +164,13 @@ const GOLF: WorkedTutorial = {
       blocks: [
         screenshot(
           TOOL_STRIP_CAPTURE,
-          'The effects editor on the example drive, with a gold line.',
+          'The effects editor on the example drive, with a gold line. The 247 YD tag comes in Step 5.',
           [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.'), mark(91.5, 80, 'Segments, for hiding part of the line.')],
         ),
         p('Tap Next to open the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments.'),
         p('Style holds ten looks: Floodlit, single colors such as White, Volt, Gold, Flare and Lime, three blue gradients, and Custom as the last tile. Custom blends any two colors: tap Start and End under the looks to pick them.'),
         p('Floodlit and White are free; the rest need Premium. Against a blue sky, Floodlit and Gold read best. Against gray cloud, pick Volt or Flare.'),
-        p('On a tracked golf shot the Line sheet has Width, Fade, Light and Tail. Fade sets how long the line stays after the ball lands, and Light sets which side the light on the line comes from. Landing sets the effect where the ball comes down: None and Ping are free. Motion has nine moving effects: Wave, Electricity, Sparks, Rings, Twist, Glitch, Vapor Trail, Sparkle and Heat.'),
+        p('On a tracked golf shot the Line sheet has Width, Fade, Light and Tail. Fade sets how long the line stays after the ball lands, and Light moves the light that casts the line\'s shadow from side to side. Landing sets the effect where the ball comes down: None and Ping are free. Motion has nine moving effects: Wave, Electricity, Sparks, Rings, Twist, Glitch, Vapor Trail, Sparkle and Heat.'),
       ],
     },
     {
@@ -211,7 +211,6 @@ const GOLF: WorkedTutorial = {
           'Use the 1x lens. The 0.5x lens makes the ball tiny, and zoom softens it.',
           'Touch and hold on the golfer before you record to lock focus and exposure.',
           'Start recording a couple of seconds before the swing and stop after the ball lands.',
-          'Or film in Tracer: the camera button on the home screen, Record a shot. Tap Record, and Tracer cuts each shot into its own clip.',
           'Trees or a hill behind the early flight help. A white ball against pale gray cloud is the hardest case.',
         ]),
       ],
