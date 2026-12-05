@@ -158,6 +158,12 @@ describe('tutorials', () => {
     }
   });
 
+  it('keep the apex and the diamond out of the Any sport repair steps', () => {
+    const section = tutorialBySlug('fix-a-trace-by-hand').sections.find((candidate) => /any sport/i.test(candidate.heading));
+    expect(section).toBeDefined();
+    expect(JSON.stringify(section)).not.toMatch(/apex|diamond/i);
+  });
+
   it('show no Photos app screenshot as the finished save', () => {
     expect(JSON.stringify(TUTORIALS)).not.toContain('golf-step-saved');
   });

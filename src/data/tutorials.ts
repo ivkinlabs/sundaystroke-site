@@ -350,8 +350,8 @@ export const TUTORIALS: readonly Tutorial[] = [
     category: 'editing',
     title: 'Fix a missing or drifting tracer line',
     pageTitle: 'Fix a Missing or Drifting Tracer Line · SundayStroke',
-    description: 'Repair a golf or disc trace that misses the flight. Fix the start, landing and height, or the points, remove wrong tracking, and review the line where the camera moves.',
-    summary: 'Repair the start, landing, height or points, and remove wrong tracking.',
+    description: 'Repair a golf or disc trace that misses the flight. Fix the start, landing and height, or the key points, remove wrong tracking, and review the line where the camera moves.',
+    summary: 'Repair the start, landing, height or key points, and remove wrong tracking.',
     intro: [
       'When a trace misses the flight, start with the part that is wrong: the start, the landing or the height of a golf line, or the key points that define an Any sport curve. It may be a landing point in the wrong place, a line that slipped as the camera moved, or a few frames where Tracer followed something else.',
       'This guide starts with the symptom you can see, explains the likely cause, and shows the repair for both shot types. The clip shows a finished disc line.',
@@ -388,7 +388,7 @@ export const TUTORIALS: readonly Tutorial[] = [
       {
         heading: 'Repair an Any sport curve with key points',
         blocks: [
-          p('On an Any sport clip, the key points you place define the curve, and Tracer draws the line through them. There is no landing pin or diamond here. When the curve drifts, add a key point or move one where it went wrong rather than redrawing everything.'),
+          p('On an Any sport clip, the key points you place define the curve, and Tracer draws the line through them. When the curve drifts, add a key point or move one where it went wrong rather than redrawing everything.'),
           steps([
             'Scroll the timeline to the first frame where the line leaves the ball or disc.',
             'Zoom in with two fingers, move the cursor onto the ball or disc and tap Add to place a key point.',
