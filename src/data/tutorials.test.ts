@@ -71,8 +71,17 @@ describe('tutorials', () => {
     }
   });
 
-  it('move the tripod and distance label guides into the worked golf guide', () => {
+  it('move old guides only into worked guides', () => {
     for (const moved of MOVED_GUIDES) expect(tutorialBySlug(moved.target).shape).toBe('worked');
+  });
+
+  it('fold the putt and solo filming guides into the disc guide, which covers both', () => {
+    const disc: string = tutorialText(tutorialBySlug('film-a-disc-flight'));
+    for (const slug of ['trace-a-putt', 'add-tracer-to-disc-golf-video']) {
+      expect(MOVED_GUIDES.find((moved) => moved.slug === slug)?.target, slug).toBe('film-a-disc-flight');
+    }
+    expect(disc).toMatch(/A golf putt on the green/);
+    expect(disc).toMatch(/Filming yourself/);
   });
 
   it('fail loudly on an unknown slug', () => {

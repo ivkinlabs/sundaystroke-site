@@ -65,6 +65,10 @@ function phoneCapture(name: string, alt: string): TutorialImage {
   return learnImage(name, alt, 540, 1173);
 }
 
+function editingFrame(name: string, alt: string): TutorialImage {
+  return learnImage(name, alt, 540, 869);
+}
+
 const TRACER_LINK: TutorialLink = { href: sitePath('/tracer/'), label: 'SundayStroke Tracer for golf' };
 const DISC_LINK: TutorialLink = { href: sitePath('/tracer/disc-golf/'), label: 'SundayStroke Tracer for disc golf' };
 const MANUAL_LINK: TutorialLink = { href: sitePath('/manual-tracing'), label: 'manual tracing reference' };
@@ -77,16 +81,6 @@ const STABILIZATION: TutorialSetting = {
   name: 'Stabilization',
   value: 'Smart, Fast or Off',
   when: 'If the camera was still, turning it off speeds things up. If the line jumps suddenly, try changing from Smart to Fast.',
-};
-const RENDER_3D: TutorialSetting = {
-  name: '3D look',
-  value: 'On or off, as you prefer',
-  when: 'Gives the line a sense of depth rather than a flat stroke on the picture.',
-};
-const LINE_WIDTH: TutorialSetting = {
-  name: 'Line width',
-  value: 'Adjust to suit the clip',
-  when: 'Preview on your phone and choose a width that stays visible without covering the ball or disc.',
 };
 
 const GOLF: WorkedTutorial = {
@@ -219,10 +213,134 @@ const GOLF: WorkedTutorial = {
   ],
   faqs: [
     { question: 'Does it work on irons, wedges and chips?', answer: 'Yes. Any golf ball in the air traces the same way. On a chip, stand closer so the ball stays big in the picture.' },
-    { question: 'What about a putt?', answer: 'A putt rolls on the green instead of flying, so you draw its line by hand through a few points. The putt guide has the steps.' },
+    { question: 'What about a putt?', answer: 'A putt rolls on the green instead of flying, so you draw its line by hand through a few points. The disc golf guide has the steps for a putt too.' },
   ],
-  relatedSlugs: ['fix-a-trace-by-hand', 'trace-a-putt', 'film-a-disc-flight'],
+  relatedSlugs: ['fix-a-trace-by-hand', 'film-a-disc-flight'],
   productLink: TRACER_LINK,
+};
+
+const DISC: WorkedTutorial = {
+  slug: 'film-a-disc-flight',
+  shape: 'worked',
+  category: 'disc-golf',
+  title: 'How to trace a disc golf throw or a putt on iPhone',
+  pageTitle: 'How to Trace a Disc Golf Throw on iPhone · SundayStroke',
+  description: 'Trace a disc golf drive or putt on iPhone in Any sport mode: put key points at the release, the climb, the top of the arc and the landing. Worked on a real lake throw.',
+  summary: 'Switch to Any sport, put key points along the flight, set the line and save.',
+  answer: [
+    'In Settings, set Shot type to Any sport, then tap Trace a shot and pick the throw. Set the start frame at the release. Scroll the timeline and drop key points on the disc at the release, on the climb, at the top of the arc and where it lands. Tracer draws a smooth line through them.',
+    'Every step uses the lake throw in these two clips: the throw as filmed, then the traced flight.',
+  ],
+  clips: {
+    before: { src: '/media/learn/disc-golf-original.mp4', poster: '/media/learn/disc-golf-original.jpg', label: 'Before: the raw throw, 3.6 seconds' },
+    after: { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'After: the flight traced in Tracer' },
+  },
+  sections: [
+    {
+      heading: 'The example throw in numbers',
+      blocks: [
+        figures([
+          { label: 'Clip', value: '3.6 seconds, 109 frames, filmed from behind the thrower across a lake' },
+          { label: 'Key points', value: 'At the release, on the climb, at the top of the arc and at the landing by the hut' },
+          { label: 'Line', value: 'Width 92, Fade 2.0 s, Depth 1, Tail 20%' },
+        ]),
+        p('Golf mode looks for a golf ball, so a disc goes through Any sport, where the line runs through key points that you place or that Track Disc places for you. A clean arc like this one needs few points. A throw that turns or fades late needs one more point at each change of direction.'),
+      ],
+    },
+    {
+      heading: 'Step 1: switch to Any sport and set the start',
+      blocks: [
+        steps([
+          'Open Settings, tap Shot type and pick Any sport. It stays that way until you change it back.',
+          'On the home screen, tap Trace a shot and pick the throw from Photos.',
+          'On the Start frame screen, drag to the frame where the disc leaves the hand, then tap Next.',
+        ]),
+      ],
+    },
+    {
+      heading: 'Step 2: mark the release',
+      blocks: [
+        screenshot(
+          editingFrame('disc-step-release', 'The lake throw in Tracer right after release, the cursor on the disc and the first red line'),
+          'The lake throw a moment after the release.',
+          [
+            mark(55.5, 26, 'The cursor on the disc. Drag it there.'),
+            mark(50, 77.3, 'The hint: scroll the timeline and move the cursor to add key points.'),
+            mark(50, 85, 'Each key point shows as a yellow dot on the timeline.'),
+          ],
+        ),
+        p('Scroll the timeline to a frame and drag the cursor onto the disc. That places a key point at that frame.'),
+        p('A faster start: with the cursor on the disc at the release, tap Track Disc, then Start tracking, and Tracer follows the disc and adds the key points for you. When it says Tracking finished, trim any wrong detections on the timeline and add points to finish the curve. If tracking stops before the landing, carry on by hand with the steps below. On a gray sky or a busy treeline, placing the points yourself is often quicker.'),
+      ],
+    },
+    {
+      heading: 'Step 3: follow the climb',
+      blocks: [
+        screenshot(
+          editingFrame('disc-step-follow', 'The cursor on the disc higher in the sky, the red line trailing back toward the thrower'),
+          'Half a second later, on the way up.',
+          [mark(60, 27.2, 'The cursor on the disc, higher and farther left.'), mark(86, 46.7, 'The line drawn so far, back to the release.')],
+        ),
+        p('Scroll forward a few frames and move the cursor onto the disc again. The line grows behind it. On the example the disc climbs to the left over the water.'),
+      ],
+    },
+    {
+      heading: 'Step 4: catch the top of the arc',
+      blocks: [
+        screenshot(
+          editingFrame('disc-step-apex', 'The disc flight arc with its peak drawn and the cursor a little past the top'),
+          'A moment after the highest point.',
+          [mark(47, 32.8, 'The cursor a little past the top.'), mark(60, 27.7, 'The top of the arc.')],
+        ),
+        p('Put a point where the disc stops climbing. Skip it and the arc comes out flat.'),
+      ],
+    },
+    {
+      heading: 'Step 5: set the landing',
+      blocks: [
+        screenshot(
+          editingFrame('disc-step-landing', 'The whole disc flight drawn as an arc, the cursor at the landing next to a hut across the lake'),
+          'The last point, where the disc comes down.',
+          [mark(37, 45, 'The cursor where the disc lands, by the hut.'), mark(50, 85, 'The key point at this frame on the timeline.')],
+        ),
+        p('The last point goes where the disc lands or leaves the picture. Play it back. If the line drifts off the disc anywhere, scroll there and drag the cursor back onto it.'),
+      ],
+    },
+    {
+      heading: 'Step 6: set the line and save',
+      blocks: [
+        screenshot(
+          phoneCapture('disc-step-line', 'Tracer Line sheet over the lake throw: Width 92, Fade 2.0 s, Depth 1, Tail 20%'),
+          'The Line sheet with the example settings.',
+          [mark(89, 79.4, 'Width 92.'), mark(89, 84.4, 'Fade 2.0 s: how long the line stays after the landing.'), mark(89, 94.5, 'Tail 20%.')],
+        ),
+        p('Tap Next, then Line. Width 92 keeps the line readable on a phone screen across a whole lake. Pick a color in Style, then tap Export and Save. The tail and most Style looks are part of Premium.'),
+      ],
+    },
+    {
+      heading: 'Drives, approaches and putts',
+      blocks: [
+        tips([
+          'Drives: film from 10 to 15 feet (3 to 5 meters) behind the tee pad, a step to the side of the run-up.',
+          'Approaches: film from the side and far enough back that the whole arc fits in the picture.',
+          'Putts: film from behind the thrower or beside the basket, with the release and the chains in the picture. Two or three points cover a putt.',
+          'Filming yourself: lean the phone on your bag behind the tee pad, start recording, then throw. Use the 1x lens and a bright disc. Orange, pink and yellow stand out against trees, and white disappears against cloud.',
+        ]),
+        sub('A golf putt on the green'),
+        steps([
+          'Set Shot type to Any sport, since a putt never leaves the ground.',
+          'Film from behind the ball, low, with the hole in the picture.',
+          'Put a key point on the ball at the strike, one where the break starts and one where the ball stops or drops.',
+          'Set Fade to about 1 second so the line clears soon after the ball drops.',
+        ]),
+      ],
+    },
+  ],
+  faqs: [
+    { question: 'Why not use Golf mode for a disc?', answer: 'Any sport draws the line through key points, so it works for discs, putts and anything else that flies or rolls.' },
+  ],
+  relatedSlugs: ['fix-a-trace-by-hand', 'film-a-golf-ball-flight'],
+  productLink: DISC_LINK,
 };
 
 export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
@@ -245,103 +363,7 @@ export const TUTORIAL_GROUPS: readonly TutorialCategoryGroup[] = [
 
 export const TUTORIALS: readonly Tutorial[] = [
   GOLF,
-  {
-    slug: 'film-a-disc-flight',
-    shape: 'classic',
-    category: 'disc-golf',
-    title: 'How to trace a disc golf flight on iPhone',
-    pageTitle: 'How to Trace a Disc Golf Flight on iPhone · SundayStroke',
-    description: 'Add a flight line to a disc golf throw with Free curve. Select the disc at release, add or move key points where the line drifts, then save the video.',
-    summary: 'Select the disc and correct the line in Free curve.',
-    intro: [
-      'SundayStroke Tracer handles discs in its Free curve mode: select the disc at release and Tracer can follow it, then you add or move key points wherever the line needs help.',
-      'This guide is about the editing: selecting the disc, correcting the line and checking the timing. Below is a real traced throw.',
-    ],
-    hero: null,
-    clips: [DISC_AFTER],
-    sections: [
-      {
-        heading: 'Film the release and the complete disc flight',
-        blocks: [
-          p('The trace can only be as good as what the camera saw. Two things matter most: a clear view of the disc leaving the hand, and as much of the flight in the frame as possible.'),
-          tips([
-            'Keep the thrower\'s body from covering the release.',
-            'Use the 1x lens, lock focus and exposure by touching and holding on the thrower, and start recording before the run-up.',
-            'Keep recording until the disc lands. A trace that stops mid-air looks unfinished.',
-            'Bright disc colors such as orange, pink and yellow are far easier to follow against trees than white or grey plastic.',
-          ]),
-          linked('For camera positions, including where to prop the phone when you are on your own, see ', { href: sitePath('/learn/add-tracer-to-disc-golf-video/'), label: 'how to film disc golf on iPhone when playing solo' }, '.'),
-        ],
-      },
-      {
-        heading: 'Open Free curve and select the release frame',
-        blocks: [
-          steps([
-            'Open Tracer and tap Free curve on the home screen.',
-            'Pick your throw from Photos.',
-            'Scroll the timeline to the frame where the disc has just left the hand and is clear of the arm.',
-            'Zoom in with two fingers and move the cursor onto the disc to select it.',
-            'Let Tracer follow the disc through the flight, then play it back.',
-          ]),
-          p('Choose a frame where the disc is clearly separated from the hand and arm, so the cursor sits on the disc alone.'),
-        ],
-      },
-      {
-        heading: 'Place points where the flight changes',
-        blocks: [
-          p('Watch the playback and look for the places where the line leaves the disc. Add a key point where the line departs from the disc. Start with a few useful points and add more only where the visible flight requires them.'),
-          sub('Early flight'),
-          p('The first meters are fast and the disc is often small against the trees. Check that the line leaves the hand in the right direction, and add a point just after release if it does not.'),
-          sub('Turn and fade'),
-          p('Follow the flight visible in your clip. A right-handed backhand may turn right before fading left; a right-handed forehand usually has the opposite tendency. Left-handed throws reverse those directions. Disc stability, release angle, speed and wind can change the shape, so place points where your disc actually travels.'),
-          sub('Landing or basket approach'),
-          p('Add a point where the disc lands, hits the chains or touches the ground. If it skips or rolls, decide whether you want the line to stop at the first touch or follow it on the ground, and place the last point there.'),
-        ],
-      },
-      {
-        heading: 'Check timing and line alignment',
-        blocks: [
-          p('Tap Preview and watch the line grow with the disc, not ahead of or behind it. If it runs ahead, that point is on the wrong frame: scroll to where the disc really is and move it. Watch once at normal speed and once scrubbing slowly through the turn.'),
-        ],
-      },
-      {
-        heading: 'Style and save the video',
-        blocks: [
-          p('Choose a line color that stands out from the trees and sky, set the width, and turn on the 3D look if you like it. A gradient or effects such as electricity or wave come with Premium. Save to Photos when it looks right; free saves carry a small watermark.'),
-        ],
-      },
-    ],
-    settings: [{ name: 'Mode', value: 'Free curve', when: 'Every disc throw: drives, approaches, rollers and putts.' }, STABILIZATION, RENDER_3D, LINE_WIDTH],
-    troubleshooting: [
-      {
-        problem: 'The line drifts off the disc in the turn',
-        cause: 'The disc changes direction and shrinks as it flies away.',
-        fix: 'Add a key point at the frame where the line leaves the disc, and move it onto the disc.',
-      },
-      {
-        problem: 'Tracking follows the wrong object',
-        cause: 'A bird, a falling leaf or another player crossed the disc.',
-        fix: 'Add or move key points on the disc through that part of the flight.',
-      },
-      {
-        problem: 'The disc disappears behind trees',
-        cause: 'The camera cannot see the disc, so nothing can follow it there.',
-        fix: 'Place points where it went in and came out. For the hidden part, see the guide to showing a flight behind trees.',
-      },
-      {
-        problem: 'The disc is too small to see',
-        cause: 'Long drives filmed from far away end up as a few pixels.',
-        fix: 'Zoom in with two fingers to place points precisely. Next time, film closer or from behind the thrower so the disc stays in view longer.',
-      },
-    ],
-    faqs: [
-      { question: 'Does Tracer follow a disc automatically?', answer: 'Yes, in Free curve. Select the disc at release and Tracer can follow it. Where the line drifts, add or move key points by hand.' },
-      { question: 'How many key points should I add?', answer: 'Start with enough to describe the visible flight, then add points where the line departs from the disc. More points help at changes in direction, not everywhere.' },
-      { question: 'What happens when the disc leaves the frame?', answer: 'Nothing in the video shows where it went after that. End the line at the edge of the frame, or keep it short of the edge so it does not look cut off.' },
-    ],
-    relatedSlugs: ['add-tracer-to-disc-golf-video', 'fix-a-trace-by-hand', 'trace-behind-trees'],
-    productLink: DISC_LINK,
-  },
+  DISC,
   {
     slug: 'fix-a-trace-by-hand',
     shape: 'classic',
@@ -445,228 +467,6 @@ export const TUTORIALS: readonly Tutorial[] = [
     productLink: TRACER_LINK,
   },
   {
-    slug: 'trace-a-putt',
-    shape: 'classic',
-    category: 'golf',
-    title: 'How to add a tracer line to a putting video',
-    pageTitle: 'How to Add a Tracer to a Putting Video on iPhone · SundayStroke',
-    description: 'Add a line to a putting video with Free curve. Place key points along the visible roll, refine the path and finish at the cup or stopping point.',
-    summary: 'Draw the break of a putt into the cup with Free curve.',
-    intro: [
-      'For a golf putt, use Free curve and place key points on the rolling ball. Start where the ball begins moving, add points where the line misses the visible path, and finish where the ball stops or enters the cup.',
-      'Automatic golf ball tracking is part of Trace golf, which follows a ball in flight, so a putt is drawn by hand in Free curve with a few key points. This guide covers the camera angle, the points to place and the finishing touches.',
-    ],
-    hero: null,
-    clips: [],
-    sections: [
-      {
-        heading: 'Why putts use Free curve',
-        blocks: [
-          p('Trace golf follows a ball in the air and draws an arc from the club to the landing point. A putt rolls along the green and may break sideways, so that arc does not describe it. Free curve draws a smooth line through key points you place on the ball, so the line can follow the visible roll.'),
-        ],
-      },
-      {
-        heading: 'Film the putt from the right angle',
-        blocks: [
-          sub('Behind the ball, on the line'),
-          p('Crouch 1 to 2 meters behind the ball, phone held low, a little above knee height, looking down the line to the hole. Choose enough height to see the rolling path clearly, and remember that perspective affects how the break looks. Keep the cup in the frame for the whole roll.'),
-          sub('Behind the hole, facing the golfer'),
-          p('Standing behind the cup shows the golfer\'s stroke and the ball coming towards you. It is a good angle for short putts and holed-out celebrations, but the break can be harder to see because the ball rolls towards the camera.'),
-          tips([
-            'Keep your shadow and the golfer\'s shadow off the line.',
-            'Lock focus and exposure on the ball before the stroke, so the camera does not refocus on the flag.',
-            'Hold still. A putt is slow, so there is no need to follow the ball; keep the start and the cup both in view.',
-            'Film the whole thing, from the stroke to the ball dropping or stopping.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Trace the putt step by step',
-        blocks: [
-          steps([
-            'Open Tracer and tap Free curve on the home screen.',
-            'Pick the putt from Photos.',
-            'Scroll the timeline to the frame where the ball starts rolling and zoom in with two fingers.',
-            'Move the cursor onto the ball to place the first key point.',
-            'Scroll forward to the widest point of the break, where the ball is furthest from a straight line to the hole, and place a point on the ball.',
-            'Scroll to the frame where the ball reaches the cup, or stops, and place the last point there.',
-            'Tap Preview. Add one more point only if the line cuts a corner the ball did not.',
-          ]),
-          p('Start with a few points and add more only where the line misses the visible path. A long putt that breaks both ways may need more than a short, straight one.'),
-        ],
-      },
-      {
-        heading: 'Make the line end at the cup',
-        blocks: [
-          p('Put the final key point on the frame where the ball reaches the edge of the cup, not a frame later when it has already vanished. For a miss, end the line where the ball stops, so it shows exactly how far past or short it went.'),
-          p('Preview the width so the line does not cover the cup or ball, and choose a color that stands out against green grass, such as white or the Floodlit line.'),
-        ],
-      },
-      {
-        heading: 'Use traced putts for practice',
-        blocks: [
-          p('Film several putts from the same fixed position and trace their visible paths. Compare start direction and finishing position. The video alone cannot tell you whether a miss came from aim, stroke, pace or the read, and perspective affects how the break looks.'),
-        ],
-      },
-    ],
-    settings: [
-      { name: 'Mode', value: 'Free curve', when: 'Every putt, short or long.' },
-      { name: 'Key points', value: 'A few to start', when: 'Start, any clear change in the roll, and finish; add more only where the line misses the ball.' },
-      { name: 'Line width', value: 'Adjust to suit the clip', when: 'The line should not cover the ball or the cup.' },
-      { name: 'Stabilization', value: 'Smart, Fast or Off', when: 'If the phone was still, turning it off speeds things up.' },
-    ],
-    troubleshooting: [
-      {
-        problem: 'The line cuts across the break',
-        cause: 'There is no point at the widest part of the curve.',
-        fix: 'Scroll to the frame where the ball is furthest from a straight line and add a key point on the ball.',
-      },
-      {
-        problem: 'The line overshoots the hole',
-        cause: 'The last point is on a frame after the ball dropped.',
-        fix: 'Move the last point to the frame where the ball reaches the edge of the cup.',
-      },
-      {
-        problem: 'The ball is hard to see on the green',
-        cause: 'A shadow or a low angle into the sun hides the white ball.',
-        fix: 'Zoom in with two fingers to place points. Next time, film with the sun behind you or to the side.',
-      },
-      {
-        problem: 'The line is shaky',
-        cause: 'The phone moved slightly while you crouched.',
-        fix: 'If the line jumps suddenly, try changing stabilization from Smart to Fast and preview again. Next time, rest your elbows on your knees when filming.',
-      },
-    ],
-    faqs: [
-      { question: 'Can Tracer follow a putt on its own?', answer: 'Automatic golf ball tracking is part of Trace golf, which is built for balls in the air. For putts, place a few key points in Free curve.' },
-      { question: 'What is the best angle to film a putt?', answer: 'Film from behind the ball with the start and cup visible. Choose enough height to see the rolling path clearly. Keep the camera position consistent when comparing putts.' },
-      { question: 'Does it work for disc golf putts?', answer: 'Yes. Disc putts use Free curve too, and Tracer can follow a disc after you select it at release.' },
-      { question: 'Can I add how long the putt was?', answer: 'Yes, with Premium. You type a distance and a counter runs up during the roll.' },
-    ],
-    relatedSlugs: ['fix-a-trace-by-hand', 'film-a-disc-flight', 'film-a-golf-ball-flight'],
-    productLink: TRACER_LINK,
-  },
-  {
-    slug: 'add-tracer-to-disc-golf-video',
-    shape: 'classic',
-    category: 'disc-golf',
-    title: 'How to Film Disc Golf on iPhone When Playing Solo',
-    pageTitle: 'How to Film Disc Golf on iPhone When Playing Solo · SundayStroke',
-    description: 'Position your iPhone and film a useful disc golf clip on your own: where to prop the phone for drives, approaches and putts, then trace it and share.',
-    summary: 'Position your iPhone and capture a useful clip before editing.',
-    intro: [
-      'Film, trace and share a disc golf throw using your iPhone. This guide focuses on camera placement and filming on your own. For detailed Free curve editing steps, use the disc flight tracing tutorial.',
-      'Below is a finished trace from the app.',
-    ],
-    hero: { src: '/media/learn/disc-golf-flight.jpg', alt: 'A disc golf throw in Tracer with the whole flight drawn from release to landing', caption: 'A finished trace: the whole disc flight, from release to landing', width: 601, height: 1036 },
-    clips: [DISC_AFTER],
-    sections: [
-      {
-        heading: 'Where to put the phone for each throw',
-        blocks: [
-          sub('Drives: behind the thrower'),
-          p('Stand or prop the phone 3 to 5 meters behind the tee pad, a step to the side of the run-up so the body does not hide the release. Hold it at chest height and leave the top half of the frame for the flight.'),
-          sub('Approaches and upshots: from the side'),
-          p('For an approach, choose a side angle that shows the flight while keeping you and the phone outside the intended landing area and likely misses. The best position depends on the hole and the throw. Keep the basket in the frame if you can.'),
-          sub('Putts: behind the putter or beside the basket'),
-          p('Behind the putter at waist height shows the line to the basket. Beside the basket, 2 to 3 meters off to one side, catches the disc hitting chains. Either way, keep both the release and the basket in the frame for the whole putt.'),
-        ],
-      },
-      {
-        heading: 'Filming on your own',
-        blocks: [
-          
-          tips([
-            'Lean the phone against your bag or cart, angled up so the flight fits, and check the framing before you walk to the tee.',
-            'Start recording, then throw. Trim the extra seconds later in Photos.',
-            'Use the 1x lens; 0.5x makes the disc a speck in the air.',
-            'Touch and hold on the tee pad to lock focus and exposure.',
-            'Throw a bright disc. Orange, pink, yellow and lime stand out against trees; white and grey plastic disappear against cloud.',
-          ]),
-          p('With a friend filming: both hands, elbows tucked, still for the release, then a slow follow if the disc heads out of frame.'),
-        ],
-      },
-      {
-        heading: 'Camera settings for disc flights',
-        blocks: [
-          tips([
-            'In good light, try normal video at 60 frames per second for a drive. Review the disc\'s visibility before filming more throws; a higher frame rate alone does not guarantee sharper footage.',
-            'Slo-mo at 120 or 240 frames per second makes a whole drive take a long time to play, so keep it for putts and short approaches.',
-            'Film upright for stories and reels, sideways for long drives that cross the frame.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Trace the flight in Free curve',
-        blocks: [
-          steps([
-            'Open Tracer and tap Free curve.',
-            'Pick the throw from Photos.',
-            'Scroll the timeline to the frame just after release, when the disc is clear of the hand.',
-            'Zoom in with two fingers and move the cursor onto the disc to select it.',
-            'Let Tracer follow the disc, then tap Preview.',
-            'Where the line drifts off the disc, add or move a key point on the disc in that frame.',
-            'Choose a line style and save the video to Photos.',
-          ]),
-          linked('For more on correcting the line, see ', { href: sitePath('/learn/film-a-disc-flight/'), label: 'how to trace a disc golf flight' }, '.'),
-        ],
-      },
-      {
-        heading: 'Make it look good on a phone screen',
-        blocks: [
-          tips([
-            'Pick a line color that contrasts with the background: the Floodlit line or white against dark trees, a strong color against a bright sky.',
-            'Try the 3D look, and preview the width on your phone.',
-            'With Premium, you can add a gradient, a tail length or a landing effect.',
-            'Keep it short: a second before the throw and a beat after the landing.',
-          ]),
-        ],
-      },
-      {
-        heading: 'Share the clip',
-        blocks: [
-          p('Tracer saves the finished video to Photos, so you post it from there to any app you like. Free saves carry a small watermark; Premium saves have none. Add who threw it, the hole and the disc in your caption.'),
-        ],
-      },
-    ],
-    settings: [
-      { name: 'Mode', value: 'Free curve', when: 'Every disc throw.' },
-      { name: 'Frame rate', value: '60 frames per second to start', when: 'In good light, for drives and long approaches. Check a test clip.' },
-      STABILIZATION,
-      RENDER_3D,
-    ],
-    troubleshooting: [
-      {
-        problem: 'The line drifts in the turn',
-        cause: 'The disc changes direction and shrinks as it flies away.',
-        fix: 'Add a key point on the disc at the frame where the line leaves it.',
-      },
-      {
-        problem: 'Tracking follows a bird or a branch',
-        cause: 'Something moved across the disc\'s path.',
-        fix: 'Add or move key points on the disc through that part of the flight.',
-      },
-      {
-        problem: 'The disc vanishes against white cloud',
-        cause: 'A pale disc against a pale sky has no contrast.',
-        fix: 'Place key points by hand where you can still make it out. Throw a brighter disc or film from a lower angle with trees behind the flight.',
-      },
-      {
-        problem: 'The line jumps when the friend filming moved',
-        cause: 'Camera movement may have displaced the line.',
-        fix: 'Try changing stabilization from Smart to Fast in Settings, preview again, and correct with key points.',
-      },
-    ],
-    faqs: [
-      { question: 'Can I make a disc golf flight tracer with just my phone?', answer: 'Yes. Film on your iPhone, trace in Tracer\'s Free curve mode and save to Photos. No computer or desktop editing software is needed.' },
-      { question: 'Does Tracer follow the disc automatically?', answer: 'Yes, in Free curve, after you select the disc at release. You add or move key points by hand wherever the line drifts.' },
-      { question: 'Where should I stand to film a drive?', answer: '3 to 5 meters behind the tee pad, a step to the side of the run-up, at about chest height.' },
-      { question: 'Can I trace an old clip?', answer: 'Yes, you pick the video from Photos. It works best when you can see the disc leave the hand.' },
-    ],
-    relatedSlugs: ['film-a-disc-flight', 'trace-behind-trees', 'fix-a-trace-by-hand'],
-    productLink: DISC_LINK,
-  },
-  {
     slug: 'trace-behind-trees',
     shape: 'classic',
     category: 'editing',
@@ -765,7 +565,7 @@ export const TUTORIALS: readonly Tutorial[] = [
       { question: 'Does it work when the camera moved?', answer: 'Yes. The line stays in place when the camera moves. Check the hidden section\'s edges with Preview after any big camera movement.' },
       { question: 'Does it work for golf and disc golf?', answer: 'Yes. Obstacle handling works on the traced line in either mode.' },
     ],
-    relatedSlugs: ['fix-a-trace-by-hand', 'add-tracer-to-disc-golf-video', 'film-a-disc-flight'],
+    relatedSlugs: ['fix-a-trace-by-hand', 'film-a-disc-flight'],
     productLink: TRACER_LINK,
   },
 ];
@@ -773,6 +573,8 @@ export const TUTORIALS: readonly Tutorial[] = [
 export const MOVED_GUIDES: readonly MovedGuide[] = [
   { slug: 'trace-golf-video-without-tripod', target: 'film-a-golf-ball-flight' },
   { slug: 'add-distance-label-to-golf-video', target: 'film-a-golf-ball-flight' },
+  { slug: 'trace-a-putt', target: 'film-a-disc-flight' },
+  { slug: 'add-tracer-to-disc-golf-video', target: 'film-a-disc-flight' },
 ];
 
 export function tutorialBySlug(slug: string): Tutorial {
