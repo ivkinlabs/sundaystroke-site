@@ -58,9 +58,9 @@ const GOLF_CLIPS: readonly Clip[] = [
 
 const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
-  { clip: 'Putts rolling on the green', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc and putt guide' },
+  { clip: 'Putts rolling on the green', mode: 'Any sport', guideSlug: 'trace-a-putt', guideLabel: 'Putt guide' },
   { clip: 'Disc golf drives, approaches and putts', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc flight guide' },
-  { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Fix a line by hand' },
+  { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Key points guide' },
 ];
 
 const FAQS: readonly FaqItem[] = [
@@ -153,7 +153,7 @@ const FAQS: readonly FaqItem[] = [
       <p>
         Settings offers Smart, Fast and Off stabilization. If the camera was still, turning it off speeds things up; if the line jumps suddenly,
         try changing from Smart to Fast.
-        Read more in <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to trace a golf shot on an iPhone video</a>.
+        Read more in <a href={sitePath('/learn/trace-golf-video-without-tripod/')}>how to trace a golf video without a tripod</a>.
       </p>
     </Prose>
   </PageSection>
@@ -188,12 +188,12 @@ const FAQS: readonly FaqItem[] = [
       <p>
         In the Distance tool, type a number and a counter runs up during the flight. Tracer does not work out how far the ball went, so use a number
         you measured separately. It is a Premium feature.
-        See <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to trace a golf shot on an iPhone video</a>.
+        See <a href={sitePath('/learn/add-distance-label-to-golf-video/')}>how to add a distance label to a golf video</a>.
       </p>
       <h3>Behind trees and obstacles</h3>
       <p>
         In Segments, cut the line around the obstacle and turn that section's opacity to 0, to show the flight passing behind it.
-        It is a Premium feature. See <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line by hand</a>.
+        It is a Premium feature. See <a href={sitePath('/learn/trace-behind-trees/')}>how to show a flight behind trees</a>.
       </p>
     </Prose>
   </PageSection>
