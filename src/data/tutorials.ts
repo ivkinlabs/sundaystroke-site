@@ -73,6 +73,7 @@ const FIX_LINK: TutorialLink = { href: sitePath('/learn/fix-a-trace-by-hand/'), 
 const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' };
 
 const DISTANCE_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s');
+const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line and the tool strip of Style, Landing, Line, Motion, Distance and Segments under the clip');
 
 const STABILIZATION: TutorialSetting = {
   name: 'Stabilization',
@@ -96,7 +97,7 @@ const GOLF: WorkedTutorial = {
   category: 'golf',
   title: 'How to trace a golf shot on an iPhone video',
   pageTitle: 'How to Trace a Golf Shot on iPhone Video · SundayStroke',
-  description: 'Trace a golf ball on iPhone: pick the swing, let Tracer find the strike and follow the ball, check the landing, pick a line and add the carry. Worked on a real 247-yard drive.',
+  description: 'Trace a golf ball on iPhone: pick the swing, let Tracer follow the ball, check the landing, pick a line and add the carry. Worked on a real 247-yard drive.',
   summary: 'Pick the swing, let Tracer find the strike and follow the ball, check the landing, add the carry and save.',
   answer: [
     'Open Tracer, tap Trace a shot and pick your swing from Photos. Tracer finds the strike and follows the ball into the air. Check where it lands, pick a line, type the carry if you know it, and save to Photos.',
@@ -162,7 +163,7 @@ const GOLF: WorkedTutorial = {
       heading: 'Step 4: pick a line',
       blocks: [
         screenshot(
-          DISTANCE_CAPTURE,
+          TOOL_STRIP_CAPTURE,
           'The effects editor on the example drive, with a gold line.',
           [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.'), mark(91.5, 80, 'Segments, for hiding part of the line.')],
         ),
