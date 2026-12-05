@@ -380,7 +380,7 @@ const FIX: Tutorial = {
       blocks: [
         p('Play the trace once at normal speed, then scrub it slowly. Look for one of these four problems:'),
         tips([
-          'The line ends in the air or runs into the ground. The landing is on the wrong frame: Fix 1.',
+          'The line ends in the air or runs into the ground. Check the landing time first: Fix 1.',
           'The line starts off the ball, or tracking lost the ball and there is no line at all: Fix 1 or Fix 2.',
           'The line jumps sideways onto another ball, a bird, a flag or a player: Fix 3.',
           'The line is drawn across a tree the ball flew behind: Fix 4.',
