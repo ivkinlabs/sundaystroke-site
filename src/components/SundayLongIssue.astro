@@ -1,0 +1,70 @@
+---
+import SundayIllustration from './SundayIllustration.astro';
+import SundaySourceCard from './SundaySourceCard.astro';
+import { SUNDAY_SECTION_HEADINGS, paragraphs } from '../lib/sundayIssue';
+import { SECTION_KEYS } from '../types/sunday';
+import type { SundayCitation, SundayLongIssue, SundayQuickHit, SundaySectionKey, SundaySource } from '../types/sunday';
+
+interface QuickHitGroup {
+  key: SundaySectionKey;
+  hits: readonly SundayQuickHit[];
+}
+
+interface Props {
+  issue: SundayLongIssue;
+}
+
+const { issue } = Astro.props;
+
+function reference(source: SundaySource, title: string): SundayCitation {
+  return { ...source, published: null, preview: { title, siteName: source.sourceLabel, description: '', image: null } };
+}
+const { lead, rule, drill } = issue;
+const BODY: string = '!text-body-lg !text-ice/90';
+const groups: readonly QuickHitGroup[] = SECTION_KEYS.map((key) => ({ key, hits: issue.quickHits.filter((hit) => hit.section === key) })).filter((group) => group.hits.length > 0);
+---
+<section data-part="lead" aria-labelledby="lead-story">
+  <p class="ss-eyebrow !mb-2 !mt-0">The week’s big story</p>
+  <h2 id="lead-story" class="!mt-0">{lead.headline}</h2>
+  {paragraphs(lead.body).map((paragraph) => <p class={BODY}>{paragraph}</p>)}
+  <aside class="ss-card not-prose my-6 p-5" aria-labelledby="for-your-game">
+    <h3 id="for-your-game" class="ss-eyebrow">What it means at your club</h3>
+    {paragraphs(lead.take).map((paragraph) => <p class="mt-3 leading-relaxed text-ice">{paragraph}</p>)}
+  </aside>
+  <SundaySourceCard source={lead} />
+</section>
+
+<section data-part="rule" aria-labelledby="rule-of-the-week" class="border-t border-line pt-4">
+  <p class="ss-eyebrow !mb-2">Rule of the week · {rule.rule}</p>
+  <h2 id="rule-of-the-week" class="!mt-0">{rule.headline}</h2>
+  <SundayIllustration illustration={rule.diagram} id="rule-diagram" />
+  {paragraphs(rule.body).map((paragraph) => <p class={BODY}>{paragraph}</p>)}
+  <SundaySourceCard source={reference(rule, `Read ${rule.rule} in full`)} />
+</section>
+
+<section data-part="drill" aria-labelledby="drill-of-the-week" class="border-t border-line pt-4">
+  <p class="ss-eyebrow !mb-2">Try this on Sunday</p>
+  <h2 id="drill-of-the-week" class="!mt-0">{drill.headline}</h2>
+  <SundayIllustration illustration={drill.drawing} id="drill-drawing" />
+  {paragraphs(drill.body).map((paragraph) => <p class={BODY}>{paragraph}</p>)}
+  <ol>
+    {drill.steps.map((step) => <li class={BODY}>{step}</li>)}
+  </ol>
+  <SundaySourceCard source={reference(drill, 'Read the full drill')} />
+</section>
+
+<section data-part="quick-hits" aria-labelledby="quick-hits" class="border-t border-line pt-4">
+  <h2 id="quick-hits">Quick hits</h2>
+  {groups.map((group) => (
+    <div data-section={group.key}>
+      <div class="not-prose mb-3 mt-8"><h3 class="ss-eyebrow ss-eyebrow--muted">{SUNDAY_SECTION_HEADINGS[group.key]}</h3></div>
+      {group.hits.map((hit) => (
+        <div class="mb-8" data-sunday-item>
+          <h4 class="!mb-1 !font-sans !text-title-3 !font-semibold !normal-case !tracking-normal">{hit.headline}</h4>
+          <p class={`!mt-1 ${BODY}`}>{hit.body}</p>
+          <SundaySourceCard source={hit} />
+        </div>
+      ))}
+    </div>
+  ))}
+</section>

@@ -5,13 +5,14 @@ import { runChecker, replyJson } from './checker.ts';
 import { BUILD_TIMEOUT_MS, git, gh, run } from './exec.ts';
 import { FACTORY_LABEL, fetchMain, issueBranch, openPull, remoteBranchSha } from './github.ts';
 import { pullBody } from './pullBody.ts';
-import { issueFileProblems } from './rules.ts';
+import { issueProblems, shapeProblems } from './rules.ts';
 import { DEAD_LINK_STATUSES, pageStatus } from './site.ts';
-import { MIN_CHECKED_ITEMS, MIN_DRAFT_ITEMS, SITE_REPO } from './sources.ts';
+import { partUrls } from './parts.ts';
+import { SITE_REPO } from './sources.ts';
 import { ISSUES_DIR, readCandidates, readCheckRecord, sha256, statePaths, writeJson } from './state.ts';
-import type { CheckRecord, ItemVerdict } from './types.ts';
-import { applyVerdicts, confirmsNothing, itemUrls, parseVerdicts, withoutItems } from './verdicts.ts';
-import type { SundayIssue } from '../src/types/sunday.ts';
+import type { CheckRecord, IssueStage, ItemVerdict } from './types.ts';
+import { applyVerdicts, parseVerdicts } from './verdicts.ts';
+import type { SundayIssue, SundayLongIssue } from '../src/types/sunday.ts';
 
 function localIssues(): readonly SundayIssue[] {
   return sortedIssues(
@@ -28,16 +29,19 @@ function changedFiles(): readonly string[] {
   return `${tracked}\n${untracked}`.split('\n').map((line) => line.trim()).filter((line) => line !== '');
 }
 
-export function validated(issueDate: string, minItems: number): SundayIssue {
+export function validated(issueDate: string, stage: IssueStage): SundayLongIssue {
   const paths = statePaths(issueDate);
+  const json: unknown = JSON.parse(readFileSync(paths.issueFile, 'utf8'));
+  const shape = shapeProblems(json);
+  if (shape.length > 0) throw new Error(`issue ${issueDate} breaks the rules:\n- ${shape.join('\n- ')}`);
   const issues = localIssues();
   const issue = issues.find((candidate) => candidate.slug === issueDate);
   if (issue === undefined) throw new Error(`no issue file ${paths.issueFile}`);
-  const json: unknown = JSON.parse(readFileSync(paths.issueFile, 'utf8'));
-  const problems = [...issueFileProblems(json, issue, {
+  if (issue.format !== 'long') throw new Error(`${paths.issueFile} must be written in the long format ("format": "long")`);
+  const problems = [...issueProblems(issue, {
     earlierIssues: issues.filter((earlier) => earlier.slug !== issueDate),
     candidates: readCandidates(paths.candidates),
-    minItems,
+    stage,
   })];
   const others = changedFiles().filter((file) => file !== paths.issueFile);
   if (others.length > 0) problems.push(`only ${paths.issueFile} may change; also changed: ${others.join(', ')}`);
@@ -46,13 +50,13 @@ export function validated(issueDate: string, minItems: number): SundayIssue {
 }
 
 export function commandValidate(issueDate: string): void {
-  const issue = validated(issueDate, MIN_DRAFT_ITEMS);
+  const issue = validated(issueDate, 'draft');
   console.log(`issue ${issue.number} (${issue.slug}) follows the rules`);
 }
 
-async function deadLinks(issue: SundayIssue): Promise<readonly ItemVerdict[]> {
+async function deadLinks(issue: SundayLongIssue): Promise<readonly ItemVerdict[]> {
   const dead: ItemVerdict[] = [];
-  for (const url of itemUrls(issue)) {
+  for (const url of partUrls(issue)) {
     const status = await pageStatus(url);
     if (DEAD_LINK_STATUSES.has(status)) dead.push({ sourceUrl: url, verdict: 'rejected', reason: `the link answered ${status}` });
   }
@@ -66,29 +70,21 @@ function combined(checker: readonly ItemVerdict[], dead: readonly ItemVerdict[])
 
 export async function commandCheck(issueDate: string): Promise<void> {
   const paths = statePaths(issueDate);
-  const issue = validated(issueDate, MIN_DRAFT_ITEMS);
+  const issue = validated(issueDate, 'draft');
+  rmSync(paths.check, { force: true });
+  rmSync(paths.checked, { force: true });
   const dead = await deadLinks(issue);
-  const live = withoutItems(issue, dead);
-  const check = live.sections.length === 0 ? null : parseVerdicts(replyJson(runChecker(live, readCandidates(paths.candidates))), live);
-  const verdicts = combined(check?.verdicts ?? [], dead);
+  const live = applyVerdicts(issue, dead).issue;
+  const checker = parseVerdicts(replyJson(runChecker(live, readCandidates(paths.candidates))), live);
+  const verdicts = combined(checker, dead);
   for (const verdict of verdicts) console.log(`${verdict.verdict} ${verdict.sourceUrl}: ${verdict.reason}`);
-  if (check === null || confirmsNothing(verdicts)) {
-    const empty: CheckRecord = { issueDate, issueHash: sha256(readFileSync(paths.issueFile, 'utf8')), checkedAt: new Date().toISOString(), verdicts };
-    rmSync(paths.check, { force: true });
-    writeJson(paths.confirmedNothing, empty);
-    console.log(`the check confirmed no item, so there is no issue for ${issueDate}`);
-    return;
-  }
-  console.log(`${check.editorNote.verdict} the editor's note: ${check.editorNote.reason}`);
-  if (check.editorNote.verdict === 'rejected') throw new Error(`the check rejected the editor's note: ${check.editorNote.reason}`);
   const checked = applyVerdicts(issue, verdicts);
   const content = `${JSON.stringify(checked.issue, null, 2)}\n`;
   writeFileSync(paths.issueFile, content);
-  validated(issueDate, MIN_CHECKED_ITEMS);
+  validated(issueDate, 'checked');
   const record: CheckRecord = { issueDate, issueHash: sha256(content), checkedAt: new Date().toISOString(), verdicts };
   writeFileSync(paths.checked, content);
   writeJson(paths.check, record);
-  rmSync(paths.confirmedNothing, { force: true });
 }
 
 function checkedContent(issueDate: string, content: string): CheckRecord {
@@ -108,7 +104,7 @@ export function commandOpenPull(issueDate: string): void {
   const content = readFileSync(paths.checked, 'utf8');
   const record = checkedContent(issueDate, content);
   writeFileSync(paths.issueFile, content);
-  const issue = validated(issueDate, MIN_CHECKED_ITEMS);
+  const issue = validated(issueDate, 'checked');
   run('npm', ['run', 'build'], BUILD_TIMEOUT_MS);
   const branch = issueBranch(issueDate);
   if (remoteBranchSha(branch) !== null) git(['push', '-q', 'origin', '--delete', branch]);

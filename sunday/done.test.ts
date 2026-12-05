@@ -7,7 +7,6 @@ const sundayMorning: PlanFacts = {
   today: { date: '2026-11-29', weekday: 0, hour: 9 },
   issueState: 'none',
   candidatesCollected: true,
-  checkerConfirmedNothing: false,
   publishedIssues: 2,
   reportSent: false,
 };
@@ -26,8 +25,8 @@ describe('stepsStillDue', () => {
     expect(due({ issueState: 'merged' })).toEqual([]);
   });
 
-  it('passes when the checker confirmed no story this week', () => {
-    expect(due({ checkerConfirmedNothing: true })).toEqual([]);
+  it('fails a Sunday whose check confirmed too little to publish, so the factory alerts that day', () => {
+    expect(due({})).toContain('check');
   });
 
   it('passes when it is not time yet', () => {
