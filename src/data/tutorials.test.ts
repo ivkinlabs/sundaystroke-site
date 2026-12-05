@@ -1,8 +1,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MOVED_GUIDES, TUTORIAL_GROUPS, TUTORIALS, relatedTutorials, tutorialBySlug, tutorialsIn } from './tutorials';
-import type { Clip, MarkedScreenshot, Tutorial, TutorialBlock, WorkedTutorial } from '../types/tutorial';
+import { CATEGORY_LABELS, MOVED_GUIDES, TUTORIALS, relatedTutorials, tutorialBySlug } from './tutorials';
+import { aiTellsIn } from '../utils/aiTells';
+import type { MarkedScreenshot, Tutorial, TutorialBlock } from '../types/tutorial';
 
 function blockText(block: TutorialBlock): string {
   switch (block.kind) {
@@ -28,10 +29,9 @@ function blockText(block: TutorialBlock): string {
 function tutorialText(tutorial: Tutorial): string {
   return [
     tutorial.title,
-    ...(tutorial.shape === 'classic' ? tutorial.intro : tutorial.answer),
+    tutorial.summary,
+    ...tutorial.answer,
     ...tutorial.sections.flatMap((section) => [section.heading, ...section.blocks.map(blockText)]),
-    ...(tutorial.shape === 'classic' ? tutorial.settings.flatMap((setting) => [setting.name, setting.value, setting.when]) : []),
-    ...(tutorial.shape === 'classic' ? tutorial.troubleshooting.flatMap((item) => [item.problem, item.cause, item.fix]) : []),
     ...tutorial.faqs.flatMap((faq) => [faq.question, faq.answer]),
   ].join(' ');
 }
@@ -40,14 +40,9 @@ function screenshots(tutorial: Tutorial): readonly MarkedScreenshot[] {
   return tutorial.sections.flatMap((section) => section.blocks.flatMap((block) => (block.kind === 'screenshot' ? [block.shot] : [])));
 }
 
-function workedGuides(): readonly WorkedTutorial[] {
-  return TUTORIALS.flatMap((tutorial) => (tutorial.shape === 'worked' ? [tutorial] : []));
-}
-
 function mediaPaths(tutorial: Tutorial): readonly string[] {
-  const clips: readonly Clip[] = tutorial.shape === 'worked' ? [tutorial.clips.before, tutorial.clips.after] : tutorial.clips;
-  const hero: readonly string[] = tutorial.shape === 'classic' && tutorial.hero !== null ? [tutorial.hero.src] : [];
-  return [...clips.flatMap((clip) => [clip.src, clip.poster]), ...hero, ...screenshots(tutorial).map((shot) => shot.image.src)];
+  const clips = [tutorial.clips.before, tutorial.clips.after];
+  return [...clips.flatMap((clip) => [clip.src, clip.poster]), tutorial.card.src, ...screenshots(tutorial).map((shot) => shot.image.src)];
 }
 
 function wordCount(text: string): number {
@@ -71,8 +66,15 @@ describe('tutorials', () => {
     }
   });
 
-  it('move old guides only into worked guides', () => {
-    for (const moved of MOVED_GUIDES) expect(tutorialBySlug(moved.target).shape).toBe('worked');
+  it('send every moved guide to a guide that exists', () => {
+    for (const moved of MOVED_GUIDES) expect(() => tutorialBySlug(moved.target), moved.slug).not.toThrow();
+  });
+
+  it('fold the trees guide into the fix guide, which hides the line behind a tree', () => {
+    expect(MOVED_GUIDES.find((moved) => moved.slug === 'trace-behind-trees')?.target).toBe('fix-a-trace-by-hand');
+    const fix: string = tutorialText(tutorialBySlug('fix-a-trace-by-hand'));
+    expect(fix).toMatch(/hide the line behind a tree/i);
+    expect(fix).toMatch(/opacity to 0/);
   });
 
   it('fold the putt and solo filming guides into the disc guide, which covers both', () => {
@@ -95,20 +97,20 @@ describe('tutorials', () => {
     expect(() => tutorialBySlug('no-such-guide')).toThrow('Unknown tutorial: no-such-guide');
   });
 
-  it('put every tutorial in a hub group and every group has tutorials', () => {
-    for (const group of TUTORIAL_GROUPS) expect(tutorialsIn(group.category).length).toBeGreaterThan(0);
-    const grouped: number = TUTORIAL_GROUPS.reduce((total, group) => total + tutorialsIn(group.category).length, 0);
-    expect(grouped).toBe(TUTORIALS.length);
+  it('give each category one guide with its own card picture', () => {
+    expect(TUTORIALS.map((tutorial) => tutorial.category).sort()).toEqual(Object.keys(CATEGORY_LABELS).sort());
+    const cards: readonly string[] = TUTORIALS.map((tutorial) => tutorial.card.src);
+    expect(new Set(cards).size).toBe(cards.length);
   });
 
-  it('open worked guides with a before and an after clip', () => {
-    for (const tutorial of workedGuides()) {
+  it('open with a before and an after clip', () => {
+    for (const tutorial of TUTORIALS) {
       expect([tutorial.clips.before.label, tutorial.clips.after.label].map((label) => label.split(':')[0]), tutorial.slug).toEqual(['Before', 'After']);
     }
   });
 
-  it('give worked guides 4 to 6 marked screenshots', () => {
-    for (const tutorial of workedGuides()) {
+  it('carry 4 to 6 marked screenshots each', () => {
+    for (const tutorial of TUTORIALS) {
       const shots: readonly MarkedScreenshot[] = screenshots(tutorial);
       expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(4);
       expect(shots.length, tutorial.slug).toBeLessThanOrEqual(6);
@@ -119,8 +121,8 @@ describe('tutorials', () => {
     }
   });
 
-  it('work one example with real numbers in worked guides', () => {
-    for (const tutorial of workedGuides()) {
+  it('work one example with real numbers', () => {
+    for (const tutorial of TUTORIALS) {
       const example = tutorial.sections[0];
       expect(example?.heading, tutorial.slug).toMatch(/example/i);
       expect(example?.blocks.some((block) => block.kind === 'figures'), tutorial.slug).toBe(true);
@@ -151,8 +153,12 @@ describe('tutorials', () => {
     }
   });
 
-  it('use the app\'s mode names in worked guides', () => {
-    for (const tutorial of workedGuides()) expect(tutorialText(tutorial), tutorial.slug).not.toMatch(/free curve|trace golf/i);
+  it('keep none of the listed AI tells', () => {
+    for (const tutorial of TUTORIALS) expect(aiTellsIn(tutorialText(tutorial)), tutorial.slug).toEqual([]);
+  });
+
+  it('use the app\'s mode names', () => {
+    for (const tutorial of TUTORIALS) expect(tutorialText(tutorial), tutorial.slug).not.toMatch(/free curve|trace golf/i);
   });
 
   it('never use wording the app has dropped', () => {

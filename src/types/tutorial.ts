@@ -16,10 +16,6 @@ export interface TutorialImage {
   height: number;
 }
 
-export interface CaptionedImage extends TutorialImage {
-  caption: string;
-}
-
 export interface ScreenMark {
   x: number;
   y: number;
@@ -32,24 +28,12 @@ export interface MarkedScreenshot {
   marks: readonly ScreenMark[];
 }
 
-export interface TutorialSetting {
-  name: string;
-  value: string;
-  when: string;
-}
-
 export interface TutorialLink {
   href: string;
   label: string;
 }
 
 export type TutorialCategory = 'golf' | 'disc-golf' | 'editing';
-
-export interface TutorialCategoryGroup {
-  category: TutorialCategory;
-  heading: string;
-  intro: string;
-}
 
 export interface ParagraphBlock {
   kind: 'paragraph';
@@ -111,35 +95,21 @@ export interface FaqItem {
   answer: string;
 }
 
-interface TutorialBase {
+export interface Tutorial {
   slug: string;
   category: TutorialCategory;
   title: string;
   pageTitle: string;
   description: string;
   summary: string;
+  answer: readonly string[];
+  clips: BeforeAfterClips;
+  card: TutorialImage;
   sections: readonly TutorialSection[];
   faqs: readonly FaqItem[];
   relatedSlugs: readonly string[];
   productLink: TutorialLink;
 }
-
-export interface ClassicTutorial extends TutorialBase {
-  shape: 'classic';
-  intro: readonly string[];
-  hero: CaptionedImage | null;
-  clips: readonly Clip[];
-  settings: readonly TutorialSetting[];
-  troubleshooting: readonly TroubleshootingItem[];
-}
-
-export interface WorkedTutorial extends TutorialBase {
-  shape: 'worked';
-  answer: readonly string[];
-  clips: BeforeAfterClips;
-}
-
-export type Tutorial = ClassicTutorial | WorkedTutorial;
 
 export interface MovedGuide {
   slug: string;
