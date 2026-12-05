@@ -1,24 +1,30 @@
 ---
 import ArticlePage from '../../../components/ArticlePage.astro';
 import ClipPair from '../../../components/ClipPair.astro';
+import MovedGuidePage from '../../../components/MovedGuidePage.astro';
 import TutorialSectionBody from '../../../components/TutorialSectionBody.astro';
 import TracerFaqList from '../../../components/TracerFaqList.astro';
-import { TUTORIALS, TUTORIALS_PUBLISHED, TUTORIALS_UPDATED, relatedTutorials } from '../../../data/tutorials';
+import { MOVED_GUIDES, TUTORIALS, TUTORIALS_PUBLISHED, TUTORIALS_UPDATED, relatedTutorials, tutorialBySlug } from '../../../data/tutorials';
 import { sitePath } from '../../../utils/paths';
+import type { LearnRoute } from '../../../types/learnRoute';
 import type { Tutorial } from '../../../types/tutorial';
 import type { GetStaticPaths } from 'astro';
 import { TRACER_HOWTO_CALLS, TRACER_HOWTO_TARGET } from '../../../data/storeCalls';
 
-interface Props {
-  tutorial: Tutorial;
-}
+export const getStaticPaths = (() => [
+  ...TUTORIALS.map((tutorial) => ({ params: { slug: tutorial.slug }, props: { kind: 'guide' as const, tutorial } })),
+  ...MOVED_GUIDES.map((moved) => ({ params: { slug: moved.slug }, props: { kind: 'moved' as const, target: tutorialBySlug(moved.target) } })),
+]) satisfies GetStaticPaths;
 
-export const getStaticPaths = (() =>
-  TUTORIALS.map((tutorial) => ({ params: { slug: tutorial.slug }, props: { tutorial } }))) satisfies GetStaticPaths;
+type Props = LearnRoute;
 
-const { tutorial } = Astro.props;
-const related: readonly Tutorial[] = relatedTutorials(tutorial);
+const route: Props = Astro.props;
+const tutorial: Tutorial | null = route.kind === 'guide' ? route.tutorial : null;
+const related: readonly Tutorial[] = tutorial === null ? [] : relatedTutorials(tutorial);
 ---
+{route.kind === 'moved' ? (
+  <MovedGuidePage target={route.target} />
+) : tutorial !== null && (
 <ArticlePage
   pageTitle={tutorial.pageTitle}
   description={tutorial.description}
@@ -28,20 +34,22 @@ const related: readonly Tutorial[] = relatedTutorials(tutorial);
   banner={TRACER_HOWTO_TARGET}
   calls={TRACER_HOWTO_CALLS}
 >
-  {tutorial.intro.map((paragraph) => <p>{paragraph}</p>)}
+  {tutorial.shape === 'worked' && tutorial.answer.map((paragraph) => <p>{paragraph}</p>)}
+  {tutorial.shape === 'worked' && <ClipPair clips={[tutorial.clips.before, tutorial.clips.after]} />}
+  {tutorial.shape === 'classic' && tutorial.intro.map((paragraph) => <p>{paragraph}</p>)}
 
-  {tutorial.hero !== null && (
+  {tutorial.shape === 'classic' && tutorial.hero !== null && (
     <figure class="not-prose mx-auto my-10 flex max-w-sm flex-col gap-2">
       <img class="ss-media h-auto w-full" src={sitePath(tutorial.hero.src)} alt={tutorial.hero.alt} width={tutorial.hero.width} height={tutorial.hero.height} />
       <figcaption class="ss-tag text-mist">{tutorial.hero.caption}</figcaption>
     </figure>
   )}
 
-  {tutorial.clips.length > 0 && <ClipPair clips={tutorial.clips} />}
+  {tutorial.shape === 'classic' && tutorial.clips.length > 0 && <ClipPair clips={tutorial.clips} />}
 
   {tutorial.sections.map((section) => <TutorialSectionBody section={section} />)}
 
-  {tutorial.settings.length > 0 && (
+  {tutorial.shape === 'classic' && tutorial.settings.length > 0 && (
     <>
       <h2>Settings to start with</h2>
       <table>
@@ -55,7 +63,7 @@ const related: readonly Tutorial[] = relatedTutorials(tutorial);
     </>
   )}
 
-  {tutorial.troubleshooting.length > 0 && (
+  {tutorial.shape === 'classic' && tutorial.troubleshooting.length > 0 && (
     <>
       <h2>Troubleshooting</h2>
       {tutorial.troubleshooting.map((item) => (
@@ -85,3 +93,4 @@ const related: readonly Tutorial[] = relatedTutorials(tutorial);
 
   <p><a href={sitePath('/learn/')}>All Tracer tutorials</a></p>
 </ArticlePage>
+)}

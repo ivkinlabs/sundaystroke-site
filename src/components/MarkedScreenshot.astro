@@ -1,0 +1,37 @@
+---
+import { sitePath } from '../utils/paths';
+import type { MarkedScreenshot } from '../types/tutorial';
+
+interface Props {
+  shot: MarkedScreenshot;
+}
+
+const { shot } = Astro.props;
+---
+<figure class="not-prose my-8 grid gap-5 sm:grid-cols-[minmax(0,17rem)_1fr] sm:items-start">
+  <div class="relative mx-auto w-full max-w-[17rem]">
+    <img
+      class="ss-media h-auto w-full"
+      src={sitePath(shot.image.src)}
+      alt={shot.image.alt}
+      width={shot.image.width}
+      height={shot.image.height}
+      loading="lazy"
+      decoding="async"
+    />
+    {shot.marks.map((mark, index) => (
+      <span class="ss-mark" style={`left: ${mark.x}%; top: ${mark.y}%;`} aria-hidden="true"><span class="ss-mark-badge">{index + 1}</span></span>
+    ))}
+  </div>
+  <figcaption class="flex flex-col gap-3">
+    <span class="text-sm text-silver">{shot.caption}</span>
+    <ol class="flex flex-col gap-2">
+      {shot.marks.map((mark, index) => (
+        <li class="flex items-start gap-3 text-sm text-ice">
+          <span class="ss-mark-badge" aria-hidden="true">{index + 1}</span>
+          <span>{mark.label}</span>
+        </li>
+      ))}
+    </ol>
+  </figcaption>
+</figure>
