@@ -3,7 +3,8 @@ import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, statS
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { hasExactKeys, hasStrings, isRecord } from '../src/lib/guards.ts';
-import type { Candidate, CandidateFile, CheckRecord, FeedFailure, ItemVerdict } from './types.ts';
+import type { Candidate, CandidateFile, CheckRecord, FeedFailure, ItemVerdict, LongCheckRecord } from './types.ts';
+import { isItemVerdicts, isNoteVerdict } from './verdictGuards.ts';
 
 export const STATE_ROOT: string = join(homedir(), 'Library', 'Application Support', 'sundaystroke-sunday');
 export const REPORT_MARKER: string = join(STATE_ROOT, 'pilot-report.json');
@@ -79,6 +80,21 @@ export function readCheckRecord(path: string): CheckRecord {
     throw new Error(`${path} is not a check record`);
   }
   return { issueDate: String(value.issueDate), issueHash: String(value.issueHash), checkedAt: String(value.checkedAt), verdicts: value.verdicts };
+}
+
+export function readLongCheckRecord(path: string): LongCheckRecord {
+  const value = readJson(path, `the issue was never checked (no ${path})`);
+  if (
+    !isRecord(value) ||
+    !hasStrings(value, ['issueDate', 'issueHash', 'checkedAt']) ||
+    !isNoteVerdict(value.lead) ||
+    !isNoteVerdict(value.rule) ||
+    !isNoteVerdict(value.drill) ||
+    !isItemVerdicts(value.links)
+  ) {
+    throw new Error(`${path} is not a long issue's check record`);
+  }
+  return { issueDate: String(value.issueDate), issueHash: String(value.issueHash), checkedAt: String(value.checkedAt), lead: value.lead, rule: value.rule, drill: value.drill, links: value.links };
 }
 
 export async function withLock<T>(work: () => Promise<T>): Promise<T> {
