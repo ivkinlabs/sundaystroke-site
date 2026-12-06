@@ -17,7 +17,7 @@ export const DISC_IMAGE: SocialImage = {
 
 export const GOLF_GPS_IMAGE: SocialImage = {
   path: '/media/golf-gps/03-map-distance.jpg',
-  alt: 'SundayStroke Golf GPS showing yardages to the green on a satellite map of the hole',
+  alt: 'SundayStroke Golf GPS showing yardages to the Target and the pin on a satellite map of the hole',
   width: 600,
   height: 1300,
 };
@@ -46,7 +46,7 @@ export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
   },
   golfGps: {
     name: 'SundayStroke Golf GPS',
-    description: 'Free GPS yardages to the front, center and back of the green, a scorecard and every round saved. Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
+    description: 'Free GPS yardages to your Target and the pin on a satellite map of every hole, a scorecard and every round saved. Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
     category: 'SportsApplication',
     pagePath: '/golf-gps/',
     image: GOLF_GPS_IMAGE,

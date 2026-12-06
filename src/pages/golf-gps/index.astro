@@ -20,8 +20,8 @@ import type { Highlight } from '../../types/feature';
 const HIGHLIGHTS: readonly Highlight[] = [
   {
     tag: 'Yardages',
-    title: 'Front, center and back',
-    body: 'Every hole opens on a satellite map with your distance to the front, center and back of the green, in yards or meters.',
+    title: 'To the Target and the pin',
+    body: 'Every hole opens on a satellite map with the yardage from you to the Target and from the Target to the pin, in yards or meters.',
   },
   {
     tag: 'Scorecard',
@@ -37,36 +37,39 @@ const HIGHLIGHTS: readonly Highlight[] = [
 ---
 <FeaturePage
   pageTitle="SundayStroke Golf GPS | Free iPhone Rangefinder"
-  description="Free golf GPS for iPhone with front, center and back yardages, a movable layup Target, a scorecard and saved rounds. No ads."
+  description="Free golf GPS for iPhone: yardages on a satellite map of every hole, a Target you drag to plan the shot, a scorecard and saved rounds. No ads."
   eyebrow="SundayStroke Golf GPS · iPhone"
-  headline="Your yardage."
-  accent="Your scorecard."
-  lead="A free golf GPS for iPhone: front, center and back yardages on a satellite map of every hole, a movable Target for layups, and a scorecard where you enter each hole and the totals add up. No ads."
+  headline="Know the yardage"
+  accent="before you pull a club."
+  lead="Golf GPS draws your next shot on a satellite map of the hole, from you to the Target and on to the pin, with the yardage of each part. Drag the Target to plan a layup, then tap plus or minus to enter your score. It is free, with no ads."
   target={{ app: 'golfGps', campaign: 'web-gps-home' }}
   highlights={HIGHLIGHTS}
   plans={GOLF_GPS_PLANS}
   media={GOLF_GPS_SCREENS}
 >
-  <PageSection heading="Front, center and back yardages on a satellite map">
+  <PageSection heading="Yardages to the Target and the pin on a satellite map">
     <p>
-      Greens have depth, so one number to “the green” leaves a lot of guesswork. Golf GPS shows three: the front edge,
-      the middle and the back edge, measured from where you stand, on a satellite picture of the hole.
+      Golf GPS opens each hole on a satellite picture and draws the shot you plan as a dotted trail: from where you stand to the
+      Target, then from the Target to the pin. Each part has its own yardage, and dashed arcs around you mark every 50 yards, or every 50 meters if you play in meters.
     </p>
     <GolfGpsTable table={GOLF_GPS_YARDAGE_EXAMPLE} />
     <p>
-      In this example the front and back readings differ by 28 yards. How many clubs that represents depends on your own distance gaps. Center is the middle of the green, not the flag.
-      Choose a target with room for your normal miss, then consider carry, wind, lie and likely roll. A back flag does not automatically call for a club that reaches the back edge.
+      In this example the drive leaves 95 yards. If you would rather hit a full wedge from 100, drag the Target back until the second
+      number reads 100. Before you pick a club, allow for carry over trouble, wind, lie and roll, and leave room for your normal miss.
+    </p>
+    <p>
+      The pin comes from the course data. When today’s flag is cut somewhere else, long-press the pin and drag it to the flag.
     </p>
   </PageSection>
 
   <PageSection heading="Plan a layup with the movable Target">
     <p>
       On long holes the best shot is often not at the green. Drag the Target anywhere on the map and you get two distances:
-      from you to the Target, and from the Target to the green.
+      from you to the Target, and from the Target to the pin.
     </p>
     <p>
-      Suppose you want to leave about 100 yards to the green. Move the Target to a suitable landing area until its target-to-green reading
-      is close to 100 yards. Use the separate you-to-target reading to choose your layup club, allowing room for your usual miss and roll.
+      Suppose you want to leave about 100 yards to the pin. Move the Target to a suitable landing area until its Target-to-pin reading
+      is close to 100 yards. Use the reading from you to the Target to choose your layup club, allowing room for your usual miss and roll.
     </p>
   </PageSection>
 

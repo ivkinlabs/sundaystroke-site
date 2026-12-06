@@ -13,8 +13,9 @@ export const GOLF_GPS_PLANS: readonly PlanColumn[] = [
   {
     name: 'Free',
     items: [
-      'Yardages to the front, center and back of the green on a satellite map of the hole',
-      'A movable Target with the distance to it and from it to the green',
+      'A satellite map of every hole with the yardage from you to the Target and from the Target to the pin',
+      'A Target you drag anywhere, and dashed arcs around you every 50 yards or meters',
+      'A pin you can move to where today’s flag is',
       'Yards or meters',
       'Nearby courses found for you; data for recently played courses stays available offline',
       'A weak-GPS warning',
@@ -35,7 +36,7 @@ export const GOLF_GPS_PLANS: readonly PlanColumn[] = [
 ];
 
 export const GOLF_GPS_SCREENS: readonly MediaItem[] = [
-  { src: '/media/golf-gps/03-map-distance.jpg', alt: 'Front, center and back yardages on a satellite map of the hole', caption: 'Yardages' },
+  { src: '/media/golf-gps/03-map-distance.jpg', alt: 'A hole on a satellite map with the planned shot drawn as a dotted trail to the Target and on to the pin, and the yardage of each part', caption: 'Yardages' },
   { src: '/media/golf-gps/04-round-summary.jpg', alt: 'A finished round on the scorecard', caption: 'Scorecard' },
   { src: '/media/golf-gps/06-round-history.jpg', alt: 'Saved rounds in the round history', caption: 'History' },
   { src: '/media/golf-gps/07-map-shots-hole8.jpg', alt: 'Tracked shots drawn on the hole with how far each went', caption: 'Shot tracking' },
@@ -48,12 +49,12 @@ export const GOLF_GPS_HANDICAP_SCREEN: MediaItem = {
 };
 
 export const GOLF_GPS_YARDAGE_EXAMPLE: GolfGpsTableData = {
-  caption: 'An example approach (made-up numbers)',
-  columns: ['Point on the green', 'Yardage', 'What it tells you'],
+  caption: 'An example par 4 from the tee (made-up numbers)',
+  columns: ['Reading', 'Yardage', 'What it tells you'],
   rows: [
-    ['Front', '142', 'Distance to the front edge; check the carry over any trouble in between separately'],
-    ['Center', '156', 'A reference distance to the middle of the green, not today’s flag'],
-    ['Back', '170', 'Distance to the back edge; allow for bounce, roll and your normal distance variation'],
+    ['You to the Target', '235', 'The length of this shot; check the carry over any trouble in between separately'],
+    ['Target to the pin', '95', 'What the shot leaves you for the next one'],
+    ['Dashed arcs', 'Every 50', 'How far other spots on the hole are from you, without moving the Target'],
   ],
 };
 
@@ -68,11 +69,11 @@ export const GOLF_GPS_ROUND_STEPS: readonly GolfGpsStep[] = [
   },
   {
     title: 'Read the hole',
-    body: 'Each hole opens on a satellite map with your front, center and back yardages. Check where the trouble is before you pull a club.',
+    body: 'Each hole opens on a satellite map with your shot drawn to the Target and on to the pin, and the yardage of each part. Check where the trouble is before you pull a club.',
   },
   {
     title: 'Plan a layup with the Target',
-    body: 'Drag the Target to where you want the ball to finish. The map shows your distance to that spot and the distance from it to the green, so you can leave yourself a favorite wedge.',
+    body: 'Drag the Target to where you want the ball to finish. The map shows your distance to that spot and the distance from it to the pin, so you can leave yourself a favorite wedge.',
   },
   {
     title: 'Enter your score',
@@ -86,8 +87,8 @@ export const GOLF_GPS_ROUND_STEPS: readonly GolfGpsStep[] = [
 
 export const GOLF_GPS_FAQ: readonly GolfGpsFaqItem[] = [
   {
-    question: 'Does the center yardage mean the distance to the pin?',
-    answer: 'No. Center is the middle of the green, not where today’s flag is cut. The front and back readings help you judge the green’s depth; choose a target with room for your usual miss.',
+    question: 'Does the yardage go to today’s flag?',
+    answer: 'It goes to the pin in the course data. If today’s flag is somewhere else, long-press the pin and drag it to the flag. The app keeps your pin for that hole until you reset it.',
   },
   {
     question: 'Is Golf GPS free?',
@@ -211,7 +212,7 @@ export const HANDICAP_FAQ: readonly GolfGpsFaqItem[] = [
 
 export const HANDICAP_STEPS: readonly GolfGpsStep[] = [
   {
-    title: 'Pick the tee you actually play',
+    title: 'Pick the tee you play from',
     body: 'The tee sets the course rating and slope. Playing the white tees with the blue tees selected makes every round look better or worse than it was.',
   },
   {
