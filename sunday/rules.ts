@@ -131,7 +131,7 @@ function writtenTexts(issue: SundayIssue): readonly WrittenText[] {
   return [...header, ...items];
 }
 
-function tellProblems(issue: SundayIssue): string[] {
+export function tellProblems(issue: SundayIssue): string[] {
   return writtenTexts(issue).flatMap(({ label, text }) => aiTellsIn(text).map((tell) => `${label} keeps ${tell}`));
 }
 
@@ -139,20 +139,23 @@ function escaped(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-const CREDIT_BEFORE: string = '(?:according to|via|per|reported by|read (?:it|more|the full story) (?:at|on))';
-const CREDIT_AFTER: string = "(?:'s|’s)?\\s+(?:report|reports|reported|reporting|story|article|piece|writes|wrote)";
+const CREDIT_BEFORE: string = '(?:according to|reported by|read (?:it|more|the full story) (?:at|on))';
+const CREDIT_AFTER: string = "(?:'s|’s|'|’)?\\s+(?:report|reports|reported|reporting|story|article|piece|writes|wrote)";
 
-function creditsSource(item: SundayItem): boolean {
-  const names = [item.sourceLabel, item.preview?.siteName ?? ''].filter((name) => name.trim() !== '').map(escaped);
-  return names.some((name) => {
-    const credit = new RegExp(`${CREDIT_BEFORE}\\s+(?:the\\s+)?${name}(?!\\w)|(?<!\\w)${name}${CREDIT_AFTER}\\b`, 'i');
+function creditedSource(item: SundayItem): string | undefined {
+  const names = [item.sourceLabel, item.preview?.siteName ?? ''].filter((name) => name.trim() !== '');
+  return names.find((name) => {
+    const credit = new RegExp(`(?<!\\w)${CREDIT_BEFORE}\\s+(?:the\\s+)?${escaped(name)}(?!\\w)|(?<!\\w)${escaped(name)}${CREDIT_AFTER}\\b`, 'i');
     return credit.test(itemText(item));
   });
 }
 
 function sourceNameProblems(issue: SundayIssue): string[] {
   return issue.sections.flatMap((section) =>
-    section.items.filter(creditsSource).map((item) => `"${item.headline}" credits ${item.sourceLabel} in its text; its source card already names it`),
+    section.items.flatMap((item) => {
+      const credited = creditedSource(item);
+      return credited === undefined ? [] : [`"${item.headline}" credits ${credited} in its text; its source card already names it`];
+    }),
   );
 }
 

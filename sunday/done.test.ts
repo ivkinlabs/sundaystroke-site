@@ -25,7 +25,7 @@ describe('stepsStillDue', () => {
     expect(due({ issueState: 'merged' })).toEqual([]);
   });
 
-  it('fails a Sunday whose check confirmed no story, so the factory alerts the same day', () => {
+  it('still fails late on a Sunday with no pull request, so the factory alerts the same day', () => {
     expect(due({ today: { date: '2026-11-29', weekday: 0, hour: 22 } })).toEqual(['write', 'check', 'open-pr']);
   });
 

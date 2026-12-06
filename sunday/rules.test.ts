@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { issueFileProblems, issueProblems, sentenceCount, shapeProblems } from './rules.ts';
+import { issueFileProblems, issueProblems, sentenceCount, shapeProblems, tellProblems } from './rules.ts';
 import { MIN_CHECKED_ITEMS, MIN_DRAFT_ITEMS } from './sources.ts';
 import { ISSUE_TWO, candidatesFor } from './testIssue.ts';
 import type { RuleContext } from './rules.ts';
@@ -133,6 +133,10 @@ describe('issueProblems', () => {
     expect(storyProblems({ whyItMatters: 'As the BBC Sport report says, play your own round and ignore the scores.' })).toContain('"A final-round charge" credits BBC Sport in its text; its source card already names it');
     expect(storyProblems({ body: `${golfStory.body} Read the full story at BBC Sport.` }).join()).toContain('credits BBC Sport in its text');
     expect(issueProblems(ISSUE_TWO, context()).join()).not.toContain('credits PDGA');
+    const skyStory = { ...golfStory, sourceLabel: 'Sky Sports', body: `${golfStory.body} Sky Sports' report has the card.` };
+    expect(issueProblems(withGolf({ items: [skyStory] }), context()).join()).toContain('credits Sky Sports in its text');
+    const pdgaStory = { ...golfStory, sourceLabel: 'PDGA', body: `${golfStory.body} He qualified per PDGA rules via the PDGA Pro Tour.` };
+    expect(issueProblems(withGolf({ items: [pdgaStory] }), context()).join()).not.toContain('credits PDGA');
   });
 
   it('counts sentences without splitting on common abbreviations', () => {
@@ -147,7 +151,8 @@ describe('every published issue', () => {
       const problems = issueProblems(issue, { earlierIssues: SUNDAY_ISSUES.slice(0, at), candidates: candidatesFor(issue), minItems: MIN_CHECKED_ITEMS });
       const earlierLayout = issue.editorNote === null;
       const beforeTellsCheck = issue.slug < TELLS_CHECKED_FROM;
-      const judged = beforeTellsCheck ? problems.filter((problem) => !problem.includes(' keeps ')) : problems;
+      const tells = new Set(tellProblems(issue));
+      const judged = beforeTellsCheck ? problems.filter((problem) => !tells.has(problem)) : problems;
       expect(earlierLayout ? judged.filter((problem) => problem.startsWith('the copy')) : judged, issue.slug).toEqual([]);
     });
   });
