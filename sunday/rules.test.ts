@@ -142,6 +142,7 @@ describe('issueProblems', () => {
   it('counts sentences without splitting on common abbreviations', () => {
     expect(sentenceCount('Dr. Smith won in the U.S. on Sunday.')).toBe(1);
     expect(sentenceCount('He won. She was second!')).toBe(2);
+    expect(sentenceCount('Scheffler won by two and heads home to the U.S.')).toBe(1);
   });
 });
 

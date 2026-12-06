@@ -6,14 +6,24 @@ import type { WordRange } from './sources.ts';
 import type { Candidate, CandidateFile } from './types.ts';
 import { hasExactKeys, isRecord } from '../src/lib/guards.ts';
 import { SUNDAY_SECTION_HEADINGS } from '../src/lib/sundayIssue.ts';
-import type { SundayIssue, SundayItem, SundayPreview, SundaySection } from '../src/types/sunday.ts';
+import type { SundayIssue, SundayItem, SundayPage, SundayPreview, SundaySection } from '../src/types/sunday.ts';
 import { aiTellsIn } from '../src/utils/aiTells.ts';
 
-export interface RuleContext {
-  earlierIssues: readonly SundayIssue[];
+export interface IssueContext {
+  earlierIssues: readonly SundayPage[];
   candidates: CandidateFile;
+}
+
+export interface RuleContext extends IssueContext {
   minItems: number;
 }
+
+export interface StoryWindow {
+  from: Date;
+  to: Date;
+}
+
+type IssueHeader = Pick<SundayPage, 'slug' | 'number' | 'date' | 'title' | 'pageTitle' | 'summary'>;
 
 const ABBREVIATIONS: RegExp = /\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|vs|No|U\.S|U\.K|a\.m|p\.m|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|[A-Z])\./g;
 const SENTENCE_END: RegExp = /[.!?…]+["”’)]*(?=\s|$)/g;
@@ -37,8 +47,13 @@ export function previewShown(preview: SundayPreview): boolean {
   return preview.title !== '' && clean && (preview.image === null || cleanHttps(preview.image) !== null);
 }
 
+function withoutAbbreviations(text: string): string {
+  const end = text.trimEnd().length;
+  return text.replace(ABBREVIATIONS, (abbreviation: string, at: number) => (at + abbreviation.length >= end ? abbreviation : 'ABBR'));
+}
+
 export function sentenceCount(text: string): number {
-  return (text.replace(ABBREVIATIONS, 'ABBR').trim().match(SENTENCE_END) ?? []).length;
+  return (withoutAbbreviations(text).trim().match(SENTENCE_END) ?? []).length;
 }
 
 function itemText(item: SundayItem): string {
@@ -49,12 +64,15 @@ function sectionText(section: SundaySection): string {
   return section.items.map(itemText).join(' ');
 }
 
-function wordProblem(text: string, range: WordRange, label: string): string[] {
-  const words = wordCount(text);
-  return words < range.min || words > range.max ? [`${label} has ${words} words; ${range.min} to ${range.max} allowed`] : [];
+export function rangeProblem(count: number, range: WordRange, label: string, unit: string): string[] {
+  return count < range.min || count > range.max ? [`${label} has ${count} ${unit}; ${range.min} to ${range.max} allowed`] : [];
 }
 
-function headerProblems(issue: SundayIssue, context: RuleContext): string[] {
+export function wordProblem(text: string, range: WordRange, label: string): string[] {
+  return rangeProblem(wordCount(text), range, label, 'words');
+}
+
+export function numberingProblems(issue: IssueHeader, context: IssueContext): string[] {
   const problems: string[] = [];
   const expectedNumber = Math.max(0, ...context.earlierIssues.map((earlier) => earlier.number)) + 1;
   if (!isSunday(issue.slug)) problems.push(`slug ${issue.slug} is not a Sunday`);
@@ -65,6 +83,11 @@ function headerProblems(issue: SundayIssue, context: RuleContext): string[] {
   if (issue.title !== `The Sunday post, issue ${expectedNumber}`) problems.push(`title must be "The Sunday post, issue ${expectedNumber}"`);
   if (!issue.pageTitle.endsWith(TITLE_SUFFIX)) problems.push(`pageTitle must end with "${TITLE_SUFFIX}"`);
   if (issue.summary.trim() === '' || issue.summary.length > SUMMARY_CHARS) problems.push(`summary must be 1–${SUMMARY_CHARS} characters`);
+  return problems;
+}
+
+function headerProblems(issue: SundayIssue, context: RuleContext): string[] {
+  const problems = numberingProblems(issue, context);
   if (issue.editorNote === null) problems.push("the issue has no editor's note");
   else problems.push(...wordProblem(issue.editorNote, NOTE_WORDS, "the editor's note"));
   const outsideDiscGolf = [issue.title, issue.pageTitle, issue.summary, issue.editorNote ?? ''];
@@ -72,16 +95,12 @@ function headerProblems(issue: SundayIssue, context: RuleContext): string[] {
   return problems;
 }
 
-interface ItemWindow {
-  from: Date;
-  to: Date;
-}
-
-function itemWindow(issueDate: string): ItemWindow {
+export function storyWindow(issueDate: string): StoryWindow {
+  if (!isSunday(issueDate)) return { from: new Date(0), to: new Date(0) };
   return { from: madridMidnight(addDays(issueDate, -ITEM_WINDOW_DAYS)), to: madridMidnight(addDays(issueDate, 1)) };
 }
 
-function itemProblems(section: SundaySection, byUrl: ReadonlyMap<string, Candidate>, seen: Set<string>, window: ItemWindow): string[] {
+function itemProblems(section: SundaySection, byUrl: ReadonlyMap<string, Candidate>, seen: Set<string>, window: StoryWindow): string[] {
   const problems: string[] = [];
   if (section.items.length === 0) problems.push(`the ${section.key} section is empty; drop it`);
   if (section.key === 'golf' && DISC_GOLF_WORDS.test(sectionText(section))) problems.push('disc golf is named in the Golf section');
@@ -142,12 +161,15 @@ function escaped(text: string): string {
 const CREDIT_BEFORE: string = '(?:according to|reported by|read (?:it|more|the full story) (?:at|on))';
 const CREDIT_AFTER: string = "(?:'s|’s|'|’)?\\s+(?:report|reports|reported|reporting|story|article|piece|writes|wrote)";
 
-function creditedSource(item: SundayItem): string | undefined {
-  const names = [item.sourceLabel, item.preview?.siteName ?? ''].filter((name) => name.trim() !== '');
-  return names.find((name) => {
+export function creditedName(text: string, names: readonly string[]): string | undefined {
+  return names.filter((name) => name.trim() !== '').find((name) => {
     const credit = new RegExp(`(?<!\\w)${CREDIT_BEFORE}\\s+(?:the\\s+)?${escaped(name)}(?!\\w)|(?<!\\w)${escaped(name)}${CREDIT_AFTER}\\b`, 'i');
-    return credit.test(itemText(item));
+    return credit.test(text);
   });
+}
+
+function creditedSource(item: SundayItem): string | undefined {
+  return creditedName(itemText(item), [item.sourceLabel, item.preview?.siteName ?? '']);
 }
 
 function sourceNameProblems(issue: SundayIssue): string[] {
@@ -159,11 +181,15 @@ function sourceNameProblems(issue: SundayIssue): string[] {
   );
 }
 
-function copyProblems(issue: SundayIssue): string[] {
-  const texts = [issue.title, issue.pageTitle, issue.summary, issue.editorNote ?? '', ...issue.sections.map(sectionText)];
+export function copyReasons(texts: readonly string[]): string[] {
   const broken = COPY_RULES.filter((rule) => texts.some((text) => rule.pattern.test(text))).map((rule) => rule.reason);
   const promoting = [...new Set(texts.flatMap(promotionReasons))];
-  return [...broken, ...promoting].map((reason) => `the copy ${reason}`);
+  return [...broken, ...promoting];
+}
+
+function copyProblems(issue: SundayIssue): string[] {
+  const texts = [issue.title, issue.pageTitle, issue.summary, issue.editorNote ?? '', ...issue.sections.map(sectionText)];
+  return copyReasons(texts).map((reason) => `the copy ${reason}`);
 }
 
 function fieldProblem(value: unknown, fields: readonly string[], label: string): string[] {
@@ -199,7 +225,7 @@ export function issueProblems(issue: SundayIssue, context: RuleContext): readonl
   if (total < context.minItems || total > MAX_ITEMS) problems.push(`${total} items; ${context.minItems} to ${MAX_ITEMS} allowed`);
   const byUrl = new Map(context.candidates.candidates.map((candidate) => [candidate.link, candidate]));
   const seen = new Set<string>();
-  const window = isSunday(issue.slug) ? itemWindow(issue.slug) : { from: new Date(0), to: new Date(0) };
+  const window = storyWindow(issue.slug);
   for (const section of issue.sections) problems.push(...itemProblems(section, byUrl, seen, window));
   return problems;
 }
