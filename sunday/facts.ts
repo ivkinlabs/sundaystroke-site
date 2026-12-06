@@ -47,14 +47,35 @@ function tellOwner(paths: StatePaths, line: OwnerLine): void {
   writeJson(paths.alerts, line.alerts);
 }
 
+const LIVE_CHECK_TIMEOUT_MS: number = 15_000;
+const JOB_STARTED_ENV: string = 'FACTORY_JOB_STARTED_AT';
+
 async function pageIsLive(issueDate: string): Promise<boolean> {
   if (issueOnMain(issueDate) === null) return false;
-  const response = await fetch(issuePageUrl(issueDate), { method: 'HEAD', redirect: 'follow' });
-  return response.ok;
+  try {
+    const response = await fetch(issuePageUrl(issueDate), { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(LIVE_CHECK_TIMEOUT_MS) });
+    return response.ok;
+  } catch (error) {
+    console.error(`could not reach the issue page, the next run checks again: ${String(error)}`);
+    return false;
+  }
+}
+
+function announceLive(paths: StatePaths, line: OwnerLine): void {
+  try {
+    tellOwner(paths, line);
+  } catch (error) {
+    console.error(`the live line was not sent, the next run sends it: ${String(error)}`);
+  }
+}
+
+function runStartedAt(): string | null {
+  const value: unknown = process.env[JOB_STARTED_ENV];
+  return typeof value === 'string' && value !== '' ? value : null;
 }
 
 export async function commandDone(): Promise<void> {
-  const { paths, result } = currentPlan();
+  const { today, paths, result } = currentPlan();
   const due = stepsStillDue(result, { checked: existsSync(paths.check) });
   const message = doneMessage(result.issueDate, due);
   const sent = readRunAlerts(paths.alerts, NO_ALERTS);
@@ -62,11 +83,11 @@ export async function commandDone(): Promise<void> {
     console.log(message);
     if (sent.failedSteps.length === 0 || sent.liveAnnounced) return;
     const live = liveLine(result.issueDate, sent, await pageIsLive(result.issueDate));
-    if (live !== null) tellOwner(paths, live);
+    if (live !== null) announceLive(paths, live);
     return;
   }
   console.error(message);
   process.exitCode = 1;
-  const alert = failureAlert(result.issueDate, due, readStop(paths.stopped), sent);
+  const alert = failureAlert(result.issueDate, due, readStop(paths.stopped), sent, { startedAt: runStartedAt(), madridHour: today.hour });
   if (alert !== null) tellOwner(paths, alert);
 }

@@ -47,7 +47,7 @@ const COMMANDS: Readonly<Record<string, Command>> = {
   check: locked(commandCheck),
   'open-pr': locked(commandOpenPull),
   'mark-reported': () => withLock(async () => markReported()),
-  stopped: (args) => withLock(async () => recordStop(args)),
+  stopped: recordStop,
 };
 
 const [name, ...rest] = process.argv.slice(2);

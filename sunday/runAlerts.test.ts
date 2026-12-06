@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { NO_ALERTS, failureAlert, liveLine } from './runAlerts.ts';
+import type { RunMoment } from './runAlerts.ts';
 import type { StopRecord } from './types.ts';
 
 const ISSUE = '2026-12-06';
+const MORNING: RunMoment = { startedAt: '2026-12-06T07:30:00.000Z', madridHour: 8 };
 const brokenBuild: StopRecord = { issueDate: ISSUE, step: 'write', reason: 'npm run build failed in sunday/longRules.test.ts: expected issue 4 to be the next number', at: '2026-12-06T07:34:00.000Z' };
+const rejectedLead: StopRecord = { issueDate: ISSUE, step: 'check', reason: 'the checker rejected the lead: its page is dead', at: '2026-12-06T07:40:00.000Z' };
 
 describe('failureAlert', () => {
-  it('names the step, the recorded reason, what is still due and the hourly retry', () => {
-    const alert = failureAlert(ISSUE, ['write', 'check', 'open-pr'], brokenBuild, NO_ALERTS);
+  it('names the step, the recorded reason, what is still due and the retry', () => {
+    const alert = failureAlert(ISSUE, ['write', 'check', 'open-pr'], brokenBuild, NO_ALERTS, MORNING);
     expect(alert?.html).toContain('<b>The Sunday post for Sunday 6 December 2026 stopped at write.</b>');
     expect(alert?.html).toContain('npm run build failed in sunday/longRules.test.ts');
     expect(alert?.html).toContain('Still due: write, check, open-pr.');
@@ -15,28 +18,45 @@ describe('failureAlert', () => {
     expect(alert?.alerts).toEqual({ failedSteps: ['write'], liveAnnounced: false });
   });
 
-  it('says the run gave no reason when it recorded none, or one for another step', () => {
-    const otherStep = { ...brokenBuild, step: 'find' as const };
-    for (const stop of [null, otherStep]) {
-      expect(failureAlert(ISSUE, ['write'], stop, NO_ALERTS)?.html).toContain('The run stopped without recording why');
-    }
+  it('names the check when the checker stopped the run, though write is still due on disk', () => {
+    const alert = failureAlert(ISSUE, ['write', 'check', 'open-pr'], rejectedLead, NO_ALERTS, MORNING);
+    expect(alert?.html).toContain('stopped at check.');
+    expect(alert?.html).toContain('the checker rejected the lead');
+    expect(alert?.alerts.failedSteps).toEqual(['check']);
+  });
+
+  it('falls back to the first due step when the recorded step is no longer due', () => {
+    const alert = failureAlert(ISSUE, ['open-pr'], { ...rejectedLead, reason: 'npm run build failed after the check' }, NO_ALERTS, MORNING);
+    expect(alert?.html).toContain('stopped at open-pr.');
+    expect(alert?.html).toContain('The run stopped without recording why');
+  });
+
+  it('ignores a reason recorded by an earlier run', () => {
+    const later: RunMoment = { startedAt: '2026-12-06T10:30:00.000Z', madridHour: 11 };
+    expect(failureAlert(ISSUE, ['write'], brokenBuild, NO_ALERTS, later)?.html).toContain('The run stopped without recording why');
   });
 
   it('escapes the reason for Telegram', () => {
-    expect(failureAlert(ISSUE, ['write'], { ...brokenBuild, reason: 'expected <4> & got 5' }, NO_ALERTS)?.html).toContain('expected &lt;4&gt; &amp; got 5');
+    expect(failureAlert(ISSUE, ['write'], { ...brokenBuild, reason: 'expected <4> & got 5' }, NO_ALERTS, MORNING)?.html).toContain('expected &lt;4&gt; &amp; got 5');
+  });
+
+  it('says the last run of the day retries nothing', () => {
+    const html = failureAlert(ISSUE, ['write'], null, NO_ALERTS, { startedAt: null, madridHour: 20 })?.html;
+    expect(html).toContain('This was the last run today');
+    expect(html).not.toContain('tries again');
   });
 
   it('stays quiet when a later run stops at the same step again', () => {
-    expect(failureAlert(ISSUE, ['write', 'check', 'open-pr'], brokenBuild, { failedSteps: ['write'], liveAnnounced: false })).toBeNull();
+    expect(failureAlert(ISSUE, ['write', 'check', 'open-pr'], null, { failedSteps: ['write'], liveAnnounced: false }, MORNING)).toBeNull();
   });
 
   it('alerts again when a later run gets further and stops at a new step', () => {
-    const alert = failureAlert(ISSUE, ['open-pr'], null, { failedSteps: ['write'], liveAnnounced: false });
+    const alert = failureAlert(ISSUE, ['open-pr'], null, { failedSteps: ['write'], liveAnnounced: false }, MORNING);
     expect(alert?.alerts.failedSteps).toEqual(['write', 'open-pr']);
   });
 
   it('sends nothing when nothing is due', () => {
-    expect(failureAlert(ISSUE, [], null, NO_ALERTS)).toBeNull();
+    expect(failureAlert(ISSUE, [], null, NO_ALERTS, MORNING)).toBeNull();
   });
 });
 
