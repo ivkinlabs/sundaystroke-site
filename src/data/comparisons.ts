@@ -104,7 +104,7 @@ export const GOLF_GPS_ADVANTAGES: readonly string[] = [
   'No ads, even on the free plan.',
   'Yardages from you to the Target and from the Target to the pin, for free.',
   'A movable Target on the free plan: drag it on the map to see how far you are from it and how far it leaves you from the green.',
-  'The smallest listed download of the six: 52 MB, against 173 to 559 MB for the others.',
+  'The smallest listed download of the six: 83 MB, while the others list 173 MB or more.',
 ];
 
 export const GOLF_GPS_TABLE: ComparisonTableData = {
@@ -124,7 +124,7 @@ export const GOLF_GPS_TABLE: ComparisonTableData = {
     {
       feature: 'Listed download size',
       cells: [
-        ours('52 MB', LISTING, GOLF_GPS_LISTING_URL),
+        ours('83 MB', LISTING, GOLF_GPS_LISTING_URL),
         theirs('311 MB', GPS_RIVALS.birdies),
         theirs('220 MB', GPS_RIVALS.golfshot),
         theirs('246 MB', GPS_RIVALS.hole19),
