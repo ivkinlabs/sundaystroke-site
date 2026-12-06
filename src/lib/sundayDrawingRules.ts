@@ -1,7 +1,7 @@
 import { hasExactKeys, isRecord } from './guards.ts';
 import type { Fields } from './guards.ts';
-import { DRAWING_HEIGHT, DRAWING_WIDTH, shapeBounds } from './sundayDrawingSvg.ts';
-import type { SundayLineStyle, SundayPathStyle, SundayPoint, SundayShape, SundayShapeKind } from '../types/sundayDrawing.ts';
+import { DRAWING_HEIGHT, DRAWING_WIDTH, labelLength, shapeBounds } from './sundayDrawingSvg.ts';
+import type { SundayDrawing, SundayLineStyle, SundayPathStyle, SundayPoint, SundayShape, SundayShapeKind } from '../types/sundayDrawing.ts';
 
 interface CountRange {
   min: number;
@@ -17,6 +17,7 @@ const BUNKER_RADIUS: CountRange = { min: 4, max: 100 };
 const LABEL_CHARS: CountRange = { min: 1, max: 32 };
 const MARKER_NUMBERS: CountRange = { min: 1, max: 9 };
 const TEXT_LIMITS: Readonly<Record<'title' | 'alt' | 'caption', number>> = { title: 80, alt: 300, caption: 200 };
+const LABEL_TEXT: RegExp = /^[\p{L}\p{N} .,'’/()&+%-]+$/u;
 const PATH_STYLES: readonly SundayPathStyle[] = ['flight', 'roll', 'aim'];
 const LINE_STYLES: readonly SundayLineStyle[] = ['red-stakes', 'yellow-stakes', 'white-stakes', 'measure'];
 
@@ -52,6 +53,14 @@ function countProblem(count: number, range: CountRange, what: string): string[] 
   return count < range.min || count > range.max ? [`${count} ${what}; ${range.min} to ${range.max} allowed`] : [];
 }
 
+function samePoint(a: SundayPoint, b: SundayPoint): boolean {
+  return a.x === b.x && a.y === b.y;
+}
+
+function hasRepeatedPoint(points: readonly SundayPoint[]): boolean {
+  return points.some((point, at) => at > 0 && samePoint(point, points[at - 1] ?? point));
+}
+
 function pointsOf(shape: Fields): readonly unknown[] {
   return [shape.at, shape.from, shape.to, ...(Array.isArray(shape.points) ? shape.points : [])].filter((value) => value !== undefined);
 }
@@ -64,10 +73,14 @@ function kindProblems(kind: SundayShapeKind, shape: Fields): string[] {
     case 'path':
       return [
         ...countProblem(pointCount(shape.points), PATH_POINTS, 'points'),
+        ...(Array.isArray(shape.points) && hasRepeatedPoint(shape.points.filter(isPoint)) ? ['two points in a row are the same; remove one'] : []),
         ...(PATH_STYLES.some((style) => style === shape.style) ? [] : [`style must be one of ${PATH_STYLES.join(', ')}`]),
       ];
     case 'line':
-      return LINE_STYLES.some((style) => style === shape.style) ? [] : [`style must be one of ${LINE_STYLES.join(', ')}`];
+      return [
+        ...(isPoint(shape.from) && isPoint(shape.to) && samePoint(shape.from, shape.to) ? ['from and to are the same point'] : []),
+        ...(LINE_STYLES.some((style) => style === shape.style) ? [] : [`style must be one of ${LINE_STYLES.join(', ')}`]),
+      ];
     case 'green':
       return inRange(shape.radius, GREEN_RADIUS) ? [] : [`radius must be ${GREEN_RADIUS.min} to ${GREEN_RADIUS.max}`];
     case 'bunker':
@@ -75,7 +88,9 @@ function kindProblems(kind: SundayShapeKind, shape: Fields): string[] {
     case 'marker':
       return Number.isInteger(shape.number) && inRange(shape.number, MARKER_NUMBERS) ? [] : [`number must be a whole number from ${MARKER_NUMBERS.min} to ${MARKER_NUMBERS.max}`];
     case 'label':
-      return typeof shape.text === 'string' ? countProblem(shape.text.trim().length, LABEL_CHARS, 'characters').map((problem) => `text has ${problem}`) : ['text must be text'];
+      if (typeof shape.text !== 'string') return ['text must be text'];
+      if (!LABEL_TEXT.test(shape.text.trim())) return ['text may hold only letters, numbers, spaces and . , \' ’ / ( ) & + % -'];
+      return countProblem(labelLength(shape.text), LABEL_CHARS, 'characters').map((problem) => `text has ${problem}`);
     case 'tree':
     case 'tee':
     case 'flag':
@@ -133,4 +148,8 @@ export function drawingProblems(value: unknown, label: string): readonly string[
   problems.push(...countProblem(value.shapes.length, SHAPES, 'shapes').map((problem) => `${label} has ${problem}`));
   value.shapes.forEach((shape, at) => problems.push(...shapeProblems(shape, `${label} shape ${at + 1}`)));
   return problems;
+}
+
+export function isDrawing(value: unknown): value is SundayDrawing {
+  return drawingProblems(value, 'drawing').length === 0;
 }

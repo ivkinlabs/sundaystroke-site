@@ -3,7 +3,8 @@ import type { SundayBounds, SundayDrawing, SundayLineStyle, SundayPathStyle, Sun
 export const DRAWING_WIDTH: number = 400;
 export const DRAWING_HEIGHT: number = 250;
 export const LABEL_SIZE: number = 13;
-export const LABEL_CHAR_WIDTH: number = 11;
+export const LABEL_CHAR_WIDTH: number = 13;
+const LABEL_OUTLINE: number = 2;
 
 const ARROW_LENGTH: number = 10;
 const ARROW_HALF_WIDTH: number = 5;
@@ -69,7 +70,7 @@ export function shapeBounds(shape: SundayShape): SundayBounds {
     case 'water':
       return around(shape.points, 1);
     case 'path':
-      return around(shape.points, ARROW_HALF_WIDTH + 1);
+      return around(curvePoints(shape.points), ARROW_HALF_WIDTH + 1);
     case 'line':
       return around([shape.from, shape.to], shape.style === 'measure' ? TICK_HALF : 2);
     case 'green':
@@ -89,7 +90,12 @@ export function shapeBounds(shape: SundayShape): SundayBounds {
     case 'golfer':
       return { left: shape.at.x - 6, top: shape.at.y - GOLFER_HEIGHT, right: shape.at.x + 6, bottom: shape.at.y + 2 };
     case 'label':
-      return { left: shape.at.x, top: shape.at.y - LABEL_SIZE, right: shape.at.x + shape.text.trim().length * LABEL_CHAR_WIDTH, bottom: shape.at.y + 4 };
+      return {
+        left: shape.at.x - LABEL_OUTLINE,
+        top: shape.at.y - LABEL_SIZE - LABEL_OUTLINE,
+        right: shape.at.x + labelLength(shape.text) * LABEL_CHAR_WIDTH + LABEL_OUTLINE,
+        bottom: shape.at.y + 4 + LABEL_OUTLINE,
+      };
     default: {
       const exhaustive: never = shape;
       throw new Error(`Unhandled shape ${JSON.stringify(exhaustive)}`);
@@ -105,17 +111,37 @@ function pointText(points: readonly SundayPoint[]): string {
   return points.map((point) => `${round(point.x)},${round(point.y)}`).join(' ');
 }
 
-function smoothPath(points: readonly SundayPoint[]): string {
-  const [first] = points;
-  if (first === undefined) return '';
-  const segments = points.slice(1).map((end, at) => {
+interface CurveSegment {
+  c1: SundayPoint;
+  c2: SundayPoint;
+  end: SundayPoint;
+}
+
+function curveSegments(points: readonly SundayPoint[]): readonly CurveSegment[] {
+  return points.slice(1).map((end, at) => {
     const start = points[at] ?? end;
     const before = points[at - 1] ?? start;
     const after = points[at + 2] ?? end;
-    const c1 = { x: start.x + (end.x - before.x) / 6, y: start.y + (end.y - before.y) / 6 };
-    const c2 = { x: end.x - (after.x - start.x) / 6, y: end.y - (after.y - start.y) / 6 };
-    return `C ${round(c1.x)} ${round(c1.y)} ${round(c2.x)} ${round(c2.y)} ${round(end.x)} ${round(end.y)}`;
+    return {
+      c1: { x: start.x + (end.x - before.x) / 6, y: start.y + (end.y - before.y) / 6 },
+      c2: { x: end.x - (after.x - start.x) / 6, y: end.y - (after.y - start.y) / 6 },
+      end,
+    };
   });
+}
+
+function curvePoints(points: readonly SundayPoint[]): readonly SundayPoint[] {
+  return [...points, ...curveSegments(points).flatMap(({ c1, c2 }) => [c1, c2])];
+}
+
+export function labelLength(text: string): number {
+  return [...text.trim()].length;
+}
+
+function smoothPath(points: readonly SundayPoint[]): string {
+  const [first] = points;
+  if (first === undefined) return '';
+  const segments = curveSegments(points).map(({ c1, c2, end }) => `C ${round(c1.x)} ${round(c1.y)} ${round(c2.x)} ${round(c2.y)} ${round(end.x)} ${round(end.y)}`);
   return [`M ${round(first.x)} ${round(first.y)}`, ...segments].join(' ');
 }
 
@@ -123,7 +149,7 @@ function arrowhead(points: readonly SundayPoint[]): readonly SundayPoint[] {
   const end = points[points.length - 1];
   const before = points[points.length - 2];
   if (end === undefined || before === undefined) return [];
-  const length = Math.hypot(end.x - before.x, end.y - before.y) || 1;
+  const length = Math.hypot(end.x - before.x, end.y - before.y);
   const ux = (end.x - before.x) / length;
   const uy = (end.y - before.y) / length;
   const base = { x: end.x - ux * ARROW_LENGTH, y: end.y - uy * ARROW_LENGTH };
@@ -146,7 +172,7 @@ function lineElements(from: SundayPoint, to: SundayPoint, style: SundayLineStyle
   if (style !== 'measure') {
     return [element('line', layer, { x1: from.x, y1: from.y, x2: to.x, y2: to.y, stroke: STAKE_COLORS[style], 'stroke-width': 4, 'stroke-dasharray': '1 9', 'stroke-linecap': 'round' })];
   }
-  const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
   const nx = (-(to.y - from.y) / length) * TICK_HALF;
   const ny = ((to.x - from.x) / length) * TICK_HALF;
   const stroke = { stroke: DRAWING_COLORS.ink, 'stroke-width': 1.5 };

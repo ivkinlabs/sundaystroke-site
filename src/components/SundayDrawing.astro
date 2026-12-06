@@ -14,7 +14,8 @@ const elements = drawingElements(drawing);
   <svg
     viewBox={`0 0 ${DRAWING_WIDTH} ${DRAWING_HEIGHT}`}
     role="img"
-    aria-labelledby={`${id}-title ${id}-desc`}
+    aria-labelledby={`${id}-title`}
+    aria-describedby={`${id}-desc`}
     class="h-auto w-full rounded-xl border border-line font-sans"
   >
     <title id={`${id}-title`}>{drawing.title}</title>

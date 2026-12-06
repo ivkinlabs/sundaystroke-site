@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawingProblems } from './sundayDrawingRules.ts';
+import { drawingProblems, isDrawing } from './sundayDrawingRules.ts';
 import { DRAWING_HEIGHT, DRAWING_WIDTH } from './sundayDrawingSvg.ts';
 import type { SundayDrawing, SundayShape } from '../types/sundayDrawing.ts';
 import { DROP_ZONE, GATE_DRILL } from './fixtures/drawings.ts';
@@ -52,5 +52,29 @@ describe('drawingProblems', () => {
     const blue: unknown = { ...DROP_ZONE, shapes: [...DROP_ZONE.shapes, { kind: 'line', from: { x: 1, y: 1 }, to: { x: 2, y: 2 }, style: 'blue-stakes' }] };
     expect(drawingProblems(blue, 'd')).toEqual(['d shape 9 (line): style must be one of red-stakes, yellow-stakes, white-stakes, measure']);
   });
-});
 
+  it('rejects a curved path whose bend swings off the canvas though its points are inside', () => {
+    const swing: SundayShape = { kind: 'path', points: [{ x: 10, y: 8 }, { x: 390, y: 8 }, { x: 10, y: 240 }], style: 'aim' };
+    expect(drawingProblems(withShape(swing), 'd')).toEqual(['d shape 9 (path): it runs off the 400 by 250 canvas; move it inward']);
+  });
+
+  it('measures a label of wide letters wide enough to catch the right edge', () => {
+    expect(drawingProblems(withShape({ kind: 'label', at: { x: 50, y: 30 }, text: 'W'.repeat(27) }), 'd')).toEqual(['d shape 9 (label): it runs off the 400 by 250 canvas; move it inward']);
+  });
+
+  it('rejects label text outside letters, numbers and plain punctuation', () => {
+    expect(drawingProblems(withShape({ kind: 'label', at: { x: 10, y: 30 }, text: '\u200b' }), 'd')).toEqual(["d shape 9 (label): text may hold only letters, numbers, spaces and . , ' ’ / ( ) & + % -"]);
+    expect(drawingProblems(withShape({ kind: 'label', at: { x: 10, y: 30 }, text: 'Two club-lengths' }), 'd')).toEqual([]);
+  });
+
+  it('rejects a zero-length line and a path that repeats a point', () => {
+    expect(drawingProblems(withShape({ kind: 'line', from: { x: 50, y: 50 }, to: { x: 50, y: 50 }, style: 'measure' }), 'd')).toEqual(['d shape 9 (line): from and to are the same point']);
+    expect(drawingProblems(withShape({ kind: 'path', points: [{ x: 50, y: 50 }, { x: 50, y: 50 }], style: 'roll' }), 'd')).toEqual(['d shape 9 (path): two points in a row are the same; remove one']);
+  });
+
+  it('narrows a checked value to a drawing', () => {
+    const parsed: unknown = JSON.parse(JSON.stringify(DROP_ZONE));
+    expect(isDrawing(parsed)).toBe(true);
+    expect(isDrawing({ ...DROP_ZONE, caption: '' })).toBe(false);
+  });
+});
