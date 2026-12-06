@@ -43,23 +43,15 @@ function factCheckSection(pages: readonly FactCheckPage[]): readonly string[] {
   return ['## Fact check', `${FENCE}factory-fact-check`, JSON.stringify(pages, null, 2), FENCE];
 }
 
-function confirmed(record: CheckRecord): readonly ItemVerdict[] {
-  return record.verdicts.filter((verdict) => verdict.verdict === 'confirmed');
-}
-
-function rejected(record: CheckRecord): readonly ItemVerdict[] {
-  return record.verdicts.filter((verdict) => verdict.verdict === 'rejected');
-}
-
 export function pullBody(issue: SundayIssue, record: CheckRecord): string {
-  const kept = confirmed(record);
+  const kept = record.verdicts.filter((verdict) => verdict.verdict === 'confirmed');
   return [
     `${issue.title}, dated ${issue.date}. ${INTRO}`,
     '',
     `## Kept (${kept.length})`,
     ...kept.map(verdictLine),
     '',
-    ...rejectedSection(rejected(record)),
+    ...rejectedSection(record.verdicts.filter((verdict) => verdict.verdict === 'rejected')),
     '',
     "## Editor's note",
     issue.editorNote ?? 'None.',
@@ -70,16 +62,23 @@ export function pullBody(issue: SundayIssue, record: CheckRecord): string {
   ].join('\n');
 }
 
+function partLines(issue: SundayLongIssue, record: LongCheckRecord): readonly string[] {
+  return [
+    verdictLine({ sourceUrl: issue.lead.source.url, ...record.lead }),
+    verdictLine({ sourceUrl: issue.rule.source.url, ...record.rule }),
+    `- the drill and its drawing: ${record.drill.reason}`,
+  ];
+}
+
 export function longPullBody(issue: SundayLongIssue, record: LongCheckRecord): string {
-  const kept = confirmed(record);
+  const kept = [...partLines(issue, record), ...record.links.filter((verdict) => verdict.verdict === 'confirmed').map(verdictLine)];
   return [
     `${issue.title}, dated ${issue.date}: ${issue.lead.headline}, ${issue.rule.reference} and ${issue.drill.headline}. ${INTRO}`,
     '',
-    `## Kept (${kept.length + 1})`,
-    ...kept.map(verdictLine),
-    `- the drill and its drawing: ${record.drill.reason}`,
+    `## Kept (${kept.length})`,
+    ...kept,
     '',
-    ...rejectedSection(rejected(record)),
+    ...rejectedSection(record.links.filter((verdict) => verdict.verdict === 'rejected')),
     '',
     "## The lead's take",
     issue.lead.take,

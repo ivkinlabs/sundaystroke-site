@@ -2,8 +2,10 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run } from './exec.ts';
+import { quickHitUrls } from './longVerdicts.ts';
 import { CHECKER_MODEL } from './sources.ts';
 import type { CandidateFile } from './types.ts';
+import { itemUrls } from './verdicts.ts';
 import { isLongIssue } from '../src/lib/sundayIssue.ts';
 import type { SundayPage } from '../src/types/sunday.ts';
 
@@ -13,8 +15,7 @@ const CHECKER_TIMEOUT_MS: number = 40 * 60_000;
 const FENCED: RegExp = /```(?:json)?\s*([\s\S]*?)```\s*$/;
 
 function storyUrls(issue: SundayPage): readonly string[] {
-  if (isLongIssue(issue)) return [issue.lead.source.url, ...issue.quickHits.map((hit) => hit.source.url)];
-  return issue.sections.flatMap((section) => section.items.map((item) => item.sourceUrl));
+  return isLongIssue(issue) ? [issue.lead.source.url, ...quickHitUrls(issue)] : itemUrls(issue);
 }
 
 export function checkerPrompt(instructions: string, issue: SundayPage, candidates: CandidateFile): string {

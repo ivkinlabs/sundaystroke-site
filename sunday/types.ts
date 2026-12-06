@@ -61,8 +61,17 @@ export interface CheckRecord {
   verdicts: readonly ItemVerdict[];
 }
 
-export interface LongCheckRecord extends CheckRecord {
+export interface CheckedHash {
+  issueDate: string;
+  issueHash: string;
+}
+
+export interface LongCheckRecord extends CheckedHash {
+  checkedAt: string;
+  lead: NoteVerdict;
+  rule: NoteVerdict;
   drill: NoteVerdict;
+  links: readonly ItemVerdict[];
 }
 
 export type FactCheckPart = 'text' | 'alt';

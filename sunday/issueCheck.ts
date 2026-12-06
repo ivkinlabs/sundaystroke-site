@@ -4,13 +4,14 @@ import { runChecker, replyJson } from './checker.ts';
 import { BUILD_TIMEOUT_MS, git, gh, run } from './exec.ts';
 import { FACTORY_LABEL, fetchMain, issueBranch, openPull, remoteBranchSha } from './github.ts';
 import { reviewLongIssueFile } from './longRules.ts';
-import { applyLongVerdicts, eventUrls, parseLongVerdicts, quickHitUrls, withoutLinks } from './longVerdicts.ts';
+import { applyLongVerdicts, eventUrls, parseLongVerdicts, quickHitUrls, tooFewQuickHits, withoutLinks } from './longVerdicts.ts';
+import type { DroppedLinks } from './longVerdicts.ts';
 import { longPullBody, pullBody } from './pullBody.ts';
 import { issueFileProblems } from './rules.ts';
 import { DEAD_LINK_STATUSES, pageStatus } from './site.ts';
 import { MIN_CHECKED_ITEMS, MIN_DRAFT_ITEMS, SITE_REPO } from './sources.ts';
 import { ISSUES_DIR, readCandidates, readCheckRecord, readLongCheckRecord, sha256, statePaths, writeJson } from './state.ts';
-import type { CheckRecord, ItemVerdict, LongCheckRecord } from './types.ts';
+import type { CheckRecord, CheckedHash, ItemVerdict, LongCheckRecord } from './types.ts';
 import { applyVerdicts, confirmsNothing, itemUrls, parseVerdicts, withoutItems } from './verdicts.ts';
 import { isRecord } from '../src/lib/guards.ts';
 import { parseIssue, parsePage, sortedIssues } from '../src/lib/sundayIssue.ts';
@@ -110,22 +111,31 @@ function printVerdicts(verdicts: readonly ItemVerdict[]): void {
   for (const verdict of verdicts) console.log(`${verdict.verdict} ${verdict.sourceUrl}: ${verdict.reason}`);
 }
 
+async function deadDrops(issue: SundayLongIssue): Promise<DroppedLinks> {
+  return { quickHits: await deadLinks(quickHitUrls(issue)), events: await deadLinks(eventUrls(issue)) };
+}
+
 async function checkLong(issueDate: string): Promise<void> {
   const paths = statePaths(issueDate);
   rmSync(paths.check, { force: true });
   const issue = validatedLongIssue(issueDate);
-  const parts = await deadLinks([issue.lead.source.url, issue.rule.source.url]);
-  if (parts.length > 0) throw new Error(`the issue for ${issueDate} is missing: ${parts.map((verdict) => `${verdict.sourceUrl} ${verdict.reason}`).join('; ')}`);
-  const dead = await deadLinks([...quickHitUrls(issue), ...eventUrls(issue)]);
+  const deadParts = await deadLinks([issue.lead.source.url, issue.rule.source.url]);
+  if (deadParts.length > 0) throw new Error(`the issue for ${issueDate} is missing: ${deadParts.map((verdict) => `${verdict.sourceUrl} ${verdict.reason}`).join('; ')}`);
+  const dead = await deadDrops(issue);
   const live = withoutLinks(issue, dead);
+  const tooFew = tooFewQuickHits(live);
+  if (tooFew !== null) throw new Error(`after dead links ${tooFew}, so the issue for ${issueDate} is missing`);
   const reply = parseLongVerdicts(replyJson(runChecker(live, readCandidates(paths.candidates))), live);
+  const links = [...dead.quickHits, ...reply.quickHits, ...dead.events, ...reply.events];
+  console.log(`${reply.lead.verdict} the lead: ${reply.lead.reason}`);
+  console.log(`${reply.rule.verdict} the rule and its drawing: ${reply.rule.reason}`);
   console.log(`${reply.drill.verdict} the drill and its drawing: ${reply.drill.reason}`);
+  printVerdicts(links);
   const checked = applyLongVerdicts(issue, reply, dead);
-  printVerdicts(checked.verdicts);
-  const content = `${JSON.stringify(checked.issue, null, 2)}\n`;
+  const content = `${JSON.stringify(checked, null, 2)}\n`;
   writeFileSync(paths.issueFile, content);
   validatedLongIssue(issueDate);
-  const record: LongCheckRecord = { issueDate, issueHash: sha256(content), checkedAt: new Date().toISOString(), verdicts: checked.verdicts, drill: reply.drill };
+  const record: LongCheckRecord = { issueDate, issueHash: sha256(content), checkedAt: new Date().toISOString(), lead: reply.lead, rule: reply.rule, drill: reply.drill, links };
   writeFileSync(paths.checked, content);
   writeJson(paths.check, record);
 }
@@ -157,7 +167,7 @@ export async function commandCheck(issueDate: string): Promise<void> {
   writeJson(paths.check, record);
 }
 
-function checkedContent(issueDate: string, content: string, record: CheckRecord): void {
+function assertUnchangedSinceCheck(issueDate: string, content: string, record: CheckedHash): void {
   if (record.issueDate !== issueDate || record.issueHash !== sha256(content)) {
     throw new Error(`the issue for ${issueDate} changed after its source check`);
   }
@@ -168,16 +178,23 @@ interface PullText {
   body: string;
 }
 
+function isLongContent(content: string): boolean {
+  const json: unknown = JSON.parse(content);
+  return isRecord(json) && json.format === 'long';
+}
+
 function checkedPull(issueDate: string, content: string): PullText {
   const paths = statePaths(issueDate);
-  if (isLongIssueFile(issueDate)) {
+  if (isLongContent(content)) {
     const record = readLongCheckRecord(paths.check);
-    checkedContent(issueDate, content, record);
+    assertUnchangedSinceCheck(issueDate, content, record);
+    writeFileSync(paths.issueFile, content);
     const issue = validatedLongIssue(issueDate);
     return { number: issue.number, body: longPullBody(issue, record) };
   }
   const record = readCheckRecord(paths.check);
-  checkedContent(issueDate, content, record);
+  assertUnchangedSinceCheck(issueDate, content, record);
+  writeFileSync(paths.issueFile, content);
   const issue = validated(issueDate, MIN_CHECKED_ITEMS);
   return { number: issue.number, body: pullBody(issue, record) };
 }
@@ -188,9 +205,7 @@ export function commandOpenPull(issueDate: string): void {
     console.log(`a pull request for ${issueBranch(issueDate)} is already open`);
     return;
   }
-  const content = readFileSync(paths.checked, 'utf8');
-  writeFileSync(paths.issueFile, content);
-  const pull = checkedPull(issueDate, content);
+  const pull = checkedPull(issueDate, readFileSync(paths.checked, 'utf8'));
   run('npm', ['run', 'build'], BUILD_TIMEOUT_MS);
   const branch = issueBranch(issueDate);
   if (remoteBranchSha(branch) !== null) git(['push', '-q', 'origin', '--delete', branch]);
