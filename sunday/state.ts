@@ -3,7 +3,8 @@ import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, statS
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { hasExactKeys, hasStrings, isRecord } from '../src/lib/guards.ts';
-import type { Candidate, CandidateFile, CheckRecord, FeedFailure, ItemVerdict } from './types.ts';
+import type { Candidate, CandidateFile, CheckRecord, FeedFailure } from './types.ts';
+import { isCheckReply } from './verdicts.ts';
 
 export const STATE_ROOT: string = join(homedir(), 'Library', 'Application Support', 'sundaystroke-sunday');
 export const REPORT_MARKER: string = join(STATE_ROOT, 'pilot-report.json');
@@ -69,16 +70,12 @@ export function readCandidates(path: string): CandidateFile {
   return { issueDate: String(value.issueDate), collectedAt: String(value.collectedAt), since: String(value.since), candidates: value.candidates, failures: value.failures };
 }
 
-function isVerdict(value: unknown): value is ItemVerdict {
-  return isRecord(value) && hasStrings(value, ['sourceUrl', 'reason']) && (value.verdict === 'confirmed' || value.verdict === 'rejected');
-}
-
 export function readCheckRecord(path: string): CheckRecord {
   const value = readJson(path, `the issue was never checked (no ${path})`);
-  if (!isRecord(value) || !hasStrings(value, ['issueDate', 'issueHash', 'checkedAt']) || !Array.isArray(value.verdicts) || !value.verdicts.every(isVerdict)) {
+  if (!isRecord(value) || !hasExactKeys(value, ['issueDate', 'issueHash', 'checkedAt', 'reply']) || !hasStrings(value, ['issueDate', 'issueHash', 'checkedAt']) || !isCheckReply(value.reply)) {
     throw new Error(`${path} is not a check record`);
   }
-  return { issueDate: String(value.issueDate), issueHash: String(value.issueHash), checkedAt: String(value.checkedAt), verdicts: value.verdicts };
+  return { issueDate: String(value.issueDate), issueHash: String(value.issueHash), checkedAt: String(value.checkedAt), reply: value.reply };
 }
 
 export async function withLock<T>(work: () => Promise<T>): Promise<T> {

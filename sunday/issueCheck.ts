@@ -1,23 +1,24 @@
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseIssue, sortedIssues } from '../src/lib/sundayIssue.ts';
+import { parsePage, sortedIssues } from '../src/lib/sundayIssue.ts';
 import { runChecker, replyJson } from './checker.ts';
 import { BUILD_TIMEOUT_MS, git, gh, run } from './exec.ts';
 import { FACTORY_LABEL, fetchMain, issueBranch, openPull, remoteBranchSha } from './github.ts';
 import { pullBody } from './pullBody.ts';
-import { issueFileProblems } from './rules.ts';
+import { reviewIssueFile } from './rules.ts';
 import { DEAD_LINK_STATUSES, pageStatus } from './site.ts';
-import { MIN_CHECKED_ITEMS, MIN_DRAFT_ITEMS, SITE_REPO } from './sources.ts';
+import { SITE_REPO } from './sources.ts';
 import { ISSUES_DIR, readCandidates, readCheckRecord, sha256, statePaths, writeJson } from './state.ts';
-import type { CheckRecord, ItemVerdict } from './types.ts';
-import { applyVerdicts, confirmsNothing, itemUrls, parseVerdicts, withoutItems } from './verdicts.ts';
-import type { SundayIssue } from '../src/types/sunday.ts';
+import type { CheckRecord, CheckReply, LinkVerdict } from './types.ts';
+import { CORE_PARTS, applyVerdicts, eventUrls, parseVerdicts, quickHitUrls, withoutLinks } from './verdicts.ts';
+import type { SundayLongIssue, SundayPage } from '../src/types/sunday.ts';
 
-function localIssues(): readonly SundayIssue[] {
+function earlierIssues(issueDate: string): readonly SundayPage[] {
+  const file = `${issueDate}.json`;
   return sortedIssues(
     readdirSync(ISSUES_DIR)
-      .filter((name) => name.endsWith('.json'))
-      .map((name) => parseIssue(readFileSync(join(ISSUES_DIR, name), 'utf8'), name)),
+      .filter((name) => name.endsWith('.json') && name !== file)
+      .map((name) => parsePage(readFileSync(join(ISSUES_DIR, name), 'utf8'), name)),
   );
 }
 
@@ -28,61 +29,58 @@ function changedFiles(): readonly string[] {
   return `${tracked}\n${untracked}`.split('\n').map((line) => line.trim()).filter((line) => line !== '');
 }
 
-export function validated(issueDate: string, minItems: number): SundayIssue {
+export function validated(issueDate: string): SundayLongIssue {
   const paths = statePaths(issueDate);
-  const issues = localIssues();
-  const issue = issues.find((candidate) => candidate.slug === issueDate);
-  if (issue === undefined) throw new Error(`no issue file ${paths.issueFile}`);
   const json: unknown = JSON.parse(readFileSync(paths.issueFile, 'utf8'));
-  const problems = [...issueFileProblems(json, issue, {
-    earlierIssues: issues.filter((earlier) => earlier.slug !== issueDate),
-    candidates: readCandidates(paths.candidates),
-    minItems,
-  })];
+  const review = reviewIssueFile(json, { earlierIssues: earlierIssues(issueDate), candidates: readCandidates(paths.candidates) });
   const others = changedFiles().filter((file) => file !== paths.issueFile);
-  if (others.length > 0) problems.push(`only ${paths.issueFile} may change; also changed: ${others.join(', ')}`);
-  if (problems.length > 0) throw new Error(`issue ${issueDate} breaks the rules:\n- ${problems.join('\n- ')}`);
-  return issue;
+  const problems = [...review.problems, ...(others.length > 0 ? [`only ${paths.issueFile} may change; also changed: ${others.join(', ')}`] : [])];
+  if (review.issue === null || problems.length > 0) throw new Error(`issue ${issueDate} breaks the rules:\n- ${problems.join('\n- ')}`);
+  return review.issue;
 }
 
 export function commandValidate(issueDate: string): void {
-  const issue = validated(issueDate, MIN_DRAFT_ITEMS);
+  const issue = validated(issueDate);
   console.log(`issue ${issue.number} (${issue.slug}) follows the rules`);
 }
 
-async function deadLinks(issue: SundayIssue): Promise<readonly ItemVerdict[]> {
-  const dead: ItemVerdict[] = [];
-  for (const url of itemUrls(issue)) {
+async function deadLinks(urls: readonly string[]): Promise<readonly LinkVerdict[]> {
+  const dead: LinkVerdict[] = [];
+  for (const url of urls) {
     const status = await pageStatus(url);
-    if (DEAD_LINK_STATUSES.has(status)) dead.push({ sourceUrl: url, verdict: 'rejected', reason: `the link answered ${status}` });
+    if (DEAD_LINK_STATUSES.has(status)) dead.push({ url, verdict: 'rejected', reason: `the link answered ${status}` });
   }
   return dead;
 }
 
-function combined(checker: readonly ItemVerdict[], dead: readonly ItemVerdict[]): readonly ItemVerdict[] {
-  const deadUrls = new Set(dead.map((verdict) => verdict.sourceUrl));
-  return [...dead, ...checker.filter((verdict) => !deadUrls.has(verdict.sourceUrl))];
+function withDead(checker: readonly LinkVerdict[], dead: readonly LinkVerdict[], urls: readonly string[]): readonly LinkVerdict[] {
+  return [...dead.filter((verdict) => urls.includes(verdict.url)), ...checker];
+}
+
+function logReply(reply: CheckReply): void {
+  for (const part of CORE_PARTS) console.log(`${reply[part].verdict} the ${part}: ${reply[part].reason}`);
+  for (const verdict of [...reply.quickHits, ...reply.events]) console.log(`${verdict.verdict} ${verdict.url}: ${verdict.reason}`);
 }
 
 export async function commandCheck(issueDate: string): Promise<void> {
   const paths = statePaths(issueDate);
-  const issue = validated(issueDate, MIN_DRAFT_ITEMS);
-  const dead = await deadLinks(issue);
-  const live = withoutItems(issue, dead);
-  const check = live.sections.length === 0 ? null : parseVerdicts(replyJson(runChecker(live, readCandidates(paths.candidates))), live);
-  const verdicts = combined(check?.verdicts ?? [], dead);
-  for (const verdict of verdicts) console.log(`${verdict.verdict} ${verdict.sourceUrl}: ${verdict.reason}`);
-  if (check === null || confirmsNothing(verdicts)) {
-    rmSync(paths.check, { force: true });
-    throw new Error(`the check confirmed no item, so the issue for ${issueDate} is missing`);
-  }
-  console.log(`${check.editorNote.verdict} the editor's note: ${check.editorNote.reason}`);
-  if (check.editorNote.verdict === 'rejected') throw new Error(`the check rejected the editor's note: ${check.editorNote.reason}`);
-  const checked = applyVerdicts(issue, verdicts);
-  const content = `${JSON.stringify(checked.issue, null, 2)}\n`;
+  rmSync(paths.check, { force: true });
+  const issue = validated(issueDate);
+  const coreDead = await deadLinks([issue.lead.source.url, issue.rule.source.url]);
+  if (coreDead.length > 0) throw new Error(`the lead or rule link is dead: ${coreDead.map((verdict) => `${verdict.url} (${verdict.reason})`).join(', ')}`);
+  const dead = await deadLinks([...quickHitUrls(issue), ...eventUrls(issue)]);
+  const live = withoutLinks(issue, dead);
+  const answer = parseVerdicts(replyJson(runChecker(live, readCandidates(paths.candidates))), live);
+  const reply: CheckReply = {
+    ...answer,
+    quickHits: withDead(answer.quickHits, dead, quickHitUrls(issue)),
+    events: withDead(answer.events, dead, eventUrls(issue)),
+  };
+  logReply(reply);
+  const content = `${JSON.stringify(applyVerdicts(issue, reply), null, 2)}\n`;
   writeFileSync(paths.issueFile, content);
-  validated(issueDate, MIN_CHECKED_ITEMS);
-  const record: CheckRecord = { issueDate, issueHash: sha256(content), checkedAt: new Date().toISOString(), verdicts };
+  validated(issueDate);
+  const record: CheckRecord = { issueDate, issueHash: sha256(content), checkedAt: new Date().toISOString(), reply };
   writeFileSync(paths.checked, content);
   writeJson(paths.check, record);
 }
@@ -104,7 +102,7 @@ export function commandOpenPull(issueDate: string): void {
   const content = readFileSync(paths.checked, 'utf8');
   const record = checkedContent(issueDate, content);
   writeFileSync(paths.issueFile, content);
-  const issue = validated(issueDate, MIN_CHECKED_ITEMS);
+  const issue = validated(issueDate);
   run('npm', ['run', 'build'], BUILD_TIMEOUT_MS);
   const branch = issueBranch(issueDate);
   if (remoteBranchSha(branch) !== null) git(['push', '-q', 'origin', '--delete', branch]);

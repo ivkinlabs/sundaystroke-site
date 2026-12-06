@@ -1,9 +1,9 @@
 import { hasStrings, isRecord } from '../src/lib/guards.ts';
-import { parseIssue, sortedIssues } from '../src/lib/sundayIssue.ts';
+import { parsePage, sortedIssues } from '../src/lib/sundayIssue.ts';
 import { COMMAND_TIMEOUT_MS, gh, git, runRaw } from './exec.ts';
 import { SITE_REPO } from './sources.ts';
 import { ISSUES_DIR } from './state.ts';
-import type { SundayIssue } from '../src/types/sunday.ts';
+import type { SundayPage } from '../src/types/sunday.ts';
 
 const MAIN: string = 'origin/main';
 const SHA: RegExp = /^[0-9a-f]{40}$/;
@@ -69,11 +69,11 @@ export function blobAt(rev: string, path: string): string {
   return runRaw('git', ['show', `${rev}:${path}`], COMMAND_TIMEOUT_MS);
 }
 
-export function issuesOnMain(): readonly SundayIssue[] {
+export function issuesOnMain(): readonly SundayPage[] {
   return sortedIssues(
     filesAt(MAIN, ISSUES_DIR)
       .filter((name) => name.endsWith('.json'))
-      .map((name) => parseIssue(blobAt(MAIN, `${ISSUES_DIR}/${name}`), name)),
+      .map((name) => parsePage(blobAt(MAIN, `${ISSUES_DIR}/${name}`), name)),
   );
 }
 

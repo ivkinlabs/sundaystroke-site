@@ -1,69 +1,72 @@
 import { describe, expect, it } from 'vitest';
-import { ISSUE_TWO } from './testIssue.ts';
-import type { ItemVerdict } from './types.ts';
-import { applyVerdicts, confirmsNothing, parseVerdicts, withoutItems } from './verdicts.ts';
+import { DRAFT_ISSUE } from './testIssue.ts';
+import type { CheckReply, LinkVerdict, PartVerdict } from './types.ts';
+import { applyVerdicts, eventUrls, parseVerdicts, quickHitUrls, withoutLinks } from './verdicts.ts';
 
-const GOLF = 'https://www.bbc.co.uk/sport/golf/1';
-const DISC = 'https://www.pdga.com/news/1';
+const SOUND: PartVerdict = { verdict: 'confirmed', reason: 'every fact is on the page' };
+const confirmed = (url: string): LinkVerdict => ({ url, verdict: 'confirmed', reason: 'matches the page' });
+const rejected = (url: string): LinkVerdict => ({ url, verdict: 'rejected', reason: 'the source says 2028' });
 
-const NOTE = { verdict: 'confirmed', reason: 'every fact is on a kept page' };
-const reply = (verdicts: readonly unknown[], issueDate: string = '2026-11-15', editorNote: unknown = NOTE): string => JSON.stringify({ issueDate, editorNote, verdicts });
-const confirmed = (sourceUrl: string): ItemVerdict => ({ sourceUrl, verdict: 'confirmed', reason: 'matches the page' });
-const rejected = (sourceUrl: string): ItemVerdict => ({ sourceUrl, verdict: 'rejected', reason: 'the source says 2028' });
+const HITS: readonly string[] = quickHitUrls(DRAFT_ISSUE);
+const EVENTS: readonly string[] = eventUrls(DRAFT_ISSUE);
+
+function answer(changes: Partial<CheckReply> = {}): CheckReply {
+  return { lead: SOUND, rule: SOUND, drill: SOUND, quickHits: HITS.map(confirmed), events: EVENTS.map(confirmed), ...changes };
+}
+
+function reply(changes: Partial<CheckReply> = {}, issueDate: string = DRAFT_ISSUE.slug): string {
+  return JSON.stringify({ issueDate, ...answer(changes) });
+}
 
 describe('parseVerdicts', () => {
-  it('accepts one verdict for every item', () => {
-    const check = parseVerdicts(reply([confirmed(GOLF), rejected(DISC)]), ISSUE_TWO);
-    expect(check.verdicts).toHaveLength(2);
-    expect(check.editorNote).toEqual(NOTE);
+  it('accepts a verdict on each part and one for every link', () => {
+    expect(parseVerdicts(reply(), DRAFT_ISSUE)).toEqual(answer());
   });
 
-  it('refuses a check that skipped an item', () => {
-    expect(() => parseVerdicts(reply([confirmed(GOLF)]), ISSUE_TWO)).toThrow(/no verdict/);
+  it('refuses a check that skipped the rule, the drill or a link', () => {
+    const { drill: _drill, ...withoutDrill } = answer();
+    expect(() => parseVerdicts(JSON.stringify({ issueDate: DRAFT_ISSUE.slug, ...withoutDrill }), DRAFT_ISSUE)).toThrow(/must answer/);
+    expect(() => parseVerdicts(reply({ quickHits: HITS.slice(1).map(confirmed) }), DRAFT_ISSUE)).toThrow(/no verdict for the quick hit/);
+    expect(() => parseVerdicts(reply({ events: [] }), DRAFT_ISSUE)).toThrow(/no verdict for the event/);
   });
 
-  it('refuses two verdicts for one item, so a later "confirmed" cannot override a "rejected"', () => {
-    expect(() => parseVerdicts(reply([rejected(GOLF), confirmed(GOLF), confirmed(DISC)]), ISSUE_TWO)).toThrow(/twice/);
+  it('refuses two verdicts for one link, so a later "confirmed" cannot override a "rejected"', () => {
+    const [first = ''] = HITS;
+    expect(() => parseVerdicts(reply({ quickHits: [rejected(first), ...HITS.map(confirmed)] }), DRAFT_ISSUE)).toThrow(/twice/);
   });
 
-  it('refuses verdicts for items the issue does not have, or for another week', () => {
-    expect(() => parseVerdicts(reply([confirmed(GOLF), confirmed(DISC), confirmed('https://golf.com/x/')]), ISSUE_TWO)).toThrow(/doesn't have/);
-    expect(() => parseVerdicts(reply([confirmed(GOLF), confirmed(DISC)], '2026-11-08'), ISSUE_TWO)).toThrow(/2026-11-08/);
-  });
-
-  it('refuses a check that gave no verdict on the editor\'s note', () => {
-    expect(() => parseVerdicts(JSON.stringify({ issueDate: '2026-11-15', verdicts: [confirmed(GOLF), confirmed(DISC)] }), ISSUE_TWO)).toThrow(/editorNote/);
-    expect(() => parseVerdicts(reply([confirmed(GOLF), confirmed(DISC)], '2026-11-15', { verdict: 'maybe', reason: 'x' }), ISSUE_TWO)).toThrow(/editorNote/);
+  it('refuses verdicts for links the issue does not have, or for another week', () => {
+    expect(() => parseVerdicts(reply({ events: [...EVENTS.map(confirmed), confirmed('https://golf.com/x/')] }), DRAFT_ISSUE)).toThrow(/doesn't have/);
+    expect(() => parseVerdicts(reply({}, '2026-12-06'), DRAFT_ISSUE)).toThrow(/2026-12-06/);
   });
 
   it('refuses unknown verdicts and extra fields', () => {
-    expect(() => parseVerdicts(reply([{ ...confirmed(GOLF), verdict: 'maybe' }, confirmed(DISC)]), ISSUE_TWO)).toThrow();
-    expect(() => parseVerdicts(reply([{ ...confirmed(GOLF), note: 'x' }, confirmed(DISC)]), ISSUE_TWO)).toThrow();
+    expect(() => parseVerdicts(JSON.stringify({ issueDate: DRAFT_ISSUE.slug, ...answer(), lead: { verdict: 'maybe', reason: 'x' } }), DRAFT_ISSUE)).toThrow(/must answer/);
+    expect(() => parseVerdicts(JSON.stringify({ issueDate: DRAFT_ISSUE.slug, ...answer(), note: 'x' }), DRAFT_ISSUE)).toThrow(/must answer/);
   });
 });
 
 describe('applyVerdicts', () => {
-  it('drops rejected items and empty sections', () => {
-    const checked = applyVerdicts(ISSUE_TWO, [confirmed(GOLF), rejected(DISC)]);
-    expect(checked.issue.sections.map((section) => section.key)).toEqual(['golf']);
-    expect(checked.rejected.map((verdict) => verdict.reason)).toEqual(['the source says 2028']);
+  it('drops rejected quick hits and events and keeps the core parts', () => {
+    const [first = ''] = HITS;
+    const checked = applyVerdicts(DRAFT_ISSUE, answer({ quickHits: [rejected(first), ...HITS.slice(1).map(confirmed)], events: EVENTS.map(rejected) }));
+    expect(quickHitUrls(checked)).toEqual(HITS.slice(1));
+    expect(checked.events).toEqual([]);
+    expect(checked.lead).toEqual(DRAFT_ISSUE.lead);
   });
 
-  it('refuses to publish when nothing was confirmed', () => {
-    expect(() => applyVerdicts(ISSUE_TWO, [rejected(GOLF), rejected(DISC)])).toThrow(/no item/);
+  it('fails the issue when the lead, rule or drill is rejected', () => {
+    expect(() => applyVerdicts(DRAFT_ISSUE, answer({ rule: { verdict: 'rejected', reason: 'the drop is one club-length' } }))).toThrow('the check rejected the rule: the drop is one club-length');
+  });
+
+  it('fails the issue when fewer than 3 quick hits survive', () => {
+    expect(() => applyVerdicts(DRAFT_ISSUE, answer({ quickHits: [...HITS.slice(0, 2).map(rejected), ...HITS.slice(2).map(confirmed)] }))).toThrow(/kept 2 quick hits/);
   });
 });
 
-describe('withoutItems', () => {
-  it('leaves only the live stories for the checker, and nothing when every link is dead', () => {
-    expect(withoutItems(ISSUE_TWO, [rejected(DISC)]).sections.map((section) => section.key)).toEqual(['golf']);
-    expect(withoutItems(ISSUE_TWO, [rejected(GOLF), rejected(DISC)]).sections).toEqual([]);
-  });
-});
-
-describe('confirmsNothing', () => {
-  it('is true only when every item was rejected', () => {
-    expect(confirmsNothing([rejected(GOLF), rejected(DISC)])).toBe(true);
-    expect(confirmsNothing([confirmed(GOLF), rejected(DISC)])).toBe(false);
+describe('withoutLinks', () => {
+  it('drops only the links a verdict rejected', () => {
+    const [, second = ''] = HITS;
+    expect(quickHitUrls(withoutLinks(DRAFT_ISSUE, [rejected(second), ...EVENTS.map(confirmed)]))).toEqual(HITS.filter((url) => url !== second));
   });
 });

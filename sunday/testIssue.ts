@@ -1,57 +1,79 @@
+import { SUNDAY_SOURCES } from './sources.ts';
 import type { Candidate, CandidateFile } from './types.ts';
-import type { SundayIssue } from '../src/types/sunday.ts';
+import { DROP_ZONE, GATE_DRILL } from '../src/lib/fixtures/drawings.ts';
+import type { SundayLongIssue, SundayQuickHit, SundaySource } from '../src/types/sunday.ts';
 
-export function candidatesFor(issue: SundayIssue): CandidateFile {
-  const candidates: Candidate[] = issue.sections.flatMap((section) =>
-    section.items.map((item) => ({
-      title: item.headline,
-      link: item.sourceUrl,
-      published: `${item.published ?? issue.slug}T08:00:00.000Z`,
-      excerpt: 'The feed excerpt for this story.',
-      sourceName: item.sourceLabel,
-      section: section.key,
-    })),
-  );
+const SENTENCES: readonly string[] = [
+  'The group reached the turn at level par and kept the ball under the wind on the long holes.',
+  'Three of the last four holes play into a crosswind, so the leaders hit irons off two of the tees.',
+  'A missed green on the short par three cost the overnight leader two shots in five minutes.',
+  'The closing stretch rewards a player who keeps the ball on the low side of every hole.',
+];
+
+function prose(sentences: number, offset: number = 0): string {
+  return Array.from({ length: sentences }, (_, at) => SENTENCES[(at + offset) % SENTENCES.length]).join(' ');
+}
+
+function story(label: string, url: string, published: string): SundaySource {
+  return { label, url, published, preview: null };
+}
+
+function hit(headline: string, label: string, url: string, published: string, line: string = prose(1, 1)): SundayQuickHit {
+  return { headline, line, source: story(label, url, published) };
+}
+
+function sectionOf(label: string): Candidate['section'] {
+  const source = SUNDAY_SOURCES.find((feed) => feed.name === label);
+  if (source === undefined) throw new Error(`${label} is not a Sunday feed`);
+  return source.section;
+}
+
+export function candidatesFor(issue: SundayLongIssue): CandidateFile {
+  const sources = [issue.lead.source, ...issue.quickHits.map((hit) => hit.source)];
+  const candidates: Candidate[] = sources.map((source) => ({
+    title: `The feed title for ${source.url}`,
+    link: source.url,
+    published: `${source.published ?? issue.slug}T08:00:00.000Z`,
+    excerpt: 'The feed excerpt for this story.',
+    sourceName: source.label,
+    section: sectionOf(source.label),
+  }));
   return { issueDate: issue.slug, collectedAt: `${issue.slug}T07:00:00.000Z`, since: `${issue.slug}T00:00:00.000Z`, candidates, failures: [] };
 }
 
-export const ISSUE_TWO: SundayIssue = {
-  slug: '2026-11-15',
-  number: 2,
-  date: 'Sunday 15 November 2026',
-  title: 'The Sunday post, issue 2',
-  pageTitle: 'A Final-Round Charge | SundayStroke',
-  summary: 'A final-round charge and a putting habit.',
-  editorNote:
-    'This was a week for patience. Smith spent three days a few shots back and then went low when it counted, closing with a 63 that nobody near the top could answer. It was his first title, and it came from waiting for the right holes rather than forcing birdies early. The calendar also moved for next year, which matters to anyone planning a trip.',
-  sections: [
-    {
-      key: 'golf',
-      items: [
-        {
-          headline: 'A final-round charge',
-          body: 'Smith started the last round three behind and finished it two ahead. He made seven birdies and no bogeys on the way to a 63, the lowest score of the week by two, and he did most of the damage on the par fives. It was the first title of his career after four years of near misses, and he said afterwards that he had stopped looking at the leaderboard on the back nine.',
-          whyItMatters: 'Playing your own round and ignoring the scores around you is a habit any club golfer can copy.',
-          sourceLabel: 'BBC Sport',
-          sourceUrl: 'https://www.bbc.co.uk/sport/golf/1',
-          published: '2026-11-13',
-          preview: { title: 'Smith charges to first title', siteName: 'BBC Sport', description: 'A closing 63 settles it.', image: 'https://ichef.bbci.co.uk/news/1.jpg' },
-        },
-      ],
-    },
-    {
-      key: 'tracer',
-      items: [
-        {
-          headline: 'Worlds move',
-          body: 'The PDGA set new dates for Pro Worlds next year, moving the event so it no longer clashes with two other big tournaments in the same month. Players who had already booked travel can change their plans without a fee, the organisers said. The venue stays the same, and registration opens on the date that was announced earlier in the season, so nothing else about entering changes.',
-          whyItMatters: 'If you were planning to watch in person, check the new dates before you book anything.',
-          sourceLabel: 'PDGA',
-          sourceUrl: 'https://www.pdga.com/news/1',
-          published: '2026-11-12',
-          preview: null,
-        },
-      ],
-    },
+export const DRAFT_ISSUE: SundayLongIssue = {
+  format: 'long',
+  slug: '2026-12-13',
+  number: 4,
+  date: 'Sunday 13 December 2026',
+  title: 'The Sunday post, issue 4',
+  pageTitle: 'A Florida Playoff, a Pond Drop and a Putting Gate | SundayStroke',
+  summary: 'A playoff in Florida, the pond drop most club golfers get wrong, and a putting gate for Sunday.',
+  editorNote: null,
+  lead: {
+    headline: 'A playoff decided by a lay-up',
+    paragraphs: [prose(7), prose(7, 1), prose(6, 2)],
+    take: prose(3, 3),
+    source: story('BBC Sport', 'https://www.bbc.co.uk/sport/golf/1', '2026-12-12'),
+  },
+  rule: {
+    headline: 'Where to drop after the pond',
+    reference: 'Rule 17.1d',
+    paragraphs: [prose(5), prose(5, 2)],
+    drawing: DROP_ZONE,
+    source: { label: 'The R&A', url: 'https://www.randa.org/rog/2023/rules/the-rules-of-golf/rule-17', published: null, preview: null },
+  },
+  drill: {
+    headline: 'The two-tee gate',
+    paragraphs: [prose(3), prose(2, 1)],
+    steps: ['Push two tees into the green a putter head apart.', 'Roll ten putts through the gate from six feet.', 'Move back one step after eight go through clean.'],
+    drawing: GATE_DRILL,
+  },
+  quickHits: [
+    hit('Season finale moves', 'GOLF.com', 'https://golf.com/news/finale/', '2026-12-10'),
+    hit('A new slope for the links', 'Golf Monthly', 'https://www.golfmonthly.com/news/slope', '2026-12-09'),
+    hit('Worlds dates set', 'PDGA', 'https://www.pdga.com/news/1', '2026-12-11', 'The PDGA set new dates for the disc golf world championships so they no longer clash with two other events.'),
+    hit('A captain named', 'ESPN', 'https://www.espn.com/golf/story/1', '2026-12-08'),
   ],
+  events: [{ name: 'Hero World Challenge', dates: '10 to 13 December', venue: 'Albany, Bahamas', url: 'https://www.pgatour.com/tournaments/hero' }],
 };

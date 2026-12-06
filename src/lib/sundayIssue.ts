@@ -79,15 +79,9 @@ function classicIssue(value: StoredIssue): SundayIssue {
   return { ...value, editorNote: value.editorNote ?? null, sections: value.sections.map((section) => ({ ...section, items: section.items.map(withNulls) })) };
 }
 
-export function parseIssue(json: string, label: string): SundayIssue {
-  const value: unknown = JSON.parse(json);
-  if (!isSundayIssue(value)) throw new Error(`${label} is not a Sunday issue`);
-  return classicIssue(value);
-}
-
 const LONG_ISSUE_FIELDS: readonly string[] = ['format', 'slug', 'number', 'date', 'title', 'pageTitle', 'summary', 'editorNote', 'lead', 'rule', 'drill', 'quickHits', 'events'];
 
-const QUICK_HITS: Readonly<{ min: number; max: number }> = { min: 3, max: 5 };
+export const QUICK_HITS: Readonly<{ min: number; max: number }> = { min: 3, max: 5 };
 
 function isWritten(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== '';
@@ -150,7 +144,7 @@ function isEvent(value: unknown): value is SundayEvent {
   return isExact(value, ['name', 'dates', 'venue', 'url'], ['name', 'dates', 'venue', 'url']);
 }
 
-function isStoredLongIssue(value: unknown): value is SundayLongIssue {
+export function isStoredLongIssue(value: unknown): value is SundayLongIssue {
   return (
     isExact(value, LONG_ISSUE_FIELDS, ['slug', 'date', 'title', 'pageTitle', 'summary']) &&
     value.format === 'long' &&

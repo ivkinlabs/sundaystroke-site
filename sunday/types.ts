@@ -33,28 +33,32 @@ export interface CandidateFile {
 
 export type VerdictKind = 'confirmed' | 'rejected';
 
-export interface ItemVerdict {
-  sourceUrl: string;
+export interface PartVerdict {
   verdict: VerdictKind;
   reason: string;
 }
 
-export type NoteVerdict = Omit<ItemVerdict, 'sourceUrl'>;
+export interface LinkVerdict extends PartVerdict {
+  url: string;
+}
 
 export interface CheckReply {
-  editorNote: NoteVerdict;
-  verdicts: readonly ItemVerdict[];
+  lead: PartVerdict;
+  rule: PartVerdict;
+  drill: PartVerdict;
+  quickHits: readonly LinkVerdict[];
+  events: readonly LinkVerdict[];
 }
 
 export interface CheckRecord {
   issueDate: string;
   issueHash: string;
   checkedAt: string;
-  verdicts: readonly ItemVerdict[];
+  reply: CheckReply;
 }
 
 export interface FactCheckFact {
-  part: 'text';
+  part: 'text' | 'alt';
   claim: string;
   source: string;
 }
