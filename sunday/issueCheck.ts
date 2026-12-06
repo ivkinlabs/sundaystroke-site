@@ -1,23 +1,31 @@
-import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { parseIssue, sortedIssues } from '../src/lib/sundayIssue.ts';
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { isLongIssue, parsePage, sortedIssues } from '../src/lib/sundayIssue.ts';
 import { runChecker, replyJson } from './checker.ts';
 import { BUILD_TIMEOUT_MS, git, gh, run } from './exec.ts';
 import { FACTORY_LABEL, fetchMain, issueBranch, openPull, remoteBranchSha } from './github.ts';
 import { pullBody } from './pullBody.ts';
+import { isRecord } from '../src/lib/guards.ts';
+import { reviewLongIssueFile } from './longRules.ts';
 import { issueFileProblems } from './rules.ts';
 import { DEAD_LINK_STATUSES, pageStatus } from './site.ts';
 import { MIN_CHECKED_ITEMS, MIN_DRAFT_ITEMS, SITE_REPO } from './sources.ts';
 import { ISSUES_DIR, readCandidates, readCheckRecord, sha256, statePaths, writeJson } from './state.ts';
 import type { CheckRecord, ItemVerdict } from './types.ts';
 import { applyVerdicts, confirmsNothing, itemUrls, parseVerdicts, withoutItems } from './verdicts.ts';
-import type { SundayIssue } from '../src/types/sunday.ts';
+import type { SundayIssue, SundayLongIssue, SundayPage } from '../src/types/sunday.ts';
 
-function localIssues(): readonly SundayIssue[] {
+interface IssueDraft {
+  file: string;
+  json: unknown;
+  earlierIssues: readonly SundayPage[];
+}
+
+function earlierPages(draftName: string): readonly SundayPage[] {
   return sortedIssues(
     readdirSync(ISSUES_DIR)
-      .filter((name) => name.endsWith('.json'))
-      .map((name) => parseIssue(readFileSync(join(ISSUES_DIR, name), 'utf8'), name)),
+      .filter((name) => name.endsWith('.json') && name !== draftName)
+      .map((name) => parsePage(readFileSync(join(ISSUES_DIR, name), 'utf8'), name)),
   );
 }
 
@@ -28,25 +36,47 @@ function changedFiles(): readonly string[] {
   return `${tracked}\n${untracked}`.split('\n').map((line) => line.trim()).filter((line) => line !== '');
 }
 
-export function validated(issueDate: string, minItems: number): SundayIssue {
-  const paths = statePaths(issueDate);
-  const issues = localIssues();
-  const issue = issues.find((candidate) => candidate.slug === issueDate);
-  if (issue === undefined) throw new Error(`no issue file ${paths.issueFile}`);
-  const json: unknown = JSON.parse(readFileSync(paths.issueFile, 'utf8'));
-  const problems = [...issueFileProblems(json, issue, {
-    earlierIssues: issues.filter((earlier) => earlier.slug !== issueDate),
-    candidates: readCandidates(paths.candidates),
-    minItems,
-  })];
-  const others = changedFiles().filter((file) => file !== paths.issueFile);
-  if (others.length > 0) problems.push(`only ${paths.issueFile} may change; also changed: ${others.join(', ')}`);
+function readDraft(issueDate: string): IssueDraft {
+  const file = statePaths(issueDate).issueFile;
+  if (!existsSync(file)) throw new Error(`no issue file ${file}`);
+  const json: unknown = JSON.parse(readFileSync(file, 'utf8'));
+  return { file, json, earlierIssues: earlierPages(basename(file)) };
+}
+
+function isLongDraft(draft: IssueDraft): boolean {
+  return isRecord(draft.json) && draft.json.format === 'long';
+}
+
+function failOnProblems(issueDate: string, draft: IssueDraft, found: readonly string[]): void {
+  const others = changedFiles().filter((file) => file !== draft.file);
+  const problems = others.length > 0 ? [...found, `only ${draft.file} may change; also changed: ${others.join(', ')}`] : found;
   if (problems.length > 0) throw new Error(`issue ${issueDate} breaks the rules:\n- ${problems.join('\n- ')}`);
-  return issue;
+}
+
+function validatedLong(issueDate: string, draft: IssueDraft): SundayLongIssue {
+  const review = reviewLongIssueFile(draft.json, { earlierIssues: draft.earlierIssues, candidates: readCandidates(statePaths(issueDate).candidates) });
+  failOnProblems(issueDate, draft, review.problems);
+  if (review.issue === null) throw new Error(`issue ${issueDate} is not a long issue`);
+  return review.issue;
+}
+
+export function validated(issueDate: string, minItems: number): SundayIssue {
+  const draft = readDraft(issueDate);
+  if (isLongDraft(draft)) throw new Error(`the issue for ${issueDate} is a long issue, which only validate reads until the source check moves to it`);
+  const page = parsePage(readFileSync(draft.file, 'utf8'), draft.file);
+  if (isLongIssue(page)) throw new Error(`${draft.file} is not a classic issue`);
+  const problems = issueFileProblems(draft.json, page, {
+    earlierIssues: draft.earlierIssues,
+    candidates: readCandidates(statePaths(issueDate).candidates),
+    minItems,
+  });
+  failOnProblems(issueDate, draft, problems);
+  return page;
 }
 
 export function commandValidate(issueDate: string): void {
-  const issue = validated(issueDate, MIN_DRAFT_ITEMS);
+  const draft = readDraft(issueDate);
+  const issue = isLongDraft(draft) ? validatedLong(issueDate, draft) : validated(issueDate, MIN_DRAFT_ITEMS);
   console.log(`issue ${issue.number} (${issue.slug}) follows the rules`);
 }
 
