@@ -1,5 +1,12 @@
 import type { StoreTarget } from './apps';
 
+export interface AppLoop {
+  src: string;
+  poster: string;
+  description: string;
+  caption: string;
+}
+
 export interface AppCard {
   target: StoreTarget;
   href: string;
@@ -9,4 +16,5 @@ export interface AppCard {
   body: string;
   image: string;
   imageAlt: string;
+  loop: AppLoop;
 }

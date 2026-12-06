@@ -1,0 +1,27 @@
+---
+import { CATEGORY_LABELS } from '../data/tutorials';
+import { sitePath } from '../utils/paths';
+import type { Tutorial } from '../types/tutorial';
+
+interface Props {
+  tutorial: Tutorial;
+}
+
+const { tutorial } = Astro.props;
+---
+<a class="ss-card group flex flex-col overflow-hidden" href={sitePath(`/learn/${tutorial.slug}/`)}>
+  <img
+    class="aspect-[4/5] w-full object-cover"
+    src={sitePath(tutorial.card.src)}
+    alt={tutorial.card.alt}
+    width={tutorial.card.width}
+    height={tutorial.card.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <span class="flex flex-col gap-2 p-4">
+    <span class="ss-eyebrow">{CATEGORY_LABELS[tutorial.category]}</span>
+    <span class="font-semibold text-ice group-hover:text-volt">{tutorial.title}</span>
+    <span class="text-sm text-silver">{tutorial.summary}</span>
+  </span>
+</a>

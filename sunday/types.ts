@@ -46,6 +46,14 @@ export interface CheckReply {
   verdicts: readonly ItemVerdict[];
 }
 
+export interface LongCheckReply {
+  lead: NoteVerdict;
+  rule: NoteVerdict;
+  drill: NoteVerdict;
+  quickHits: readonly ItemVerdict[];
+  events: readonly ItemVerdict[];
+}
+
 export interface CheckRecord {
   issueDate: string;
   issueHash: string;
@@ -53,8 +61,23 @@ export interface CheckRecord {
   verdicts: readonly ItemVerdict[];
 }
 
+export interface CheckedHash {
+  issueDate: string;
+  issueHash: string;
+}
+
+export interface LongCheckRecord extends CheckedHash {
+  checkedAt: string;
+  lead: NoteVerdict;
+  rule: NoteVerdict;
+  drill: NoteVerdict;
+  links: readonly ItemVerdict[];
+}
+
+export type FactCheckPart = 'text' | 'alt';
+
 export interface FactCheckFact {
-  part: 'text';
+  part: FactCheckPart;
   claim: string;
   source: string;
 }
@@ -78,7 +101,6 @@ export interface PlanFacts {
   today: MadridDay;
   issueState: IssueState;
   candidatesCollected: boolean;
-  checkerConfirmedNothing: boolean;
   publishedIssues: number;
   reportSent: boolean;
 }

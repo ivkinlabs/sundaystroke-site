@@ -4,6 +4,7 @@ import { STORE_LINK, promotionReasons } from '../sunday/promotion.ts';
 import { decodeEntities } from '../src/lib/html.ts';
 import { missingUiNames, retiredNamesIn } from '../src/lib/tracerUi.ts';
 import { TRACER_STRINGS } from '../src/data/tracerStrings.ts';
+import { aiTellsIn } from '../src/utils/aiTells.ts';
 
 const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
@@ -56,6 +57,16 @@ function visibleText(html) {
   return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 }
 
+function decodedText(html) {
+  return visibleText(html)
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&quot;|&#34;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 function metaContent(html, attribute, name) {
   const tag = html.match(new RegExp(`<meta[^>]+${attribute}="${name}"[^>]*>`));
   if (tag === null) return null;
@@ -104,6 +115,12 @@ function newsProblems(page, html) {
   return found;
 }
 
+function guideProblems(page, html) {
+  const article = html.match(ARTICLE);
+  if (article === null) return [`${page}: no article`];
+  return aiTellsIn(decodedText(article[1])).map((tell) => `${page}: the guide keeps ${tell}`);
+}
+
 function movedProblems(page, html, target) {
   const found = [];
   if (!resolveInternal(target)) found.push(`${page}: moves to a missing page ${target}`);
@@ -149,6 +166,7 @@ for (const file of files) {
   if (isUnder(page, TRACER_PAGES)) problems.push(...tracerUiProblems(page, decodeEntities(visibleText(html))));
   if (isUnder(page, HUB_PAGES)) problems.push(...retiredNameProblems(page, decodeEntities(visibleText(html))));
   if (isUnder(page, KEY_POINT_PAGES) && GOLF_ONLY_HANDLES.test(text)) problems.push(`${page}: names the apex or the diamond, which only a golf trace has`);
+  if (page.startsWith(GUIDE_PREFIX)) problems.push(...guideProblems(page, html));
   if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
   if (page.startsWith('compare/') && !CHECKED_ON.test(text)) problems.push(`${page}: no "Checked on" date`);
   if (!html.includes('static.cloudflareinsights.com/beacon.min.js') || !html.includes('data-cf-beacon')) problems.push(`${page}: no analytics beacon`);

@@ -3,13 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import NavBar from '../components/NavBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import ClipPair from '../components/ClipPair.astro';
 import Prose from '../components/Prose.astro';
+import AppLoopFigure from '../components/AppLoopFigure.astro';
 import { sitePath } from '../utils/paths';
 import { GOLF_GPS_SITE_URL } from '../data/site';
 import type { AppCard } from '../types/hub';
 import type { NavLink } from '../types/navigation';
-import type { Clip } from '../types/tutorial';
 
 const APP_CARDS: readonly AppCard[] = [
   {
@@ -18,9 +17,15 @@ const APP_CARDS: readonly AppCard[] = [
     linkLabel: 'Meet Tracer',
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
-    body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. No tripod needed.',
+    body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
     image: '/media/learn/golf-result.jpg',
     imageAlt: 'A golf swing with the ball flight drawn by Tracer',
+    loop: {
+      src: '/media/learn/golf-result.mp4',
+      poster: '/media/home/tracer-drive.jpg',
+      description: 'A golf swing; Tracer draws the flight of the ball as a red line',
+      caption: 'A drive, with the ball flight Tracer drew on the video.',
+    },
   },
   {
     target: { app: 'golfGps', campaign: 'web-gps-hub' },
@@ -28,23 +33,28 @@ const APP_CARDS: readonly AppCard[] = [
     linkLabel: 'Meet Golf GPS',
     eyebrow: 'On the course',
     title: 'Golf GPS',
-    body: 'Free yardages to the front, center and back of the green on a satellite map, a movable layup target and a scorecard that saves every round. No ads. Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
+    body: 'Drag the Target on a satellite map of the hole and read two yardages, to the Target and on to the pin. The yardages and the scorecard are free, with no ads. Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
     image: '/media/golf-gps/03-map-distance.jpg',
-    imageAlt: 'Golf GPS showing the yardage to the green on a satellite map',
+    imageAlt: 'Golf GPS showing the planned shot and its yardages on a satellite map of the hole',
+    loop: {
+      src: '/media/home/golf-gps-flight.mp4',
+      poster: '/media/home/golf-gps-flight.jpg',
+      description: 'The map flies to a hole and draws the planned shot as a dotted trail, with 202 yards from the Target to the pin',
+      caption: 'Your shot to the Target and on to the pin, with the yardage.',
+    },
   },
 ];
+
+const [TRACER_CARD, GOLF_GPS_CARD] = APP_CARDS;
+const HERO_CARDS: readonly AppCard[] = [GOLF_GPS_CARD, TRACER_CARD];
 
 const TASKS: readonly (readonly [string, string, string])[] = [
   ['Show the flight of a golf ball on your video', 'Tracer', '/tracer/'],
   ['Trace a disc golf drive or putt', 'Tracer', '/tracer/disc-golf/'],
-  ['See front, center and back yardages to the green', 'Golf GPS', '/golf-gps/'],
+  ['See the yardage to your Target and to the pin', 'Golf GPS', '/golf-gps/'],
   ['Plan a layup short of a hazard', 'Golf GPS', '/golf-gps/'],
   ['Keep score and save every round', 'Golf GPS', '/golf-gps/scorecard/'],
   ['Follow an estimated handicap over time', 'Golf GPS Pro', '/golf-gps/handicap/'],
-];
-
-const TRACER_CLIPS: readonly Clip[] = [
-  { src: '/media/learn/golf-result.mp4', poster: '/media/learn/golf-result.jpg', label: 'The flight traced by Tracer' },
 ];
 
 const GUIDES: readonly NavLink[] = [
@@ -57,29 +67,32 @@ const GUIDES: readonly NavLink[] = [
 ];
 ---
 <Layout
-  title="SundayStroke | Tracer & Golf GPS Apps for iPhone"
-  description="Meet SundayStroke's two iPhone apps: add golf and disc flight lines to your videos with Tracer, or get free yardages and keep score with Golf GPS."
+  title="Golf & Disc Golf Apps for iPhone | SundayStroke"
+  description="Golf GPS gives you free yardages on a satellite map of every hole and keeps your score. Tracer draws the flight of your golf ball or disc on your videos. Both are iPhone apps."
   banner={null}
   seo={{ kind: 'home' }}
 >
   <NavBar />
   <main>
-    <section class="ss-ground pb-16 pt-36 md:pt-44">
-      <div class="container flex max-w-4xl flex-col items-start gap-7">
-        <span class="ss-eyebrow">SundayStroke · Play it. Share it.</span>
-        <h1 class="ss-display text-[38px] sm:text-[56px] lg:text-[72px]">
-          Golf and disc golf<br /><span class="ss-accent">apps for iPhone.</span>
-        </h1>
-        <p class="max-w-2xl text-body-lg text-mist">
-          Two apps for the golfer who plays on Sunday. Tracer draws the flight of your ball or disc onto the videos you film.
-          Golf GPS gives you the yardage to the green and keeps your scorecard. Each is its own free download on the App Store.
-        </p>
+    <section class="ss-ground pb-14 pt-28 md:pt-40">
+      <div class="container grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12 lg:gap-y-7">
+        <div class="flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-1 lg:gap-7 lg:self-end">
+          <span class="ss-eyebrow">Golf and disc golf apps for iPhone</span>
+          <h1 class="ss-display text-[28px] sm:text-[44px] xl:text-[52px]">
+            See the yardage before you swing <span class="ss-accent">and the ball flight after.</span>
+          </h1>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          {HERO_CARDS.map((card) => <AppLoopFigure href={card.href} name={card.title} loop={card.loop} />)}
+        </div>
+        <p class="max-w-xl text-body text-mist sm:text-body-lg lg:col-start-1 lg:row-start-2 lg:self-start">Golf GPS shows the yardage to your Target and to the pin on a satellite map of each hole, and keeps your score as you play.
+          Tracer draws the flight of your ball or disc onto the video you filmed. Both are free downloads on the App Store.</p>
       </div>
     </section>
 
     <section class="border-t border-line bg-void py-20">
       <div class="container flex max-w-5xl flex-col gap-10">
-        <h2 class="ss-display text-[30px] md:text-[44px]">Two iPhone apps for your round</h2>
+        <h2 class="ss-display text-[30px] md:text-[44px]">Get Golf GPS or Tracer</h2>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
           {APP_CARDS.map((card) => (
             <article class="ss-card flex flex-col gap-5 p-6">
@@ -115,13 +128,12 @@ const GUIDES: readonly NavLink[] = [
             </table>
           </div>
 
-          <h2>See a traced shot</h2>
+          <h2>How Tracer draws the line</h2>
           <p>
-            A real swing from the app. Tap Trace a shot and pick the swing: Tracer finds the strike and follows the ball. If the start
+            Tap Trace a shot and pick the swing: Tracer finds the strike and follows the ball. If the start
             is wrong, tap Start, then Change start frame; if the line slips, move the landing by hand or reset the trace. The line stays in place
             when the phone moves, so you don't need a tripod.
           </p>
-          <ClipPair clips={TRACER_CLIPS} />
           <p>
             Then choose the look: one of ten, the width and fade of the line, and, with Premium, a distance label you type in that
             counts up while the ball flies. Save to Photos and share. The free version includes automatic tracking and one save a week,
@@ -130,9 +142,9 @@ const GUIDES: readonly NavLink[] = [
 
           <h2>Golf GPS on the course</h2>
           <p>
-            Open Golf GPS and it finds the courses near you. On each hole you see a satellite map with yardages to the front, center
-            and back of the green. Drag the Target to plan a layup: the app shows how far it is from you and how far it leaves you
-            from the green. Tap plus or minus to enter your strokes; totals and your score against par update as you go, and every
+            Open Golf GPS and it finds the courses near you. On each hole you see a satellite map with your shot drawn as a dotted
+            trail to the Target and on to the pin. Drag the Target to plan a layup: the app shows how far it is from you and how far it
+            leaves you from the pin. If today’s flag is somewhere else, long-press the pin and drag it there. Tap plus or minus to enter your strokes; totals and your score against par update as you go, and every
             round is saved. Golf GPS also has its own site at <a href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
           </p>
 

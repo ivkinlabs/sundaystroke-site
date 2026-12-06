@@ -58,8 +58,8 @@ const EXAMPLE_TABLE: GolfGpsTableData = {
   pageTitle="Free Golf Scorecard App for iPhone | SundayStroke"
   description="Enter scores hole by hole, see totals against par, save your rounds and share a finished card. Free scoring in SundayStroke Golf GPS."
   eyebrow="SundayStroke Golf GPS · Scorecard"
-  headline="Keep score"
-  accent="hole by hole."
+  headline="Enter each hole"
+  accent="and the card adds up the round."
   lead="Enter each hole’s strokes with plus and minus; Golf GPS updates your totals and score against par. Save your finished round to history and share it. The scorecard and GPS yardages are free, with no ads."
   target={{ app: 'golfGps', campaign: 'web-gps-scorecard' }}
   highlights={HIGHLIGHTS}
@@ -85,7 +85,7 @@ const EXAMPLE_TABLE: GolfGpsTableData = {
     <GolfGpsTable table={EXAMPLE_TABLE} />
     <p>
       That is {summary.strokes} strokes on holes with a par of {summary.par}, so you are {formatToPar(summary.toPar)}, said as “two over”.
-      This is your gross score, the strokes you actually took. A net score takes your handicap strokes off and is used to compare golfers
+      This is your gross score, the strokes you took. A net score takes your handicap strokes off and is used to compare golfers
       of different abilities.
     </p>
   </PageSection>
@@ -118,12 +118,12 @@ const EXAMPLE_TABLE: GolfGpsTableData = {
       stay in charge of the number, as on a paper card.
     </p>
     <p>
-      Entered a 5 that was really a 6? Swipe back to the hole and change it. When you finish, the round is saved to your history so you
+      Entered a 5 when you took 6? Swipe back to the hole and change it. When you finish, the round is saved to your history so you
       can reopen it later, and you can share the finished card as an image.
     </p>
     <p>
-      The yardages to the front, center and back of the green are on the same screen, so you never switch apps between your score and
-      your next shot. <a class="text-volt" href={sitePath('/golf-gps/')}>See everything in Golf GPS</a>.
+      The score sits under the satellite map with your yardages to the Target and the pin, so you never switch apps between your score
+      and your next shot. <a class="text-volt" href={sitePath('/golf-gps/')}>See everything in Golf GPS</a>.
     </p>
   </PageSection>
 

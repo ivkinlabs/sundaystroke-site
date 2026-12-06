@@ -1,5 +1,21 @@
-import { hasStrings, isRecord } from './guards.ts';
-import type { SundayIssue, SundayItem, SundayPreview, SundaySection, SundaySectionKey } from '../types/sunday.ts';
+import { hasExactKeys, hasStrings, isRecord } from './guards.ts';
+import { isDrawing } from './sundayDrawingRules.ts';
+import type { Fields } from './guards.ts';
+import type {
+  SundayDrill,
+  SundayEvent,
+  SundayIssue,
+  SundayItem,
+  SundayLead,
+  SundayLongIssue,
+  SundayPage,
+  SundayPreview,
+  SundayQuickHit,
+  SundayRule,
+  SundaySection,
+  SundaySectionKey,
+  SundaySource,
+} from '../types/sunday.ts';
 
 export const SUNDAY_SECTION_HEADINGS: Readonly<Record<SundaySectionKey, string>> = {
   golf: 'Golf',
@@ -59,12 +75,108 @@ function withNulls(item: StoredItem): SundayItem {
   return { ...item, whyItMatters: item.whyItMatters ?? null, published: item.published ?? null, preview: item.preview ?? null };
 }
 
-export function parseIssue(json: string, label: string): SundayIssue {
-  const value: unknown = JSON.parse(json);
-  if (!isSundayIssue(value)) throw new Error(`${label} is not a Sunday issue`);
+function classicIssue(value: StoredIssue): SundayIssue {
   return { ...value, editorNote: value.editorNote ?? null, sections: value.sections.map((section) => ({ ...section, items: section.items.map(withNulls) })) };
 }
 
-export function sortedIssues(issues: readonly SundayIssue[]): readonly SundayIssue[] {
+export function parseIssue(json: string, label: string): SundayIssue {
+  const value: unknown = JSON.parse(json);
+  if (!isSundayIssue(value)) throw new Error(`${label} is not a Sunday issue`);
+  return classicIssue(value);
+}
+
+const LONG_ISSUE_FIELDS: readonly string[] = ['format', 'slug', 'number', 'date', 'title', 'pageTitle', 'summary', 'editorNote', 'lead', 'rule', 'drill', 'quickHits', 'events'];
+
+export const QUICK_HITS: Readonly<{ min: number; max: number }> = { min: 3, max: 5 };
+
+function isWritten(value: unknown): value is string {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function hasWritten(value: Fields, keys: readonly string[]): boolean {
+  return keys.every((key) => isWritten(value[key]));
+}
+
+function isTextList(value: unknown): value is readonly string[] {
+  return Array.isArray(value) && value.length > 0 && value.every(isWritten);
+}
+
+function isListOf<T>(value: unknown, guard: (entry: unknown) => entry is T): value is readonly T[] {
+  return Array.isArray(value) && value.every(guard);
+}
+
+function isTextOrNull(value: unknown): boolean {
+  return value === null || typeof value === 'string';
+}
+
+function isExact(value: unknown, keys: readonly string[], written: readonly string[]): value is Fields {
+  return isRecord(value) && hasExactKeys(value, keys) && hasWritten(value, written);
+}
+
+function isSourcePreview(value: unknown): value is SundayPreview {
+  return isExact(value, ['title', 'siteName', 'description', 'image'], ['title', 'siteName']) && typeof value.description === 'string' && isTextOrNull(value.image);
+}
+
+function isSource(value: unknown): value is SundaySource {
+  return (
+    isExact(value, ['label', 'url', 'published', 'preview'], ['label', 'url']) &&
+    isTextOrNull(value.published) &&
+    (value.preview === null || isSourcePreview(value.preview))
+  );
+}
+
+function isLead(value: unknown): value is SundayLead {
+  return isExact(value, ['headline', 'paragraphs', 'take', 'source'], ['headline', 'take']) && isTextList(value.paragraphs) && isSource(value.source);
+}
+
+function isRule(value: unknown): value is SundayRule {
+  return (
+    isExact(value, ['headline', 'reference', 'paragraphs', 'drawing', 'source'], ['headline', 'reference']) &&
+    isTextList(value.paragraphs) &&
+    isDrawing(value.drawing) &&
+    isSource(value.source)
+  );
+}
+
+function isDrill(value: unknown): value is SundayDrill {
+  return isExact(value, ['headline', 'paragraphs', 'steps', 'drawing'], ['headline']) && isTextList(value.paragraphs) && isTextList(value.steps) && isDrawing(value.drawing);
+}
+
+function isQuickHit(value: unknown): value is SundayQuickHit {
+  return isExact(value, ['headline', 'line', 'source'], ['headline', 'line']) && isSource(value.source);
+}
+
+function isEvent(value: unknown): value is SundayEvent {
+  return isExact(value, ['name', 'dates', 'venue', 'url'], ['name', 'dates', 'venue', 'url']);
+}
+
+export function isStoredLongIssue(value: unknown): value is SundayLongIssue {
+  return (
+    isExact(value, LONG_ISSUE_FIELDS, ['slug', 'date', 'title', 'pageTitle', 'summary']) &&
+    value.format === 'long' &&
+    typeof value.number === 'number' &&
+    isTextOrNull(value.editorNote) &&
+    isLead(value.lead) &&
+    isRule(value.rule) &&
+    isDrill(value.drill) &&
+    isListOf(value.quickHits, isQuickHit) &&
+    value.quickHits.length >= QUICK_HITS.min &&
+    value.quickHits.length <= QUICK_HITS.max &&
+    isListOf(value.events, isEvent)
+  );
+}
+
+export function isLongIssue(page: SundayPage): page is SundayLongIssue {
+  return 'format' in page;
+}
+
+export function parsePage(json: string, label: string): SundayPage {
+  const value: unknown = JSON.parse(json);
+  if (isStoredLongIssue(value)) return value;
+  if (isRecord(value) && value.format === undefined && isSundayIssue(value)) return classicIssue(value);
+  throw new Error(`${label} is not a Sunday issue`);
+}
+
+export function sortedIssues<T extends SundayPage>(issues: readonly T[]): readonly T[] {
   return [...issues].sort((a, b) => a.number - b.number);
 }

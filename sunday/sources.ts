@@ -24,6 +24,28 @@ export interface WordRange {
 export const NOTE_WORDS: WordRange = { min: 60, max: 120 };
 export const BODY_WORDS: WordRange = { min: 60, max: 150 };
 export const WHY_WORDS: WordRange = { min: 6, max: 35 };
+export const ISSUE_WORDS: WordRange = { min: 800, max: 1300 };
+export const LEAD_PARAGRAPHS: WordRange = { min: 3, max: 5 };
+export const LEAD_WORDS: WordRange = { min: 250, max: 450 };
+export const TAKE_WORDS: WordRange = { min: 40, max: 110 };
+export const RULE_WORDS: WordRange = { min: 120, max: 250 };
+export const DRILL_WORDS: WordRange = { min: 60, max: 160 };
+export const DRILL_STEPS: WordRange = { min: 3, max: 6 };
+export const STEP_WORDS: WordRange = { min: 4, max: 30 };
+export const QUICK_HIT_WORDS: WordRange = { min: 15, max: 50 };
+export const QUICK_HIT_SENTENCES: WordRange = { min: 1, max: 2 };
+export const MAX_EVENTS: number = 5;
+export const RULE_REFERENCE: RegExp = /^Rule \d{1,2}(?:\.\d{1,2}[a-z]?)?$/;
+
+export interface RuleSource {
+  label: string;
+  host: string;
+}
+
+export const RULE_SOURCES: readonly RuleSource[] = [
+  { label: 'The R&A', host: 'randa.org' },
+  { label: 'USGA', host: 'usga.org' },
+];
 export const COPIED_RUN_WORDS: number = 8;
 export const ITEM_WINDOW_DAYS: number = 7;
 export const EXCERPT_CHARS: number = 280;
