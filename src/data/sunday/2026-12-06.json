@@ -1,0 +1,360 @@
+{
+  "format": "long",
+  "slug": "2026-12-06",
+  "number": 4,
+  "date": "Sunday 6 December 2026",
+  "title": "The Sunday post, issue 4",
+  "pageTitle": "Handicaps for Simulator Golf, a Ball Moved off the Green & the Fringe Ladder | SundayStroke",
+  "summary": "Simulator golf is getting its own handicap, why a ball you nudge off the green costs a stroke, and a fringe putting drill for winter.",
+  "editorNote": null,
+  "lead": {
+    "headline": "Simulator golf is getting a handicap",
+    "paragraphs": [
+      "Golf's two rule-makers want indoor golfers to have a handicap of their own. The R&A and the USGA are working together on a handicap standard for simulator golf that would be recognised around the world. A pilot is due to start in 2027, with a worldwide launch planned for 2028.",
+      "The first version will be narrow. The aim is a reliable measure of how well someone plays on one particular simulator platform, so a handicap earned there stays there. It will not carry over to golf on a course, and it will not move from one simulator system to another. The two bodies say they have been talking to simulator makers and asking national associations and players for feedback, and that the roll-out will set standards for governance, data and sub-licensing much like those of the World Handicap System.",
+      "Earlier this year The R&A counted 68.3 million adults and juniors playing golf away from a course, a figure that takes in driving ranges as well as simulators. A National Golf Foundation report in 2025 put the number of golfers using simulators in the USA at more than four million, with as many non-golfers playing screen golf alongside them.",
+      "Grant Moir of The R&A called the Handicap Index golf's unique selling point, the thing that lets players of every standard compete fairly. Thomas Pagel of the USGA called it a chance to extend handicapping to another form of the game, while accepting that playing on a screen is a different experience from playing on grass. Golf Ireland welcomed the plan straight away. Its chief executive, Mark Kennelly, pointed to the people who start indoors, practise there through the winter or play with friends, and said he hopes more of them will try the course and join clubs."
+    ],
+    "take": "If you spend the winter in a simulator bay, those sessions will soon earn a number that counts for something, even if it stays indoors. It will not touch the Handicap Index you play off at your club, so a hot run on a screen cannot cut your shots for the spring medal. It could also help a friend who has only played indoors turn up at the club with an indoor handicap and the habit of keeping score.",
+    "source": {
+      "label": "National Club Golfer",
+      "url": "https://www.nationalclubgolfer.com/whs/simulator-golf-handicap/",
+      "published": "2026-11-30",
+      "preview": {
+        "title": "You could soon get an official handicap without playing on a golf course - National Club Golfer | National Club Golfer",
+        "siteName": "National Club Golfer",
+        "description": "The R&A and USGA have announced plans for a simulator golf handicap standard, with a pilot scheduled for 2027",
+        "image": "https://www.nationalclubgolfer.com/wp-content/uploads/2026/11/SimulatorHandicaps.jpg"
+      }
+    }
+  },
+  "rule": {
+    "headline": "Nudge your ball off the green and it costs a stroke",
+    "reference": "Rule 9.4b",
+    "paragraphs": [
+      "If you lift your ball at rest, touch it on purpose or cause it to move, you get one penalty stroke and the ball goes back on its original spot. If you don't know the spot, you estimate it. The stroke counts even when the move is an accident, so knocking the ball off its spot with the club as you set up in the rough or on the fringe costs you. Play it from where it ended up instead of replacing it and you get the general penalty, two strokes in stroke play, in place of the one.",
+      "There are five exceptions with no penalty. The common ones are an accidental move while you search for or identify your ball, an accidental move anywhere on the putting green, and an accidental move while you mark, lift or replace the ball, remove a movable obstruction, or measure or take relief under a Rule. A ball that comes to rest against you or your bag after a stroke or a drop can also move as you step away, free.",
+      "The common mistake is thinking the putting green exception applies everywhere. On the green, moving your ball by accident is free. One step off it, on the fringe, the same accidental move costs a stroke."
+    ],
+    "drawing": {
+      "title": "On the green it is free, on the fringe it costs a stroke",
+      "alt": "A putting green with a flag. One ball sits on the green, where an accidental move has no penalty. A second ball sits on the fringe beside a golfer; moving it costs one stroke and it goes back on its spot.",
+      "caption": "Move your ball by accident on the green and there is no penalty. Do it on the fringe and add a stroke, then replace it.",
+      "shapes": [
+        {
+          "kind": "fairway",
+          "points": [
+            {
+              "x": 20,
+              "y": 40
+            },
+            {
+              "x": 390,
+              "y": 40
+            },
+            {
+              "x": 390,
+              "y": 215
+            },
+            {
+              "x": 20,
+              "y": 215
+            }
+          ]
+        },
+        {
+          "kind": "green",
+          "at": {
+            "x": 265,
+            "y": 125
+          },
+          "radius": 75
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 295,
+            "y": 110
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 240,
+            "y": 150
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 165,
+            "y": 175
+          }
+        },
+        {
+          "kind": "golfer",
+          "at": {
+            "x": 145,
+            "y": 180
+          }
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 240,
+            "y": 172
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 180,
+            "y": 200
+          },
+          "number": 2
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 160,
+            "y": 28
+          },
+          "text": "Green, no penalty"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 20,
+            "y": 238
+          },
+          "text": "Fringe, 1 stroke"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 28,
+            "y": 110
+          },
+          "text": "Replace it"
+        }
+      ]
+    },
+    "source": {
+      "label": "The R&A",
+      "url": "https://www.randa.org/en/rog/the-rules-of-golf/rule-9",
+      "published": null,
+      "preview": {
+        "title": "The R&A",
+        "siteName": "R&A",
+        "description": "The R&A seeks to engage in and support activities for the benefit of the sport of golf from The Royal and Ancient Golf Club of St Andrews.",
+        "image": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/d49ae07b-518f-4e19-87da-650ba3351d38/randaLogoDark.png"
+      }
+    }
+  },
+  "drill": {
+    "headline": "The fringe ladder",
+    "paragraphs": [
+      "Putts from the fringe are where moving the ball at address costs a stroke, and where most of us leave the ball short or race it past. This drill trains a clean set-up and the pace for those putts. You set the putter down with a small gap behind the ball, so the club never touches it, and roll three balls from the fringe at short, medium and long range to one hole. You know it works when seven of nine finish within a putter-length of the hole and no ball moves as you set up."
+    ],
+    "steps": [
+      "Put three balls on the fringe around the green: one short putt, one medium and one long.",
+      "Set the putter down a ball's width behind each ball so the club never touches it.",
+      "Putt the short one first, then the medium, then the long one to the same hole.",
+      "Score a point for every ball that stops within a putter-length of the hole.",
+      "Play three rounds of three balls and aim for seven points before moving the balls."
+    ],
+    "drawing": {
+      "title": "The fringe ladder",
+      "alt": "A putting green with a hole and flag. Three balls sit on the fringe around it, numbered 1 to 3 from the shortest putt to the longest, and each rolls toward the same hole.",
+      "caption": "Putt 1, 2 and 3 from the fringe to one hole. Score a point for each ball that stops within a putter-length.",
+      "shapes": [
+        {
+          "kind": "green",
+          "at": {
+            "x": 230,
+            "y": 125
+          },
+          "radius": 95
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 290,
+            "y": 100
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 340,
+            "y": 80
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 230,
+            "y": 230
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 120,
+            "y": 90
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 336,
+              "y": 82
+            },
+            {
+              "x": 315,
+              "y": 92
+            },
+            {
+              "x": 294,
+              "y": 100
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 232,
+              "y": 224
+            },
+            {
+              "x": 265,
+              "y": 160
+            },
+            {
+              "x": 288,
+              "y": 106
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 126,
+              "y": 90
+            },
+            {
+              "x": 205,
+              "y": 88
+            },
+            {
+              "x": 285,
+              "y": 100
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 360,
+            "y": 62
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 205,
+            "y": 232
+          },
+          "number": 2
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 120,
+            "y": 66
+          },
+          "number": 3
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 200
+          },
+          "text": "Fringe"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 300,
+            "y": 130
+          },
+          "text": "Hole"
+        }
+      ]
+    }
+  },
+  "quickHits": [
+    {
+      "headline": "Niemann wins the Australian Open in a playoff",
+      "line": "Joaquin Niemann lost a four-shot overnight lead with a three-putt bogey on the 72nd hole at Kingston Heath, then beat Ryo Hisatsune, who shot 63, with a birdie at the first extra hole. The win sends him to the Masters and The Open.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/golf/news/12176/13620648/australian-open-joaquin-niemann-snatches-play-off-win-on-dp-world-tour-return-to-secure-spots-at-the-masters-and-the-open",
+        "published": "2026-12-06",
+        "preview": {
+          "title": "Australian Open: Joaquin Niemann snatches play-off win on DP World Tour return to secure spots at The Masters and The Open",
+          "siteName": "Sky Sports",
+          "description": "Joaquin Niemann secured the Australian Open for a second time; Niemann secures spots at The Masters and The Open for his victory at Kingston Heath GC; Rory McIlroy faded to a tied-34th finish after a…",
+          "image": "https://e0.365dm.com/26/12/1600x900/skysports-joaquin-niemann-australian-open_7425782.jpg?20261206070012&outputformat=webp"
+        }
+      }
+    },
+    {
+      "headline": "A penalty, then a par save, for the Sun City leader",
+      "line": "Davis Bryant, ranked 192nd in the world, called a one-stroke penalty on himself under Rule 9.4b when his ball moved in the intermediate cut by the sixth green, then holed a 12-footer for par. He took a one-shot lead into Sunday.",
+      "source": {
+        "label": "GOLF.com",
+        "url": "https://golf.com/news/underdog-tour-pro-clings-tournament-lead-penalty/",
+        "published": "2026-12-05",
+        "preview": {
+          "title": "Underdog Tour pro clings to tournament lead after calling penalty on himself | News | GOLF.com",
+          "siteName": "Golf",
+          "description": "Davis Bryant, the 192nd-ranked player in the world, will spend Sunday at the Nedbank Challenge trying to hold off far more decorated pursuers.",
+          "image": "https://golf.com/wp-content/uploads/2026/12/bryant-scaled.webp?_t=1796504147"
+        }
+      }
+    },
+    {
+      "headline": "Gil Hanse steps away from Mid Ocean",
+      "line": "The architect has left the $40 million restoration of the Charles Blair Macdonald course in Bermuda after the club's director of agronomy resigned. Members are split over how much of the money should go to the course rather than the clubhouse.",
+      "source": {
+        "label": "GOLF.com",
+        "url": "https://golf.com/travel/gil-hanse-resigns-40-million-restoration-mid-ocean/",
+        "published": "2026-12-06",
+        "preview": {
+          "title": "Gil Hanse resigns from $40 million restoration of Top 100 course | Travel | GOLF.com",
+          "siteName": "Golf",
+          "description": "Turmoil at Mid Ocean, a fabled century-old course, led to the resignation of the architect hired to restore it.",
+          "image": "https://golf.com/wp-content/uploads/2023/09/mid-ocean-club.jpg?_t=1796512366"
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "Nedbank Golf Challenge",
+      "dates": "3 to 6 December",
+      "venue": "Gary Player Country Club, Sun City",
+      "url": "https://www.nedbankgolfchallenge.com/"
+    }
+  ]
+}
