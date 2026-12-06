@@ -180,3 +180,11 @@ export function parsePage(json: string, label: string): SundayPage {
 export function sortedIssues<T extends SundayPage>(issues: readonly T[]): readonly T[] {
   return [...issues].sort((a, b) => a.number - b.number);
 }
+
+export function pagesFromFiles(files: Readonly<Record<string, string>>): readonly SundayPage[] {
+  return sortedIssues(Object.entries(files).map(([path, json]) => parsePage(json, path)));
+}
+
+export function classicIssues(pages: readonly SundayPage[]): readonly SundayIssue[] {
+  return pages.filter((page): page is SundayIssue => !isLongIssue(page));
+}
