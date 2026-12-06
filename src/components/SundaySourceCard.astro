@@ -23,7 +23,7 @@ const { item } = Astro.props;
   )}
   <span class="flex min-w-0 flex-col gap-1.5 p-4">
     <span class="ss-tag text-mist">{item.preview?.siteName ?? item.sourceLabel}</span>
-    <span class="font-semibold leading-snug">{item.preview?.title ?? `Read the full story at ${item.sourceLabel}`}</span>
+    <span class="font-semibold leading-snug">{item.preview?.title ?? 'The full story'}</span>
     {item.preview !== null && item.preview.description !== '' && (
       <span class="text-sm leading-relaxed text-mist">{item.preview.description}</span>
     )}

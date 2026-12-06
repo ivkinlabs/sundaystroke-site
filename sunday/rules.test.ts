@@ -7,6 +7,7 @@ import type { CandidateFile } from './types.ts';
 import type { SundayIssue, SundaySection } from '../src/types/sunday.ts';
 import { SUNDAY_ISSUES } from '../src/data/sunday.ts';
 
+const TELLS_CHECKED_FROM: string = '2026-12-06';
 const issueOne = SUNDAY_ISSUES[0];
 if (issueOne === undefined) throw new Error('issue 1 is missing');
 
@@ -120,6 +121,20 @@ describe('issueProblems', () => {
     expect(issueProblems(again, { ...context(candidatesFor(issueOne)) }).join()).toContain('already exists');
   });
 
+  it('fails writing that keeps one of the listed AI tells', () => {
+    expect(storyProblems({ body: `${golfStory.body} It was not just a win.` })).toContain('"A final-round charge" keeps a contrast reveal ("not just")');
+    expect(issueProblems({ ...ISSUE_TWO, summary: 'A pivotal charge and a putting habit.' }, context())).toContain('the summary keeps an AI vocabulary word ("pivotal")');
+    expect(issueProblems({ ...ISSUE_TWO, editorNote: `${ISSUE_TWO.editorNote ?? ''} He won 3–2.` }, context())).toContain("the editor's note keeps an em or en dash (\"–\")");
+    expect(storyProblems({ headline: 'Smith’s final-round charge' })).toContain('"Smith’s final-round charge" keeps a curly quote ("’")');
+  });
+
+  it('names each source once, on its card, never in the write-up', () => {
+    expect(storyProblems({ body: `${golfStory.body} BBC Sport reported it first.` })).toContain('"A final-round charge" credits BBC Sport in its text; its source card already names it');
+    expect(storyProblems({ whyItMatters: 'As the BBC Sport report says, play your own round and ignore the scores.' })).toContain('"A final-round charge" credits BBC Sport in its text; its source card already names it');
+    expect(storyProblems({ body: `${golfStory.body} Read the full story at BBC Sport.` }).join()).toContain('credits BBC Sport in its text');
+    expect(issueProblems(ISSUE_TWO, context()).join()).not.toContain('credits PDGA');
+  });
+
   it('counts sentences without splitting on common abbreviations', () => {
     expect(sentenceCount('Dr. Smith won in the U.S. on Sunday.')).toBe(1);
     expect(sentenceCount('He won. She was second!')).toBe(2);
@@ -131,7 +146,9 @@ describe('every published issue', () => {
     SUNDAY_ISSUES.forEach((issue, at) => {
       const problems = issueProblems(issue, { earlierIssues: SUNDAY_ISSUES.slice(0, at), candidates: candidatesFor(issue), minItems: MIN_CHECKED_ITEMS });
       const earlierLayout = issue.editorNote === null;
-      expect(earlierLayout ? problems.filter((problem) => problem.startsWith('the copy')) : problems, issue.slug).toEqual([]);
+      const beforeTellsCheck = issue.slug < TELLS_CHECKED_FROM;
+      const judged = beforeTellsCheck ? problems.filter((problem) => !problem.includes(' keeps ')) : problems;
+      expect(earlierLayout ? judged.filter((problem) => problem.startsWith('the copy')) : judged, issue.slug).toEqual([]);
     });
   });
 

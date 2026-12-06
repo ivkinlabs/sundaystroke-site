@@ -11,10 +11,9 @@ interface Props {
 const { item, anchor } = Astro.props;
 ---
 <div id={anchor} class="ss-card mb-6 scroll-mt-28 p-5 md:p-6" data-sunday-item>
-  <p class="ss-tag !my-0 text-mist">
-    {item.sourceLabel}
-    {item.published !== null && <> · <time datetime={item.published}>{displayDay(item.published)}</time></>}
-  </p>
+  {item.published !== null && (
+    <p class="ss-tag !my-0 text-mist"><time datetime={item.published}>{displayDay(item.published)}</time></p>
+  )}
   <h3 class="!mt-2">{item.headline}</h3>
   <p>{item.body}</p>
   {item.whyItMatters !== null && (

@@ -4,7 +4,7 @@ import { doneMessage, stepsStillDue } from './done.ts';
 import { fetchMain, issueOnMain, issuesOnMain, openPull } from './github.ts';
 import { issueDateFor, plan } from './plan.ts';
 import { FACTORY_RUNTIME } from './sources.ts';
-import { REPORT_MARKER, readCheckRecord, statePaths } from './state.ts';
+import { REPORT_MARKER, statePaths } from './state.ts';
 import type { StatePaths } from './state.ts';
 import type { IssueState, MadridDay, Plan } from './types.ts';
 
@@ -19,15 +19,6 @@ function issueState(issueDate: string): IssueState {
   return openPull(issueDate) === null ? 'none' : 'open-pr';
 }
 
-function checkerConfirmedNothing(issueDate: string, paths: StatePaths): boolean {
-  if (!existsSync(paths.confirmedNothing)) return false;
-  const record = readCheckRecord(paths.confirmedNothing);
-  if (record.issueDate !== issueDate || record.verdicts.some((verdict) => verdict.verdict === 'confirmed')) {
-    throw new Error(`${paths.confirmedNothing} does not record an empty check for ${issueDate}`);
-  }
-  return true;
-}
-
 function currentPlan(): CurrentPlan {
   const today = madridDay(new Date());
   const issueDate = issueDateFor(today);
@@ -37,7 +28,6 @@ function currentPlan(): CurrentPlan {
     today,
     issueState: issueState(issueDate),
     candidatesCollected: existsSync(paths.candidates),
-    checkerConfirmedNothing: checkerConfirmedNothing(issueDate, paths),
     publishedIssues: issuesOnMain().length,
     reportSent: existsSync(REPORT_MARKER),
   });

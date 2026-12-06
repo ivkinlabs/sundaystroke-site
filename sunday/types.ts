@@ -78,7 +78,6 @@ export interface PlanFacts {
   today: MadridDay;
   issueState: IssueState;
   candidatesCollected: boolean;
-  checkerConfirmedNothing: boolean;
   publishedIssues: number;
   reportSent: boolean;
 }
