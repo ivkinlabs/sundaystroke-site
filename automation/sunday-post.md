@@ -10,6 +10,7 @@ Your working directory is a fresh worktree of the site on `origin/main`. Every s
 2. If `steps` is empty, you are done: stop without any message.
 3. `npm ci`
 4. Do each step below in the order `steps` lists them. If a step fails, stop there: don't message anyone and don't work around the failure. After your run the factory runs `sunday/done.sh`, which fails while a step is still due and alerts the owner.
+   One exception: when `npm run build` fails only in a test under `sunday/` or `src/` that breaks because this week's issue now exists (a test that reads the live issues folder and expects an old issue number, date or count), fix that test so it no longer reads the live issues and commit only that test file before `open-pr`, with a commit message that names the test and the fix; `open-pr` branches from your commit, so the pull request carries it. Never loosen what a test checks, and never touch any other failing test.
 
 ## find
 
