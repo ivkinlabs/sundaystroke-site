@@ -1,0 +1,26 @@
+---
+import { DRAWING_HEIGHT, DRAWING_WIDTH, drawingElements } from '../lib/sundayDrawingSvg';
+import type { SundayDrawing } from '../types/sundayDrawing';
+
+interface Props {
+  drawing: SundayDrawing;
+  id: string;
+}
+
+const { drawing, id } = Astro.props;
+const elements = drawingElements(drawing);
+---
+<figure class="not-prose my-8" data-sunday-drawing>
+  <svg
+    viewBox={`0 0 ${DRAWING_WIDTH} ${DRAWING_HEIGHT}`}
+    role="img"
+    aria-labelledby={`${id}-title`}
+    aria-describedby={`${id}-desc`}
+    class="h-auto w-full rounded-xl border border-line font-sans"
+  >
+    <title id={`${id}-title`}>{drawing.title}</title>
+    <desc id={`${id}-desc`}>{drawing.alt}</desc>
+    {elements.map(({ tag: Tag, attributes, text }) => <Tag {...attributes}>{text}</Tag>)}
+  </svg>
+  <figcaption class="mt-3 text-sm leading-relaxed text-mist">{drawing.caption}</figcaption>
+</figure>
