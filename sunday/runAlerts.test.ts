@@ -11,7 +11,7 @@ describe('failureAlert', () => {
     expect(alert?.html).toContain('<b>The Sunday post for Sunday 6 December 2026 stopped at write.</b>');
     expect(alert?.html).toContain('npm run build failed in sunday/longRules.test.ts');
     expect(alert?.html).toContain('Still due: write, check, open-pr.');
-    expect(alert?.html).toContain('tries again at half past every hour');
+    expect(alert?.html).toContain('tries again every 3 hours today');
     expect(alert?.alerts).toEqual({ failedSteps: ['write'], liveAnnounced: false });
   });
 

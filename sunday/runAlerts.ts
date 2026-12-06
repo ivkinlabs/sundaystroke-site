@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from './sources.ts';
 import type { RunAlerts, Step, StopRecord } from './types.ts';
 
 export const NO_ALERTS: RunAlerts = { failedSteps: [], liveAnnounced: false };
-export const RETRY_NOTE: string = "The run tries again at half past every hour until 22:30 today, so a fix on the site's main branch is picked up without a rerun. You get one line here when the post is live.";
+export const RETRY_NOTE: string = "The run tries again every 3 hours today, last at 20:30, so a fix on the site's main branch is picked up without a rerun. You get one line here when the post is live.";
 
 export interface OwnerLine {
   html: string;
