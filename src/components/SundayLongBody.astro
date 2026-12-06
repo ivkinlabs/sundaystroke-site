@@ -1,0 +1,82 @@
+---
+import SundayDrawing from './SundayDrawing.astro';
+import SundaySourceCard from './SundaySourceCard.astro';
+import { displayDay } from '../utils/dates';
+import type { SundayLongIssue } from '../types/sunday';
+
+interface Props {
+  issue: SundayLongIssue;
+}
+
+const { issue } = Astro.props;
+const { lead, rule, drill, quickHits, events } = issue;
+const contents = [
+  { anchor: 'lead', title: lead.headline },
+  { anchor: 'rule-of-the-week', title: `Rule of the week: ${rule.headline}` },
+  { anchor: 'drill', title: `Drill to try: ${drill.headline}` },
+  ...(quickHits.length > 0 ? [{ anchor: 'quick-hits', title: 'Quick hits' }] : []),
+  ...(events.length > 0 ? [{ anchor: 'events', title: 'This week’s events' }] : []),
+];
+---
+<nav aria-labelledby="in-this-issue" class="ss-card not-prose mb-10 p-5">
+  <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
+  <ol class="mt-3 flex flex-col gap-2">
+    {contents.map((entry) => <li><a href={`#${entry.anchor}`} class="text-ice hover:text-volt">{entry.title}</a></li>)}
+  </ol>
+</nav>
+
+<section aria-labelledby="lead" data-sunday-part="lead">
+  <p class="ss-eyebrow !mb-0">The lead</p>
+  <h2 id="lead" class="scroll-mt-28 !mt-2">{lead.headline}</h2>
+  {lead.source.published !== null && (
+    <p class="ss-tag text-mist"><time datetime={lead.source.published}>{displayDay(lead.source.published)}</time></p>
+  )}
+  {lead.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <aside class="ss-card not-prose my-6 border-l-4 !border-l-volt p-5" aria-label="Our take for club golfers">
+    <p class="ss-eyebrow">Our take for club golfers</p>
+    <p class="mt-2 text-lg leading-relaxed text-ice">{lead.take}</p>
+  </aside>
+  <SundaySourceCard source={lead.source} />
+</section>
+
+<section aria-labelledby="rule-of-the-week" data-sunday-part="rule">
+  <p class="ss-eyebrow !mb-0 border-t border-line pt-10">Rule of the week · {rule.ruleNumber}</p>
+  <h2 id="rule-of-the-week" class="scroll-mt-28 !mt-2">{rule.headline}</h2>
+  {rule.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <SundayDrawing drawing={rule.diagram} id="rule-diagram" />
+  <p><a href={rule.ruleUrl}>Read {rule.ruleNumber} in the Rules of Golf</a></p>
+</section>
+
+<section aria-labelledby="drill" data-sunday-part="drill">
+  <p class="ss-eyebrow !mb-0 border-t border-line pt-10">Drill to try this week</p>
+  <h2 id="drill" class="scroll-mt-28 !mt-2">{drill.headline}</h2>
+  {drill.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <SundayDrawing drawing={drill.drawing} id="drill-drawing" />
+  <ol>
+    {drill.steps.map((step) => <li>{step}</li>)}
+  </ol>
+</section>
+
+{quickHits.length > 0 && (
+  <section aria-labelledby="quick-hits" data-sunday-part="quick-hits">
+    <h2 id="quick-hits" class="scroll-mt-28 border-t border-line pt-10">Quick hits</h2>
+    {quickHits.map((hit, at) => (
+      <div id={`quick-hit-${at + 1}`} class="mb-8 scroll-mt-28">
+        <h3 class="!mb-1">{hit.headline}</h3>
+        <p class="!mt-1">{hit.text}</p>
+        <SundaySourceCard source={hit.source} />
+      </div>
+    ))}
+  </section>
+)}
+
+{events.length > 0 && (
+  <section aria-labelledby="events" data-sunday-part="events">
+    <h2 id="events" class="scroll-mt-28 border-t border-line pt-10">This week’s events</h2>
+    <ul>
+      {events.map((event) => (
+        <li><a href={event.url}>{event.name}</a>, {event.dates}, {event.venue}</li>
+      ))}
+    </ul>
+  </section>
+)}

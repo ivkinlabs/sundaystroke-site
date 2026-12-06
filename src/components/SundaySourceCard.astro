@@ -1,19 +1,19 @@
 ---
-import type { SundayItem } from '../types/sunday';
+import type { SundaySource } from '../types/sunday';
 
 interface Props {
-  item: SundayItem;
+  source: SundaySource;
 }
 
-const { item } = Astro.props;
+const { source } = Astro.props;
 ---
 <a
-  href={item.sourceUrl}
+  href={source.url}
   class="not-prose mt-5 flex flex-col overflow-hidden sm:flex-row rounded-xl border border-line bg-raised text-ice no-underline transition-colors hover:border-volt focus-visible:border-volt"
 >
-  {item.preview !== null && item.preview.image !== null && (
+  {source.preview !== null && source.preview.image !== null && (
     <img
-      src={item.preview.image}
+      src={source.preview.image}
       alt=""
       loading="lazy"
       decoding="async"
@@ -22,10 +22,10 @@ const { item } = Astro.props;
     />
   )}
   <span class="flex min-w-0 flex-col gap-1.5 p-4">
-    <span class="ss-tag text-mist">{item.preview?.siteName ?? item.sourceLabel}</span>
-    <span class="font-semibold leading-snug">{item.preview?.title ?? 'The full story'}</span>
-    {item.preview !== null && item.preview.description !== '' && (
-      <span class="text-sm leading-relaxed text-mist">{item.preview.description}</span>
+    <span class="ss-tag text-mist">{source.preview?.siteName ?? source.label}</span>
+    <span class="font-semibold leading-snug">{source.preview?.title ?? 'The full story'}</span>
+    {source.preview !== null && source.preview.description !== '' && (
+      <span class="text-sm leading-relaxed text-mist">{source.preview.description}</span>
     )}
     <span class="text-sm text-volt">Read the original story <span aria-hidden="true">→</span></span>
   </span>

@@ -1,4 +1,4 @@
-import { SUNDAY_ISSUES } from './sunday';
+import { SUNDAY_EDITIONS } from './sunday';
 import { TUTORIALS } from './tutorials';
 
 const STATIC_PAGES: readonly string[] = [
@@ -25,6 +25,6 @@ export function sitemapPaths(): readonly string[] {
   return [
     ...STATIC_PAGES,
     ...TUTORIALS.map((tutorial) => `/learn/${tutorial.slug}/`),
-    ...SUNDAY_ISSUES.map((issue) => `/sunday/${issue.slug}/`),
+    ...SUNDAY_EDITIONS.map((issue) => `/sunday/${issue.slug}/`),
   ];
 }

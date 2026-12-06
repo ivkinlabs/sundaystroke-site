@@ -1,0 +1,61 @@
+{
+  "format": "long",
+  "slug": "2026-12-13",
+  "number": 4,
+  "date": "Sunday 13 December 2026",
+  "title": "The Sunday post, issue 4",
+  "pageTitle": "A test issue | SundayStroke",
+  "summary": "A test issue in the long format.",
+  "lead": {
+    "headline": "A lead story",
+    "paragraphs": ["The first paragraph of the lead story.", "The second paragraph of the lead story."],
+    "take": "What a club golfer can take from it.",
+    "source": {
+      "label": "Example News",
+      "url": "https://example.com/lead",
+      "published": "2026-12-10",
+      "preview": { "title": "The original lead story", "siteName": "Example News", "description": "A short description.", "image": null }
+    }
+  },
+  "rule": {
+    "headline": "Relief from a red penalty area",
+    "ruleNumber": "Rule 17.1",
+    "ruleUrl": "https://www.randa.org/en/rog/the-rules-of-golf/rule-17",
+    "paragraphs": ["What the rule says, in plain words."],
+    "diagram": {
+      "title": "Lateral relief",
+      "alt": "A ball crosses the red line of a pond and the golfer drops beside it.",
+      "caption": "Drop within two club-lengths of where the ball last crossed the red line.",
+      "shapes": [
+        { "kind": "fairway", "points": [{ "x": 20, "y": 200 }, { "x": 380, "y": 60 }, { "x": 380, "y": 120 }, { "x": 20, "y": 240 }] },
+        { "kind": "water", "points": [{ "x": 180, "y": 90 }, { "x": 260, "y": 80 }, { "x": 270, "y": 150 }, { "x": 190, "y": 160 }] },
+        { "kind": "line", "from": { "x": 175, "y": 85 }, "to": { "x": 195, "y": 165 }, "style": "red-stakes" },
+        { "kind": "marker", "at": { "x": 182, "y": 125 }, "number": 1 }
+      ]
+    }
+  },
+  "drill": {
+    "headline": "The clock drill",
+    "paragraphs": ["Why the drill helps."],
+    "steps": ["Put four balls around the hole.", "Hole all four in a row."],
+    "drawing": {
+      "title": "Four balls around the hole",
+      "alt": "Four balls sit one metre from the hole at twelve, three, six and nine o'clock.",
+      "caption": "Start at twelve o'clock and go round.",
+      "shapes": [
+        { "kind": "green", "at": { "x": 200, "y": 125 }, "radius": 100 },
+        { "kind": "flag", "at": { "x": 200, "y": 125 } },
+        { "kind": "ball", "at": { "x": 200, "y": 75 } },
+        { "kind": "ball", "at": { "x": 250, "y": 125 } }
+      ]
+    }
+  },
+  "quickHits": [
+    {
+      "headline": "A quick hit",
+      "text": "One line about it.",
+      "source": { "label": "Example News", "url": "https://example.com/hit", "published": null, "preview": null }
+    }
+  ],
+  "events": [{ "name": "An event", "dates": "17 to 20 December", "venue": "A club, a town", "url": "https://example.com/event" }]
+}

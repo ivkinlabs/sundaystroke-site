@@ -1,5 +1,5 @@
 import { hasStrings, isRecord } from './guards.ts';
-import type { SundayIssue, SundayItem, SundayPreview, SundaySection, SundaySectionKey } from '../types/sunday.ts';
+import type { SundayIssue, SundayIssueHeader, SundayItem, SundayPreview, SundaySection, SundaySectionKey, SundaySource } from '../types/sunday.ts';
 
 export const SUNDAY_SECTION_HEADINGS: Readonly<Record<SundaySectionKey, string>> = {
   golf: 'Golf',
@@ -21,7 +21,7 @@ function isTextOrMissing(value: unknown): boolean {
   return value === undefined || value === null || typeof value === 'string';
 }
 
-function isPreview(value: unknown): value is SundayPreview {
+export function isPreview(value: unknown): value is SundayPreview {
   return isRecord(value) && hasStrings(value, ['title', 'siteName', 'description']) && (value.image === null || typeof value.image === 'string');
 }
 
@@ -65,6 +65,10 @@ export function parseIssue(json: string, label: string): SundayIssue {
   return { ...value, editorNote: value.editorNote ?? null, sections: value.sections.map((section) => ({ ...section, items: section.items.map(withNulls) })) };
 }
 
-export function sortedIssues(issues: readonly SundayIssue[]): readonly SundayIssue[] {
+export function sortedIssues<T extends SundayIssueHeader>(issues: readonly T[]): readonly T[] {
   return [...issues].sort((a, b) => a.number - b.number);
+}
+
+export function itemSource(item: SundayItem): SundaySource {
+  return { label: item.sourceLabel, url: item.sourceUrl, published: item.published, preview: item.preview };
 }

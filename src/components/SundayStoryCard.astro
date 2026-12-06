@@ -1,5 +1,6 @@
 ---
 import SundaySourceCard from './SundaySourceCard.astro';
+import { itemSource } from '../lib/sundayIssue';
 import { displayDay } from '../utils/dates';
 import type { SundayItem } from '../types/sunday';
 
@@ -19,5 +20,5 @@ const { item, anchor } = Astro.props;
   {item.whyItMatters !== null && (
     <p><strong>Why it matters:</strong> {item.whyItMatters}</p>
   )}
-  <SundaySourceCard item={item} />
+  <SundaySourceCard source={itemSource(item)} />
 </div>
