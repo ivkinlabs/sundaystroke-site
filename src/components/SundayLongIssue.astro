@@ -1,0 +1,61 @@
+---
+import SundayDrawing from './SundayDrawing.astro';
+import SundaySourceCard from './SundaySourceCard.astro';
+import type { SundayLongIssue } from '../types/sunday';
+
+interface Props {
+  issue: SundayLongIssue;
+}
+
+const { lead, rule, drill, quickHits, events } = Astro.props.issue;
+---
+<section data-sunday-part="lead" aria-labelledby="lead">
+  <p class="ss-eyebrow !mb-0">The big story</p>
+  <h2 id="lead" class="!mt-2 scroll-mt-28">{lead.headline}</h2>
+  {lead.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <aside class="ss-card not-prose my-6 p-5" aria-label="Our take">
+    <p class="ss-tag text-volt">Our take for club golfers</p>
+    <p class="mt-2 text-lg leading-relaxed text-ice">{lead.take}</p>
+  </aside>
+  <SundaySourceCard label={lead.source.label} url={lead.source.url} preview={lead.source.preview} />
+</section>
+
+<section data-sunday-part="rule" aria-labelledby="rule" class="border-t border-line pt-10">
+  <p class="ss-eyebrow !mb-0">Rule of the week · {rule.reference}</p>
+  <h2 id="rule" class="!mt-2 scroll-mt-28">{rule.headline}</h2>
+  {rule.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <SundayDrawing drawing={rule.drawing} id="rule-drawing" />
+  <SundaySourceCard label={rule.source.label} url={rule.source.url} preview={rule.source.preview} />
+</section>
+
+<section data-sunday-part="drill" aria-labelledby="drill" class="border-t border-line pt-10">
+  <p class="ss-eyebrow !mb-0">Try this Sunday</p>
+  <h2 id="drill" class="!mt-2 scroll-mt-28">{drill.headline}</h2>
+  {drill.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <SundayDrawing drawing={drill.drawing} id="drill-drawing" />
+  <ol>
+    {drill.steps.map((step) => <li>{step}</li>)}
+  </ol>
+</section>
+
+<section data-sunday-part="quick-hits" aria-labelledby="quick-hits" class="border-t border-line pt-10">
+  <h2 id="quick-hits" class="!mt-0 scroll-mt-28">Quick hits</h2>
+  {quickHits.map((hit) => (
+    <div class="mb-8" data-sunday-item>
+      <h3 class="!mt-0">{hit.headline}</h3>
+      <p>{hit.line}</p>
+      <SundaySourceCard label={hit.source.label} url={hit.source.url} preview={hit.source.preview} />
+    </div>
+  ))}
+</section>
+
+{events.length > 0 && (
+  <section data-sunday-part="events" aria-labelledby="events" class="border-t border-line pt-10">
+    <h2 id="events" class="!mt-0 scroll-mt-28">On this week</h2>
+    <ul>
+      {events.map((event) => (
+        <li><a href={event.url}>{event.name}</a>, {event.dates}, {event.venue}</li>
+      ))}
+    </ul>
+  </section>
+)}

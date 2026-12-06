@@ -1,18 +1,19 @@
 ---
 import ArticlePage from '../../../components/ArticlePage.astro';
+import SundayLongIssue from '../../../components/SundayLongIssue.astro';
 import SundayStoryCard from '../../../components/SundayStoryCard.astro';
-import { SUNDAY_ISSUES } from '../../../data/sunday';
-import { SUNDAY_SECTION_HEADINGS } from '../../../lib/sundayIssue';
+import { SUNDAY_PAGES } from '../../../data/sunday';
+import { SUNDAY_SECTION_HEADINGS, isLongIssue } from '../../../lib/sundayIssue';
 import { sitePath } from '../../../utils/paths';
-import type { SundayIssue, SundaySection, SundaySectionKey } from '../../../types/sunday';
+import type { SundayPage, SundaySection, SundaySectionKey } from '../../../types/sunday';
 import type { GetStaticPaths } from 'astro';
 
 interface Props {
-  issue: SundayIssue;
+  issue: SundayPage;
 }
 
 export const getStaticPaths = (() =>
-  SUNDAY_ISSUES.map((issue) => ({ params: { slug: issue.slug }, props: { issue } }))) satisfies GetStaticPaths;
+  SUNDAY_PAGES.map((issue) => ({ params: { slug: issue.slug }, props: { issue } }))) satisfies GetStaticPaths;
 
 const { issue } = Astro.props;
 const anchor = (key: SundaySectionKey): string => SUNDAY_SECTION_HEADINGS[key].toLowerCase().replaceAll(' ', '-');
@@ -35,28 +36,32 @@ const storyAnchor = (section: SundaySection, at: number): string => `${anchor(se
     </section>
   )}
 
-  <nav aria-labelledby="in-this-issue" class="ss-card not-prose my-10 p-5">
-    <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
-    {issue.sections.map((section) => (
-      <div class="mt-4">
-        <a href={`#${anchor(section.key)}`} class="ss-tag text-mist hover:text-ice">{SUNDAY_SECTION_HEADINGS[section.key]}</a>
-        <ol class="mt-2 flex flex-col gap-2">
-          {section.items.map((item, at) => (
-            <li><a href={`#${storyAnchor(section, at)}`} class="text-ice hover:text-volt">{item.headline}</a></li>
-          ))}
-        </ol>
-      </div>
-    ))}
-  </nav>
+  {isLongIssue(issue) ? <SundayLongIssue issue={issue} /> : (
+    <>
+      <nav aria-labelledby="in-this-issue" class="ss-card not-prose my-10 p-5">
+        <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
+        {issue.sections.map((section) => (
+          <div class="mt-4">
+            <a href={`#${anchor(section.key)}`} class="ss-tag text-mist hover:text-ice">{SUNDAY_SECTION_HEADINGS[section.key]}</a>
+            <ol class="mt-2 flex flex-col gap-2">
+              {section.items.map((item, at) => (
+                <li><a href={`#${storyAnchor(section, at)}`} class="text-ice hover:text-volt">{item.headline}</a></li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </nav>
 
-  {issue.sections.map((section) => (
-    <section data-section={section.key} aria-labelledby={anchor(section.key)}>
-      <h2 id={anchor(section.key)} class="scroll-mt-28 border-t border-line pt-10">{SUNDAY_SECTION_HEADINGS[section.key]}</h2>
-      {section.items.map((item, at) => (
-        <SundayStoryCard item={item} anchor={storyAnchor(section, at)} />
+      {issue.sections.map((section) => (
+        <section data-section={section.key} aria-labelledby={anchor(section.key)}>
+          <h2 id={anchor(section.key)} class="scroll-mt-28 border-t border-line pt-10">{SUNDAY_SECTION_HEADINGS[section.key]}</h2>
+          {section.items.map((item, at) => (
+            <SundayStoryCard item={item} anchor={storyAnchor(section, at)} />
+          ))}
+        </section>
       ))}
-    </section>
-  ))}
+    </>
+  )}
 
   <p><a href={sitePath('/sunday/')}>All issues</a></p>
 </ArticlePage>
