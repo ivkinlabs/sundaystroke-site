@@ -36,4 +36,20 @@ describe('parsePage', () => {
     const hit = { headline: first?.headline, line: first?.line };
     expect(() => parsePage(JSON.stringify({ ...LONG_ISSUE, quickHits: [hit, ...rest] }), 'hit.json')).toThrow('hit.json is not a Sunday issue');
   });
+
+  it('refuses a long issue with fewer than 3 or more than 5 quick hits', () => {
+    const hits = LONG_ISSUE.quickHits;
+    for (const quickHits of [hits.slice(0, 2), [...hits, ...hits]]) {
+      expect(() => parsePage(JSON.stringify({ ...LONG_ISSUE, quickHits }), 'hits.json')).toThrow('hits.json is not a Sunday issue');
+    }
+  });
+
+  it('refuses a blank paragraph, a blank source link or an extra preview field', () => {
+    const broken = [
+      { ...LONG_ISSUE, lead: { ...LONG_ISSUE.lead, paragraphs: [' '] } },
+      { ...LONG_ISSUE, rule: { ...LONG_ISSUE.rule, source: { ...LONG_ISSUE.rule.source, url: '' } } },
+      { ...LONG_ISSUE, lead: { ...LONG_ISSUE.lead, source: { ...LONG_ISSUE.lead.source, preview: { title: 'T', siteName: 'S', description: '', image: null, extra: 1 } } } },
+    ];
+    broken.forEach((issue) => expect(() => parsePage(JSON.stringify(issue), 'blank.json')).toThrow('blank.json is not a Sunday issue'));
+  });
 });

@@ -87,8 +87,18 @@ export function parseIssue(json: string, label: string): SundayIssue {
 
 const LONG_ISSUE_FIELDS: readonly string[] = ['format', 'slug', 'number', 'date', 'title', 'pageTitle', 'summary', 'editorNote', 'lead', 'rule', 'drill', 'quickHits', 'events'];
 
+const QUICK_HITS: Readonly<{ min: number; max: number }> = { min: 3, max: 5 };
+
+function isWritten(value: unknown): value is string {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function hasWritten(value: Fields, keys: readonly string[]): boolean {
+  return keys.every((key) => isWritten(value[key]));
+}
+
 function isTextList(value: unknown): value is readonly string[] {
-  return Array.isArray(value) && value.length > 0 && value.every((entry) => typeof entry === 'string');
+  return Array.isArray(value) && value.length > 0 && value.every(isWritten);
 }
 
 function isListOf<T>(value: unknown, guard: (entry: unknown) => entry is T): value is readonly T[] {
@@ -99,15 +109,19 @@ function isTextOrNull(value: unknown): boolean {
   return value === null || typeof value === 'string';
 }
 
-function isExact(value: unknown, keys: readonly string[], strings: readonly string[]): value is Fields {
-  return isRecord(value) && hasExactKeys(value, keys) && hasStrings(value, strings);
+function isExact(value: unknown, keys: readonly string[], written: readonly string[]): value is Fields {
+  return isRecord(value) && hasExactKeys(value, keys) && hasWritten(value, written);
+}
+
+function isSourcePreview(value: unknown): value is SundayPreview {
+  return isExact(value, ['title', 'siteName', 'description', 'image'], ['title', 'siteName']) && typeof value.description === 'string' && isTextOrNull(value.image);
 }
 
 function isSource(value: unknown): value is SundaySource {
   return (
     isExact(value, ['label', 'url', 'published', 'preview'], ['label', 'url']) &&
     isTextOrNull(value.published) &&
-    (value.preview === null || isPreview(value.preview))
+    (value.preview === null || isSourcePreview(value.preview))
   );
 }
 
@@ -146,6 +160,8 @@ function isStoredLongIssue(value: unknown): value is SundayLongIssue {
     isRule(value.rule) &&
     isDrill(value.drill) &&
     isListOf(value.quickHits, isQuickHit) &&
+    value.quickHits.length >= QUICK_HITS.min &&
+    value.quickHits.length <= QUICK_HITS.max &&
     isListOf(value.events, isEvent)
   );
 }
