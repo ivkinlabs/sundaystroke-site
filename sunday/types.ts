@@ -46,6 +46,14 @@ export interface CheckReply {
   verdicts: readonly ItemVerdict[];
 }
 
+export interface LongCheckReply {
+  lead: NoteVerdict;
+  rule: NoteVerdict;
+  drill: NoteVerdict;
+  quickHits: readonly ItemVerdict[];
+  events: readonly ItemVerdict[];
+}
+
 export interface CheckRecord {
   issueDate: string;
   issueHash: string;
@@ -53,8 +61,14 @@ export interface CheckRecord {
   verdicts: readonly ItemVerdict[];
 }
 
+export interface LongCheckRecord extends CheckRecord {
+  drill: NoteVerdict;
+}
+
+export type FactCheckPart = 'text' | 'alt';
+
 export interface FactCheckFact {
-  part: 'text';
+  part: FactCheckPart;
   claim: string;
   source: string;
 }
