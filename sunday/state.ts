@@ -3,7 +3,8 @@ import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, statS
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { hasExactKeys, hasStrings, isRecord } from '../src/lib/guards.ts';
-import type { Candidate, CandidateFile, CheckRecord, FeedFailure, ItemVerdict, LongCheckRecord } from './types.ts';
+import { STEPS } from './types.ts';
+import type { Candidate, CandidateFile, CheckRecord, FeedFailure, ItemVerdict, LongCheckRecord, RunAlerts, Step, StopRecord } from './types.ts';
 import { isItemVerdicts, isNoteVerdict } from './verdictGuards.ts';
 
 export const STATE_ROOT: string = join(homedir(), 'Library', 'Application Support', 'sundaystroke-sunday');
@@ -17,6 +18,8 @@ export interface StatePaths {
   candidates: string;
   check: string;
   checked: string;
+  stopped: string;
+  alerts: string;
   issueFile: string;
 }
 
@@ -27,6 +30,8 @@ export function statePaths(issueDate: string): StatePaths {
     candidates: join(dir, 'candidates.json'),
     check: join(dir, 'check.json'),
     checked: join(dir, 'checked-issue.json'),
+    stopped: join(dir, 'stopped.json'),
+    alerts: join(dir, 'alerts.json'),
     issueFile: join(ISSUES_DIR, `${issueDate}.json`),
   };
 }
@@ -95,6 +100,34 @@ export function readLongCheckRecord(path: string): LongCheckRecord {
     throw new Error(`${path} is not a long issue's check record`);
   }
   return { issueDate: String(value.issueDate), issueHash: String(value.issueHash), checkedAt: String(value.checkedAt), lead: value.lead, rule: value.rule, drill: value.drill, links: value.links };
+}
+
+export function isStep(value: unknown): value is Step {
+  return STEPS.some((step) => step === value);
+}
+
+export function readStop(path: string): StopRecord | null {
+  if (!existsSync(path)) return null;
+  const value: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  if (!isRecord(value) || !hasExactKeys(value, ['issueDate', 'step', 'reason', 'at']) || !hasStrings(value, ['issueDate', 'reason', 'at']) || !isStep(value.step)) {
+    throw new Error(`${path} is not a stop record`);
+  }
+  return { issueDate: String(value.issueDate), step: value.step, reason: String(value.reason), at: String(value.at) };
+}
+
+export function readRunAlerts(path: string, missing: RunAlerts): RunAlerts {
+  if (!existsSync(path)) return missing;
+  const value: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  if (
+    !isRecord(value) ||
+    !hasExactKeys(value, ['failedSteps', 'liveAnnounced']) ||
+    !Array.isArray(value.failedSteps) ||
+    !value.failedSteps.every(isStep) ||
+    typeof value.liveAnnounced !== 'boolean'
+  ) {
+    throw new Error(`${path} is not a record of the run's alerts`);
+  }
+  return { failedSteps: value.failedSteps, liveAnnounced: value.liveAnnounced };
 }
 
 export async function withLock<T>(work: () => Promise<T>): Promise<T> {
