@@ -9,7 +9,7 @@ Your working directory is a fresh worktree of the site on `origin/main`. Every s
 1. `node sunday/cli.ts plan` prints JSON: `issueDate` (call it `D`), `steps` (what is due now, in order) and `paths`.
 2. If `steps` is empty, you are done: stop without any message.
 3. `npm ci`
-4. Do each step below in the order `steps` lists them. If a step fails, stop there: don't message anyone and don't work around the failure. After your run the factory runs `sunday/done.sh`, which fails while a step is still due and alerts the owner.
+4. Do each step below in the order `steps` lists them. If a step fails, record why with `node sunday/cli.ts stopped --date D --step <the step> --reason "<one line: the command that failed and its error, e.g. npm run build failed in sunday/longRules.test.ts: expected issue 4>"` and stop there: don't message anyone and don't work around the failure. After your run the factory runs `sunday/done.sh`, which fails while a step is still due and sends the owner your reason once per stopped step. The factory starts this run again every 3 hours on Sunday, last at 20:30, so a fix that lands on `main` is picked up without a rerun, and `done.sh` sends one line once the post is live.
    One exception: when `npm run build` fails only in a test under `sunday/` or `src/` that breaks because this week's issue now exists (a test that reads the live issues folder and expects an old issue number, date or count), fix that test so it no longer reads the live issues and commit only that test file before `open-pr`, with a commit message that names the test and the fix; `open-pr` branches from your commit, so the pull request carries it. Never loosen what a test checks, and never touch any other failing test.
 
 ## find
@@ -25,7 +25,7 @@ Write a golf newsletter people read for its own sake: about 1,000 words, 5 minut
    - the **lead**: the one golf story of the week a club golfer would most want explained (a result, a rules or tour change, a course or handicap story);
    - the **rule of the week**: one Rule of Golf a club golfer gets wrong or meets this time of year, ideally one the lead or a quick hit touches. Never one an earlier long issue used (`validate` names it). Read it in the official Rules of Golf at www.randa.org or www.usga.org;
    - one **drill** a club golfer can do alone in 10 to 20 minutes, ideally tied to the lead or the rule;
-   - the **quick hits**: other stories from the week, each from a different page. Draft 5: the check drops any it can't confirm, and the issue needs at least 3. If the week has fewer than 3 stories worth telling besides the lead, stop: the factory's check after your run then fails and alerts the owner the same day;
+   - the **quick hits**: other stories from the week, each from a different page. Draft 5: the check drops any it can't confirm, and the issue needs at least 3. If the week has fewer than 3 stories worth telling besides the lead, record that with `stopped` and stop: the factory's check after your run then fails and alerts the owner the same day;
    - up to 5 **events** played in the week of the issue, each linked to its tour's or organiser's own event page, every event with its own plain https link.
 3. Open each chosen page and read it before you write about it. Every name, number and date must be on that page; never copy a sentence, never quote more than a few words, never use the source's photos. `validate` refuses eight words in a row from a story's title, excerpt or share card. In your own words:
    - Lead: `headline`, short and plain; `paragraphs`, 250 to 450 words in 3 to 5 paragraphs that retell the story with its concrete details; `take`, 40 to 110 words in our voice on what it means for a club golfer's own game or Sunday round, built only on facts from the lead's page.
@@ -48,7 +48,7 @@ Write a golf newsletter people read for its own sake: about 1,000 words, 5 minut
 
 ## check
 
-`node sunday/cli.ts check --date D` hands the issue to a second, independent checker that reads every source page and the rule book, confirms or rejects the lead, the rule with its drawing, the drill with its drawing, each quick hit and each event, drops rejected quick hits and events and any dead link, and records what it checked. Don't touch the issue file after it. It fails if it rejects the lead, the rule or the drill, if the lead's or the rule's page is dead, or if fewer than 3 quick hits survive: stop there, and the factory's check after your run alerts the owner the same day. Otherwise `npm run build`.
+`node sunday/cli.ts check --date D` hands the issue to a second, independent checker that reads every source page and the rule book, confirms or rejects the lead, the rule with its drawing, the drill with its drawing, each quick hit and each event, drops rejected quick hits and events and any dead link, and records what it checked. Don't touch the issue file after it. It fails if it rejects the lead, the rule or the drill, if the lead's or the rule's page is dead, or if fewer than 3 quick hits survive: record what it rejected with `stopped` and stop there, and the factory's check after your run alerts the owner the same day. Otherwise `npm run build`.
 
 ## open-pr
 
