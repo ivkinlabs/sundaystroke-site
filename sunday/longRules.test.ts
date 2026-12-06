@@ -6,8 +6,10 @@ import type { CandidateFile } from './types.ts';
 import type { SundayLongIssue, SundayQuickHit } from '../src/types/sunday.ts';
 import { SUNDAY_PAGES } from '../src/data/sunday.ts';
 
+const ISSUES_BEFORE_DRAFT = SUNDAY_PAGES.filter((page) => page.slug <= '2026-11-29');
+
 function context(candidates: CandidateFile = longCandidatesFor(LONG_DRAFT)): IssueContext {
-  return { earlierIssues: SUNDAY_PAGES, candidates };
+  return { earlierIssues: ISSUES_BEFORE_DRAFT, candidates };
 }
 
 function problems(issue: SundayLongIssue): readonly string[] {
@@ -97,7 +99,7 @@ describe('the long issue rules', () => {
     expect(problems(dated)).toContain('the rule source is the rule book, so its published date must be null');
     const earlier: SundayLongIssue = { ...LONG_DRAFT, slug: '2026-12-06', number: 4 };
     const next: SundayLongIssue = { ...LONG_DRAFT, slug: '2026-12-13', number: 5 };
-    expect(longIssueProblems(next, { earlierIssues: [...SUNDAY_PAGES, earlier], candidates: longCandidatesFor(next) })).toContain('Rule 17.1d was already the rule of the week on 2026-12-06');
+    expect(longIssueProblems(next, { earlierIssues: [...ISSUES_BEFORE_DRAFT, earlier], candidates: longCandidatesFor(next) })).toContain('Rule 17.1d was already the rule of the week on 2026-12-06');
   });
 
   it("keep the take as the issue's voice, so the long issue has no editor's note", () => {
