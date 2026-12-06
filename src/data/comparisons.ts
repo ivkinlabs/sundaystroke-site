@@ -103,7 +103,7 @@ export const GPS_RIVALS = {
 export const GOLF_GPS_ADVANTAGES: readonly string[] = [
   'No ads, even on the free plan.',
   'Yardages from you to the Target and from the Target to the pin, for free.',
-  'A movable Target on the free plan: drag it on the map to see how far you are from it and how far it leaves you from the green.',
+  'A movable Target on the free plan: drag it on the map to see how far you are from it and how far it leaves you from the pin.',
   'The smallest listed download of the six: 83 MB, while the others list 173 MB or more.',
 ];
 
