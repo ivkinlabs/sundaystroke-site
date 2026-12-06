@@ -4,9 +4,9 @@ import { LONG_DRAFT, longCandidatesFor } from './longTestIssue.ts';
 import type { IssueContext } from './rules.ts';
 import type { CandidateFile } from './types.ts';
 import type { SundayLongIssue, SundayQuickHit } from '../src/types/sunday.ts';
-import { SUNDAY_PAGES } from '../src/data/sunday.ts';
+import { FROZEN_PAGES } from './frozenIssues.ts';
 
-const ISSUES_BEFORE_DRAFT = SUNDAY_PAGES.filter((page) => page.slug <= '2026-11-29');
+const ISSUES_BEFORE_DRAFT = FROZEN_PAGES.filter((page) => page.slug <= '2026-11-29');
 
 function context(candidates: CandidateFile = longCandidatesFor(LONG_DRAFT)): IssueContext {
   return { earlierIssues: ISSUES_BEFORE_DRAFT, candidates };
