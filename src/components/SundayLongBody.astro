@@ -1,8 +1,9 @@
 ---
+import SundayContents from './SundayContents.astro';
 import SundayDrawing from './SundayDrawing.astro';
 import SundaySourceCard from './SundaySourceCard.astro';
 import { displayDay } from '../utils/dates';
-import type { SundayLongIssue } from '../types/sunday';
+import type { SundayContentsEntry, SundayLongIssue } from '../types/sunday';
 
 interface Props {
   issue: SundayLongIssue;
@@ -10,7 +11,7 @@ interface Props {
 
 const { issue } = Astro.props;
 const { lead, rule, drill, quickHits, events } = issue;
-const contents = [
+const contents: readonly SundayContentsEntry[] = [
   { anchor: 'lead', title: lead.headline },
   { anchor: 'rule-of-the-week', title: `Rule of the week: ${rule.headline}` },
   { anchor: 'drill', title: `Drill to try: ${drill.headline}` },
@@ -18,12 +19,7 @@ const contents = [
   ...(events.length > 0 ? [{ anchor: 'events', title: 'This week’s events' }] : []),
 ];
 ---
-<nav aria-labelledby="in-this-issue" class="ss-card not-prose mb-10 p-5">
-  <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
-  <ol class="mt-3 flex flex-col gap-2">
-    {contents.map((entry) => <li><a href={`#${entry.anchor}`} class="text-ice hover:text-volt">{entry.title}</a></li>)}
-  </ol>
-</nav>
+<SundayContents groups={[{ heading: null, entries: contents }]} />
 
 <section aria-labelledby="lead" data-sunday-part="lead">
   <p class="ss-eyebrow !mb-0">The lead</p>

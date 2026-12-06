@@ -1,7 +1,8 @@
 ---
+import SundayContents from './SundayContents.astro';
 import SundayStoryCard from './SundayStoryCard.astro';
 import { SUNDAY_SECTION_HEADINGS } from '../lib/sundayIssue';
-import type { SundayIssue, SundaySection, SundaySectionKey } from '../types/sunday';
+import type { SundayContentsGroup, SundayIssue, SundaySection, SundaySectionKey } from '../types/sunday';
 
 interface Props {
   issue: SundayIssue;
@@ -10,6 +11,10 @@ interface Props {
 const { issue } = Astro.props;
 const anchor = (key: SundaySectionKey): string => SUNDAY_SECTION_HEADINGS[key].toLowerCase().replaceAll(' ', '-');
 const storyAnchor = (section: SundaySection, at: number): string => `${anchor(section.key)}-${at + 1}`;
+const contents: readonly SundayContentsGroup[] = issue.sections.map((section) => ({
+  heading: { anchor: anchor(section.key), title: SUNDAY_SECTION_HEADINGS[section.key] },
+  entries: section.items.map((item, at) => ({ anchor: storyAnchor(section, at), title: item.headline })),
+}));
 ---
 {issue.editorNote !== null && (
   <section aria-labelledby="editors-note">
@@ -18,19 +23,7 @@ const storyAnchor = (section: SundaySection, at: number): string => `${anchor(se
   </section>
 )}
 
-<nav aria-labelledby="in-this-issue" class="ss-card not-prose my-10 p-5">
-  <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
-  {issue.sections.map((section) => (
-    <div class="mt-4">
-      <a href={`#${anchor(section.key)}`} class="ss-tag text-mist hover:text-ice">{SUNDAY_SECTION_HEADINGS[section.key]}</a>
-      <ol class="mt-2 flex flex-col gap-2">
-        {section.items.map((item, at) => (
-          <li><a href={`#${storyAnchor(section, at)}`} class="text-ice hover:text-volt">{item.headline}</a></li>
-        ))}
-      </ol>
-    </div>
-  ))}
-</nav>
+<SundayContents groups={contents} />
 
 {issue.sections.map((section) => (
   <section data-section={section.key} aria-labelledby={anchor(section.key)}>

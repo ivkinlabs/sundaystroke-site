@@ -90,3 +90,13 @@ export interface SundayLongIssue extends SundayIssueHeader {
 }
 
 export type SundayEdition = SundayIssue | SundayLongIssue;
+
+export interface SundayContentsEntry {
+  anchor: string;
+  title: string;
+}
+
+export interface SundayContentsGroup {
+  heading: SundayContentsEntry | null;
+  entries: readonly SundayContentsEntry[];
+}

@@ -44,9 +44,18 @@ describe('longIssueProblems', () => {
     const photo = fixtureWith((issue) => {
       const drill = issue.drill;
       if (typeof drill !== 'object' || drill === null) throw new Error('no drill');
-      return { ...issue, drill: { ...drill, drawing: { title: 'x', alt: 'x', caption: 'x', shapes: [{ kind: 'photo' }, { kind: 'ball', at: { x: 1, y: 1 } }, { kind: 'ball', at: { x: 2, y: 2 } }] } } };
+      return { ...issue, drill: { ...drill, drawing: { title: 'x', alt: 'x', caption: 'x', shapes: [{ kind: 'photo' }, { kind: 'ball', at: { x: 100, y: 100 } }, { kind: 'ball', at: { x: 120, y: 120 } }] } } };
     });
     expect(longIssueProblems(photo)).toEqual(['drill drawing shape 1: photo is not a drawing shape']);
+  });
+
+  it('rejects a source published date that is not yyyy-mm-dd', () => {
+    const spelled = fixtureWith((issue) => {
+      const lead = issue.lead;
+      if (typeof lead !== 'object' || lead === null || !('source' in lead) || typeof lead.source !== 'object') throw new Error('no lead');
+      return { ...issue, lead: { ...lead, source: { ...lead.source, published: '10 December 2026' } } };
+    });
+    expect(longIssueProblems(spelled)).toEqual(['the lead story source published must be a yyyy-mm-dd date or null']);
   });
 
   it('rejects a source link that is not https and an unknown field', () => {

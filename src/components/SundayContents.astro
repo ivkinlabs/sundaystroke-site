@@ -1,0 +1,22 @@
+---
+import type { SundayContentsGroup } from '../types/sunday';
+
+interface Props {
+  groups: readonly SundayContentsGroup[];
+}
+
+const { groups } = Astro.props;
+---
+<nav aria-labelledby="in-this-issue" class="ss-card not-prose my-10 p-5">
+  <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
+  {groups.map((group) => (
+    <div class="mt-4">
+      {group.heading !== null && <a href={`#${group.heading.anchor}`} class="ss-tag text-mist hover:text-ice">{group.heading.title}</a>}
+      <ol class={`${group.heading === null ? '' : 'mt-2 '}flex flex-col gap-2`}>
+        {group.entries.map((entry) => (
+          <li><a href={`#${entry.anchor}`} class="text-ice hover:text-volt">{entry.title}</a></li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</nav>

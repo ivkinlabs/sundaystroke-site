@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseIssue, sortedIssues } from '../src/lib/sundayIssue.ts';
+import { parseEdition, storyIssues } from '../src/lib/sundayEdition.ts';
+import { sortedIssues } from '../src/lib/sundayIssue.ts';
 import { runChecker, replyJson } from './checker.ts';
 import { BUILD_TIMEOUT_MS, git, gh, run } from './exec.ts';
 import { FACTORY_LABEL, fetchMain, issueBranch, openPull, remoteBranchSha } from './github.ts';
@@ -14,11 +15,11 @@ import { applyVerdicts, confirmsNothing, itemUrls, parseVerdicts, withoutItems }
 import type { SundayIssue } from '../src/types/sunday.ts';
 
 function localIssues(): readonly SundayIssue[] {
-  return sortedIssues(
+  return storyIssues(sortedIssues(
     readdirSync(ISSUES_DIR)
       .filter((name) => name.endsWith('.json'))
-      .map((name) => parseIssue(readFileSync(join(ISSUES_DIR, name), 'utf8'), name)),
-  );
+      .map((name) => parseEdition(readFileSync(join(ISSUES_DIR, name), 'utf8'), name)),
+  ));
 }
 
 function changedFiles(): readonly string[] {

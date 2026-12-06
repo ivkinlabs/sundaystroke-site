@@ -1,5 +1,6 @@
 import { hasStrings, isRecord } from '../src/lib/guards.ts';
-import { parseIssue, sortedIssues } from '../src/lib/sundayIssue.ts';
+import { parseEdition, storyIssues } from '../src/lib/sundayEdition.ts';
+import { sortedIssues } from '../src/lib/sundayIssue.ts';
 import { COMMAND_TIMEOUT_MS, gh, git, runRaw } from './exec.ts';
 import { SITE_REPO } from './sources.ts';
 import { ISSUES_DIR } from './state.ts';
@@ -70,11 +71,11 @@ export function blobAt(rev: string, path: string): string {
 }
 
 export function issuesOnMain(): readonly SundayIssue[] {
-  return sortedIssues(
+  return storyIssues(sortedIssues(
     filesAt(MAIN, ISSUES_DIR)
       .filter((name) => name.endsWith('.json'))
-      .map((name) => parseIssue(blobAt(MAIN, `${ISSUES_DIR}/${name}`), name)),
-  );
+      .map((name) => parseEdition(blobAt(MAIN, `${ISSUES_DIR}/${name}`), name)),
+  ));
 }
 
 export function issueOnMain(issueDate: string): string | null {

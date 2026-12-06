@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DRAWING_HEIGHT, DRAWING_WIDTH, drawingElements, drawingProblems } from './sundayDrawing.ts';
+import { drawingProblems } from './sundayDrawingRules.ts';
+import { DRAWING_HEIGHT, DRAWING_WIDTH } from './sundayDrawingSvg.ts';
 import type { SundayDrawing, SundayShape } from '../types/sundayDrawing.ts';
 
 const DROP_ZONE: SundayDrawing = {
@@ -27,7 +28,7 @@ describe('drawingProblems', () => {
 
   it('names a point outside the canvas', () => {
     const problems = drawingProblems(withShape({ kind: 'ball', at: { x: DRAWING_WIDTH + 1, y: 10 } }), 'rule diagram');
-    expect(problems).toEqual([`rule diagram shape 9 (ball): a point is outside the ${DRAWING_WIDTH} by ${DRAWING_HEIGHT} canvas`]);
+    expect(problems).toEqual([`rule diagram shape 9 (ball): it runs off the ${DRAWING_WIDTH} by ${DRAWING_HEIGHT} canvas; move it inward`]);
   });
 
   it('rejects an unknown shape such as a photo', () => {
@@ -51,8 +52,13 @@ describe('drawingProblems', () => {
   });
 
   it('rejects a label that would run off the right edge or the top', () => {
-    expect(drawingProblems(withShape({ kind: 'label', at: { x: 300, y: 30 }, text: 'One putter-length' }), 'd')).toEqual(['d shape 9 (label): text runs off the canvas; move it left or down']);
-    expect(drawingProblems(withShape({ kind: 'label', at: { x: 10, y: 5 }, text: 'Top' }), 'd')).toEqual(['d shape 9 (label): text runs off the canvas; move it left or down']);
+    expect(drawingProblems(withShape({ kind: 'label', at: { x: 300, y: 30 }, text: 'One putter-length' }), 'd')).toEqual(['d shape 9 (label): it runs off the 400 by 250 canvas; move it inward']);
+    expect(drawingProblems(withShape({ kind: 'label', at: { x: 10, y: 5 }, text: 'Top' }), 'd')).toEqual(['d shape 9 (label): it runs off the 400 by 250 canvas; move it inward']);
+  });
+
+  it('rejects a flag or a green whose drawing runs past the edge though its point is on the canvas', () => {
+    expect(drawingProblems(withShape({ kind: 'flag', at: { x: 390, y: 5 } }), 'd')).toEqual(['d shape 9 (flag): it runs off the 400 by 250 canvas; move it inward']);
+    expect(drawingProblems(withShape({ kind: 'green', at: { x: 50, y: 125 }, radius: 60 }), 'd')).toEqual(['d shape 9 (green): it runs off the 400 by 250 canvas; move it inward']);
   });
 
   it('rejects a marker number outside 1 to 9 and an unknown line style', () => {
@@ -62,27 +68,3 @@ describe('drawingProblems', () => {
   });
 });
 
-describe('drawingElements', () => {
-  it('draws the ground first and the shapes over it in layers, whatever order they were listed in', () => {
-    const elements = drawingElements({ ...DROP_ZONE, shapes: [...DROP_ZONE.shapes].reverse() });
-    const order = elements.map((element) => element.layer);
-    expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(elements[0]?.tag).toBe('rect');
-  });
-
-  it('draws only vector elements, never an image', () => {
-    const tags = new Set(drawingElements(DROP_ZONE).map((element) => element.tag));
-    expect([...tags].every((tag) => ['rect', 'polygon', 'circle', 'ellipse', 'path', 'line', 'text'].includes(tag))).toBe(true);
-  });
-
-  it('puts an arrowhead at the end of a flight', () => {
-    const flight = drawingElements({ ...DROP_ZONE, shapes: [{ kind: 'path', points: [{ x: 10, y: 10 }, { x: 100, y: 10 }], style: 'flight' }] });
-    const head = flight.find((element) => element.tag === 'polygon');
-    expect(head?.attributes.points).toBe('100,10 90,5 90,15');
-  });
-
-  it('writes a marker number and a label as text', () => {
-    const texts = drawingElements(DROP_ZONE).filter((element) => element.tag === 'text').map((element) => element.text);
-    expect(texts).toEqual(['1', 'Drop here']);
-  });
-});
