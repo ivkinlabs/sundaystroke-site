@@ -4,6 +4,7 @@ import type { ComparisonTableData, SourcedCell } from '../types/comparison';
 
 export const COMPARISONS_PUBLISHED: string = '28 October 2026';
 export const COMPARISONS_CHECKED_ON: string = '30 October 2026';
+export const GOLF_GPS_COMPARISON_CHECKED_ON: string = '6 December 2026';
 export const APP_STORE_SEARCH_API_URL: string = 'https://performance-partners.apple.com/search-api';
 
 export function listingUrl(appStoreId: string): string {
@@ -102,9 +103,9 @@ export const GPS_RIVALS = {
 
 export const GOLF_GPS_ADVANTAGES: readonly string[] = [
   'No ads, even on the free plan.',
-  'Front, center and back of the green for free.',
-  'A movable Target on the free plan: drag it on the map to see how far you are from it and how far it leaves you from the green.',
-  'The smallest listed download of the six: 52 MB, against 173 to 559 MB for the others.',
+  'A movable Target on the free plan: drag it on the map to see how far you are from it and how far it leaves you to the pin.',
+  'Free dashed arcs every 50 yards or meters during the round.',
+  'The smallest listed download of the six: 83 MB, against 173 to 551 MB for the others.',
 ];
 
 export const GOLF_GPS_TABLE: ComparisonTableData = {
@@ -122,12 +123,23 @@ export const GOLF_GPS_TABLE: ComparisonTableData = {
       ],
     },
     {
-      feature: 'Front, center and back of the green',
+      feature: 'Yardage to a target on the hole',
       cells: [
-        ours('Free', 'our Golf GPS page', GOLF_GPS_PAGE),
-        theirs('Distances to greens listed; not stated if free', GPS_RIVALS.birdies),
-        theirs('Pro feature', GPS_RIVALS.golfshot),
-        theirs('Free', GPS_RIVALS.hole19),
+        ours('Free: a Target you drag, with the yardage to it and on to the pin', 'our Golf GPS page', GOLF_GPS_PAGE),
+        theirs('Free distances to layups and carries', GPS_RIVALS.birdies),
+        theirs('Target and hazard distances are listed as Pro', GPS_RIVALS.golfshot),
+        theirs('Free distances to targets', GPS_RIVALS.hole19),
+        theirs('Not stated in its listing', GPS_RIVALS.swingU),
+        theirs('Not stated in its listing', GPS_RIVALS.golfLogix),
+      ],
+    },
+    {
+      feature: 'Distance arcs during a round',
+      cells: [
+        ours('Free, every 50 yards or meters', 'our Golf GPS page', GOLF_GPS_PAGE),
+        theirs('Not stated in its listing', GPS_RIVALS.birdies),
+        theirs('Not stated in its listing', GPS_RIVALS.golfshot),
+        theirs('Premium; free only in Course Preview', GPS_RIVALS.hole19),
         theirs('Not stated in its listing', GPS_RIVALS.swingU),
         theirs('Not stated in its listing', GPS_RIVALS.golfLogix),
       ],
@@ -135,12 +147,12 @@ export const GOLF_GPS_TABLE: ComparisonTableData = {
     {
       feature: 'Listed download size',
       cells: [
-        ours('52 MB', LISTING, GOLF_GPS_LISTING_URL),
-        theirs('311 MB', GPS_RIVALS.birdies),
-        theirs('220 MB', GPS_RIVALS.golfshot),
-        theirs('246 MB', GPS_RIVALS.hole19),
+        ours('83 MB', LISTING, GOLF_GPS_LISTING_URL),
+        theirs('312 MB', GPS_RIVALS.birdies),
+        theirs('222 MB', GPS_RIVALS.golfshot),
+        theirs('258 MB', GPS_RIVALS.hole19),
         theirs('173 MB', GPS_RIVALS.swingU),
-        theirs('559 MB', GPS_RIVALS.golfLogix),
+        theirs('551 MB', GPS_RIVALS.golfLogix),
       ],
     },
   ],
