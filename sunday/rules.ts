@@ -64,9 +64,12 @@ function sectionText(section: SundaySection): string {
   return section.items.map(itemText).join(' ');
 }
 
+export function rangeProblem(count: number, range: WordRange, label: string, unit: string): string[] {
+  return count < range.min || count > range.max ? [`${label} has ${count} ${unit}; ${range.min} to ${range.max} allowed`] : [];
+}
+
 export function wordProblem(text: string, range: WordRange, label: string): string[] {
-  const words = wordCount(text);
-  return words < range.min || words > range.max ? [`${label} has ${words} words; ${range.min} to ${range.max} allowed`] : [];
+  return rangeProblem(wordCount(text), range, label, 'words');
 }
 
 export function numberingProblems(issue: IssueHeader, context: IssueContext): string[] {

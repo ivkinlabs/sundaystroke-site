@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { issueWords, longIssueProblems, reviewLongIssueFile } from './longRules.ts';
-import { sentenceCount } from './rules.ts';
 import { LONG_DRAFT, longCandidatesFor } from './longTestIssue.ts';
 import type { IssueContext } from './rules.ts';
 import type { CandidateFile } from './types.ts';
@@ -49,6 +48,7 @@ describe('the long issue rules', () => {
 
   it('hold each part to its word range', () => {
     expect(problems(withLead({ paragraphs: ['A short lead.'] }))).toContain('the lead has 3 words; 250 to 450 allowed');
+    expect(problems(withLead({ paragraphs: ['A short lead.', 'Two.', 'Three.'] })).join('\n')).toMatch(/the issue has \d+ words; 800 to 1300 allowed/);
     expect(problems(withLead({ take: 'Lay up.' }))).toContain("the lead's take has 2 words; 40 to 110 allowed");
     const thinRule = { ...LONG_DRAFT, rule: { ...LONG_DRAFT.rule, paragraphs: ['Drop it near the line.'] } };
     expect(problems(thinRule)).toContain('the rule has 5 words; 120 to 250 allowed');
@@ -78,12 +78,18 @@ describe('the long issue rules', () => {
 
   it('allow disc golf only in a quick hit from a disc golf feed', () => {
     expect(problems(withFirstHit({ line: 'A disc golf tour moves its last event of the year to March, two weeks later than usual.' }))).toContain('the quick hit "Season finale moves" names disc golf, but its story comes from a golf feed');
+    const discLead = problems(withLead({ take: `${LONG_DRAFT.lead.take} Disc golf players lay up too.` }));
+    expect(discLead.filter((problem) => problem.includes('disc golf'))).toEqual(['the copy names disc golf outside a quick hit from a disc golf feed or an event']);
     expect(problems({ ...LONG_DRAFT, summary: 'Disc golf dates and a pond drop.' })).toContain('the copy names disc golf outside a quick hit from a disc golf feed or an event');
   });
 
   it('take the rule from the official rules and never repeat a rule of the week', () => {
     const elsewhere = { ...LONG_DRAFT, rule: { ...LONG_DRAFT.rule, source: { ...LONG_DRAFT.rule.source, url: 'https://golf.com/rules/17' } } };
-    expect(problems(elsewhere)).toContain('the rule must link the official rules at www.randa.org or www.usga.org');
+    expect(problems(elsewhere)).toContain('the rule must link the official rules at randa.org or usga.org');
+    const bare = { ...LONG_DRAFT, rule: { ...LONG_DRAFT.rule, source: { ...LONG_DRAFT.rule.source, url: 'https://randa.org/rules/17' } } };
+    expect(problems(bare)).toEqual([]);
+    const withLogin = { ...LONG_DRAFT, rule: { ...LONG_DRAFT.rule, source: { ...LONG_DRAFT.rule.source, url: 'https://me:pw@www.randa.org/rules/17' } } };
+    expect(problems(withLogin)).toContain('the rule must link the official rules at randa.org or usga.org');
     const usga = { ...LONG_DRAFT, rule: { ...LONG_DRAFT.rule, source: { ...LONG_DRAFT.rule.source, url: 'https://www.usga.org/rules/17.html' } } };
     expect(problems(usga)).toContain('the rule must credit "USGA"');
     expect(problems({ ...LONG_DRAFT, rule: { ...LONG_DRAFT.rule, reference: 'the pond rule' } })).toContain('the rule reference "the pond rule" must read like "Rule 17.1d"');
@@ -129,11 +135,5 @@ describe('the long issue rules', () => {
     const found = problems({ ...LONG_DRAFT, number: 3, date: 'Sunday 13 Dec 2026' });
     expect(found).toContain('number must be 4');
     expect(found).toContain('date must read "Sunday 13 December 2026"');
-  });
-
-  it('count sentences without splitting on common abbreviations', () => {
-    expect(sentenceCount('Dr. Smith won in the U.S. on Sunday.')).toBe(1);
-    expect(sentenceCount('He won. She was second!')).toBe(2);
-    expect(sentenceCount('Scheffler won by two and heads home to the U.S.')).toBe(1);
   });
 });

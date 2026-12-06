@@ -1,18 +1,18 @@
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { isLongIssue, parsePage, sortedIssues } from '../src/lib/sundayIssue.ts';
 import { runChecker, replyJson } from './checker.ts';
 import { BUILD_TIMEOUT_MS, git, gh, run } from './exec.ts';
 import { FACTORY_LABEL, fetchMain, issueBranch, openPull, remoteBranchSha } from './github.ts';
-import { pullBody } from './pullBody.ts';
-import { isRecord } from '../src/lib/guards.ts';
 import { reviewLongIssueFile } from './longRules.ts';
+import { pullBody } from './pullBody.ts';
 import { issueFileProblems } from './rules.ts';
 import { DEAD_LINK_STATUSES, pageStatus } from './site.ts';
 import { MIN_CHECKED_ITEMS, MIN_DRAFT_ITEMS, SITE_REPO } from './sources.ts';
 import { ISSUES_DIR, readCandidates, readCheckRecord, sha256, statePaths, writeJson } from './state.ts';
 import type { CheckRecord, ItemVerdict } from './types.ts';
 import { applyVerdicts, confirmsNothing, itemUrls, parseVerdicts, withoutItems } from './verdicts.ts';
+import { isRecord } from '../src/lib/guards.ts';
+import { parseIssue, parsePage, sortedIssues } from '../src/lib/sundayIssue.ts';
 import type { SundayIssue, SundayLongIssue, SundayPage } from '../src/types/sunday.ts';
 
 interface IssueDraft {
@@ -54,29 +54,32 @@ function failOnProblems(issueDate: string, draft: IssueDraft, found: readonly st
 }
 
 function validatedLong(issueDate: string, draft: IssueDraft): SundayLongIssue {
-  const review = reviewLongIssueFile(draft.json, { earlierIssues: draft.earlierIssues, candidates: readCandidates(statePaths(issueDate).candidates) });
+  const candidates = readCandidates(statePaths(issueDate).candidates);
+  const review = reviewLongIssueFile(draft.json, { earlierIssues: draft.earlierIssues, candidates });
   failOnProblems(issueDate, draft, review.problems);
   if (review.issue === null) throw new Error(`issue ${issueDate} is not a long issue`);
   return review.issue;
 }
 
-export function validated(issueDate: string, minItems: number): SundayIssue {
-  const draft = readDraft(issueDate);
-  if (isLongDraft(draft)) throw new Error(`the issue for ${issueDate} is a long issue, which only validate reads until the source check moves to it`);
-  const page = parsePage(readFileSync(draft.file, 'utf8'), draft.file);
-  if (isLongIssue(page)) throw new Error(`${draft.file} is not a classic issue`);
-  const problems = issueFileProblems(draft.json, page, {
+function validatedClassic(issueDate: string, draft: IssueDraft, minItems: number): SundayIssue {
+  if (isLongDraft(draft)) throw new Error(`the issue for ${issueDate} is a long issue; only validate reads it until preview, check and open-pr move to it`);
+  const issue = parseIssue(readFileSync(draft.file, 'utf8'), draft.file);
+  const problems = issueFileProblems(draft.json, issue, {
     earlierIssues: draft.earlierIssues,
     candidates: readCandidates(statePaths(issueDate).candidates),
     minItems,
   });
   failOnProblems(issueDate, draft, problems);
-  return page;
+  return issue;
+}
+
+export function validated(issueDate: string, minItems: number): SundayIssue {
+  return validatedClassic(issueDate, readDraft(issueDate), minItems);
 }
 
 export function commandValidate(issueDate: string): void {
   const draft = readDraft(issueDate);
-  const issue = isLongDraft(draft) ? validatedLong(issueDate, draft) : validated(issueDate, MIN_DRAFT_ITEMS);
+  const issue = isLongDraft(draft) ? validatedLong(issueDate, draft) : validatedClassic(issueDate, draft, MIN_DRAFT_ITEMS);
   console.log(`issue ${issue.number} (${issue.slug}) follows the rules`);
 }
 

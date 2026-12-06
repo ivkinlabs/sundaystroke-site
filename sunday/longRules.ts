@@ -1,6 +1,6 @@
 import { madridDay } from './calendar.ts';
 import { copiedRun, wordCount } from './originality.ts';
-import { cleanHttps, copyReasons, creditedName, numberingProblems, previewShown, sentenceCount, storyWindow, wordProblem } from './rules.ts';
+import { cleanHttps, copyReasons, creditedName, numberingProblems, previewShown, rangeProblem, sentenceCount, storyWindow, wordProblem } from './rules.ts';
 import type { IssueContext, StoryWindow } from './rules.ts';
 import {
   DISC_GOLF_WORDS,
@@ -19,7 +19,6 @@ import {
   STEP_WORDS,
   TAKE_WORDS,
 } from './sources.ts';
-import type { WordRange } from './sources.ts';
 import type { Candidate, CandidateFile } from './types.ts';
 import { isRecord } from '../src/lib/guards.ts';
 import { drawingProblems } from '../src/lib/sundayDrawingRules.ts';
@@ -50,25 +49,25 @@ type DrawnPart = 'rule' | 'drill';
 
 const LONG_SHAPE: string = 'the issue must follow SundayLongIssue in src/types/sunday.ts: "format": "long", exactly its fields, written text in every part and 3 to 5 quick hits';
 
-function joined(parts: readonly string[]): string {
+function spaced(parts: readonly string[]): string {
   return parts.join(' ');
 }
 
 function drawingText(drawing: SundayDrawing): string {
   const labels = drawing.shapes.flatMap((shape) => (shape.kind === 'label' ? [shape.text] : []));
-  return joined([drawing.title, drawing.alt, drawing.caption, ...labels]);
+  return spaced([drawing.title, drawing.alt, drawing.caption, ...labels]);
 }
 
 function leadText(issue: SundayLongIssue): string {
-  return joined([issue.lead.headline, ...issue.lead.paragraphs, issue.lead.take]);
+  return spaced([issue.lead.headline, ...issue.lead.paragraphs, issue.lead.take]);
 }
 
 function ruleText(issue: SundayLongIssue): string {
-  return joined([issue.rule.headline, ...issue.rule.paragraphs]);
+  return spaced([issue.rule.headline, ...issue.rule.paragraphs]);
 }
 
 function drillText(issue: SundayLongIssue): string {
-  return joined([issue.drill.headline, ...issue.drill.paragraphs, ...issue.drill.steps]);
+  return spaced([issue.drill.headline, ...issue.drill.paragraphs, ...issue.drill.steps]);
 }
 
 function hitLabel(hit: SundayQuickHit): string {
@@ -76,7 +75,7 @@ function hitLabel(hit: SundayQuickHit): string {
 }
 
 function hitText(hit: SundayQuickHit): string {
-  return joined([hit.headline, hit.line]);
+  return spaced([hit.headline, hit.line]);
 }
 
 function sourcedTexts(issue: SundayLongIssue): readonly SourcedText[] {
@@ -95,12 +94,12 @@ function writtenTexts(issue: SundayLongIssue): readonly WrittenText[] {
     { label: 'the rule drawing', text: drawingText(issue.rule.drawing) },
     { label: 'the drill', text: drillText(issue) },
     { label: 'the drill drawing', text: drawingText(issue.drill.drawing) },
-    ...issue.events.map((event) => ({ label: `the event "${event.name}"`, text: joined([event.name, event.dates, event.venue]) })),
+    ...issue.events.map((event) => ({ label: `the event "${event.name}"`, text: spaced([event.name, event.dates, event.venue]) })),
   ];
 }
 
 function coreWords(issue: SundayLongIssue): number {
-  return wordCount(joined([leadText(issue), ruleText(issue), drillText(issue)]));
+  return wordCount(spaced([leadText(issue), ruleText(issue), drillText(issue)]));
 }
 
 export function issueWords(issue: SundayLongIssue): number {
@@ -114,14 +113,10 @@ function wordsAfterCheck(issue: SundayLongIssue): number {
 
 function issueLengthProblems(issue: SundayLongIssue): string[] {
   const total = issueWords(issue);
-  if (total > ISSUE_WORDS.max) return [`the issue has ${total} words; ${ISSUE_WORDS.min} to ${ISSUE_WORDS.max} allowed`];
+  if (total < ISSUE_WORDS.min || total > ISSUE_WORDS.max) return [`the issue has ${total} words; ${ISSUE_WORDS.min} to ${ISSUE_WORDS.max} allowed`];
   const kept = wordsAfterCheck(issue);
   if (kept >= ISSUE_WORDS.min) return [];
   return [`the issue has ${kept} words with only its ${QUICK_HITS.min} shortest quick hits, which is all the check may keep; at least ${ISSUE_WORDS.min} needed`];
-}
-
-function countProblem(count: number, range: WordRange, label: string, unit: string): string[] {
-  return count < range.min || count > range.max ? [`${label} has ${count} ${unit}; ${range.min} to ${range.max} allowed`] : [];
 }
 
 function headerProblems(issue: SundayLongIssue, context: IssueContext): string[] {
@@ -132,16 +127,16 @@ function headerProblems(issue: SundayLongIssue, context: IssueContext): string[]
 
 function lengthProblems(issue: SundayLongIssue): string[] {
   return [
-    ...countProblem(issue.lead.paragraphs.length, LEAD_PARAGRAPHS, 'the lead', 'paragraphs'),
-    ...wordProblem(joined(issue.lead.paragraphs), LEAD_WORDS, 'the lead'),
+    ...rangeProblem(issue.lead.paragraphs.length, LEAD_PARAGRAPHS, 'the lead', 'paragraphs'),
+    ...wordProblem(spaced(issue.lead.paragraphs), LEAD_WORDS, 'the lead'),
     ...wordProblem(issue.lead.take, TAKE_WORDS, "the lead's take"),
-    ...wordProblem(joined(issue.rule.paragraphs), RULE_WORDS, 'the rule'),
-    ...wordProblem(joined(issue.drill.paragraphs), DRILL_WORDS, 'the drill'),
-    ...countProblem(issue.drill.steps.length, DRILL_STEPS, 'the drill', 'steps'),
+    ...wordProblem(spaced(issue.rule.paragraphs), RULE_WORDS, 'the rule'),
+    ...wordProblem(spaced(issue.drill.paragraphs), DRILL_WORDS, 'the drill'),
+    ...rangeProblem(issue.drill.steps.length, DRILL_STEPS, 'the drill', 'steps'),
     ...issue.drill.steps.flatMap((step, at) => wordProblem(step, STEP_WORDS, `drill step ${at + 1}`)),
     ...issue.quickHits.flatMap((hit) => [
       ...wordProblem(hit.line, QUICK_HIT_WORDS, hitLabel(hit)),
-      ...countProblem(sentenceCount(hit.line), QUICK_HIT_SENTENCES, hitLabel(hit), 'sentences'),
+      ...rangeProblem(sentenceCount(hit.line), QUICK_HIT_SENTENCES, hitLabel(hit), 'sentences'),
     ]),
     ...issueLengthProblems(issue),
   ];
@@ -153,9 +148,9 @@ function ruleProblems(issue: SundayLongIssue, earlierIssues: readonly SundayPage
   if (!RULE_REFERENCE.test(reference)) problems.push(`the rule reference "${reference}" must read like "Rule 17.1d"`);
   const used = earlierIssues.filter(isLongIssue).find((earlier) => earlier.rule.reference === reference);
   if (used !== undefined) problems.push(`${reference} was already the rule of the week on ${used.slug}`);
-  const host = URL.parse(source.url)?.host;
+  const host = URL.parse(source.url)?.host.replace(/^www\./, '');
   const official = RULE_SOURCES.find((rules) => rules.host === host);
-  if (official === undefined || cleanHttps(source.url) === null) problems.push(`the rule must link the official rules at ${RULE_SOURCES.map((rules) => rules.host).join(' or ')}`);
+  if (official === undefined || cleanHttps(source.url) !== source.url) problems.push(`the rule must link the official rules at ${RULE_SOURCES.map((rules) => rules.host).join(' or ')}`);
   else if (source.label !== official.label) problems.push(`the rule must credit "${official.label}"`);
   if (source.published !== null) problems.push('the rule source is the rule book, so its published date must be null');
   return problems;
@@ -172,13 +167,13 @@ function candidateProblems(story: Story, candidate: Candidate, window: StoryWind
   const { label, source } = story;
   const problems: string[] = [];
   if (story.section !== null && candidate.section !== story.section) problems.push(`${label} must be a golf story, not one from ${candidate.sourceName}`);
-  if (candidate.section === 'golf' && DISC_GOLF_WORDS.test(story.text)) problems.push(`${label} names disc golf, but its story comes from a golf feed`);
+  if (story.section === null && candidate.section === 'golf' && DISC_GOLF_WORDS.test(story.text)) problems.push(`${label} names disc golf, but its story comes from a golf feed`);
   if (source.label !== candidate.sourceName) problems.push(`${label} must credit "${candidate.sourceName}"`);
   const published = new Date(candidate.published);
   if (!(published >= window.from && published < window.to)) problems.push(`${label} was published ${candidate.published}, outside the ${ITEM_WINDOW_DAYS} days before the issue`);
   const day = madridDay(published).date;
   if (source.published !== day) problems.push(`${label} must carry its source's date, ${day}`);
-  const sourceText = joined([candidate.title, candidate.excerpt, source.preview?.title ?? '', source.preview?.description ?? '']);
+  const sourceText = spaced([candidate.title, candidate.excerpt, source.preview?.title ?? '', source.preview?.description ?? '']);
   const copied = copiedRun(story.text, sourceText);
   if (copied !== null) problems.push(`${label} copies its source word for word: "${copied}"`);
   return problems;
@@ -220,7 +215,7 @@ function eventProblems(issue: SundayLongIssue): string[] {
   ];
 }
 
-export function longTellProblems(issue: SundayLongIssue): string[] {
+function longTellProblems(issue: SundayLongIssue): string[] {
   return writtenTexts(issue).flatMap(({ label, text }) => aiTellsIn(text).map((tell) => `${label} keeps ${tell}`));
 }
 

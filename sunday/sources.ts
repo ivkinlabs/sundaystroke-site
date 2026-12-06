@@ -43,8 +43,8 @@ export interface RuleSource {
 }
 
 export const RULE_SOURCES: readonly RuleSource[] = [
-  { label: 'The R&A', host: 'www.randa.org' },
-  { label: 'USGA', host: 'www.usga.org' },
+  { label: 'The R&A', host: 'randa.org' },
+  { label: 'USGA', host: 'usga.org' },
 ];
 export const COPIED_RUN_WORDS: number = 8;
 export const ITEM_WINDOW_DAYS: number = 7;
