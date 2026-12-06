@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { FROZEN_ISSUES_FOLDER, isLiveIssuesPath } from './liveIssues.ts';
 
 const READS: readonly (readonly [object, readonly string[]])[] = [
-  [fs, ['readFile', 'readFileSync', 'readdir', 'readdirSync', 'opendir', 'opendirSync', 'createReadStream', 'globSync', 'glob']],
-  [fsPromises, ['readFile', 'readdir', 'opendir', 'glob']],
+  [fs, ['readFile', 'readFileSync', 'readdir', 'readdirSync', 'opendir', 'opendirSync', 'open', 'openSync', 'createReadStream', 'copyFile', 'copyFileSync', 'cp', 'cpSync', 'globSync', 'glob']],
+  [fsPromises, ['readFile', 'readdir', 'opendir', 'open', 'copyFile', 'cp', 'glob']],
 ];
 const GUARDED: unique symbol = Symbol.for('sundaystroke.refuseLiveIssueReads');
 

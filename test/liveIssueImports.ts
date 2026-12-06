@@ -1,32 +1,46 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { isLiveIssuesPath } from './liveIssues.ts';
+import { REPO_ROOT, isLiveIssuesPath } from './liveIssues.ts';
 
 const SPECIFIERS: readonly RegExp[] = [
-  /\bfrom\s*['"]([^'"]+)['"]/g,
-  /\bimport\s*['"]([^'"]+)['"]/g,
-  /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g,
+  /\bfrom\s*['"`]([^'"`]+)['"`]/g,
+  /\bimport\s*['"`]([^'"`]+)['"`]/g,
+  /\bimport\s*\(\s*['"`]([^'"`]+)['"`]\s*\)/g,
 ];
-const GLOBS = /\bimport\.meta\.glob(?:<[^>]*>)?\s*\(\s*(\[[^\]]*\]|['"][^'"]+['"])/g;
-const QUOTED = /['"]([^'"]+)['"]/g;
-const SOURCE_EXTENSIONS: readonly string[] = ['.ts', '.tsx', '.mts', '.js', '.mjs', '.jsx'];
+const GLOBS = /\bimport\.meta\.glob(?:<[^>]*>)?\s*\(\s*(\[[^\]]*\]|['"`][^'"`]+['"`])/g;
+const QUOTED = /['"`]([^'"`]+)['"`]/g;
+const SOURCE_EXTENSIONS: readonly string[] = ['.ts', '.tsx', '.mts', '.js', '.mjs', '.jsx', '.astro'];
+const SCRIPT_TWINS: Readonly<Record<string, readonly string[]>> = { '.js': ['.ts', '.tsx'], '.jsx': ['.tsx'], '.mjs': ['.mts'] };
 const SKIPPED_FOLDERS: ReadonlySet<string> = new Set(['node_modules', 'dist', '.astro', '.git']);
-const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
+const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/;
 
 function matches(pattern: RegExp, text: string): readonly string[] {
   return [...text.matchAll(pattern)].map((match) => match[1] ?? '');
 }
 
+function located(from: string, specifier: string): string | null {
+  if (specifier.startsWith('.')) return resolve(dirname(from), specifier);
+  if (specifier.startsWith('/')) return existsSync(dirname(specifier)) ? specifier : join(REPO_ROOT, specifier);
+  return null;
+}
+
+function twins(base: string): readonly string[] {
+  const extension = Object.keys(SCRIPT_TWINS).find((candidate) => base.endsWith(candidate));
+  if (extension === undefined) return [];
+  const stem = base.slice(0, -extension.length);
+  return (SCRIPT_TWINS[extension] ?? []).map((twin) => `${stem}${twin}`);
+}
+
 function resolveModule(from: string, specifier: string): string | null {
-  if (!specifier.startsWith('.') && !specifier.startsWith('/')) return null;
-  const base = resolve(dirname(from), specifier);
-  const candidates = [base, ...SOURCE_EXTENSIONS.map((extension) => `${base}${extension}`), ...SOURCE_EXTENSIONS.map((extension) => join(base, `index${extension}`))];
+  const base = located(from, specifier.split('?')[0] ?? specifier);
+  if (base === null) return null;
+  const candidates = [base, ...twins(base), ...SOURCE_EXTENSIONS.map((extension) => `${base}${extension}`), ...SOURCE_EXTENSIONS.map((extension) => join(base, `index${extension}`))];
   return candidates.find((candidate) => isLiveIssuesPath(candidate) || (existsSync(candidate) && statSync(candidate).isFile())) ?? null;
 }
 
-function globTarget(from: string, pattern: string): string {
-  const fixed = pattern.replace(/^!/, '').split(/[*{[?]/)[0] ?? '';
-  return resolve(dirname(from), fixed);
+function globTarget(from: string, pattern: string): string | null {
+  if (pattern.startsWith('!')) return null;
+  return located(from, pattern.split(/[*{[?]/)[0] ?? '');
 }
 
 function dependencies(file: string): readonly string[] {
@@ -36,7 +50,8 @@ function dependencies(file: string): readonly string[] {
     .filter((path): path is string => path !== null);
   const globs = matches(GLOBS, source)
     .flatMap((argument) => matches(QUOTED, argument))
-    .map((pattern) => globTarget(file, pattern));
+    .map((pattern) => globTarget(file, pattern))
+    .filter((path): path is string => path !== null);
   return [...modules, ...globs];
 }
 
