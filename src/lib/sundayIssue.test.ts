@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { isLongIssue, parsePage } from './sundayIssue.ts';
 import { LONG_ISSUE } from './fixtures/longIssue.ts';
 
-const STORED = 'src/data/sunday';
+const STORED = 'sunday/fixtures/issues';
 
 describe('parsePage', () => {
   it('reads a long issue with its lead, rule, drill, quick hits and events', () => {
@@ -12,7 +12,7 @@ describe('parsePage', () => {
     expect(page).toEqual(LONG_ISSUE);
   });
 
-  it('reads every stored issue, keeping an issue without a format in its earlier shape', () => {
+  it('reads every frozen issue, keeping an issue without a format in its earlier shape', () => {
     for (const name of readdirSync(STORED)) {
       const json = readFileSync(`${STORED}/${name}`, 'utf8');
       const stored: unknown = JSON.parse(json);

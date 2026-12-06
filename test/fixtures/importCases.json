@@ -1,0 +1,19 @@
+{
+  "reaching": {
+    "helper.test.ts": "import { pages } from './helper.ts';",
+    "helper.ts": "export { SUNDAY_PAGES as pages } from '{LIVE}.ts';",
+    "bare.test.ts": "import '{LIVE}';",
+    "dynamic.test.ts": "const pages = await import('{LIVE}.ts');",
+    "backtick.test.ts": "const pages = await import(`{LIVE}.ts`);",
+    "script-twin.test.ts": "import { SUNDAY_PAGES } from '{LIVE}.js';",
+    "root.test.ts": "import { SUNDAY_PAGES } from '/src/data/sunday.ts';",
+    "root-glob.test.ts": "const files = import.meta.glob('/src/data/sunday/*.json');",
+    "glob.test.ts": "const files = import.meta.glob<string>(['{LIVE}/*.json'], { eager: true });",
+    "page.spec.ts": "import Page from './Page.astro';",
+    "Page.astro": "---\nimport { SUNDAY_PAGES } from '{LIVE}';\n---\n<p />"
+  },
+  "safe": {
+    "ok.test.ts": "import { describe } from 'vitest';\nimport { FROZEN } from './fixtures.ts';",
+    "fixtures.ts": "export const FROZEN = import.meta.glob(['./fixtures/issues/*.json', '!/src/data/sunday/*.json']);"
+  }
+}

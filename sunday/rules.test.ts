@@ -5,10 +5,10 @@ import { ISSUE_TWO, candidatesFor } from './testIssue.ts';
 import type { RuleContext } from './rules.ts';
 import type { CandidateFile } from './types.ts';
 import type { SundayIssue, SundaySection } from '../src/types/sunday.ts';
-import { SUNDAY_ISSUES } from '../src/data/sunday.ts';
+import { FROZEN_ISSUES } from './frozenIssues.ts';
 
 const TELLS_CHECKED_FROM: string = '2026-12-06';
-const issueOne = SUNDAY_ISSUES[0];
+const issueOne = FROZEN_ISSUES[0];
 if (issueOne === undefined) throw new Error('issue 1 is missing');
 
 function context(candidates: CandidateFile = candidatesFor(ISSUE_TWO), minItems: number = MIN_CHECKED_ITEMS): RuleContext {
@@ -148,8 +148,8 @@ describe('issueProblems', () => {
 
 describe('every published issue', () => {
   it('follows the rules against the issues before it, or for an earlier layout at least promotes nothing', () => {
-    SUNDAY_ISSUES.forEach((issue, at) => {
-      const problems = issueProblems(issue, { earlierIssues: SUNDAY_ISSUES.slice(0, at), candidates: candidatesFor(issue), minItems: MIN_CHECKED_ITEMS });
+    FROZEN_ISSUES.forEach((issue, at) => {
+      const problems = issueProblems(issue, { earlierIssues: FROZEN_ISSUES.slice(0, at), candidates: candidatesFor(issue), minItems: MIN_CHECKED_ITEMS });
       const earlierLayout = issue.editorNote === null;
       const beforeTellsCheck = issue.slug < TELLS_CHECKED_FROM;
       const tells = new Set(tellProblems(issue));
@@ -159,7 +159,7 @@ describe('every published issue', () => {
   });
 
   it('reads the issues written before the editor\'s note as plain stories without previews', () => {
-    const earlier = SUNDAY_ISSUES.filter((issue) => issue.editorNote === null);
+    const earlier = FROZEN_ISSUES.filter((issue) => issue.editorNote === null);
     expect(earlier.map((issue) => issue.slug)).toEqual(['2026-11-01', '2026-11-22']);
     expect(earlier.flatMap((issue) => issue.sections.flatMap((section) => section.items)).every((item) => item.preview === null && item.whyItMatters === null)).toBe(true);
   });
