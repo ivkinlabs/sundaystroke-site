@@ -1,6 +1,6 @@
 ---
 import ArticlePage from '../../components/ArticlePage.astro';
-import { SUNDAY_ISSUES } from '../../data/sunday';
+import { SUNDAY_PAGES } from '../../data/sunday';
 import { sitePath } from '../../utils/paths';
 
 ---
@@ -16,7 +16,7 @@ import { sitePath } from '../../utils/paths';
   <p>The Sunday post is the week in golf and disc golf for club golfers: results, rules and tour news, with a link to every original story. Browse the issues below.</p>
   <h2>Issues</h2>
   <ul>
-    {SUNDAY_ISSUES.map((issue) => (
+    {SUNDAY_PAGES.map((issue) => (
       <li><a href={sitePath(`/sunday/${issue.slug}/`)}>Issue {issue.number}, {issue.date}</a>: {issue.summary}</li>
     ))}
   </ul>

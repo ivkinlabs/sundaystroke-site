@@ -19,5 +19,5 @@ const { item, anchor } = Astro.props;
   {item.whyItMatters !== null && (
     <p><strong>Why it matters:</strong> {item.whyItMatters}</p>
   )}
-  <SundaySourceCard item={item} />
+  <SundaySourceCard label={item.sourceLabel} url={item.sourceUrl} preview={item.preview} />
 </div>
