@@ -95,6 +95,20 @@ export interface MadridDay {
 
 export type Step = 'find' | 'write' | 'check' | 'open-pr' | 'report';
 
+export const STEPS: readonly Step[] = ['find', 'write', 'check', 'open-pr', 'report'];
+
+export interface StopRecord {
+  issueDate: string;
+  step: Step;
+  reason: string;
+  at: string;
+}
+
+export interface RunAlerts {
+  failedSteps: readonly Step[];
+  liveAnnounced: boolean;
+}
+
 export type IssueState = 'none' | 'open-pr' | 'merged';
 
 export interface PlanFacts {
