@@ -7,6 +7,7 @@ import type { Candidate, CandidateFile } from './types.ts';
 import { hasExactKeys, isRecord } from '../src/lib/guards.ts';
 import { SUNDAY_SECTION_HEADINGS } from '../src/lib/sundayIssue.ts';
 import type { SundayIssue, SundayItem, SundayPreview, SundaySection } from '../src/types/sunday.ts';
+import { aiTellsIn } from '../src/utils/aiTells.ts';
 
 export interface RuleContext {
   earlierIssues: readonly SundayIssue[];
@@ -115,6 +116,49 @@ function itemProblems(section: SundaySection, byUrl: ReadonlyMap<string, Candida
   return problems;
 }
 
+interface WrittenText {
+  label: string;
+  text: string;
+}
+
+function writtenTexts(issue: SundayIssue): readonly WrittenText[] {
+  const header: WrittenText[] = [
+    { label: 'the page title', text: issue.pageTitle },
+    { label: 'the summary', text: issue.summary },
+    { label: "the editor's note", text: issue.editorNote ?? '' },
+  ];
+  const items = issue.sections.flatMap((section) => section.items.map((item) => ({ label: `"${item.headline}"`, text: itemText(item) })));
+  return [...header, ...items];
+}
+
+export function tellProblems(issue: SundayIssue): string[] {
+  return writtenTexts(issue).flatMap(({ label, text }) => aiTellsIn(text).map((tell) => `${label} keeps ${tell}`));
+}
+
+function escaped(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const CREDIT_BEFORE: string = '(?:according to|reported by|read (?:it|more|the full story) (?:at|on))';
+const CREDIT_AFTER: string = "(?:'s|’s|'|’)?\\s+(?:report|reports|reported|reporting|story|article|piece|writes|wrote)";
+
+function creditedSource(item: SundayItem): string | undefined {
+  const names = [item.sourceLabel, item.preview?.siteName ?? ''].filter((name) => name.trim() !== '');
+  return names.find((name) => {
+    const credit = new RegExp(`(?<!\\w)${CREDIT_BEFORE}\\s+(?:the\\s+)?${escaped(name)}(?!\\w)|(?<!\\w)${escaped(name)}${CREDIT_AFTER}\\b`, 'i');
+    return credit.test(itemText(item));
+  });
+}
+
+function sourceNameProblems(issue: SundayIssue): string[] {
+  return issue.sections.flatMap((section) =>
+    section.items.flatMap((item) => {
+      const credited = creditedSource(item);
+      return credited === undefined ? [] : [`"${item.headline}" credits ${credited} in its text; its source card already names it`];
+    }),
+  );
+}
+
 function copyProblems(issue: SundayIssue): string[] {
   const texts = [issue.title, issue.pageTitle, issue.summary, issue.editorNote ?? '', ...issue.sections.map(sectionText)];
   const broken = COPY_RULES.filter((rule) => texts.some((text) => rule.pattern.test(text))).map((rule) => rule.reason);
@@ -147,7 +191,7 @@ export function issueFileProblems(json: unknown, issue: SundayIssue, context: Ru
 }
 
 export function issueProblems(issue: SundayIssue, context: RuleContext): readonly string[] {
-  const problems = [...headerProblems(issue, context), ...copyProblems(issue)];
+  const problems = [...headerProblems(issue, context), ...copyProblems(issue), ...tellProblems(issue), ...sourceNameProblems(issue)];
   const keys = issue.sections.map((section) => section.key);
   const ordered = SECTION_ORDER.filter((key) => keys.some((present) => present === key));
   if (new Set(keys).size !== keys.length || keys.join() !== ordered.join()) problems.push(`sections must be Golf, then ${DISC_GOLF_SECTION}, each at most once`);

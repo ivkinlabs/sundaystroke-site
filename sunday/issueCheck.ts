@@ -73,11 +73,8 @@ export async function commandCheck(issueDate: string): Promise<void> {
   const verdicts = combined(check?.verdicts ?? [], dead);
   for (const verdict of verdicts) console.log(`${verdict.verdict} ${verdict.sourceUrl}: ${verdict.reason}`);
   if (check === null || confirmsNothing(verdicts)) {
-    const empty: CheckRecord = { issueDate, issueHash: sha256(readFileSync(paths.issueFile, 'utf8')), checkedAt: new Date().toISOString(), verdicts };
     rmSync(paths.check, { force: true });
-    writeJson(paths.confirmedNothing, empty);
-    console.log(`the check confirmed no item, so there is no issue for ${issueDate}`);
-    return;
+    throw new Error(`the check confirmed no item, so the issue for ${issueDate} is missing`);
   }
   console.log(`${check.editorNote.verdict} the editor's note: ${check.editorNote.reason}`);
   if (check.editorNote.verdict === 'rejected') throw new Error(`the check rejected the editor's note: ${check.editorNote.reason}`);
@@ -88,7 +85,6 @@ export async function commandCheck(issueDate: string): Promise<void> {
   const record: CheckRecord = { issueDate, issueHash: sha256(content), checkedAt: new Date().toISOString(), verdicts };
   writeFileSync(paths.checked, content);
   writeJson(paths.check, record);
-  rmSync(paths.confirmedNothing, { force: true });
 }
 
 function checkedContent(issueDate: string, content: string): CheckRecord {
