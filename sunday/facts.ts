@@ -4,7 +4,7 @@ import { doneMessage, stepsStillDue } from './done.ts';
 import { COMMAND_TIMEOUT_MS, run } from './exec.ts';
 import { fetchMain, issueOnMain, issuesOnMain, openPull } from './github.ts';
 import { issueDateFor, plan } from './plan.ts';
-import { NO_ALERTS, failureAlert, issuePageUrl, liveLine } from './runAlerts.ts';
+import { NO_ALERTS, failureAlert, issuePageUrl, liveLine, postStopped } from './runAlerts.ts';
 import type { OwnerLine } from './runAlerts.ts';
 import { FACTORY_APP, FACTORY_RUNTIME } from './sources.ts';
 import { REPORT_MARKER, readRunAlerts, readStop, statePaths, writeJson } from './state.ts';
@@ -81,7 +81,7 @@ export async function commandDone(): Promise<void> {
   const sent = readRunAlerts(paths.alerts, NO_ALERTS);
   if (due.length === 0) {
     console.log(message);
-    if (sent.failedSteps.length === 0 || sent.liveAnnounced) return;
+    if (!postStopped(sent) || sent.liveAnnounced) return;
     const live = liveLine(result.issueDate, sent, await pageIsLive(result.issueDate));
     if (live !== null) announceLive(paths, live);
     return;

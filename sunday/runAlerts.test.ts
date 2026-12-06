@@ -25,8 +25,15 @@ describe('failureAlert', () => {
     expect(alert?.alerts.failedSteps).toEqual(['check']);
   });
 
-  it('falls back to the first due step when the recorded step is no longer due', () => {
-    const alert = failureAlert(ISSUE, ['open-pr'], { ...rejectedLead, reason: 'npm run build failed after the check' }, NO_ALERTS, MORNING);
+  it('keeps this run\'s reason when the build failed after the check passed', () => {
+    const alert = failureAlert(ISSUE, ['open-pr'], { ...rejectedLead, reason: 'npm run build failed in sunday/longRules.test.ts' }, NO_ALERTS, MORNING);
+    expect(alert?.html).toContain('stopped at check.');
+    expect(alert?.html).toContain('npm run build failed in sunday/longRules.test.ts');
+    expect(alert?.html).toContain('Still due: open-pr.');
+  });
+
+  it('names the first due step when the run recorded nothing', () => {
+    const alert = failureAlert(ISSUE, ['open-pr'], null, NO_ALERTS, MORNING);
     expect(alert?.html).toContain('stopped at open-pr.');
     expect(alert?.html).toContain('The run stopped without recording why');
   });
@@ -82,5 +89,9 @@ describe('liveLine', () => {
   it('says nothing in a week without a stop, or a second time', () => {
     expect(liveLine(ISSUE, NO_ALERTS, true)).toBeNull();
     expect(liveLine(ISSUE, { ...failedOnce, liveAnnounced: true }, true)).toBeNull();
+  });
+
+  it('says nothing when only the report stopped, since the post itself never did', () => {
+    expect(liveLine(ISSUE, { failedSteps: ['report'], liveAnnounced: false }, true)).toBeNull();
   });
 });

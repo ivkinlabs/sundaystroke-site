@@ -26,16 +26,16 @@ export function issuePageUrl(issueDate: string): string {
   return `${SITE_ORIGIN}/sunday/${issueDate}/`;
 }
 
-function thisRunsStop(due: readonly Step[], stop: StopRecord | null, run: RunMoment): StopRecord | null {
-  if (stop === null || !due.includes(stop.step)) return null;
+function thisRunsStop(stop: StopRecord | null, run: RunMoment): StopRecord | null {
+  if (stop === null) return null;
   if (run.startedAt !== null && Date.parse(stop.at) < Date.parse(run.startedAt)) return null;
   return stop;
 }
 
 export function failureAlert(issueDate: string, due: readonly Step[], stop: StopRecord | null, sent: RunAlerts, run: RunMoment): OwnerLine | null {
-  const recorded = thisRunsStop(due, stop, run);
+  const recorded = thisRunsStop(stop, run);
   const step = recorded?.step ?? due[0];
-  if (step === undefined || sent.failedSteps.includes(step)) return null;
+  if (due.length === 0 || step === undefined || sent.failedSteps.includes(step)) return null;
   const reason = recorded === null ? NO_REASON : oneEscapedLine(recorded.reason);
   const next = run.madridHour >= LAST_RUN_HOUR ? LAST_RUN_NOTE : RETRY_NOTE;
   return {
@@ -44,8 +44,12 @@ export function failureAlert(issueDate: string, due: readonly Step[], stop: Stop
   };
 }
 
+export function postStopped(sent: RunAlerts): boolean {
+  return sent.failedSteps.some((step) => step !== 'report');
+}
+
 export function liveLine(issueDate: string, sent: RunAlerts, pageIsLive: boolean): OwnerLine | null {
-  if (sent.failedSteps.length === 0 || sent.liveAnnounced || !pageIsLive) return null;
+  if (!postStopped(sent) || sent.liveAnnounced || !pageIsLive) return null;
   const url = issuePageUrl(issueDate);
   return {
     html: `<b>The Sunday post for ${displaySunday(issueDate)} is live</b> after the earlier stop: <a href="${url}">${url}</a>`,
