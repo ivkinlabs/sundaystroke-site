@@ -1,6 +1,6 @@
 import type { AppKey, AppListing, Campaign, StoreTarget } from '../types/apps';
 
-export const APP_STORE_PROVIDER_TOKEN: string = '';
+export const APP_STORE_PROVIDER_TOKEN: string = '128684569';
 
 export const APPS: Readonly<Record<AppKey, AppListing>> = {
   tracer: { name: 'SundayStroke Tracer', appStoreId: '6821717424' },
@@ -8,8 +8,9 @@ export const APPS: Readonly<Record<AppKey, AppListing>> = {
 };
 
 function campaignParams(campaign: Campaign, providerToken: string): URLSearchParams {
+  if (!/^\d+$/.test(providerToken)) throw new Error(`App Store provider token must be digits, got "${providerToken}"`);
   const params = new URLSearchParams();
-  if (providerToken !== '') params.set('pt', providerToken);
+  params.set('pt', providerToken);
   params.set('ct', campaign);
   return params;
 }

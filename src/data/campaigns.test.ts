@@ -1,30 +1,63 @@
 import { describe, expect, it } from 'vitest';
-import { appStoreUrl, smartAppBannerContent } from './campaigns';
+import { APP_STORE_PROVIDER_TOKEN, appStoreUrl, smartAppBannerContent } from './campaigns';
+import type { GolfGpsCampaign, StoreTarget, TracerCampaign } from '../types/apps';
+
+const TRACER_CAMPAIGNS: Readonly<Record<TracerCampaign, true>> = {
+  endcard: true,
+  'web-tracer-hub': true,
+  'web-tracer-home': true,
+  'web-tracer-discgolf': true,
+  'web-tracer-howto': true,
+  'web-compare': true,
+};
+
+const GOLF_GPS_CAMPAIGNS: Readonly<Record<GolfGpsCampaign, true>> = {
+  'web-gps-hub': true,
+  'web-gps-home': true,
+  'web-gps-scorecard': true,
+  'web-gps-handicap': true,
+  'web-compare': true,
+};
+
+const EVERY_TARGET: readonly StoreTarget[] = [
+  ...(Object.keys(TRACER_CAMPAIGNS) as TracerCampaign[]).map((campaign): StoreTarget => ({ app: 'tracer', campaign })),
+  ...(Object.keys(GOLF_GPS_CAMPAIGNS) as GolfGpsCampaign[]).map((campaign): StoreTarget => ({ app: 'golfGps', campaign })),
+];
+
+describe('APP_STORE_PROVIDER_TOKEN', () => {
+  it('is the provider token from App Store Connect', () => {
+    expect(APP_STORE_PROVIDER_TOKEN).toMatch(/^\d+$/);
+  });
+});
 
 describe('appStoreUrl', () => {
-  it('leaves pt out while the provider token is empty', () => {
-    expect(appStoreUrl({ app: 'tracer', campaign: 'web-tracer-howto' }, '')).toBe(
-      'https://apps.apple.com/app/apple-store/id6821717424?ct=web-tracer-howto&mt=8',
-    );
+  it.each(EVERY_TARGET)('carries a non-empty pt and the campaign for $app $campaign', (target) => {
+    const params = new URL(appStoreUrl(target, APP_STORE_PROVIDER_TOKEN)).searchParams;
+    expect(params.get('pt')).toBe(APP_STORE_PROVIDER_TOKEN);
+    expect(params.get('pt')).not.toBe('');
+    expect(params.get('ct')).toBe(target.campaign);
+    expect(params.get('mt')).toBe('8');
   });
 
-  it('puts the provider token first once it is set', () => {
+  it('puts the provider token first', () => {
     expect(appStoreUrl({ app: 'golfGps', campaign: 'web-gps-handicap' }, '123456')).toBe(
       'https://apps.apple.com/app/apple-store/id6762449303?pt=123456&ct=web-gps-handicap&mt=8',
     );
   });
+
+  it('refuses an empty provider token', () => {
+    expect(() => appStoreUrl({ app: 'tracer', campaign: 'web-tracer-howto' }, '')).toThrow();
+  });
 });
 
 describe('smartAppBannerContent', () => {
-  it('carries only the campaign while the provider token is empty', () => {
-    expect(smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '')).toBe(
-      'app-id=6762449303, affiliate-data=ct=web-gps-home',
-    );
-  });
-
-  it('carries the provider token and the campaign once the token is set', () => {
+  it('carries the provider token and the campaign', () => {
     expect(smartAppBannerContent({ app: 'tracer', campaign: 'web-tracer-home' }, '123456')).toBe(
       'app-id=6821717424, affiliate-data=pt=123456&ct=web-tracer-home',
     );
+  });
+
+  it('refuses an empty provider token', () => {
+    expect(() => smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '')).toThrow();
   });
 });

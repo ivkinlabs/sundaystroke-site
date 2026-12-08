@@ -16,8 +16,8 @@ describe('endCardDestination', () => {
   });
 
   it('sends an iPad that asks for the desktop site to the Tracer listing', () => {
-    expect(endCardDestination(IPAD_DESKTOP_MODE, 5, '')).toBe(
-      'https://apps.apple.com/app/apple-store/id6821717424?ct=endcard&mt=8',
+    expect(endCardDestination(IPAD_DESKTOP_MODE, 5, '123456')).toBe(
+      'https://apps.apple.com/app/apple-store/id6821717424?pt=123456&ct=endcard&mt=8',
     );
   });
 
