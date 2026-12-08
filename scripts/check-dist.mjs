@@ -147,7 +147,7 @@ for (const file of files) {
 
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     const ourStoreLink = href.includes('apps.apple.com') && OUR_APP_IDS.some((id) => href.includes(`id${id}`));
-    if (ourStoreLink && (!/[?&]ct=web-[a-z-]+/.test(href) || !href.includes('mt=8'))) {
+    if (ourStoreLink && (!/[?&]pt=\d+/.test(href) || !/[?&](?:amp;)?ct=web-[a-z-]+/.test(href) || !href.includes('mt=8'))) {
       problems.push(`${page}: untagged App Store link ${href}`);
     }
     if (href.startsWith('/') && !href.startsWith('//') && !resolveInternal(href)) problems.push(`${page}: broken link ${href}`);
@@ -159,7 +159,7 @@ for (const file of files) {
 }
 
 const endCardPage = readFileSync(join(DIST, 'get.html'), 'utf8');
-if (!/href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6821717424\?[^"]*ct=endcard&(?:amp;)?mt=8"/.test(endCardPage)) {
+if (!/href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6821717424\?pt=\d+&(?:amp;)?ct=endcard&(?:amp;)?mt=8"/.test(endCardPage)) {
   problems.push('get.html: no Tracer App Store link with the endcard campaign');
 }
 if (!endCardPage.includes('name="robots" content="noindex"')) problems.push('get.html: the redirect page is indexable');
