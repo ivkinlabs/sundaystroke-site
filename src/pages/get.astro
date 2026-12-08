@@ -1,0 +1,31 @@
+---
+import { sitePath } from '../utils/paths';
+import { APP_STORE_PROVIDER_TOKEN, appStoreUrl } from '../data/campaigns';
+import { END_CARD_DESKTOP_PATH, END_CARD_TARGET } from '../data/endCard';
+import { SITE_URL } from '../data/site';
+
+const storeUrl: string = appStoreUrl(END_CARD_TARGET, APP_STORE_PROVIDER_TOKEN);
+const desktopPath: string = sitePath(END_CARD_DESKTOP_PATH);
+const canonical: string = new URL(desktopPath, SITE_URL).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <title>Get SundayStroke Tracer</title>
+    <script>
+      import { APP_STORE_PROVIDER_TOKEN } from '../data/campaigns';
+      import { endCardDestination } from '../data/endCard';
+      import { sitePath } from '../utils/paths';
+
+      const destination: string = endCardDestination(navigator.userAgent, navigator.maxTouchPoints, APP_STORE_PROVIDER_TOKEN);
+      window.location.replace(destination.startsWith('/') ? sitePath(destination) : destination);
+    </script>
+  </head>
+  <body>
+    <p>Get <a href={storeUrl}>SundayStroke Tracer on the App Store</a>, or see <a href={desktopPath}>what Tracer does</a>.</p>
+  </body>
+</html>

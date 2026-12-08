@@ -2,7 +2,7 @@ export type AppKey = 'tracer' | 'golfGps';
 
 type SharedCampaign = 'web-compare';
 
-export type TracerCampaign = 'web-tracer-hub' | 'web-tracer-home' | 'web-tracer-discgolf' | 'web-tracer-howto' | SharedCampaign;
+export type TracerCampaign = 'endcard' | 'web-tracer-hub' | 'web-tracer-home' | 'web-tracer-discgolf' | 'web-tracer-howto' | SharedCampaign;
 
 export type GolfGpsCampaign = 'web-gps-hub' | 'web-gps-home' | 'web-gps-scorecard' | 'web-gps-handicap' | SharedCampaign;
 

@@ -5,6 +5,12 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { sitePath } from '../utils/paths';
 ---
+<script is:inline>
+  const knownPath = location.pathname.toLowerCase().replace(/^\/get\/$/, '/get');
+  if (knownPath !== location.pathname) {
+    location.replace(knownPath + location.search + location.hash);
+  }
+</script>
 <Layout title="Page not found · SundayStroke" description="Page not found." banner={null} seo={{ kind: 'notFound' }}>
   <NavBar />
   <main class="ss-ground flex min-h-[80vh] flex-col items-center justify-center gap-7 px-5 pb-24 pt-36 text-center">
