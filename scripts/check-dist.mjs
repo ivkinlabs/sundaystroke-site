@@ -115,7 +115,8 @@ function resolveInternal(href) {
 
 const problems = [];
 const movedFiles = new Set();
-const files = htmlFiles(DIST).filter((file) => !file.endsWith('404.html') && !file.endsWith('faq.html'));
+const REDIRECT_PAGES = ['404.html', 'faq.html', 'get.html'];
+const files = htmlFiles(DIST).filter((file) => !REDIRECT_PAGES.some((name) => relative(DIST, file) === name));
 
 for (const file of files) {
   const page = relative(DIST, file);
@@ -156,6 +157,12 @@ for (const file of files) {
     if (!resolveInternal(src)) problems.push(`${page}: missing media ${src}`);
   }
 }
+
+const endCardPage = readFileSync(join(DIST, 'get.html'), 'utf8');
+if (!/href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6821717424\?[^"]*ct=endcard&(?:amp;)?mt=8"/.test(endCardPage)) {
+  problems.push('get.html: no Tracer App Store link with the endcard campaign');
+}
+if (!endCardPage.includes('name="robots" content="noindex"')) problems.push('get.html: the redirect page is indexable');
 
 for (const page of FROZEN_PAGES) {
   if (!existsSync(join(DIST, `${page}.html`))) problems.push(`frozen page /${page} is not served at its exact URL`);
