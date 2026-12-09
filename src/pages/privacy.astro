@@ -1,6 +1,6 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
-import { APP_NAME, LEGAL_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../data/site';
+import { APP_NAME, PRIVACY_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../data/site';
 ---
 <ContentPage
   pageTitle={`Privacy Policy · ${APP_NAME}`}
@@ -8,7 +8,7 @@ import { APP_NAME, LEGAL_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../dat
   eyebrow="Legal"
   heading="Privacy Policy"
 >
-  <p><strong>Effective date: {LEGAL_EFFECTIVE_DATE}</strong></p>
+  <p><strong>Effective date: {PRIVACY_EFFECTIVE_DATE}</strong></p>
   <p>
     {APP_NAME} ("Tracer", "the app") is published by {PUBLISHER} ("we", "us"). This page explains what the app
     collects, why, and the choices you have.
@@ -16,7 +16,7 @@ import { APP_NAME, LEGAL_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../dat
 
   <h2>The short version</h2>
   <ul>
-    <li>You don't create an account or give us your name to use the app.</li>
+    <li>You don't create an account or give us your name to use the app. You can choose Sign in with Apple to open the same account on your other devices.</li>
     <li>Your videos and projects stay on your phone. Videos you trace with the app may be used to improve our algorithms.</li>
     <li>We collect basic app usage and crash information to keep the app working and make it better.</li>
     <li><strong>We do not sell your data, we do not show ads, and we do not track you</strong> across other companies' apps or websites.</li>
@@ -30,6 +30,7 @@ import { APP_NAME, LEGAL_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../dat
     <li><strong>Crash and error reports</strong>, so we can fix problems.</li>
     <li><strong>Purchases</strong>: your subscription status, so you can use and restore it.</li>
     <li><strong>Messages you send us</strong> through the feedback form, with the name and email you give.</li>
+    <li><strong>Sign in with Apple</strong>, only if you choose it in Settings: the ID Apple creates for your account with our app, so your other devices open the same account and your subscription. We don't ask Apple for your name or email.</li>
   </ul>
   <p>This information is linked to an anonymous ID the app creates, not to your name.</p>
 
@@ -44,7 +45,7 @@ import { APP_NAME, LEGAL_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../dat
 
   <h2>Your choices</h2>
   <ul>
-    <li>Delete your account in the app's Settings to remove the data linked to it.</li>
+    <li>Delete your account in the app's Settings to remove the data linked to it. If you signed in with Apple, the app also ends its Apple sign-in.</li>
     <li>Email <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> to see, correct or delete your data, or to object to how we use it. We reply within 30 days.</li>
     <li>Deleting your account doesn't cancel a subscription: manage that in your Apple ID settings.</li>
   </ul>
