@@ -16,6 +16,7 @@ export interface ComparisonTableData {
 }
 
 import type { StoreCall } from './article';
+import type { StoreTarget } from './apps';
 
 export interface ComparisonPageProps {
   pageTitle: string;
@@ -27,4 +28,5 @@ export interface ComparisonPageProps {
   checkedOn: string;
   methodSourceUrl: string;
   calls: readonly StoreCall[];
+  banner: StoreTarget;
 }

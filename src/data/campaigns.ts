@@ -21,6 +21,9 @@ export function appStoreUrl(target: StoreTarget, providerToken: string): string 
   return `https://apps.apple.com/app/apple-store/id${APPS[target.app].appStoreId}?${params.toString()}`;
 }
 
-export function smartAppBannerContent(target: StoreTarget, providerToken: string): string {
-  return `app-id=${APPS[target.app].appStoreId}, affiliate-data=${campaignParams(target.campaign, providerToken).toString()}`;
+export function smartAppBannerContent(target: StoreTarget, providerToken: string, pageUrl: string): string {
+  const page = new URL(pageUrl);
+  if (page.protocol !== 'https:') throw new Error(`Smart App Banner argument must be https, got "${pageUrl}"`);
+  const affiliate = campaignParams(target.campaign, providerToken).toString();
+  return `app-id=${APPS[target.app].appStoreId}, affiliate-data=${affiliate}, app-argument=${page.href}`;
 }

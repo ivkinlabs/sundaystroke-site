@@ -4,7 +4,7 @@ import GuideCard from '../../components/GuideCard.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { TUTORIALS } from '../../data/tutorials';
 import { sitePath } from '../../utils/paths';
-import { TRACER_HOWTO_CALLS } from '../../data/storeCalls';
+import { TRACER_HOWTO_CALLS, TRACER_HOWTO_TARGET } from '../../data/storeCalls';
 import type { FaqItem, TracingModeRow } from '../../types/tutorial';
 
 const MODE_ROWS: readonly TracingModeRow[] = [
@@ -31,8 +31,9 @@ const FAQS: readonly FaqItem[] = [
   eyebrow="Learn · Tracer"
   heading="Golf and disc golf tracing tutorials"
   dates={null}
-  banner={null}
+  banner={TRACER_HOWTO_TARGET}
   calls={TRACER_HOWTO_CALLS}
+  faqs={FAQS}
 >
   <p>
     Three guides, each worked on a real clip from <a href={sitePath('/tracer/')}>SundayStroke Tracer</a>. Golf mode follows a golf ball

@@ -1,4 +1,5 @@
 import type { StoreTarget } from './apps';
+import type { FaqItem } from './tutorial';
 
 export interface StoreCall {
   target: StoreTarget;
@@ -19,4 +20,5 @@ export interface ArticleProps {
   dates: ArticleDates | null;
   banner: StoreTarget | null;
   calls: readonly StoreCall[];
+  faqs: readonly FaqItem[];
 }

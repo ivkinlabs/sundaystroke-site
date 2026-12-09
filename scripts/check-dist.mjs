@@ -57,6 +57,13 @@ function headProblems(page, html, frozen) {
   if (description === null || description.trim() === '') found.push(`${page}: no meta description`);
   const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
   if (canonical === null || !canonical[1].startsWith(`https://${SITE_HOST}/`)) found.push(`${page}: no canonical on https://${SITE_HOST}`);
+  const image = metaContent(html, 'property', 'og:image');
+  if (image === null || !image.startsWith(`https://${SITE_HOST}/`)) found.push(`${page}: no absolute og:image`);
+  else if (!resolveInternal(new URL(image).pathname)) found.push(`${page}: og:image is missing ${image}`);
+  if (metaContent(html, 'property', 'og:image:width') !== '1200' || metaContent(html, 'property', 'og:image:height') !== '630') {
+    found.push(`${page}: og:image is not 1200x630`);
+  }
+  if (metaContent(html, 'name', 'twitter:card') !== 'summary_large_image') found.push(`${page}: Twitter card is not summary_large_image`);
   if (frozen) return found;
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (blocks.length === 0) found.push(`${page}: no JSON-LD`);
@@ -69,10 +76,6 @@ function headProblems(page, html, frozen) {
       found.push(`${page}: JSON-LD does not parse`);
     }
   }
-  const image = metaContent(html, 'property', 'og:image');
-  if (image === null || !image.startsWith(`https://${SITE_HOST}/`)) found.push(`${page}: no absolute og:image`);
-  else if (!resolveInternal(new URL(image).pathname)) found.push(`${page}: og:image is missing ${image}`);
-  if (metaContent(html, 'name', 'twitter:card') === null) found.push(`${page}: no Twitter card`);
   for (const [, attributes] of html.matchAll(/<time([^>]*)>/g)) {
     if (!/datetime="\d{4}-\d{2}-\d{2}"/.test(attributes)) found.push(`${page}: a date without a machine-readable datetime`);
   }
@@ -178,6 +181,25 @@ for (const file of files) {
   if (movedFiles.has(file) === listed.has(page)) problems.push(`sitemap ${listed.has(page) ? 'lists a moved page' : 'does not list'} ${page}`);
 }
 if (!readFileSync(join(DIST, 'robots.txt'), 'utf8').includes(`https://${SITE_HOST}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
+
+const BANNER_PAGES = {
+  'index.html': '6762449303',
+  'tracer/index.html': '6821717424',
+  'golf-gps/index.html': '6762449303',
+  'golf-handicap/index.html': '6762449303',
+  'learn/index.html': '6821717424',
+  'support.html': '6821717424',
+  'manual-tracing.html': '6821717424',
+};
+for (const [page, appId] of Object.entries(BANNER_PAGES)) {
+  const html = readFileSync(join(DIST, page), 'utf8');
+  if (!html.includes(`name="apple-itunes-app"`) || !html.includes(`app-id=${appId}`)) problems.push(`${page}: smart banner is not app ${appId}`);
+}
+for (const page of ['index.html', 'tracer/index.html', 'golf-gps/index.html']) {
+  const html = readFileSync(join(DIST, page), 'utf8');
+  if (!html.includes('SoftwareApplication')) problems.push(`${page}: no SoftwareApplication schema`);
+  if (!html.includes('"price":0')) problems.push(`${page}: SoftwareApplication has no free offer`);
+}
 
 if (problems.length > 0) {
   console.error(problems.join('\n'));

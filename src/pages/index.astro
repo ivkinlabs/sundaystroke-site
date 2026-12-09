@@ -7,6 +7,7 @@ import Prose from '../components/Prose.astro';
 import AppLoopFigure from '../components/AppLoopFigure.astro';
 import { sitePath } from '../utils/paths';
 import { GOLF_GPS_SITE_URL } from '../data/site';
+import { HOME_BANNER } from '../data/storeCalls';
 import type { AppCard } from '../types/hub';
 import type { NavLink } from '../types/navigation';
 
@@ -18,11 +19,11 @@ const APP_CARDS: readonly AppCard[] = [
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
     body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
-    image: '/media/learn/golf-result.jpg',
+    image: '/media/home/tracer-card.webp',
     imageAlt: 'A golf swing with the ball flight drawn by Tracer',
     loop: {
       src: '/media/learn/golf-result.mp4',
-      poster: '/media/home/tracer-drive.jpg',
+      poster: '/media/home/tracer-drive.webp',
       description: 'A golf swing; Tracer draws the flight of the ball as a red line',
       caption: 'A drive, with the ball flight Tracer drew on the video.',
     },
@@ -34,11 +35,11 @@ const APP_CARDS: readonly AppCard[] = [
     eyebrow: 'On the course',
     title: 'Golf GPS',
     body: 'Drag the Target on a satellite map of the hole and read two yardages, to the Target and on to the pin. The yardages and the scorecard are free, with no ads. Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
-    image: '/media/golf-gps/03-map-distance.jpg',
+    image: '/media/home/golf-gps-card.webp',
     imageAlt: 'Golf GPS showing the planned shot and its yardages on a satellite map of the hole',
     loop: {
       src: '/media/home/golf-gps-flight.mp4',
-      poster: '/media/home/golf-gps-flight.jpg',
+      poster: '/media/home/golf-gps-flight.webp',
       description: 'The map flies to a hole and draws the planned shot as a dotted trail, with 202 yards from the Target to the pin',
       caption: 'Your shot to the Target and on to the pin, with the yardage.',
     },
@@ -69,9 +70,11 @@ const GUIDES: readonly NavLink[] = [
 <Layout
   title="Golf & Disc Golf Apps for iPhone | SundayStroke"
   description="Golf GPS gives you free yardages on a satellite map of every hole and keeps your score. Tracer draws the flight of your golf ball or disc on your videos. Both are iPhone apps."
-  banner={null}
+  banner={HOME_BANNER}
   seo={{ kind: 'home' }}
+  faqs={[]}
 >
+  <link slot="head" rel="preload" as="image" href={sitePath('/media/home/golf-gps-flight.webp')} fetchpriority="high" />
   <NavBar />
   <main>
     <section class="ss-ground pb-14 pt-28 md:pt-40">
@@ -81,9 +84,17 @@ const GUIDES: readonly NavLink[] = [
           <h1 class="ss-display text-[28px] sm:text-[44px] xl:text-[52px]">
             See the yardage before you swing <span class="ss-accent">and the ball flight after.</span>
           </h1>
+          <div class="grid grid-cols-2 gap-x-4">
+            {HERO_CARDS.map((card) => (
+              <div class="flex flex-col items-start gap-3">
+                <span class="ss-eyebrow">{card.title}</span>
+                <StoreButtons target={card.target} />
+              </div>
+            ))}
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-          {HERO_CARDS.map((card) => <AppLoopFigure href={card.href} name={card.title} loop={card.loop} />)}
+          {HERO_CARDS.map((card, index) => <AppLoopFigure href={card.href} name={card.title} loop={card.loop} priority={index === 0} />)}
         </div>
         <p class="max-w-xl text-body text-mist sm:text-body-lg lg:col-start-1 lg:row-start-2 lg:self-start">Golf GPS shows the yardage to your Target and to the pin on a satellite map of each hole, and keeps your score as you play.
           Tracer draws the flight of your ball or disc onto the video you filmed. Both are free downloads on the App Store.</p>
@@ -97,7 +108,7 @@ const GUIDES: readonly NavLink[] = [
           {APP_CARDS.map((card) => (
             <article class="ss-card flex flex-col gap-5 p-6">
               <a href={card.href} class="block">
-                <img class="ss-media aspect-[4/5] w-full object-cover" src={sitePath(card.image)} alt={card.imageAlt} loading="lazy" width="600" />
+                <img class="ss-media aspect-[4/5] w-full object-cover" src={sitePath(card.image)} alt={card.imageAlt} loading="lazy" width="800" height="1000" />
               </a>
               <span class="ss-tag text-volt">{card.eyebrow}</span>
               <h3 class="ss-display text-[30px] md:text-[40px]"><a href={card.href}>{card.title}</a></h3>
@@ -145,7 +156,7 @@ const GUIDES: readonly NavLink[] = [
             Open Golf GPS and it finds the courses near you. On each hole you see a satellite map with your shot drawn as a dotted
             trail to the Target and on to the pin. Drag the Target to plan a layup: the app shows how far it is from you and how far it
             leaves you from the pin. If today’s flag is somewhere else, long-press the pin and drag it there. Tap plus or minus to enter your strokes; totals and your score against par update as you go, and every
-            round is saved. Golf GPS also has its own site at <a href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
+            round is saved. The full rangefinder, scorecard and shot-tracking guide for the same Golf GPS app is at <a href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
           </p>
 
           <h2>Start with a practical guide</h2>

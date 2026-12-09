@@ -1,4 +1,5 @@
 import type { AppKey } from './apps';
+import type { FaqItem } from './tutorial';
 
 export type PageSeo =
   | { kind: 'page' }
@@ -34,6 +35,7 @@ export interface PageFacts {
   description: string;
   image: SocialImage;
   seo: PageSeo;
+  faqs: readonly FaqItem[];
 }
 
 export type JsonLdValue = string | number | boolean | readonly JsonLdValue[] | JsonLdObject;

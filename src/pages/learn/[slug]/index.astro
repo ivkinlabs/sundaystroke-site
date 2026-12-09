@@ -33,6 +33,7 @@ const related: readonly Tutorial[] = tutorial === null ? [] : relatedTutorials(t
   dates={{ published: TUTORIALS_PUBLISHED, modified: TUTORIALS_UPDATED }}
   banner={TRACER_HOWTO_TARGET}
   calls={TRACER_HOWTO_CALLS}
+  faqs={tutorial.faqs}
 >
   {tutorial.answer.map((paragraph) => <p>{paragraph}</p>)}
   <ClipPair clips={[tutorial.clips.before, tutorial.clips.after]} />

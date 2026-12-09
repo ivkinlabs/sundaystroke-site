@@ -3,8 +3,8 @@ import { breadcrumbTrail, serializeJsonLd, structuredData } from './structuredDa
 import { DEFAULT_IMAGE } from '../data/seo';
 import type { JsonLdObject, JsonLdValue, PageFacts, PageSeo } from '../types/seo';
 
-function page(path: string, seo: PageSeo, title: string = 'A page · SundayStroke'): PageFacts {
-  return { path, title, description: 'About the page.', image: DEFAULT_IMAGE, seo };
+function page(path: string, seo: PageSeo, title: string = 'A page · SundayStroke', faqs: PageFacts['faqs'] = []): PageFacts {
+  return { path, title, description: 'About the page.', image: DEFAULT_IMAGE, seo, faqs };
 }
 
 function nodes(data: JsonLdObject): readonly JsonLdObject[] {
@@ -20,15 +20,19 @@ function types(data: JsonLdObject): readonly JsonLdValue[] {
 describe('structuredData', () => {
   it('describes the home page with the organization, the site and both apps', () => {
     const data = structuredData(page('/', { kind: 'home' }), 'https://sundaystroke.com/');
-    expect(types(data)).toEqual(['Organization', 'WebSite', 'CollectionPage', 'MobileApplication', 'MobileApplication']);
+    expect(types(data)).toEqual(['Organization', 'WebSite', 'CollectionPage', 'SoftwareApplication', 'SoftwareApplication']);
     expect(nodes(data)[0]).toMatchObject({ name: 'SundayStroke', legalName: 'Ivkin Labs LLC' });
   });
 
   it('gives an app page its app, without any rating', () => {
     const data = structuredData(page('/golf-gps/', { kind: 'app', app: 'golfGps' }), 'https://sundaystroke.com/golf-gps/');
-    expect(types(data)).toContain('MobileApplication');
-    const app = nodes(data).find((node) => node['@type'] === 'MobileApplication');
-    expect(app).toMatchObject({ name: 'SundayStroke Golf GPS', operatingSystem: 'iOS' });
+    expect(types(data)).toContain('SoftwareApplication');
+    const app = nodes(data).find((node) => node['@type'] === 'SoftwareApplication');
+    expect(app).toMatchObject({
+      name: 'SundayStroke Golf GPS',
+      operatingSystem: 'iOS',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    });
     expect(serializeJsonLd(data)).not.toMatch(/aggregateRating|ratingValue|reviewCount/);
   });
 
@@ -40,6 +44,14 @@ describe('structuredData', () => {
     const article = nodes(data).find((node) => node['@type'] === 'Article');
     expect(article).toMatchObject({ headline: 'How a golf handicap is calculated', datePublished: '2026-10-28', dateModified: '2026-10-30' });
     expect(types(data)).toContain('BreadcrumbList');
+  });
+
+  it('adds FAQ schema only for questions that are passed in', () => {
+    const faqs = [{ question: 'How is a score differential calculated?', answer: 'Scale the strokes over the rating by the slope.' }];
+    const data = structuredData(page('/golf-handicap/', { kind: 'page' }, 'How a golf handicap is calculated', faqs), 'https://sundaystroke.com/golf-handicap/');
+    const faq = nodes(data).find((node) => node['@type'] === 'FAQPage');
+    expect(faq).toMatchObject({ mainEntity: [{ name: faqs[0]?.question }] });
+    expect(types(structuredData(page('/golf-handicap/calculator/', { kind: 'page' }), 'https://sundaystroke.com/golf-handicap/calculator/'))).not.toContain('FAQPage');
   });
 });
 

@@ -30,7 +30,7 @@ export const GOLF_GPS_PLANS: readonly PlanColumn[] = [
     items: [
       'Your estimated handicap and its trend',
       'Stats and trends across your rounds',
-      'Shot tracking: mark each shot on the map and see how far it went',
+      'Shot tracking: tap Track shot to mark each shot on the map and see how far it went',
     ],
   },
 ];

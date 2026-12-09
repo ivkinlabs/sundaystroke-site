@@ -8,34 +8,43 @@ import { sitePath } from '../utils/paths';
   description="How to trace a golf ball or disc by hand when automatic tracking misses it."
   eyebrow="Help"
   heading="Manual tracing"
+  banner={{ app: 'tracer', campaign: 'web-tracer-howto' }}
 >
   <p>
     Automatic tracking can lose the ball in poor light, against a busy background or in a very shaky video. You can
-    always draw the flight by hand instead.
+    draw the flight by hand instead. Shot type in Settings decides which tools you get: Golf for a ball in the air, Any sport
+    for a disc, a putt or anything else.
   </p>
 
-  <h2>Golf: trace manually</h2>
+  <h2>Golf: draw the flight by hand</h2>
   <ol>
-    <li>Scroll the timeline to the frame where the ball starts moving, and place the start point on the ball. Zoom in with two fingers to be precise.</li>
-    <li>When automatic tracking misses, choose to trace manually. Tracer draws a rough curve from your start point.</li>
-    <li>Scroll the timeline to the frame where the ball lands, and move the landing point to where it lands.</li>
-    <li>Move the diamond to shape the arc so the line follows the ball.</li>
-    <li>Tap Preview to check the result, and adjust any point again if needed.</li>
+    <li>In Settings, check that Shot type says Golf. On the home screen, tap Trace a shot and pick the video.</li>
+    <li>When tracking loses the ball, choose Draw by hand. It starts a rough curve from your start point.</li>
+    <li>If the line begins on the wrong frame, tap Start, then Change start frame, and move to the frame where the club meets the ball.</li>
+    <li>Tap Landing and drag the pin to where the ball comes down. Scrub the timeline to that frame. If the height is wrong, drag the diamond on the highest point of the line.</li>
+    <li>Play it back. Move the start or the landing again if the line leaves the ball.</li>
   </ol>
+  <p>
+    When the whole trace has gone wrong, open the menu at the top, tap Reset trace and confirm with Reset. Tracer runs its automatic detection again.
+  </p>
 
-  <h2>Disc golf and anything else: free curve</h2>
+  <h2>Disc golf, putts and anything else: Any sport</h2>
   <ol>
-    <li>Choose the free curve mode and pick your video.</li>
-    <li>Scroll the timeline to the frame where the throw begins and move the cursor onto the disc.</li>
-    <li>Scroll forward and add key points along the flight; 4 to 10 points are usually enough.</li>
-    <li>Tracer draws a smooth line through your points. Tap Preview, then move points to fine-tune it.</li>
+    <li>In Settings, set Shot type to Any sport. Tap Trace a shot and pick the video.</li>
+    <li>On the start frame, drag the timeline to the release, when the disc or ball is clear of the hand, then continue.</li>
+    <li>Zoom in with two fingers if you need to, and drag the cursor onto the disc or ball. That places a key point.</li>
+    <li>Scroll forward and add a point wherever the flight changes direction. Leave the straight parts alone. Prev and Next jump between points, and Delete removes the one you are on.</li>
+    <li>Play it back. Where the line leaves the disc or ball, drag the cursor back onto it.</li>
   </ol>
+  <p>
+    On a clean background, with the cursor on the disc at the release, Track Disc can follow it and add the points for you. Against a gray sky or a busy treeline, placing the points yourself is often quicker.
+  </p>
 
   <h2>Tips</h2>
   <ul>
     <li>Use two fingers to zoom in on the video for precise point placement.</li>
-    <li>Add more points where the flight curves sharply.</li>
-    <li>If the line jumps while the camera moves, try a different stabilization setting in the app's Settings.</li>
+    <li>Add more points where the flight curves sharply, and fewer on the straight parts.</li>
+    <li>If the line jumps while the camera moves, change Stabilization in Settings. It offers Smart, Fast and Off. Fast is the one to try on a handheld clip. Off is the quickest when the phone sat still.</li>
   </ul>
   <p>Still stuck? See <a href={sitePath('/support')}>Support</a>.</p>
 </ContentPage>

@@ -4,17 +4,19 @@ import NavBar from './NavBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import SectionHeading from './SectionHeading.astro';
 import Prose from './Prose.astro';
+import type { StoreTarget } from '../types/apps';
 
 interface Props {
   pageTitle: string;
   description: string;
   eyebrow: string;
   heading: string;
+  banner: StoreTarget | null;
 }
 
-const { pageTitle, description, eyebrow, heading } = Astro.props;
+const { pageTitle, description, eyebrow, heading, banner } = Astro.props;
 ---
-<Layout title={pageTitle} description={description} banner={null}>
+<Layout title={pageTitle} description={description} banner={banner} faqs={[]}>
   <NavBar />
   <main class="ss-ground pb-24 pt-32 md:pt-36">
     <div class="container max-w-3xl">

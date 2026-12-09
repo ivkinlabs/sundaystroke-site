@@ -36,8 +36,8 @@ const HIGHLIGHTS: readonly Highlight[] = [
 ];
 ---
 <FeaturePage
-  pageTitle="SundayStroke Golf GPS | Free iPhone Rangefinder"
-  description="Free golf GPS for iPhone: yardages on a satellite map of every hole, a Target you drag to plan the shot, a scorecard and saved rounds. No ads."
+  pageTitle="SundayStroke Golf GPS App for iPhone"
+  description="The SundayStroke Golf GPS app: free yardages on a satellite map, a scorecard and saved rounds, with no ads. The full rangefinder guide for this app is on golfgps.ai."
   eyebrow="SundayStroke Golf GPS · iPhone"
   headline="Know the yardage"
   accent="before you pull a club."
@@ -46,7 +46,12 @@ const HIGHLIGHTS: readonly Highlight[] = [
   highlights={HIGHLIGHTS}
   plans={GOLF_GPS_PLANS}
   media={GOLF_GPS_SCREENS}
+  faqs={GOLF_GPS_FAQ}
 >
+  <p slot="hero" class="max-w-2xl text-body text-mist">
+    This is the short version on the SundayStroke site. The full rangefinder, scorecard and shot-tracking guide for the same app is
+    <a class="text-volt" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
+  </p>
   <PageSection heading="Yardages to the Target and the pin on a satellite map">
     <p>
       Golf GPS opens each hole on a satellite picture and draws the shot you plan as a dotted trail: from where you stand to the
@@ -101,7 +106,7 @@ const HIGHLIGHTS: readonly Highlight[] = [
       differentials, like the World Handicap System, but it is an estimate, not an official Handicap Index. <a class="text-volt" href={sitePath('/golf-gps/handicap/')}>How the estimated handicap works</a>.
     </p>
     <p>
-      Pro also adds stats and trends across your rounds, and shot tracking: mark each shot on the map and see how far it went.
+      Pro also adds stats and trends across your rounds, and shot tracking. Tap Track shot to drop a pin at your ball and see how far the shot went.
     </p>
   </PageSection>
 
@@ -114,7 +119,8 @@ const HIGHLIGHTS: readonly Highlight[] = [
       <a class="text-volt" href={sitePath('/golf-handicap/calculator/')}>handicap calculator</a>.
     </p>
     <p>
-      Golf GPS also has its own site: <a class="text-volt" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
+      This page is the short version on the SundayStroke site. The full rangefinder, scorecard and shot-tracking guide for the same app is
+      <a class="text-volt" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>, so the two sites describe one product instead of competing.
     </p>
   </PageSection>
 </FeaturePage>

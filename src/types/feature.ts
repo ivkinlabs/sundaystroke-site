@@ -1,4 +1,5 @@
 import type { StoreTarget } from './apps';
+import type { FaqItem } from './tutorial';
 
 export interface Highlight {
   tag: string;
@@ -28,4 +29,5 @@ export interface FeaturePageProps {
   highlights: readonly Highlight[];
   plans: readonly PlanColumn[];
   media: readonly MediaItem[];
+  faqs: readonly FaqItem[];
 }

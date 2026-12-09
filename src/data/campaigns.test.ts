@@ -52,12 +52,13 @@ describe('appStoreUrl', () => {
 
 describe('smartAppBannerContent', () => {
   it('carries the provider token and the campaign', () => {
-    expect(smartAppBannerContent({ app: 'tracer', campaign: 'web-tracer-home' }, '123456')).toBe(
-      'app-id=6821717424, affiliate-data=pt=123456&ct=web-tracer-home',
+    expect(smartAppBannerContent({ app: 'tracer', campaign: 'web-tracer-home' }, '123456', 'https://sundaystroke.com/tracer/')).toBe(
+      'app-id=6821717424, affiliate-data=pt=123456&ct=web-tracer-home, app-argument=https://sundaystroke.com/tracer/',
     );
   });
 
-  it('refuses an empty provider token', () => {
-    expect(() => smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '')).toThrow();
+  it('refuses an empty provider token or a non-https argument', () => {
+    expect(() => smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '', 'https://sundaystroke.com/')).toThrow();
+    expect(() => smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '123456', 'http://sundaystroke.com/')).toThrow();
   });
 });
