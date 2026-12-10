@@ -7,6 +7,7 @@ import { calculate, parseRound } from '../../../utils/handicapCalculator';
 import type { HandicapRound, RoundInput } from '../../../types/handicap';
 import { HANDICAP_GUIDE_UPDATED, USGA_NET_DOUBLE_BOGEY_URL, WA_GOLF_DIFFERENTIAL_URL, ENGLAND_GOLF_INDEX_URL } from '../../../data/whsSources';
 import { HANDICAP_CALLS, HANDICAP_TARGET } from '../../../data/storeCalls';
+import type { FaqItem } from '../../../types/tutorial';
 
 const INITIAL_RESULT: string = calculate([]).message;
 
@@ -34,20 +35,41 @@ function exampleResult(): string {
 
 const EXAMPLE_RESULT: string = exampleResult();
 
+const CALCULATOR_FAQS: readonly FaqItem[] = [
+  {
+    question: 'Can I enter nine-hole scores?',
+    answer: 'No. This calculator accepts 18-hole rounds only. Golf GPS Pro does count nine-hole rounds in its estimate.',
+  },
+  {
+    question: 'Does it give me an official handicap?',
+    answer: 'No. This calculator produces an illustrative estimate from the adjusted totals you enter. Golf GPS Pro applies its own hole-score limit and also counts nine-hole rounds, so the two estimates can differ.',
+  },
+  {
+    question: 'Why is my result lower than my average score over the rating?',
+    answer: 'Because a handicap uses your lowest differentials, not all of them. It reflects your better rounds rather than your average.',
+  },
+  {
+    question: 'Do you keep my scores?',
+    answer: 'No. The calculation runs in your browser and nothing you type is sent anywhere.',
+  },
+];
+
 ---
 <ArticlePage
-  pageTitle="Golf Handicap Calculator: 18-Hole Estimate | SundayStroke"
-  description="Estimate your golf handicap from 3 to 20 eighteen-hole rounds using your scores, course ratings and slopes. See a worked example and what the calculator leaves out."
+  pageTitle="Golf Handicap Calculator for 18-Hole Rounds"
+  description="Estimate a golf handicap from 3 to 20 eighteen-hole scores, course ratings and slopes. A worked example shows the score differential and the best-of adjustment. Not an official index."
   eyebrow="Tool · Golf handicap"
   heading="Golf handicap calculator"
   dates={{ published: HANDICAP_PUBLISHED, modified: HANDICAP_GUIDE_UPDATED }}
   banner={HANDICAP_TARGET}
   calls={HANDICAP_CALLS}
+  faqs={CALCULATOR_FAQS}
 >
   <p>
     Enter your 18-hole rounds, newest first. For each one you need three numbers from the scorecard: your adjusted gross score,
     the course rating and the slope rating of the tees you played. You need at least {MIN_HANDICAP_ROUNDS} rounds; the newest
-    {HANDICAP_SELECTION_WINDOW} count. The result updates as you type.
+    {HANDICAP_SELECTION_WINDOW} count. The result updates as you type. The formula is the
+    <a href={sitePath('/golf-handicap/#score-differential')}>World Handicap System score differential</a>.
   </p>
   <form class="not-prose my-8 flex flex-col gap-4" id="handicap-form" data-max-rows={HANDICAP_SELECTION_WINDOW}>
     <div class="grid grid-cols-3 gap-3 text-sm text-mist" aria-hidden="true">
@@ -117,7 +139,7 @@ const EXAMPLE_RESULT: string = exampleResult();
 
   <h2>What this calculator doesn't do</h2>
   <ul>
-    <li>It accepts 18-hole rounds only. It doesn't combine nine-hole scores with an expected score.</li>
+    <li>It accepts 18-hole rounds only. It doesn't combine nine-hole scores the way the <a href={sitePath('/golf-handicap/#nine-hole')}>nine-hole procedure</a> does.</li>
     <li>It assumes the playing conditions calculation (PCC) was 0.0 on every day.</li>
     <li>It doesn't apply the soft cap, the hard cap or the exceptional score reduction, because it doesn't know your handicap history.</li>
     <li>It doesn't cap hole scores; you enter a total that is already adjusted.</li>
@@ -125,14 +147,12 @@ const EXAMPLE_RESULT: string = exampleResult();
   </ul>
 
   <h2>Common questions</h2>
-  <h3>Can I enter nine-hole scores?</h3>
-  <p>No. This calculator accepts 18-hole rounds only. Golf GPS Pro does count nine-hole rounds in its estimate.</p>
-  <h3>Does it give me an official handicap?</h3>
-  <p>No. This calculator produces an illustrative estimate from the adjusted totals you enter. Golf GPS Pro applies its own hole-score limit and also counts nine-hole rounds, so the two estimates can differ.</p>
-  <h3>Why is my result lower than my average score over the rating?</h3>
-  <p>Because a handicap uses your lowest differentials, not all of them. It reflects your better rounds rather than your average.</p>
-  <h3>Do you keep my scores?</h3>
-  <p>No. The calculation runs in your browser and nothing you type is sent anywhere.</p>
+  {CALCULATOR_FAQS.map((faq) => (
+    <>
+      <h3>{faq.question}</h3>
+      <p>{faq.answer}</p>
+    </>
+  ))}
 </ArticlePage>
 
 <script>

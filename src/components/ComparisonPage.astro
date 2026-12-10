@@ -6,7 +6,7 @@ import type { ComparisonPageProps } from '../types/comparison';
 
 type Props = ComparisonPageProps;
 
-const { pageTitle, description, heading, intro, advantages, table, checkedOn, methodSourceUrl, calls } = Astro.props;
+const { pageTitle, description, heading, intro, advantages, table, checkedOn, methodSourceUrl, calls, banner } = Astro.props;
 ---
 <ArticlePage
   pageTitle={pageTitle}
@@ -14,8 +14,9 @@ const { pageTitle, description, heading, intro, advantages, table, checkedOn, me
   eyebrow="Compare"
   heading={heading}
   dates={{ published: COMPARISONS_PUBLISHED, modified: checkedOn }}
-  banner={null}
+  banner={banner}
   calls={calls}
+  faqs={[]}
 >
   <p>{intro}</p>
 

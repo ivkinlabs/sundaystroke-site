@@ -33,15 +33,16 @@ const MEDIA: readonly MediaItem[] = [
 ---
 <FeaturePage
   pageTitle="Golf Handicap Tracker for iPhone | SundayStroke"
-  description="Track your estimated handicap and its trend with Golf GPS Pro. See how the estimate uses your rounds and how it differs from an official Handicap Index."
+  description="A golf handicap tracker for the rounds you play in Golf GPS Pro. It follows an estimated index from your score differentials, and it is not an official Handicap Index."
   eyebrow="SundayStroke Golf GPS · Handicap"
-  headline="Track your"
-  accent="estimated handicap."
+  headline="A handicap tracker"
+  accent="for the rounds you play."
   lead="Golf GPS Pro turns the rounds you play with the app into an estimated handicap and shows its trend. It is a guide to your own game, not an official Handicap Index. The GPS yardages and the scorecard stay free."
   target={{ app: 'golfGps', campaign: 'web-gps-handicap' }}
   highlights={HIGHLIGHTS}
   plans={[]}
   media={MEDIA}
+  faqs={HANDICAP_FAQ}
 >
   <PageSection heading="What the estimated handicap is">
     <p>
@@ -92,9 +93,9 @@ const MEDIA: readonly MediaItem[] = [
 
   <PageSection heading="Learn the math or try your own numbers">
     <p>
-      Read the full guide to <a class="text-volt" href={sitePath('/golf-handicap/')}>how a golf handicap is calculated</a>, with the
-      few-rounds table and nine-hole rounds, or enter your own scores in the
-      <a class="text-volt" href={sitePath('/golf-handicap/calculator/')}>handicap calculator</a>. To start saving rounds, see
+      Read <a class="text-volt" href={sitePath('/golf-handicap/#score-differential')}>how a score differential is calculated</a>,
+      including <a class="text-volt" href={sitePath('/golf-handicap/#nine-hole')}>how nine-hole scores count</a>, or enter your own scores in the
+      <a class="text-volt" href={sitePath('/golf-handicap/calculator/')}>golf handicap calculator</a>. To start saving rounds, see
       <a class="text-volt" href={sitePath('/golf-gps/scorecard/')}>how the scorecard works</a> and
       <a class="text-volt" href={sitePath('/golf-gps/')}>what else is in Golf GPS</a>.
     </p>

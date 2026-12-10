@@ -5,6 +5,12 @@ export const TRACER_HOWTO_TARGET: StoreTarget = { app: 'tracer', campaign: 'web-
 
 export const HANDICAP_TARGET: StoreTarget = { app: 'golfGps', campaign: 'web-gps-handicap' };
 
+export const HOME_BANNER: StoreTarget = { app: 'golfGps', campaign: 'web-gps-hub' };
+
+export const TRACER_COMPARE_TARGET: StoreTarget = { app: 'tracer', campaign: 'web-compare' };
+
+export const GOLF_GPS_COMPARE_TARGET: StoreTarget = { app: 'golfGps', campaign: 'web-compare' };
+
 export const TRACER_HOWTO_CALLS: readonly StoreCall[] = [
   {
     target: TRACER_HOWTO_TARGET,

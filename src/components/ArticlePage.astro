@@ -12,12 +12,12 @@ import type { PageSeo } from '../types/seo';
 
 type Props = ArticleProps;
 
-const { pageTitle, description, eyebrow, heading, dates, banner, calls } = Astro.props;
+const { pageTitle, description, eyebrow, heading, dates, banner, calls, faqs } = Astro.props;
 const seo: PageSeo = dates === null
   ? { kind: 'collection' }
   : { kind: 'article', headline: heading, published: isoDate(dates.published), modified: isoDate(dates.modified) };
 ---
-<Layout title={pageTitle} description={description} banner={banner} seo={seo}>
+<Layout title={pageTitle} description={description} banner={banner} seo={seo} faqs={faqs}>
   <NavBar />
   <main class="ss-ground pb-24 pt-32 md:pt-36">
     <article class="container max-w-3xl">

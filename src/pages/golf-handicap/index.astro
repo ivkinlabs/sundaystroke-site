@@ -18,6 +18,7 @@ import {
   WA_GOLF_DIFFERENTIAL_URL,
 } from '../../data/whsSources';
 import { HANDICAP_CALLS, HANDICAP_TARGET } from '../../data/storeCalls';
+import type { FaqItem } from '../../types/tutorial';
 
 const FEW_ROUNDS: readonly (readonly [string, string])[] = [
   ['3', 'Lowest 1, minus 2.0'],
@@ -33,6 +34,29 @@ const FEW_ROUNDS: readonly (readonly [string, string])[] = [
   ['20', 'Average of lowest 8'],
 ];
 
+const HANDICAP_FAQS: readonly FaqItem[] = [
+  {
+    question: 'Is my handicap my average score over par?',
+    answer: 'No. It is built from your lowest score differentials, adjusted for each course rating and slope, not an average of all your rounds.',
+  },
+  {
+    question: 'How is a golf score differential calculated?',
+    answer: 'Subtract the Course Rating and any playing conditions adjustment from your adjusted gross score, multiply by 113 divided by the Slope Rating, and round to one decimal.',
+  },
+  {
+    question: 'How many rounds do I need for a handicap?',
+    answer: 'Under USGA procedures, acceptable scores totaling 54 holes, in any mix of nine-hole and 18-hole rounds. More differentials count as your record grows toward 20.',
+  },
+  {
+    question: 'How do nine-hole scores count toward a handicap?',
+    answer: 'A nine-hole differential is combined with an expected differential for the other nine, based on your Handicap Index, to make one 18-hole differential. It is not the nine-hole score doubled. In the US this has applied since 16 January 2024.',
+  },
+  {
+    question: 'Why did my handicap go up after one bad round?',
+    answer: 'A higher differential can replace a lower one when an older score leaves your most recent 20. With fewer than 20 differentials, the number used and the adjustment can also change.',
+  },
+];
+
 const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])[] = [
   ['1', '95', '71.5 / 125', '21.2'],
   ['2', '92', '70.8 / 121', '19.8'],
@@ -42,20 +66,26 @@ const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])
 ];
 ---
 <ArticlePage
-  pageTitle="How Is a Golf Handicap Calculated? Formula & Examples"
-  description="Understand score differentials, the best 8 of 20, fewer-round adjustments, caps and nine-hole scores under the World Handicap System, with worked examples and sources."
+  pageTitle="How to Calculate a Golf Handicap (WHS Formula)"
+  description="Calculate a golf handicap from score differentials: the best 8 of your last 20 under the World Handicap System, plus fewer rounds, nine-hole scores and a worked example."
   eyebrow="Guide · Golf handicap"
   heading="How a golf handicap is calculated"
   dates={{ published: HANDICAP_PUBLISHED, modified: HANDICAP_GUIDE_UPDATED }}
   banner={HANDICAP_TARGET}
   calls={HANDICAP_CALLS}
+  faqs={HANDICAP_FAQS}
 >
   <p>
-    A Handicap Index measures your demonstrated golfing ability, using your scoring record and the difficulty of the tees you played.
-    It is not your average score over par. Under the World Handicap System (WHS), used by the USGA, the R&amp;A and national
-    associations around the world, every round you post becomes one number called a score differential. With at least 20
-    differentials, the starting calculation uses the lowest eight of your most recent 20, with further adjustments where required. This guide walks through each
-    step with real numbers and links every rule to the body that publishes it.
+    To calculate a golf handicap under the World Handicap System, turn each round into a score differential, then average your best ones.
+    With 20 or more scores, that is the lowest 8 of your most recent 20. The formula is
+    (113 ÷ Slope Rating) × (adjusted gross score − Course Rating − playing conditions adjustment), rounded to one decimal.
+    A Handicap Index is that result. It is not your average score over par.
+  </p>
+  <p>
+    The USGA, The R&amp;A and national associations use this same system. This guide works a real example, then covers fewer than 20 scores,
+    nine-hole rounds and the course handicap you play to. Every rule links to the body that publishes it. To run the sums on your own cards, use the
+    <a href={sitePath('/golf-handicap/calculator/')}>golf handicap calculator</a>. To follow an estimate from rounds you play, see the
+    <a href={sitePath('/golf-gps/handicap/')}>Golf GPS handicap tracker</a>.
   </p>
 
   <h2>Handicap Index, Course Handicap and Playing Handicap</h2>
@@ -66,7 +96,7 @@ const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])
     <li><strong>Playing Handicap</strong> is your Course Handicap after any allowance the competition sets, for example in a fourball.</li>
   </ul>
 
-  <h2>Step 1: Calculate an 18-hole score differential</h2>
+  <h2 id="score-differential">Step 1: Calculate an 18-hole score differential</h2>
   <p>Each 18-hole round becomes a score differential with this formula (<a href={WA_GOLF_DIFFERENTIAL_URL}>WA Golf: score differential</a>):</p>
   <p><strong>Score differential = (113 ÷ Slope Rating) × (Adjusted Gross Score − Course Rating − PCC adjustment)</strong></p>
   <p>The result is rounded to one decimal place.</p>
@@ -111,7 +141,7 @@ const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])
     a tough course can beat an 88 on an easy one.
   </p>
 
-  <h2>Step 2: Select differentials from your scoring record</h2>
+  <h2 id="handicap-index">How the Handicap Index is calculated from your best differentials</h2>
   <p>
     With 20 or more scores, your Handicap Index is the average of the best 8 differentials from your most recent 20
     (<a href={ENGLAND_GOLF_INDEX_URL}>England Golf: your WHS index</a>, <a href={USGA_HANDICAP_INDEX_URL}>USGA: Handicap Index calculation</a>).
@@ -169,7 +199,7 @@ const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])
     itself, on top of the effect of the new score entering the calculation (<a href={RANDA_RULE_5_URL}>R&amp;A Rule 5.9</a>).
   </p>
 
-  <h2>From Handicap Index to Course Handicap</h2>
+  <h2 id="course-handicap">From Handicap Index to Course Handicap</h2>
   <p>On the first tee you turn your index into strokes for that course (<a href={USGA_COURSE_HANDICAP_URL}>USGA: Course Handicap</a>):</p>
   <p><strong>Course Handicap = Handicap Index × (Slope Rating ÷ 113) + (Course Rating − Par)</strong></p>
   <p>
@@ -178,7 +208,7 @@ const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])
     card, and those strokes, from your Course Handicap and not an allowance-reduced Playing Handicap, set your net double bogey on each hole.
   </p>
 
-  <h2>How nine-hole scores are handled</h2>
+  <h2 id="nine-hole">How a nine-hole score becomes a handicap differential</h2>
   <p>
     Under the USGA's current procedure, a nine-hole differential is combined with an expected differential for the remaining nine
     holes, based on your Handicap Index, to produce one 18-hole differential. Initial nine-hole scores are processed once you have
@@ -207,12 +237,12 @@ const SAMPLE_DIFFERENTIALS: readonly (readonly [string, string, string, string])
   </p>
 
   <h2>Questions golfers ask</h2>
-  <h3>Is my handicap my average score over par?</h3>
-  <p>No. It is built from your lowest differentials, adjusted for each course's rating and slope, not an average of all your rounds.</p>
-  <h3>How many rounds do I need for a handicap?</h3>
-  <p>Under USGA procedures, acceptable scores totaling 54 holes, in any mix of nine-hole and 18-hole rounds. More differentials then count as you approach 20.</p>
-  <h3>Why did my handicap go up after one bad round?</h3>
-  <p>A higher differential can replace a lower one when an older score leaves your most recent 20. With fewer than 20 differentials, the number used and the adjustment can also change. Check which differentials entered and left the calculation.</p>
+  {HANDICAP_FAQS.map((faq) => (
+    <>
+      <h3>{faq.question}</h3>
+      <p>{faq.answer}</p>
+    </>
+  ))}
 
   <h2>Try the calculator</h2>
   <p>

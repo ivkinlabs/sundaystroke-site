@@ -6,9 +6,10 @@ interface Props {
   href: string;
   name: string;
   loop: AppLoop;
+  priority: boolean;
 }
 
-const { href, name, loop } = Astro.props;
+const { href, name, loop, priority } = Astro.props;
 ---
 
 <figure class="flex flex-col gap-2" data-app-loop>
@@ -19,7 +20,7 @@ const { href, name, loop } = Astro.props;
         muted
         loop
         playsinline
-        preload="metadata"
+        preload={priority ? 'none' : 'metadata'}
         poster={sitePath(loop.poster)}
         aria-label={`${name}: ${loop.description}`}
       >

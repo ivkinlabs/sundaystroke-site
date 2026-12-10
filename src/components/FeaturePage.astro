@@ -10,9 +10,9 @@ import type { FeaturePageProps } from '../types/feature';
 
 type Props = FeaturePageProps;
 
-const { pageTitle, description, eyebrow, headline, accent, lead, target, highlights, plans, media } = Astro.props;
+const { pageTitle, description, eyebrow, headline, accent, lead, target, highlights, plans, media, faqs } = Astro.props;
 ---
-<Layout title={pageTitle} description={description} banner={target} seo={{ kind: 'app', app: target.app }}>
+<Layout title={pageTitle} description={description} banner={target} seo={{ kind: 'app', app: target.app }} faqs={faqs}>
   <NavBar />
   <main>
     <section class="ss-ground pb-20 pt-36 md:pt-44">
@@ -23,6 +23,7 @@ const { pageTitle, description, eyebrow, headline, accent, lead, target, highlig
         </h1>
         <p class="max-w-2xl text-body-lg text-mist">{lead}</p>
         <StoreButtons target={target} />
+        <slot name="hero" />
       </div>
     </section>
 

@@ -10,7 +10,7 @@ import {
   GPS_RIVALS,
   listingUrl,
 } from '../../../data/comparisons';
-import { GOLF_GPS_COMPARE_CALLS } from '../../../data/storeCalls';
+import { GOLF_GPS_COMPARE_CALLS, GOLF_GPS_COMPARE_TARGET } from '../../../data/storeCalls';
 
 const GOLFSHOT_URL: string = listingUrl(GPS_RIVALS.golfshot);
 const HOLE19_URL: string = listingUrl(GPS_RIVALS.hole19);
@@ -25,6 +25,7 @@ const HOLE19_URL: string = listingUrl(GPS_RIVALS.hole19);
   checkedOn={COMPARISONS_CHECKED_ON}
   methodSourceUrl={APP_STORE_SEARCH_API_URL}
   calls={GOLF_GPS_COMPARE_CALLS}
+  banner={GOLF_GPS_COMPARE_TARGET}
 >
   <h2>No ads between you and your yardage</h2>
   <p>

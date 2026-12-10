@@ -2,6 +2,7 @@ import { appStoreUrl, APP_STORE_PROVIDER_TOKEN } from '../data/campaigns';
 import { BRAND_NAME, PUBLISHER, SITE_URL, SUPPORT_EMAIL, CONTENT_BYLINE } from '../data/site';
 import { APP_ENTITIES, CRUMB_LABELS } from '../data/seo';
 import type { AppKey, StoreTarget } from '../types/apps';
+import type { FaqItem } from '../types/tutorial';
 import type { Crumb, JsonLdObject, PageFacts, SocialImage } from '../types/seo';
 
 const ORGANIZATION_ID: string = `${SITE_URL}/#organization`;
@@ -41,17 +42,20 @@ function website(): JsonLdObject {
   return { '@type': 'WebSite', '@id': WEBSITE_ID, name: BRAND_NAME, url: absoluteUrl('/'), publisher: { '@id': ORGANIZATION_ID } };
 }
 
-export function mobileApplication(app: AppKey): JsonLdObject {
+export function softwareApplication(app: AppKey): JsonLdObject {
   const entity = APP_ENTITIES[app];
+  const installUrl = appStoreUrl(APP_TARGETS[app], APP_STORE_PROVIDER_TOKEN);
   return {
-    '@type': 'MobileApplication',
+    '@type': 'SoftwareApplication',
     '@id': appId(app),
     name: entity.name,
     description: entity.description,
     operatingSystem: 'iOS',
     applicationCategory: entity.category,
     url: absoluteUrl(entity.pagePath),
-    installUrl: appStoreUrl(APP_TARGETS[app], APP_STORE_PROVIDER_TOKEN),
+    installUrl,
+    downloadUrl: installUrl,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     image: imageObject(entity.image),
     publisher: { '@id': ORGANIZATION_ID },
   };
@@ -129,6 +133,18 @@ function webPage(page: PageFacts, url: string, apps: readonly AppKey[]): JsonLdO
   return { ...base, ...about, ...breadcrumb };
 }
 
+function faqPage(faqs: readonly FaqItem[], url: string): JsonLdObject {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
+}
+
 function article(page: PageFacts, url: string, headline: string, published: string, modified: string): JsonLdObject {
   return {
     '@type': 'Article',
@@ -147,9 +163,10 @@ function article(page: PageFacts, url: string, headline: string, published: stri
 
 export function structuredData(page: PageFacts, url: string): JsonLdObject {
   const apps = appsOnPage(page);
-  const nodes: JsonLdObject[] = [organization(), website(), webPage(page, url, apps), ...apps.map(mobileApplication)];
+  const nodes: JsonLdObject[] = [organization(), website(), webPage(page, url, apps), ...apps.map(softwareApplication)];
   if (page.seo.kind !== 'home') nodes.push(breadcrumbList(page, url));
   if (page.seo.kind === 'article') nodes.push(article(page, url, page.seo.headline, page.seo.published, page.seo.modified));
+  if (page.faqs.length > 0) nodes.push(faqPage(page.faqs, url));
   return { '@context': 'https://schema.org', '@graph': nodes };
 }
 
