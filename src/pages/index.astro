@@ -84,14 +84,6 @@ const GUIDES: readonly NavLink[] = [
           <h1 class="ss-display text-[28px] sm:text-[44px] xl:text-[52px]">
             See the yardage before you swing <span class="ss-accent">and the ball flight after.</span>
           </h1>
-          <div class="grid grid-cols-2 gap-x-4">
-            {HERO_CARDS.map((card) => (
-              <div class="flex flex-col items-start gap-3">
-                <span class="ss-eyebrow">{card.title}</span>
-                <StoreButtons target={card.target} />
-              </div>
-            ))}
-          </div>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
           {HERO_CARDS.map((card, index) => <AppLoopFigure href={card.href} name={card.title} loop={card.loop} priority={index === 0} />)}
