@@ -74,7 +74,7 @@ const FIX_LINK: TutorialLink = { href: sitePath('/learn/fix-a-trace-by-hand/'), 
 const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' };
 
 const DISTANCE_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s');
-const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip of Style, Landing, Line, Motion, Distance and Segments under the clip');
+const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip under the clip');
 
 const RANGE_LANDING: TutorialImage = phoneCapture(
   'golf-step-landing',
@@ -154,7 +154,7 @@ const GOLF: Tutorial = {
           'The effects editor on the example drive, with a gold line. The 247 YD tag comes in Step 5.',
           [mark(8, 80, 'Style: the ten looks.'), mark(41.5, 80, 'Line: Width, Fade, Light and Tail.'), mark(58, 80, 'Motion: nine moving effects.')],
         ),
-        p('Tap Next to open the effects editor. The tool strip under the clip has Style, Landing, Line, Motion, Distance and Segments.'),
+        p('Tap Next to open the effects editor. The tool strip under the clip starts with Style, Landing, Line, Motion and Distance.'),
         p('Style holds ten looks: Floodlit, single colors such as White, Volt, Gold, Flare and Lime, three blue gradients, and Custom as the last tile. Custom blends any two colors: tap Start and End under the looks to pick them.'),
         p('Floodlit and White are free; the rest need Premium. Against a blue sky, Floodlit and Gold read best. Against gray cloud, pick Volt or Flare.'),
         p('On a tracked golf shot the Line sheet has Width, Fade, Light and Tail. Fade sets how long the line stays after the ball lands, and Light moves the light that casts the line\'s shadow from side to side. Landing sets the effect where the ball comes down: None and Ping are free. Motion has nine moving effects: Wave, Electricity, Sparks, Rings, Twist, Glitch, Vapor Trail, Sparkle and Heat.'),
@@ -180,11 +180,6 @@ const GOLF: Tutorial = {
     {
       heading: 'Step 6: save it',
       blocks: [
-        screenshot(
-          phoneCapture('golf-step-saved', 'The traced drive saved in Photos, with a cyan line and the Photos share button'),
-          'The saved drive in Photos.',
-          [mark(12, 82, 'The saved video plays in Photos.'), mark(12, 94.5, 'Share it from here, or from Tracer before you leave.')],
-        ),
         p('Tap the Export chip at the top of the effects editor. The finished video plays, and the X in the corner takes you back to editing. Tap Save to put it in Photos, or Share to send it on.'),
         p('On the free plan, a new user\'s first free save comes 7 days after they start, then one a week, with a small watermark and an end card. Premium saves without them.'),
       ],
@@ -421,12 +416,12 @@ const FIX: Tutorial = {
           'An Any sport line: the cursor moves the key point at the current frame.',
           [mark(57, 27.8, 'The cursor on the disc at this frame.'), mark(13, 85, 'That key point on the timeline.')],
         ),
-        p('An Any sport line is a smooth curve through key points. When it drifts, move or add a point where it goes wrong instead of redrawing everything.'),
+        p('An Any sport line is a smooth curve through key points. When it drifts, move or add a key point where it goes wrong instead of redrawing everything.'),
         steps([
           'Scroll the timeline to the first frame where the line leaves the ball or disc.',
-          'Zoom in with two fingers and drag the cursor back onto it. Tap Add to place a point where the cursor already sits.',
+          'Zoom in with two fingers and drag the cursor back onto it. Tap Add to place a key point where the cursor already sits.',
           'Move on to the next place it drifts and repeat. Points matter most where the flight bends.',
-          'Prev and Next step between points, and Delete removes the one you are on.',
+          'Prev and Next step between key points, and Delete removes the one you are on.',
         ]),
         screenshot(
           learnImage('fix-step-fog', 'A disc throw in fog with a cyan line leaving the thrower toward the gray sky', 540, 960),
