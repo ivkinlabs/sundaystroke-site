@@ -19,7 +19,7 @@ import type {
 } from '../types/tutorial';
 
 export const TUTORIALS_PUBLISHED: string = '29 October 2026';
-export const TUTORIALS_UPDATED: string = '5 December 2026';
+export const TUTORIALS_UPDATED: string = '11 December 2026';
 
 function p(text: string): ParagraphBlock {
   return { kind: 'paragraph', text };
@@ -181,11 +181,12 @@ const GOLF: Tutorial = {
       heading: 'Step 6: save it',
       blocks: [
         screenshot(
-          phoneCapture('golf-step-saved', 'The traced drive saved in Photos, with a cyan line and the Photos share button'),
-          'The saved drive in Photos.',
-          [mark(12, 82, 'The saved video plays in Photos.'), mark(12, 94.5, 'Share it from here, or from Tracer before you leave.')],
+          phoneCapture('golf-step-export', 'Tracer\'s Export screen playing the example drive, with Back, Save and Share'),
+          'The Export screen.',
+          [mark(38.5, 93.5, 'Save: into your camera roll.'), mark(67, 93.5, 'Share: to a chat or another app.')],
         ),
-        p('Tap the Export chip at the top of the effects editor. The finished video plays, and the X in the corner takes you back to editing. Tap Save to put it in Photos, or Share to send it on.'),
+        p('Tap the Export chip at the top of the effects editor. The finished video plays, with Back, Save and Share under it. Back, or the X in the corner, takes you back to editing.'),
+        p('Tap Save to put the video in Photos. The Flight saved sheet opens with Done, Share and Open Photos. Share sends it to a chat or another app instead.'),
         p('On the free plan, a new user\'s first free save comes 7 days after they start, then one a week, with a small watermark and an end card. Premium saves without them.'),
       ],
     },
