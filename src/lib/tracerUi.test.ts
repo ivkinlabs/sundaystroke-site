@@ -81,8 +81,8 @@ describe('missingUiNames', () => {
     expect(missingUiNames('Tap Save — it goes to Photos.', STRINGS)).toEqual([]);
   });
 
-  it('flags a retired name the snapshot still holds as a tip', () => {
-    expect(missingUiNames('Tap Color segments.', new Set([...STRINGS, 'Color segments']))).toEqual(['Color segments']);
+  it('passes Color segments, which the Premium sheets still show', () => {
+    expect(missingUiNames('Tap Color segments.', new Set([...STRINGS, 'Color segments']))).toEqual([]);
   });
 
   it('passes names of Photos and the app itself', () => {

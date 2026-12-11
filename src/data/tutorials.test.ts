@@ -110,10 +110,10 @@ describe('tutorials', () => {
     }
   });
 
-  it('carry 3 to 6 marked screenshots each', () => {
+  it('carry 4 to 6 marked screenshots each', () => {
     for (const tutorial of TUTORIALS) {
       const shots: readonly MarkedScreenshot[] = screenshots(tutorial);
-      expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(3);
+      expect(shots.length, tutorial.slug).toBeGreaterThanOrEqual(4);
       expect(shots.length, tutorial.slug).toBeLessThanOrEqual(6);
       for (const shot of shots) {
         expect(shot.marks.length, shot.image.src).toBeGreaterThan(0);
@@ -166,7 +166,7 @@ describe('tutorials', () => {
     for (const tutorial of TUTORIALS) {
       const text: string = tutorialText(tutorial);
       expect(retiredNamesIn(text), tutorial.slug).toEqual([]);
-      expect(text, tutorial.slug).not.toMatch(/\bPreview\b|Impact frame screen/i);
+      expect(text, tutorial.slug).not.toMatch(/\bPreview\b|Impact frame screen|color segments/i);
     }
   });
 

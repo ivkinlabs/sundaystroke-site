@@ -17,7 +17,7 @@ const NOUN_CUE: RegExp = new RegExp(String.raw`\b[Tt]he ([A-Z][\w'’&-]*(?:\s+[
 const ALTERNATIVES = /\s*,\s*(?:(?:or|and|then)\s+)?(?=[A-Z0-9])|\s+(?:or|and|then)\s+(?=[A-Z0-9])/;
 const LEADING_THE = /^the\s+/;
 
-export const RETIRED_TRACER_NAMES: readonly string[] = ['Trace golf', 'Free curve', 'Preview', '3D look', 'Color segments', 'Clear style', 'DGPT'];
+export const RETIRED_TRACER_NAMES: readonly string[] = ['Trace golf', 'Free curve', 'Preview', '3D look', 'Clear style', 'DGPT'];
 const NAMES_THAT_ARE_ALSO_PROSE: ReadonlySet<string> = new Set(['Preview', 'DGPT']);
 const PROSE_AFTER_TRACE_GOLF = String.raw`(?!\s+(?:balls?|shots?|swings?|videos?|clips?)\b)`;
 const RETIRED_ANYWHERE: readonly string[] = RETIRED_TRACER_NAMES.filter((name) => !NAMES_THAT_ARE_ALSO_PROSE.has(name));
