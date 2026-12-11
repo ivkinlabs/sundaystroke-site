@@ -1,6 +1,9 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { STORE_LINK, promotionReasons } from '../sunday/promotion.ts';
+import { decodeEntities } from '../src/lib/html.ts';
+import { isRetiredName, missingUiNames, retiredNamesIn } from '../src/lib/tracerUi.ts';
+import { TRACER_STRINGS } from '../src/data/tracerStrings.ts';
 import { aiTellsIn } from '../src/utils/aiTells.ts';
 
 const DIST = 'dist';
@@ -18,6 +21,11 @@ const NEWS_PREFIX = 'sunday/';
 const GUIDE_PREFIX = 'learn/';
 const MOVED_PAGE = /<meta http-equiv="refresh" content="0; url=([^"]+)"/;
 const ARTICLE = /<article\b[^>]*>([\s\S]*?)<\/article>/;
+const TRACER_UI_STRINGS = new Set(TRACER_STRINGS.strings);
+const HUB_PAGES = ['index.html'];
+const TRACER_PAGES = ['learn/', 'tracer/', 'compare/tracer/', 'manual-tracing.html', 'support.html', 'community.html'];
+const KEY_POINT_PAGES = ['tracer/disc-golf/', 'learn/film-a-disc-flight/'];
+const GOLF_ONLY_HANDLES = /\b(?:apex|diamond)\b/i;
 const TRACER_DISTANCE = /\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i;
 
 function htmlFiles(dir) {
@@ -26,6 +34,25 @@ function htmlFiles(dir) {
     if (statSync(path).isDirectory()) return htmlFiles(path);
     return name.endsWith('.html') ? [path] : [];
   });
+}
+
+function isUnder(page, prefixes) {
+  return prefixes.some((prefix) => page === prefix || page.startsWith(prefix));
+}
+
+const TRACER_SNAPSHOT = `${TRACER_STRINGS.repository}@${TRACER_STRINGS.commit.slice(0, 8)}`;
+
+function retiredNameProblems(page, text) {
+  return retiredNamesIn(text).map((name) => `${page}: names "${name}", which ${TRACER_SNAPSHOT} retired`);
+}
+
+function missingNameProblem(page, name) {
+  if (isRetiredName(name)) return `${page}: names "${name}", which ${TRACER_SNAPSHOT} retired`;
+  return `${page}: names "${name}", which ${TRACER_SNAPSHOT} has no string for (npm run sync:tracer-strings refreshes them)`;
+}
+
+function tracerUiProblems(page, text) {
+  return [...new Set([...retiredNameProblems(page, text), ...missingUiNames(text, TRACER_UI_STRINGS).map((name) => missingNameProblem(page, name))])];
 }
 
 function visibleText(html) {
@@ -138,10 +165,13 @@ for (const file of files) {
   for (const rule of COPY_RULES) {
     if (rule.pattern.test(html)) problems.push(`${page}: contains ${rule.name}`);
   }
-  if (PRODUCT_PREFIXES.some((prefix) => page === prefix || page.startsWith(prefix)) && CURRENCY.test(text)) {
+  if (isUnder(page, PRODUCT_PREFIXES) && CURRENCY.test(text)) {
     problems.push(`${page}: shows a currency amount`);
   }
   if (page.startsWith(NEWS_PREFIX)) problems.push(...newsProblems(page, html));
+  if (isUnder(page, TRACER_PAGES)) problems.push(...tracerUiProblems(page, decodeEntities(text)));
+  if (HUB_PAGES.includes(page)) problems.push(...retiredNameProblems(page, decodeEntities(text)));
+  if (isUnder(page, KEY_POINT_PAGES) && GOLF_ONLY_HANDLES.test(text)) problems.push(`${page}: names the apex or the diamond, which only a golf trace has`);
   if (page.startsWith(GUIDE_PREFIX)) problems.push(...guideProblems(page, html));
   if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
   if (page.startsWith('compare/') && !CHECKED_ON.test(text)) problems.push(`${page}: no "Checked on" date`);
