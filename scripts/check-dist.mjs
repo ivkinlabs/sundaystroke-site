@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { STORE_LINK, promotionReasons } from '../sunday/promotion.ts';
 import { decodeEntities } from '../src/lib/html.ts';
-import { missingUiNames, retiredNamesIn } from '../src/lib/tracerUi.ts';
+import { isRetiredName, missingUiNames, retiredNamesIn } from '../src/lib/tracerUi.ts';
 import { TRACER_STRINGS } from '../src/data/tracerStrings.ts';
 import { aiTellsIn } from '../src/utils/aiTells.ts';
 
@@ -46,11 +46,13 @@ function retiredNameProblems(page, text) {
   return retiredNamesIn(text).map((name) => `${page}: names "${name}", which ${TRACER_SNAPSHOT} retired`);
 }
 
+function missingNameProblem(page, name) {
+  if (isRetiredName(name)) return `${page}: names "${name}", which ${TRACER_SNAPSHOT} retired`;
+  return `${page}: names "${name}", which ${TRACER_SNAPSHOT} has no string for (npm run sync:tracer-strings refreshes them)`;
+}
+
 function tracerUiProblems(page, text) {
-  return [
-    ...retiredNameProblems(page, text),
-    ...missingUiNames(text, TRACER_UI_STRINGS).map((name) => `${page}: names "${name}", which ${TRACER_SNAPSHOT} has no string for (npm run sync:tracer-strings refreshes them)`),
-  ];
+  return [...new Set([...retiredNameProblems(page, text), ...missingUiNames(text, TRACER_UI_STRINGS).map((name) => missingNameProblem(page, name))])];
 }
 
 function visibleText(html) {
@@ -167,8 +169,8 @@ for (const file of files) {
     problems.push(`${page}: shows a currency amount`);
   }
   if (page.startsWith(NEWS_PREFIX)) problems.push(...newsProblems(page, html));
-  if (isUnder(page, TRACER_PAGES)) problems.push(...tracerUiProblems(page, decodeEntities(visibleText(html))));
-  if (isUnder(page, HUB_PAGES)) problems.push(...retiredNameProblems(page, decodeEntities(visibleText(html))));
+  if (isUnder(page, TRACER_PAGES)) problems.push(...tracerUiProblems(page, decodeEntities(text)));
+  if (HUB_PAGES.includes(page)) problems.push(...retiredNameProblems(page, decodeEntities(text)));
   if (isUnder(page, KEY_POINT_PAGES) && GOLF_ONLY_HANDLES.test(text)) problems.push(`${page}: names the apex or the diamond, which only a golf trace has`);
   if (page.startsWith(GUIDE_PREFIX)) problems.push(...guideProblems(page, html));
   if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);

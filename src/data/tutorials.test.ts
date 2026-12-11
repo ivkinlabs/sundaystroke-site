@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_LABELS, MOVED_GUIDES, TUTORIALS, relatedTutorials, tutorialBySlug } from './tutorials';
+import { retiredNamesIn } from '../lib/tracerUi';
 import { aiTellsIn } from '../utils/aiTells';
 import type { MarkedScreenshot, Tutorial, TutorialBlock } from '../types/tutorial';
 
@@ -164,9 +165,8 @@ describe('tutorials', () => {
   it('never use wording the app has dropped', () => {
     for (const tutorial of TUTORIALS) {
       const text: string = tutorialText(tutorial);
-      for (const retired of [/free curve/i, /trace golf/i, /3D look/i, /\bPreview\b/, /clear style/i, /color segments/i, /DGPT/, /Impact frame screen/i]) {
-        expect(text, tutorial.slug).not.toMatch(retired);
-      }
+      expect(retiredNamesIn(text), tutorial.slug).toEqual([]);
+      expect(text, tutorial.slug).not.toMatch(/\bPreview\b|Impact frame screen/i);
     }
   });
 

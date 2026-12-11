@@ -100,6 +100,14 @@ describe('retiredNamesIn', () => {
     expect(retiredNamesIn('Preview the clip before you share it.')).toEqual([]);
   });
 
+  it('leaves prose about tracing golf balls and the tour alone', () => {
+    expect(retiredNamesIn('Trace golf balls and discs on iPhone. The DGPT season ends in October.')).toEqual([]);
+  });
+
+  it('finds a retired name in the plural', () => {
+    expect(retiredNamesIn('Pick one of the 3D looks.')).toEqual(['3D looks']);
+  });
+
   it('finds a retired name in lower case', () => {
     expect(retiredNamesIn('Use the free curve mode for a disc.')).toEqual(['free curve']);
   });

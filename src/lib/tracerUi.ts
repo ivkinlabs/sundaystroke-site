@@ -17,9 +17,19 @@ const NOUN_CUE: RegExp = new RegExp(String.raw`\b[Tt]he ([A-Z][\w'’&-]*(?:\s+[
 const ALTERNATIVES = /\s*,\s*(?:(?:or|and|then)\s+)?(?=[A-Z0-9])|\s+(?:or|and|then)\s+(?=[A-Z0-9])/;
 const LEADING_THE = /^the\s+/;
 
-export const RETIRED_TRACER_NAMES: readonly string[] = ['Trace golf', 'Free curve', 'Preview', '3D look', 'Color segments', 'DGPT'];
-const RETIRED_ANYWHERE: readonly string[] = ['Trace golf', 'Free curve', '3D look', 'Color segments'];
-const RETIRED_NAME: RegExp = new RegExp(String.raw`\b(?:${RETIRED_ANYWHERE.join('|')})\b|\bDGPT\b`, 'gi');
+export const RETIRED_TRACER_NAMES: readonly string[] = ['Trace golf', 'Free curve', 'Preview', '3D look', 'Color segments', 'Clear style', 'DGPT'];
+const NAMES_THAT_ARE_ALSO_PROSE: ReadonlySet<string> = new Set(['Preview', 'DGPT']);
+const PROSE_AFTER_TRACE_GOLF = String.raw`(?!\s+(?:balls?|shots?|swings?|videos?|clips?)\b)`;
+const RETIRED_ANYWHERE: readonly string[] = RETIRED_TRACER_NAMES.filter((name) => !NAMES_THAT_ARE_ALSO_PROSE.has(name));
+const RETIRED_NAME: RegExp = new RegExp(String.raw`\b(?:${RETIRED_ANYWHERE.map(escapeRegExp).join('|')})s?\b${PROSE_AFTER_TRACE_GOLF}`, 'gi');
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function isRetiredName(name: string): boolean {
+  return RETIRED_TRACER_NAMES.some((retired) => name === retired || name.startsWith(`${retired} `));
+}
 
 function cueMatches(text: string, cue: RegExp): readonly UiNameMatch[] {
   return [...text.matchAll(cue)].map((match) => ({ index: match.index, name: match[1].trim() }));
@@ -72,12 +82,8 @@ function isKnown(name: string, strings: ReadonlySet<string>): boolean {
   return lead > 0 && (lead === words.length || !/^[A-Z]/.test(words[lead]));
 }
 
-function isRetired(name: string): boolean {
-  return RETIRED_TRACER_NAMES.some((retired) => name === retired || name.startsWith(`${retired} `));
-}
-
 export function missingUiNames(text: string, strings: ReadonlySet<string>): readonly string[] {
-  return uiNamesIn(text, strings).filter((name) => isRetired(name) || !isKnown(name, strings));
+  return uiNamesIn(text, strings).filter((name) => isRetiredName(name) || !isKnown(name, strings));
 }
 
 export function retiredNamesIn(text: string): readonly string[] {
