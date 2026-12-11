@@ -175,4 +175,14 @@ describe('tutorials', () => {
     expect(text).toContain('Tracer finds the strike');
     expect(text).toContain('Change start frame');
   });
+
+  it('show Tracer\'s own save screen in the worked golf guide, never the Photos app', () => {
+    const save = tutorialBySlug('film-a-golf-ball-flight').sections.find((section) => section.heading === 'Step 6: save it');
+    const shots: readonly MarkedScreenshot[] = save ? save.blocks.flatMap((block) => (block.kind === 'screenshot' ? [block.shot] : [])) : [];
+    expect(shots.map((shot) => shot.image.src)).toEqual(['/media/learn/golf-step-export.jpg']);
+    expect(shots[0]?.marks.map((mark) => mark.label.split(':')[0])).toEqual(['Save', 'Share']);
+    for (const tutorial of TUTORIALS) {
+      for (const shot of screenshots(tutorial)) expect(`${shot.image.alt} ${shot.caption}`, shot.image.src).not.toMatch(/\b(in|from) Photos\b|Photos share/);
+    }
+  });
 });
