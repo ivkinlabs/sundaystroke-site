@@ -6,7 +6,7 @@ import HeroVideo from '../../components/HeroVideo.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
 import type { Highlight, MediaItem, PlanColumn } from '../../types/feature';
-import type { AppLoop } from '../../types/hub';
+import type { VideoLoop } from '../../types/video';
 import type { FaqItem, TracingModeRow } from '../../types/tutorial';
 
 const HIGHLIGHTS: readonly Highlight[] = [
@@ -47,10 +47,10 @@ const PLANS: readonly PlanColumn[] = [
   },
 ];
 
-const PREVIEW: AppLoop = {
+const PREVIEW: VideoLoop = {
   src: '/media/tracer/app-preview.mp4',
   poster: '/media/tracer/app-preview.webp',
-  description: 'golf swings traced in the app, with the line in different looks and motion effects, a distance counter and the landing',
+  description: 'Golf swings traced in the app, with the line in different looks and motion effects, a distance counter and the landing',
   caption: 'Real swings, traced in the app.',
 };
 

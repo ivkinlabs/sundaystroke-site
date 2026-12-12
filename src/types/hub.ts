@@ -1,11 +1,5 @@
 import type { StoreTarget } from './apps';
-
-export interface AppLoop {
-  src: string;
-  poster: string;
-  description: string;
-  caption: string;
-}
+import type { VideoLoop } from './video';
 
 export interface AppCard {
   target: StoreTarget;
@@ -16,5 +10,5 @@ export interface AppCard {
   body: string;
   image: string;
   imageAlt: string;
-  loop: AppLoop;
+  loop: VideoLoop;
 }

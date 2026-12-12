@@ -1,12 +1,11 @@
 ---
-import LoopToggle from './LoopToggle.astro';
-import { sitePath } from '../utils/paths';
-import type { AppLoop } from '../types/hub';
+import LoopVideo from './LoopVideo.astro';
+import type { VideoLoop } from '../types/video';
 
 interface Props {
   href: string;
   name: string;
-  loop: AppLoop;
+  loop: VideoLoop;
   priority: boolean;
 }
 
@@ -14,28 +13,9 @@ const { href, name, loop, priority } = Astro.props;
 ---
 
 <figure class="flex flex-col gap-2" data-video-loop>
-  <div class="relative">
-    <a href={href} class="block">
-      <video
-        class="ss-media aspect-[4/5] w-full object-cover"
-        muted
-        loop
-        playsinline
-        preload={priority ? 'none' : 'metadata'}
-        poster={sitePath(loop.poster)}
-        aria-label={`${name}: ${loop.description}`}
-      >
-        <source src={sitePath(loop.src)} type="video/mp4" />
-      </video>
-    </a>
-    <LoopToggle name={name} />
-  </div>
+  <LoopVideo name={name} loop={loop} frameClass="aspect-[4/5]" preload={priority ? 'none' : 'metadata'} href={href} />
   <figcaption class="flex flex-col gap-0.5">
     <span class="ss-tag text-volt">{name}</span>
     <span class="text-subhead text-mist">{loop.caption}</span>
   </figcaption>
 </figure>
-
-<script>
-  import '../scripts/videoLoops';
-</script>

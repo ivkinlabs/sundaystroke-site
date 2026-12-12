@@ -237,10 +237,11 @@ for (const page of ['index.html', 'tracer/index.html', 'golf-gps/index.html']) {
 }
 
 function heroVideoProblems(page, html) {
-  const video = html.match(/<video\b([^>]*)>\s*<source src="([^"]+)"/);
-  if (video === null || video[2] !== HERO_VIDEO) return [`${page}: the hero does not play ${HERO_VIDEO}`];
-  const found = ['muted', 'loop', 'playsinline', 'autoplay']
-    .filter((attribute) => !new RegExp(`\\b${attribute}\\b`).test(video[1]))
+  const video = html.match(/<figure\b[^>]*data-video-loop[^>]*>[\s\S]*?<video\b([^>]*)>\s*<source src="([^"]+)"/);
+  if (video === null || video[2] !== HERO_VIDEO) return [`${page}: the hero does not play ${HERO_VIDEO} in a video loop`];
+  const attributes = video[1].replace(/"[^"]*"/g, '""');
+  const found = ['muted', 'loop', 'playsinline']
+    .filter((attribute) => !new RegExp(`(?:^|\\s)${attribute}(?=[\\s=]|$)`).test(attributes))
     .map((attribute) => `${page}: the hero video is not ${attribute}`);
   const poster = video[1].match(/poster="(\/[^"]+)"/);
   if (poster === null || !resolveInternal(poster[1])) found.push(`${page}: the hero video has no poster`);
