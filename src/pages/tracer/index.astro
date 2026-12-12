@@ -2,11 +2,12 @@
 import FeaturePage from '../../components/FeaturePage.astro';
 import PageSection from '../../components/PageSection.astro';
 import Prose from '../../components/Prose.astro';
-import ClipPair from '../../components/ClipPair.astro';
+import HeroVideo from '../../components/HeroVideo.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
 import type { Highlight, MediaItem, PlanColumn } from '../../types/feature';
-import type { Clip, FaqItem, TracingModeRow } from '../../types/tutorial';
+import type { AppLoop } from '../../types/hub';
+import type { FaqItem, TracingModeRow } from '../../types/tutorial';
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
@@ -46,13 +47,18 @@ const PLANS: readonly PlanColumn[] = [
   },
 ];
 
-const MEDIA: readonly MediaItem[] = [
-  { src: '/media/learn/golf-result.jpg', alt: 'A golf swing with the ball flight drawn as a glowing line', caption: 'Golf · traced' },
-  { src: '/media/learn/disc-golf-flight.jpg', alt: 'A disc golf throw with its whole flight drawn', caption: 'Disc golf · the whole flight' },
-];
+const PREVIEW: AppLoop = {
+  src: '/media/tracer/app-preview.mp4',
+  poster: '/media/tracer/app-preview.webp',
+  description: 'golf swings traced in the app, with the line in different looks and motion effects, a distance counter and the landing',
+  caption: 'Real swings, traced in the app.',
+};
 
-const GOLF_CLIPS: readonly Clip[] = [
-  { src: '/media/learn/golf-result.mp4', poster: '/media/learn/golf-result.jpg', label: 'The traced ball flight' },
+const MEDIA: readonly MediaItem[] = [
+  { src: '/media/tracer/screens/golf-glow.webp', alt: 'A golfer finishing her swing as the ball flight burns up the screen as a glowing line', caption: 'Golf · a glowing line' },
+  { src: '/media/tracer/screens/golf-motion.webp', alt: 'Golfers on the range with the flight drawn in four motion effects, and the sliders that set them', caption: 'Golf · motion effects' },
+  { src: '/media/tracer/screens/golf-finds-the-ball.webp', alt: 'A golfer watching his drive as Tracer follows the ball to the top of its flight', caption: 'Golf · automatic tracking' },
+  { src: '/media/tracer/screens/golf-fix-by-hand.webp', alt: 'A golfer at address while the start of the line is moved onto the ball by hand', caption: 'Golf · fix it by hand' },
 ];
 
 const MODE_ROWS: readonly TracingModeRow[] = [
@@ -102,15 +108,7 @@ const FAQS: readonly FaqItem[] = [
   media={MEDIA}
   faqs={FAQS}
 >
-  <PageSection heading="See a traced golf ball flight">
-    <Prose>
-      <p>
-        A real swing traced in the app. Tracer found the strike and followed the ball from there.
-      </p>
-      <ClipPair clips={GOLF_CLIPS} />
-    </Prose>
-  </PageSection>
-
+  <HeroVideo slot="hero-media" name="Tracer" loop={PREVIEW} />
   <PageSection heading="How to add a tracer to an iPhone video">
     <Prose>
       <h3>Import your clip</h3>

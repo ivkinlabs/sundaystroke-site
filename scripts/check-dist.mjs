@@ -27,6 +27,11 @@ const TRACER_PAGES = ['learn/', 'tracer/', 'compare/tracer/', 'manual-tracing.ht
 const KEY_POINT_PAGES = ['tracer/disc-golf/', 'learn/film-a-disc-flight/'];
 const GOLF_ONLY_HANDLES = /\b(?:apex|diamond)\b/i;
 const TRACER_DISTANCE = /\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i;
+const SHOWCASE_PAGES = ['index.html', 'tracer/index.html', 'tracer/disc-golf/index.html'];
+const RETIRED_LOOK_MEDIA = ['/media/learn/golf-result.', '/media/learn/disc-golf-flight.'];
+const HERO_VIDEO_PAGE = 'tracer/index.html';
+const HERO_VIDEO = '/media/tracer/app-preview.mp4';
+const HERO_VIDEO_MAX_BYTES = 3 * 1024 * 1024;
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -230,6 +235,27 @@ for (const page of ['index.html', 'tracer/index.html', 'golf-gps/index.html']) {
   if (!html.includes('SoftwareApplication')) problems.push(`${page}: no SoftwareApplication schema`);
   if (!html.includes('"price":0')) problems.push(`${page}: SoftwareApplication has no free offer`);
 }
+
+function heroVideoProblems(page, html) {
+  const video = html.match(/<video\b([^>]*)>\s*<source src="([^"]+)"/);
+  if (video === null || video[2] !== HERO_VIDEO) return [`${page}: the hero does not play ${HERO_VIDEO}`];
+  const found = ['muted', 'loop', 'playsinline', 'autoplay']
+    .filter((attribute) => !new RegExp(`\\b${attribute}\\b`).test(video[1]))
+    .map((attribute) => `${page}: the hero video is not ${attribute}`);
+  const poster = video[1].match(/poster="(\/[^"]+)"/);
+  if (poster === null || !resolveInternal(poster[1])) found.push(`${page}: the hero video has no poster`);
+  const bytes = statSync(join(DIST, HERO_VIDEO)).size;
+  if (bytes > HERO_VIDEO_MAX_BYTES) found.push(`${page}: the hero video is ${bytes} bytes, over ${HERO_VIDEO_MAX_BYTES}`);
+  return found;
+}
+
+for (const page of SHOWCASE_PAGES) {
+  const html = readFileSync(join(DIST, page), 'utf8');
+  for (const media of RETIRED_LOOK_MEDIA) {
+    if (html.includes(media)) problems.push(`${page}: shows the retired look ${media}`);
+  }
+}
+problems.push(...heroVideoProblems(HERO_VIDEO_PAGE, readFileSync(join(DIST, HERO_VIDEO_PAGE), 'utf8')));
 
 if (problems.length > 0) {
   console.error(problems.join('\n'));

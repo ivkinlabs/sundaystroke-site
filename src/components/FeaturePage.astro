@@ -10,20 +10,24 @@ import type { FeaturePageProps } from '../types/feature';
 
 type Props = FeaturePageProps;
 
+const hasHeroMedia = Astro.slots.has('hero-media');
 const { pageTitle, description, eyebrow, headline, accent, lead, target, highlights, plans, media, faqs } = Astro.props;
 ---
 <Layout title={pageTitle} description={description} banner={target} seo={{ kind: 'app', app: target.app }} faqs={faqs}>
   <NavBar />
   <main>
     <section class="ss-ground pb-20 pt-36 md:pt-44">
-      <div class="container flex max-w-4xl flex-col items-start gap-7">
-        <span class="ss-eyebrow">{eyebrow}</span>
-        <h1 class="ss-display text-[38px] sm:text-[56px] lg:text-[72px]">
-          {headline}<br /><span class="ss-accent">{accent}</span>
-        </h1>
-        <p class="max-w-2xl text-body-lg text-mist">{lead}</p>
-        <StoreButtons target={target} />
-        <slot name="hero" />
+      <div class={hasHeroMedia ? 'container grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_280px] lg:gap-16' : 'container max-w-4xl'}>
+        <div class="flex min-w-0 flex-col items-start gap-7">
+          <span class="ss-eyebrow">{eyebrow}</span>
+          <h1 class="ss-display text-[38px] sm:text-[56px] lg:text-[72px]">
+            {headline}<br /><span class="ss-accent">{accent}</span>
+          </h1>
+          <p class="max-w-2xl text-body-lg text-mist">{lead}</p>
+          <StoreButtons target={target} />
+          <slot name="hero" />
+        </div>
+        <slot name="hero-media" />
       </div>
     </section>
 
