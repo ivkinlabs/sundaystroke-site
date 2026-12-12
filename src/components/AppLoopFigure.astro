@@ -1,118 +1,21 @@
 ---
-import { sitePath } from '../utils/paths';
-import type { AppLoop } from '../types/hub';
+import LoopVideo from './LoopVideo.astro';
+import type { VideoLoop } from '../types/video';
 
 interface Props {
   href: string;
   name: string;
-  loop: AppLoop;
+  loop: VideoLoop;
   priority: boolean;
 }
 
 const { href, name, loop, priority } = Astro.props;
 ---
 
-<figure class="flex flex-col gap-2" data-app-loop>
-  <div class="relative">
-    <a href={href} class="block">
-      <video
-        class="ss-media aspect-[4/5] w-full object-cover"
-        muted
-        loop
-        playsinline
-        preload={priority ? 'none' : 'metadata'}
-        poster={sitePath(loop.poster)}
-        aria-label={`${name}: ${loop.description}`}
-      >
-        <source src={sitePath(loop.src)} type="video/mp4" />
-      </video>
-    </a>
-    <button
-      type="button"
-      class="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-raised text-ice"
-      aria-label={`Play the ${name} video`}
-      data-name={name}
-    >
-      <svg data-icon="play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M7 4v16l13-8z" />
-      </svg>
-      <svg data-icon="pause" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
-      </svg>
-    </button>
-  </div>
+<figure class="flex flex-col gap-2" data-video-loop>
+  <LoopVideo name={name} loop={loop} frameClass="aspect-[4/5]" preload={priority ? 'none' : 'metadata'} href={href} />
   <figcaption class="flex flex-col gap-0.5">
     <span class="ss-tag text-volt">{name}</span>
     <span class="text-subhead text-mist">{loop.caption}</span>
   </figcaption>
 </figure>
-
-<script>
-  interface LoopControls {
-    video: HTMLVideoElement;
-    button: HTMLButtonElement;
-    playIcon: SVGElement;
-    pauseIcon: SVGElement;
-  }
-
-  function requireIn<T extends Element>(root: Element, selector: string): T {
-    const element = root.querySelector<T>(selector);
-    if (!element) throw new Error(`App loop is missing ${selector}`);
-    return element;
-  }
-
-  function controlsFor(figure: Element): LoopControls {
-    return {
-      video: requireIn<HTMLVideoElement>(figure, 'video'),
-      button: requireIn<HTMLButtonElement>(figure, 'button'),
-      playIcon: requireIn<SVGElement>(figure, '[data-icon="play"]'),
-      pauseIcon: requireIn<SVGElement>(figure, '[data-icon="pause"]'),
-    };
-  }
-
-  function showPlaying(controls: LoopControls, playing: boolean): void {
-    const name = controls.button.dataset.name;
-    if (!name) throw new Error('App loop button is missing data-name');
-    controls.button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} the ${name} video`);
-    controls.playIcon.classList.toggle('hidden', playing);
-    controls.pauseIcon.classList.toggle('hidden', !playing);
-  }
-
-  const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  const loops = Array.from(document.querySelectorAll('figure[data-app-loop]'), controlsFor);
-  const pausedByVisitor = new WeakSet<HTMLVideoElement>();
-
-  function playMuted(video: HTMLVideoElement): void {
-    void video.play().catch(() => undefined);
-  }
-
-  function startUnlessPausedByVisitor(video: HTMLVideoElement): void {
-    if (pausedByVisitor.has(video)) return;
-    playMuted(video);
-  }
-
-  function syncWithMotionPreference(): void {
-    for (const { video } of loops) {
-      if (motionAllowed.matches) startUnlessPausedByVisitor(video);
-      else video.pause();
-    }
-  }
-
-  for (const controls of loops) {
-    const { video, button } = controls;
-    video.addEventListener('play', () => showPlaying(controls, true));
-    video.addEventListener('pause', () => showPlaying(controls, false));
-    button.addEventListener('click', () => {
-      if (video.paused) {
-        pausedByVisitor.delete(video);
-        playMuted(video);
-      } else {
-        pausedByVisitor.add(video);
-        video.pause();
-      }
-    });
-  }
-
-  syncWithMotionPreference();
-  motionAllowed.addEventListener('change', syncWithMotionPreference);
-</script>

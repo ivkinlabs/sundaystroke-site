@@ -1,0 +1,37 @@
+---
+import LoopToggle from './LoopToggle.astro';
+import { sitePath } from '../utils/paths';
+import type { VideoLoop } from '../types/video';
+
+interface Props {
+  name: string;
+  loop: VideoLoop;
+  frameClass: string;
+  preload: 'none' | 'metadata';
+  href: string | null;
+}
+
+const { name, loop, frameClass, preload, href } = Astro.props;
+const Frame = href === null ? 'div' : 'a';
+---
+
+<div class="relative">
+  <Frame href={href ?? undefined} class="block">
+    <video
+      class={`ss-media w-full object-cover ${frameClass}`}
+      muted
+      loop
+      playsinline
+      preload={preload}
+      poster={sitePath(loop.poster)}
+      aria-label={`${name}: ${loop.description}`}
+    >
+      <source src={sitePath(loop.src)} type="video/mp4" />
+    </video>
+  </Frame>
+  <LoopToggle name={name} />
+</div>
+
+<script>
+  import '../scripts/videoLoops';
+</script>

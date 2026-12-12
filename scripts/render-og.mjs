@@ -68,7 +68,7 @@ for (const [name, kicker, title] of CARDS) {
 }
 
 await sharp('public/media/golf-gps/03-map-distance.jpg').resize({ width: 800 }).webp({ quality: 72 }).toFile('public/media/home/golf-gps-card.webp');
-await sharp('public/media/learn/golf-result.jpg').resize({ width: 800 }).webp({ quality: 74 }).toFile('public/media/home/tracer-card.webp');
+await sharp('public/media/home/tracer-card.jpg').resize({ width: 800 }).webp({ quality: 74 }).toFile('public/media/home/tracer-card.webp');
 await sharp('public/media/home/golf-gps-flight.jpg').resize({ width: 900 }).webp({ quality: 74 }).toFile('public/media/home/golf-gps-flight.webp');
 await sharp('public/media/home/tracer-drive.jpg').resize({ width: 900 }).webp({ quality: 74 }).toFile('public/media/home/tracer-drive.webp');
 

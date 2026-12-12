@@ -1,0 +1,16 @@
+---
+import LoopVideo from './LoopVideo.astro';
+import type { VideoLoop } from '../types/video';
+
+interface Props {
+  name: string;
+  loop: VideoLoop;
+}
+
+const { name, loop } = Astro.props;
+---
+
+<figure class="mx-auto flex w-full max-w-[280px] flex-col gap-2 lg:mx-0" data-video-loop>
+  <LoopVideo name={name} loop={loop} frameClass="aspect-[540/1170]" preload="metadata" href={null} />
+  <figcaption class="text-subhead text-mist">{loop.caption}</figcaption>
+</figure>
