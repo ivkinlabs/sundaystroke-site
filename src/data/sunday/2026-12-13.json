@@ -13,7 +13,7 @@
       "Scottie Scheffler closed with an 8-under 64 at Albany Golf Club in the Bahamas to win the Hero World Challenge by two shots, his fourth win of the year. He is the first player to win the event three times since it moved to the Bahamas in 2016, and he has now played 19 rounds in a row in the 60s on that course.",
       "It was his first start since the Presidents Cup in late September, and the week did not run smoothly. His regular caddie, Ted Scott, fell ill and flew home to Louisiana. A friend, Sam Schornack, carried the bag on Thursday and Friday. Michael Cromie, who caddies for Justin Thomas, took over after Thomas pulled out with a bad back.",
       "Scheffler started Sunday sharing the lead with Sam Burns, with five players within two shots of them. Cameron Young, the world No. 3, made the running with rounds of 64 and 65 over the weekend. Scheffler answered with five birdies in a six-hole stretch at the start of the back nine. Young finished two behind and said he had missed five or six putts inside 6 feet. Nobody else came within eight shots. Xander Schauffele birdied the last two holes for a 71 to tie for third with Burns and Si Woo Kim.",
-      "The tournament host had a harder week. Tiger Woods, 50, closed with a 75 and never broke par. He finished last of the 19 players, 34 shots behind, the furthest he has ever trailed a winner. It was still his first completed 72 holes since the 2024 Masters, 867 days earlier. In that time he had two back surgeries and a ruptured Achilles. He called it a good end to a long week, then handed Scheffler the trophy."
+      "The tournament host had a harder week. Tiger Woods, 50, closed with a 75 and never broke par. He finished last of the 19 players, 34 shots behind, the furthest he has ever trailed a winner. It was still his first completed 72 holes since the 2024 Masters, in April 2024. In that time he had two back surgeries and a ruptured Achilles. He called it a good end to a long week, then handed Scheffler the trophy."
     ],
     "take": "Young shot 64 and 65 over the weekend and still finished two behind. He pointed to the putts he missed from inside 6 feet. Your Sunday card works the same way. Three missed short putts are three shots you never get back, however well you hit it from tee to green. In your next round, count the putts under 6 feet you miss before you blame your driver.",
     "source": {
@@ -337,8 +337,8 @@
         {
           "kind": "label",
           "at": {
-            "x": 300,
-            "y": 240
+            "x": 220,
+            "y": 115
           },
           "text": "5 feet"
         }
