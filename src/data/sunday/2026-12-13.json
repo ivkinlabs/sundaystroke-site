@@ -1,0 +1,439 @@
+{
+  "format": "long",
+  "slug": "2026-12-13",
+  "number": 5,
+  "date": "Sunday 13 December 2026",
+  "title": "The Sunday post, issue 5",
+  "pageTitle": "Scheffler Wins the Hero, Marking Your Ball & the Five-Foot Clock | SundayStroke",
+  "summary": "Scheffler wins the Hero as Young misses short putts, how to mark your ball (a tee will do), and a five-foot putting drill for winter.",
+  "editorNote": null,
+  "lead": {
+    "headline": "Scheffler closes his year with another Bahamas win",
+    "paragraphs": [
+      "Scottie Scheffler closed with an 8-under 64 at Albany Golf Club in the Bahamas to win the Hero World Challenge by two shots, his fourth win of the year. He is the first player to win the event three times since it moved to the Bahamas in 2016, and he has now played 19 rounds in a row in the 60s on that course.",
+      "It was his first start since the Presidents Cup in late September, and the week did not run smoothly. His regular caddie, Ted Scott, fell ill and flew home to Louisiana. A friend, Sam Schornack, carried the bag on Thursday and Friday. Michael Cromie, who caddies for Justin Thomas, took over after Thomas pulled out with a bad back.",
+      "Scheffler started Sunday sharing the lead with Sam Burns, with five players within two shots of them. Cameron Young, the world No. 3, made the running with rounds of 64 and 65 over the weekend. Scheffler answered with five birdies in a six-hole stretch at the start of the back nine. Young finished two behind and said he had missed five or six putts inside 6 feet. Nobody else came within eight shots. Xander Schauffele birdied the last two holes for a 71 to tie for third with Burns and Si Woo Kim.",
+      "The tournament host had a harder week. Tiger Woods, 50, closed with a 75 and never broke par. He finished last of the 19 players, 34 shots behind, the furthest he has ever trailed a winner. It was still his first completed 72 holes since the 2024 Masters, in April 2024. In that time he had two back surgeries and a ruptured Achilles. He called it a good end to a long week, then handed Scheffler the trophy."
+    ],
+    "take": "Young shot 64 and 65 over the weekend and still finished two behind. He pointed to the putts he missed from inside 6 feet. Your Sunday card works the same way. Three missed short putts are three shots you never get back, however well you hit it from tee to green. In your next round, count the putts under 6 feet you miss before you blame your driver.",
+    "source": {
+      "label": "ESPN",
+      "url": "https://www.espn.com/golf/story/_/id/50707485/scottie-scheffler-ends-year-another-win-bahamas",
+      "published": "2026-12-07",
+      "preview": {
+        "title": "Scottie Scheffler ends year with another win in Hero World Challenge",
+        "siteName": "ESPN.com",
+        "description": "Scottie Scheffler finished with an 8-under 64 for a two-shot victory over Cameron Young in the Bahamas and his fourth win of the year.",
+        "image": "https://a2.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1206%2Fr1756577_1296x729_16%2D9.jpg"
+      }
+    }
+  },
+  "rule": {
+    "headline": "Mark your ball before you lift it, and a tee will do",
+    "reference": "Rule 14.1a",
+    "paragraphs": [
+      "When you lift your ball and a Rule says it must go back on its spot, as it does on the putting green, you must mark the spot first. There are two ways to do it. Place a ball-marker right behind or right next to the ball, or hold a club on the ground right behind or right next to it. A ball-marker is any artificial object you use to mark the spot, and a tee is the first example the rule book gives, ahead of a coin.",
+      "Once the ball is back on its spot, take the ball-marker away before you play. Lift the ball without marking it, mark it in the wrong way, or play with the ball-marker still down, and you get one penalty stroke. You do not need to mark the spot when you lift the ball to take relief and drop or place it somewhere else.",
+      "The common mistake is the quick pick-up on the green to wipe the ball. If you lift it without marking the spot first, that costs one stroke, even when the ball goes back in the same place. Lost your coin? Push a tee in right behind the ball and lift."
+    ],
+    "drawing": {
+      "title": "Mark it first, then lift",
+      "alt": "A putting green with a flag. A ball sits on the green with a tee pushed in right behind it as a ball-marker. A second ball nearby has no mark, and lifting it like that costs one stroke.",
+      "caption": "A tee right behind the ball is a ball-marker. Lift a ball without marking it and add one stroke.",
+      "shapes": [
+        {
+          "kind": "green",
+          "at": {
+            "x": 210,
+            "y": 130
+          },
+          "radius": 95
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 290,
+            "y": 85
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 160,
+            "y": 150
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 150,
+            "y": 158
+          }
+        },
+        {
+          "kind": "golfer",
+          "at": {
+            "x": 120,
+            "y": 170
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 250,
+            "y": 190
+          }
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 160,
+            "y": 120
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 275,
+            "y": 205
+          },
+          "number": 2
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 26
+          },
+          "text": "1 Tee behind, no penalty"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 228
+          },
+          "text": "2 No mark, 1 stroke"
+        }
+      ]
+    },
+    "source": {
+      "label": "The R&A",
+      "url": "https://www.randa.org/en/rog/the-rules-of-golf/rule-14",
+      "published": null,
+      "preview": {
+        "title": "The R&A",
+        "siteName": "R&A",
+        "description": "The R&A seeks to engage in and support activities for the benefit of the sport of golf from The Royal and Ancient Golf Club of St Andrews.",
+        "image": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/d49ae07b-518f-4e19-87da-650ba3351d38/randaLogoDark.png"
+      }
+    }
+  },
+  "drill": {
+    "headline": "The five-foot clock",
+    "paragraphs": [
+      "This drill builds a routine for the putts from inside 6 feet that cost Young at the Hero. Four balls sit 5 feet from one hole at 12, 3, 6 and 9 o'clock, so each putt breaks a different way. You go round the clock, and a miss sends you back to the start. You know it works when you can hole 12 in a row, three full laps, inside 15 minutes."
+    ],
+    "steps": [
+      "Pick a hole on the practice green with some slope around it.",
+      "Pace 5 feet from the hole and push a tee in at 12, 3, 6 and 9 o'clock.",
+      "Put a ball beside each tee and putt them in turn, going round clockwise.",
+      "If you miss one, start again from 12 o'clock.",
+      "Stop when you hole 12 in a row or after 15 minutes."
+    ],
+    "drawing": {
+      "title": "The five-foot clock",
+      "alt": "A putting green with a hole and flag in the middle. Four balls, numbered 1 to 4, sit 5 feet from the hole at 12, 3, 6 and 9 o'clock, each with a tee beside it, and each rolls toward the hole.",
+      "caption": "Putt from 1 to 4 round the hole. A miss sends you back to 1.",
+      "shapes": [
+        {
+          "kind": "green",
+          "at": {
+            "x": 200,
+            "y": 125
+          },
+          "radius": 100
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 200,
+            "y": 125
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 200,
+            "y": 55
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 270,
+            "y": 125
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 200,
+            "y": 195
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 130,
+            "y": 125
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 212,
+            "y": 55
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 270,
+            "y": 137
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 188,
+            "y": 195
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 130,
+            "y": 113
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 200,
+              "y": 61
+            },
+            {
+              "x": 200,
+              "y": 90
+            },
+            {
+              "x": 200,
+              "y": 119
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 264,
+              "y": 125
+            },
+            {
+              "x": 235,
+              "y": 125
+            },
+            {
+              "x": 206,
+              "y": 125
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 200,
+              "y": 189
+            },
+            {
+              "x": 200,
+              "y": 160
+            },
+            {
+              "x": 200,
+              "y": 131
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 136,
+              "y": 125
+            },
+            {
+              "x": 165,
+              "y": 125
+            },
+            {
+              "x": 194,
+              "y": 125
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 225,
+            "y": 40
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 295,
+            "y": 110
+          },
+          "number": 2
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 175,
+            "y": 212
+          },
+          "number": 3
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 105,
+            "y": 140
+          },
+          "number": 4
+        },
+        {
+          "kind": "line",
+          "from": {
+            "x": 200,
+            "y": 125
+          },
+          "to": {
+            "x": 270,
+            "y": 125
+          },
+          "style": "measure"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 220,
+            "y": 115
+          },
+          "text": "5 feet"
+        }
+      ]
+    }
+  },
+  "quickHits": [
+    {
+      "headline": "Woad and Fitzpatrick take a three-shot lead into Sunday",
+      "line": "Lottie Woad and Alex Fitzpatrick shot an eight-under 64 in the round-two foursomes at the Grant Thornton Invitational, equalling the event's record, to reach 21 under. Jackson Koivun and Kiara Romero are three back.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/golf/news/12176/13623053/grant-thornton-invitational-lottie-woad-and-alex-fitzpatrick-tie-foursomes-record-to-take-three-shot-lead-in-mixed-team-event",
+        "published": "2026-12-13",
+        "preview": {
+          "title": "Grant Thornton Invitational: Lottie Woad and Alex Fitzpatrick tie foursomes record to take three-shot lead in mixed team event",
+          "siteName": "Sky Sports",
+          "description": "Alex Fitzpatrick and Lottie Woad tie foursomes record to build three-shot lead at Grant Thornton Invitational; British duo lead PGA/LPGA mixed team event; watch Grant Thornton Invitational throughout…",
+          "image": "https://e0.365dm.com/26/12/1600x900/skysports-woad-fitzpatrick_7431750.jpg?20261212221237&outputformat=webp"
+        }
+      }
+    },
+    {
+      "headline": "Talor Gooch files a $25 million claim against LIV",
+      "line": "Gooch, who earned about $75 million in five years at LIV, lodged his claim against the bankrupt league before Friday evening's deadline. A hearing on its wind-down plan is set for 7 January.",
+      "source": {
+        "label": "GOLF.com",
+        "url": "https://golf.com/news/talor-gooch-liv-owes-25-million/",
+        "published": "2026-12-12",
+        "preview": {
+          "title": "Ex-LIV star says bankrupt league owes him $25 million | News | GOLF.com",
+          "siteName": "Golf",
+          "description": "Talor Gooch filed a claim for $25 million in unpaid wages against LIV shortly before a bankruptcy deadline.",
+          "image": "https://golf.com/wp-content/uploads/2026/12/liv-golf.webp?_t=1797115709"
+        }
+      }
+    },
+    {
+      "headline": "Furyk, Park and Harmon head into the Hall of Fame",
+      "line": "Jim Furyk, Inbee Park, Dottie Pepper, Butch Harmon, course architect Harry Colt and amateur Jay Sigel make up the new World Golf Hall of Fame class. They will be inducted at St Andrews on 12 July 2027.",
+      "source": {
+        "label": "ESPN",
+        "url": "https://www.espn.com/golf/story/_/id/50714912/jim-furyk-butch-harmon-dottie-pepper-6-elected-world-golf-hall-fame",
+        "published": "2026-12-09",
+        "preview": {
+          "title": "Jim Furyk, Butch Harmon, Dottie Pepper among 6 elected to World Golf HOF",
+          "siteName": "ESPN.com",
+          "description": "Ryder Cup captain Jim Furyk, swing coach Butch Harmon and LPGA major champion and broadcaster Dottie Pepper were among six people elected for induction into the World Golf Hall of Fame next year at…",
+          "image": "https://a1.espncdn.com/combiner/i?img=%2Fphoto%2F2023%2F0418%2Fr1160404_1296x729_16%2D9.jpg"
+        }
+      }
+    },
+    {
+      "headline": "Niemann's Australian Open win starts a suspension",
+      "line": "Winning his second Australian Open made Joaquin Niemann a DP World Tour member again, which set off an unserved suspension for playing LIV events. He misses the Mauritius Open and the Hero Dubai Desert Classic.",
+      "source": {
+        "label": "Golf Monthly",
+        "url": "https://www.golfmonthly.com/news/joaquin-niemann-to-serve-suspension-following-australian-open-victory",
+        "published": "2026-12-07",
+        "preview": {
+          "title": "Joaquin Niemann To Serve Suspension Following Australian Open Victory",
+          "siteName": "Golf Monthly",
+          "description": "The DP World Tour has informed the former LIV Golf star that he will be unable to compete in the next two events",
+          "image": "https://cdn.mos.cms.futurecdn.net/NcbnG56aDdwLHXpeEr8ydC-2560-80.jpg"
+        }
+      }
+    },
+    {
+      "headline": "Puig edges Rose at Sun City",
+      "line": "David Puig closed with a 69 to win the Nedbank Golf Challenge on 8 under, one ahead of Justin Rose. A two-shot swing at the par-5 14th, his birdie against Rose's bogey from the sand, settled it.",
+      "source": {
+        "label": "ESPN",
+        "url": "https://www.espn.com/golf/story/_/id/50702356/david-puig-wins-nedbank-challenge-liv-sweep-euro-tour",
+        "published": "2026-12-06",
+        "preview": {
+          "title": "David Puig wins Nedbank Challenge as ex-LIV players sweep European tour events",
+          "siteName": "ESPN.com",
+          "description": "David Puig held off Justin Rose and closed with a 3-under 69 for a one-shot victory in the Nedbank Golf Challenge.",
+          "image": "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1206%2Fr1756304_1296x729_16%2D9.jpg"
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "Grant Thornton Invitational",
+      "dates": "11 to 13 December",
+      "venue": "Tiburon Golf Club, Naples, Florida",
+      "url": "https://www.lpga.com/tournaments/grant-thornton-invitational"
+    },
+    {
+      "name": "AfrAsia Bank Mauritius Open",
+      "dates": "10 to 13 December",
+      "venue": "Mont Choisy Le Golf, Grand Baie, Mauritius",
+      "url": "https://www.europeantour.com/dpworld-tour/afrasia-bank-mauritius-open-2027/"
+    }
+  ]
+}
