@@ -8,7 +8,7 @@ function og(file: string, alt: string): SocialImage {
   return { path: `/og/${file}.png`, alt, width: OG_WIDTH, height: OG_HEIGHT };
 }
 
-export const TRACER_IMAGE: SocialImage = og('tracer', 'SundayStroke Tracer, a golf shot tracer app, draws the flight of a golf ball onto an iPhone video');
+export const TRACER_IMAGE: SocialImage = og('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
 export const DISC_IMAGE: SocialImage = og('disc', 'SundayStroke Tracer draws a tracer line along a disc golf throw on iPhone');
 export const GOLF_GPS_IMAGE: SocialImage = og('gps', 'SundayStroke Golf GPS shows the yardage before you swing');
 export const DEFAULT_IMAGE: SocialImage = og('home', 'SundayStroke golf apps for iPhone: yardage before the swing and the flight after');
@@ -26,7 +26,7 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/learn/fix-a-trace-by-hand/': og('learn-fix', 'How to fix a tracer line by hand in SundayStroke Tracer'),
   '/golf-handicap/': og('handicap', 'How a golf handicap is calculated under the World Handicap System'),
   '/golf-handicap/calculator/': og('calculator', 'Estimate a golf handicap from your 18-hole rounds'),
-  '/compare/tracer/': og('compare-tracer', 'Golf shot tracer apps for iPhone compared'),
+  '/compare/tracer/': og('compare-tracer', 'Golf ball tracer apps for iPhone compared'),
   '/compare/golf-gps/': og('compare-gps', 'Free golf GPS apps for iPhone compared'),
   '/pricing/': og('pricing', 'SundayStroke Tracer Premium and Golf GPS Pro prices'),
   '/sunday/': og('sunday', 'The Sunday post, a short weekly golf read from SundayStroke'),
@@ -49,7 +49,7 @@ export const APP_IMAGES: Readonly<Record<AppKey, SocialImage>> = {
 export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
   tracer: {
     name: 'SundayStroke Tracer',
-    description: 'A golf shot tracer app for iPhone. Draws a TV-style tracer line along the flight of a golf ball or disc on the videos you film, with automatic golf ball tracking and an Any sport shot type for discs and putts.',
+    description: 'A golf ball tracer app for iPhone. Draws a TV-style tracer line along the flight of a golf ball or disc on the videos you film, with automatic golf ball tracking and an Any sport shot type for discs and putts.',
     category: 'MultimediaApplication',
     pagePath: '/tracer/',
     image: TRACER_IMAGE,
@@ -74,7 +74,7 @@ export const CRUMB_LABELS: Readonly<Record<string, string>> = {
   '/learn/': 'Learn',
   '/golf-handicap/': 'Golf handicap',
   '/golf-handicap/calculator/': 'Calculator',
-  '/compare/tracer/': 'Golf shot tracer apps compared',
+  '/compare/tracer/': 'Tracer apps compared',
   '/compare/golf-gps/': 'Golf GPS apps compared',
   '/pricing/': 'Pricing',
   '/sunday/': 'The Sunday post',

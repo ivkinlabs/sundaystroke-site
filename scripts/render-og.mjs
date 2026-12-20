@@ -6,7 +6,7 @@ const HEIGHT = 630;
 
 const CARDS = [
   ['home', 'SundayStroke', 'Yardage before the swing.\nThe flight after.'],
-  ['tracer', 'Golf shot tracer', 'Draw the flight\non your iPhone video.'],
+  ['tracer', 'Golf ball tracer', 'Draw the flight\non your iPhone video.'],
   ['disc', 'Disc golf', 'Trace a throw\non iPhone.'],
   ['gps', 'SundayStroke Golf GPS', 'Know the yardage\nbefore you swing.'],
   ['scorecard', 'Scorecard', 'Keep score\nand save the round.'],
@@ -17,7 +17,7 @@ const CARDS = [
   ['learn-fix', 'Tutorial', 'Fix a tracer line\nby hand.'],
   ['handicap', 'World Handicap System', 'How a golf handicap\nis calculated.'],
   ['calculator', 'Calculator', 'Estimate a handicap\nfrom your rounds.'],
-  ['compare-tracer', 'Compare', 'Golf shot tracer\napps for iPhone.'],
+  ['compare-tracer', 'Compare', 'Golf ball tracer\napps for iPhone.'],
   ['compare-gps', 'Compare', 'Free golf GPS\napps compared.'],
   ['pricing', 'Pricing', 'Tracer Premium\nand Golf GPS Pro.'],
   ['sunday', 'The Sunday post', 'A short weekly\ngolf read.'],
