@@ -148,7 +148,6 @@ describe('tutorials', () => {
     for (const tutorial of TUTORIALS) {
       const text: string = tutorialText(tutorial);
       expect(text, tutorial.slug).not.toMatch(/baseball/i);
-      expect(text, tutorial.slug).not.toMatch(/shot\s*tracer/i);
       expect(text, tutorial.slug).not.toMatch(/\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i);
       expect(text, tutorial.slug).not.toMatch(/ace\s*trace/i);
     }

@@ -13,6 +13,10 @@ export function isoDate(display: string): string {
   return `${year}-${String(month + 1).padStart(2, '0')}-${day.padStart(2, '0')}`;
 }
 
+export function yearOf(display: string): string {
+  return isoDate(display).slice(0, 4);
+}
+
 export function displayDay(iso: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   const month = match === null ? undefined : MONTHS[Number(match[2]) - 1];

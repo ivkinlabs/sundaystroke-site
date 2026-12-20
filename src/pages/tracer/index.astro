@@ -6,9 +6,13 @@ import HeroVideo from '../../components/HeroVideo.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
 import { TRACER_GOLF_SCREENS } from '../../data/tracerScreens';
-import type { Highlight, MediaItem, PlanColumn } from '../../types/feature';
+import { TRACER_FAQS } from '../../data/tracer';
+import { APP_TIERS, planColumns } from '../../data/tiers';
+import { APP_PRICING, pricingPath } from '../../data/pricing';
+import { planChoices, trialSentence } from '../../data/pricingCopy';
+import type { Highlight } from '../../types/feature';
 import type { VideoLoop } from '../../types/video';
-import type { FaqItem, TracingModeRow } from '../../types/tutorial';
+import type { TracingModeRow } from '../../types/tutorial';
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
@@ -28,26 +32,6 @@ const HIGHLIGHTS: readonly Highlight[] = [
   },
 ];
 
-const PLANS: readonly PlanColumn[] = [
-  {
-    name: 'Free',
-    items: [
-      'Automatic ball tracking, and Any sport for discs and putts',
-      'Floodlit and White lines, with their width, fade, light or depth',
-      'One free save a week, starting 7 days after you begin, with a small watermark and an end card',
-    ],
-  },
-  {
-    name: 'Premium',
-    items: [
-      'Unlimited saves with no watermark or end card',
-      'Eight more looks, including gradients and your own two colors',
-      'Nine motion effects, the tail and more landing effects',
-      'Segments and the distance label',
-    ],
-  },
-];
-
 const PREVIEW: VideoLoop = {
   src: '/media/tracer/app-preview.mp4',
   poster: '/media/tracer/app-preview.webp',
@@ -63,48 +47,22 @@ const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Points guide' },
 ];
 
-const FAQS: readonly FaqItem[] = [
-  {
-    question: 'Do I need a tripod?',
-    answer: 'No. The line stays in place when the camera moves. Clear, reasonably steady footage still makes tracing easier.',
-  },
-  {
-    question: 'Can I fix automatic tracking?',
-    answer: 'Yes. Move the start or the landing, or reset the trace to run the automatic detection again. You can also draw it by hand.',
-  },
-  {
-    question: 'Does it work on videos I already have?',
-    answer: 'Yes, you pick a video from your Photos library. It traces best when the ball or disc is clearly visible as it leaves the club or hand.',
-  },
-  {
-    question: 'Does Tracer know how far my shot went?',
-    answer: 'No. Tracer does not work out how far it went. The distance label shows the number you type, and a counter runs up to it during the flight.',
-  },
-  {
-    question: 'Is there a watermark?',
-    answer: 'Free saves carry a small watermark and an end card. Premium saves have neither and are unlimited.',
-  },
-  {
-    question: 'Which iPhone videos work best?',
-    answer: 'Clips filmed from behind the golfer, on the normal 1x lens, with the ball visible against trees or a darker background, and the whole flight in the frame.',
-  },
-];
 ---
 <FeaturePage
-  pageTitle="Golf Ball Tracer App for iPhone | SundayStroke"
-  description="Trace your golf videos on iPhone with automatic ball tracking, no tripod required, plus line styles and effects. Use Any sport for discs and putts. Free to try."
-  eyebrow="SundayStroke Tracer · iPhone"
+  pageTitle="Golf Shot Tracer App for iPhone | SundayStroke Tracer"
+  description="A golf shot tracer app for iPhone. Automatic ball tracking draws a TV-style tracer line on your shots, no tripod needed. Discs and putts too. Free to try."
+  eyebrow="SundayStroke Tracer · Golf ball tracer"
   headline="Golf ball tracer"
   accent="for your iPhone videos."
-  lead="Film your swing or your throw, pick it in Tracer, and it draws the flight onto your video. No tripod, no computer. Share it straight from your phone."
+  lead="Film your swing or your throw, pick it in Tracer, and it draws a TV-style tracer along the shot on your video. No tripod, no computer. Share it straight from your phone."
   target={{ app: 'tracer', campaign: 'web-tracer-home' }}
   highlights={HIGHLIGHTS}
-  plans={PLANS}
+  plans={planColumns(APP_PRICING.tracer, APP_TIERS.tracer)}
   media={TRACER_GOLF_SCREENS}
-  faqs={FAQS}
+  faqs={TRACER_FAQS}
 >
   <HeroVideo slot="hero-media" name="Tracer" loop={PREVIEW} />
-  <PageSection heading="How to add a tracer to an iPhone video">
+  <PageSection heading="How to add a tracer to your golf shots on iPhone">
     <Prose>
       <h3>Import your clip</h3>
       <p>
@@ -195,14 +153,16 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="Free versus Premium">
     <Prose>
       <p>
-        The table above lists what each plan includes. Prices are shown in the App Store before you subscribe.
+        The table above lists what each plan includes. Premium comes as {planChoices(APP_PRICING.tracer)}.
+        {trialSentence(APP_PRICING.tracer)} See <a href={sitePath(pricingPath('tracer'))}>Tracer Premium pricing</a> for every plan and what it
+        costs a month. The App Store shows your price before you subscribe.
       </p>
     </Prose>
   </PageSection>
 
   <PageSection heading="Questions before your first trace">
     <Prose>
-      <TracerFaqList faqs={FAQS} />
+      <TracerFaqList faqs={TRACER_FAQS} />
     </Prose>
   </PageSection>
 

@@ -31,8 +31,8 @@ describe('structuredData', () => {
     expect(app).toMatchObject({
       name: 'SundayStroke Golf GPS',
       operatingSystem: 'iOS',
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     });
+    expect(app?.['offers']).toEqual([{ '@type': 'Offer', name: 'Free download', price: 0, priceCurrency: 'USD' }]);
     expect(serializeJsonLd(data)).not.toMatch(/aggregateRating|ratingValue|reviewCount/);
   });
 
@@ -52,6 +52,30 @@ describe('structuredData', () => {
     const faq = nodes(data).find((node) => node['@type'] === 'FAQPage');
     expect(faq).toMatchObject({ mainEntity: [{ name: faqs[0]?.question }] });
     expect(types(structuredData(page('/golf-handicap/calculator/', { kind: 'page' }), 'https://sundaystroke.com/golf-handicap/calculator/'))).not.toContain('FAQPage');
+  });
+});
+
+describe('pricing structured data', () => {
+  it('lists every paid plan of both apps as a priced offer with its billing period', () => {
+    const data = structuredData(page('/pricing/', { kind: 'pricing' }), 'https://sundaystroke.com/pricing/');
+    const apps = nodes(data).filter((node) => node['@type'] === 'SoftwareApplication');
+    expect(apps.map((app) => app['name'])).toEqual(['SundayStroke Tracer', 'SundayStroke Golf GPS']);
+    const offers = apps.flatMap((app) => {
+      const list = app['offers'];
+      return Array.isArray(list) ? list : [];
+    });
+    expect(offers).toContainEqual(
+      expect.objectContaining({
+        name: 'Premium Yearly',
+        description: 'Starts with a 7-day free trial',
+        url: 'https://sundaystroke.com/pricing/#tracer',
+        price: 39.99,
+        priceCurrency: 'USD',
+        priceSpecification: expect.objectContaining({ billingDuration: 'P1Y' }),
+      }),
+    );
+    expect(offers).toContainEqual(expect.objectContaining({ name: 'Golf GPS Pro Monthly', price: 4.99, url: 'https://sundaystroke.com/pricing/#golf-gps' }));
+    expect(offers.filter((offer) => typeof offer === 'object' && !Array.isArray(offer) && offer['price'] === 0)).toHaveLength(2);
   });
 });
 

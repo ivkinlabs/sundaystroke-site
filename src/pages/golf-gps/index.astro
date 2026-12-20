@@ -7,10 +7,12 @@ import GolfGpsFaq from '../../components/GolfGpsFaq.astro';
 import GolfGpsFigure from '../../components/GolfGpsFigure.astro';
 import { sitePath } from '../../utils/paths';
 import { GOLF_GPS_SITE_URL } from '../../data/site';
+import { APP_PRICING, pricingPath } from '../../data/pricing';
+import { planChoices } from '../../data/pricingCopy';
+import { APP_TIERS, planColumns } from '../../data/tiers';
 import {
   GOLF_GPS_FAQ,
   GOLF_GPS_HANDICAP_SCREEN,
-  GOLF_GPS_PLANS,
   GOLF_GPS_ROUND_STEPS,
   GOLF_GPS_SCREENS,
   GOLF_GPS_YARDAGE_EXAMPLE,
@@ -44,7 +46,7 @@ const HIGHLIGHTS: readonly Highlight[] = [
   lead="Golf GPS draws your next shot on a satellite map of the hole, from you to the Target and on to the pin, with the yardage of each part. Drag the Target to plan a layup, then tap plus or minus to enter your score. It is free, with no ads."
   target={{ app: 'golfGps', campaign: 'web-gps-home' }}
   highlights={HIGHLIGHTS}
-  plans={GOLF_GPS_PLANS}
+  plans={planColumns(APP_PRICING.golfGps, APP_TIERS.golfGps)}
   media={GOLF_GPS_SCREENS}
   faqs={GOLF_GPS_FAQ}
 >
@@ -107,6 +109,7 @@ const HIGHLIGHTS: readonly Highlight[] = [
     </p>
     <p>
       Pro also adds stats and trends across your rounds, and shot tracking. Tap Track shot to drop a pin at your ball and see how far the shot went.
+      Pro is {planChoices(APP_PRICING.golfGps)}: <a class="text-accent" href={sitePath(pricingPath('golfGps'))}>Golf GPS Pro pricing</a>.
     </p>
   </PageSection>
 

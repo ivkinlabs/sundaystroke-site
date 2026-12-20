@@ -1,5 +1,5 @@
 import type { FaqItem } from '../types/tutorial';
-import type { MediaItem, PlanColumn } from '../types/feature';
+import type { MediaItem } from '../types/feature';
 import type {
   GolfGpsScoredHole,
   GolfGpsScoreSummary,
@@ -8,32 +8,6 @@ import type {
 } from '../types/golfGps';
 
 export const RULE_21_URL: string = 'https://www.randa.org/rog/the-rules-of-golf/rule-21';
-
-export const GOLF_GPS_PLANS: readonly PlanColumn[] = [
-  {
-    name: 'Free',
-    items: [
-      'A satellite map of every hole with the yardage from you to the Target and from the Target to the pin',
-      'A Target you drag anywhere, and dashed arcs around you every 50 yards or meters',
-      'A pin you can move to where today’s flag is',
-      'Yards or meters',
-      'Nearby courses found for you; data for recently played courses stays available offline',
-      'A weak-GPS warning',
-      'Tee selection with the course rating and slope',
-      'A scorecard with totals and score against par',
-      'Every round saved to your history, shareable as an image',
-      'No ads',
-    ],
-  },
-  {
-    name: 'Golf GPS Pro',
-    items: [
-      'Your estimated handicap and its trend',
-      'Stats and trends across your rounds',
-      'Shot tracking: tap Track shot to mark each shot on the map and see how far it went',
-    ],
-  },
-];
 
 export const GOLF_GPS_SCREENS: readonly MediaItem[] = [
   { src: '/media/golf-gps/03-map-distance.jpg', alt: 'A hole on a satellite map with the planned shot drawn as a dotted trail to the Target and on to the pin, and the yardage of each part', caption: 'Yardages' },
@@ -85,15 +59,17 @@ export const GOLF_GPS_ROUND_STEPS: readonly GolfGpsStep[] = [
   },
 ];
 
+export const GOLF_GPS_FREE_FAQ: FaqItem = {
+  question: 'Is Golf GPS free?',
+  answer: 'Yes. Yardages, the Target, the scorecard, round history and sharing are free, with no ads. Golf GPS Pro adds the estimated handicap, stats and trends, and shot tracking.',
+};
+
 export const GOLF_GPS_FAQ: readonly FaqItem[] = [
   {
     question: 'Does the yardage go to today’s flag?',
     answer: 'It goes to the pin in the course data. If today’s flag is somewhere else, long-press the pin and drag it to the flag. The app keeps your pin for that hole until you reset it.',
   },
-  {
-    question: 'Is Golf GPS free?',
-    answer: 'Yes. Yardages, the Target, the scorecard, round history and sharing are free, with no ads. Golf GPS Pro adds the estimated handicap, stats and trends, and shot tracking.',
-  },
+  GOLF_GPS_FREE_FAQ,
   {
     question: 'Does it work without signal?',
     answer: 'Courses you played recently keep their data on your phone, so their maps and yardages still load when signal is weak. A course you have never opened needs a connection the first time.',

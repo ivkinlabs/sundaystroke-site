@@ -25,7 +25,7 @@ const APP_CARDS: readonly AppCard[] = [
     linkLabel: 'Meet Tracer',
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
-    body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
+    body: 'Film a swing or a throw, and Tracer draws a TV-style tracer along the flight of the ball or disc on your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
     loop: {
       src: '/media/tracer/app-preview.mp4',
       poster: '/media/home/tracer-drive.webp',
@@ -55,7 +55,7 @@ const [GPS_MAP, GPS_SCORECARD, , GPS_SHOTS] = GOLF_GPS_SCREENS;
 const GPS_SHOWCASE = [GPS_SCORECARD, GPS_MAP, GPS_SHOTS];
 
 const TASKS: readonly (readonly [string, string, string])[] = [
-  ['Show the flight of a golf ball on your video', 'Tracer', '/tracer/'],
+  ['Put a TV-style tracer on your golf shots', 'Tracer', '/tracer/'],
   ['Trace a disc golf drive or putt', 'Tracer', '/tracer/disc-golf/'],
   ['See the yardage to your Target and to the pin', 'Golf GPS', '/golf-gps/'],
   ['Plan a layup short of a hazard', 'Golf GPS', '/golf-gps/'],
@@ -83,8 +83,8 @@ const GUIDES: readonly NavLink[] = [
 ];
 ---
 <Layout
-  title="Golf & Disc Golf Apps for iPhone | SundayStroke"
-  description="Golf GPS gives you free yardages on a satellite map of every hole and keeps your score. Tracer draws the flight of your golf ball or disc on your videos. Both are iPhone apps."
+  title="Golf Ball Tracer and GPS Apps for iPhone | SundayStroke"
+  description="Tracer draws a TV-style tracer on your iPhone golf and disc golf videos. Golf GPS gives you free yardages on a satellite map of every hole and keeps your score."
   banner={HOME_BANNER}
   seo={{ kind: 'home' }}
   faqs={[]}

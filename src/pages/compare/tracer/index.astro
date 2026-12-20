@@ -1,6 +1,7 @@
 ---
 import ComparisonPage from '../../../components/ComparisonPage.astro';
 import { sitePath } from '../../../utils/paths';
+import { yearOf } from '../../../utils/dates';
 import {
   APP_STORE_SEARCH_API_URL,
   COMPARISONS_CHECKED_ON,
@@ -14,10 +15,10 @@ import { TRACER_COMPARE_CALLS, TRACER_COMPARE_TARGET } from '../../../data/store
 const GOLF_TRACER_URL: string = listingUrl(TRACER_RIVALS.golfTracer);
 ---
 <ComparisonPage
-  pageTitle="Golf Ball Tracer Apps Compared for iPhone | SundayStroke"
-  description="SundayStroke Tracer next to four iPhone golf ball tracer apps: disc golf support, automatic tracking you can correct, handheld filming and what it costs to start. Every fact sourced and dated."
-  heading="Golf ball tracer apps compared"
-  intro="Five iPhone apps that put a flight line on a golf video: ours, SundayStroke Tracer, and four others on the App Store. This page sets out where Tracer comes out ahead, with every competitor fact linked to the listing it came from."
+  pageTitle={`Best Golf Shot Tracer Apps for iPhone (${yearOf(COMPARISONS_CHECKED_ON)}): 5 Compared`}
+  description="SundayStroke Tracer next to four other iPhone apps that trace golf shots: disc golf support, automatic tracking you can correct, handheld filming and what it costs to start. Every fact sourced and dated."
+  heading="Golf ball tracer apps for iPhone compared"
+  intro="Five iPhone apps that trace a golf shot and put a flight line on the video: ours, SundayStroke Tracer, and four others on the App Store. This page sets out where Tracer comes out ahead, with every competitor fact linked to the listing it came from."
   advantages={TRACER_ADVANTAGES}
   table={TRACER_TABLE}
   checkedOn={COMPARISONS_CHECKED_ON}

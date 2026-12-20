@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
+import { robotsTxt, requireSiteOrigin } from '../lib/aiDiscovery';
 
 export const GET: APIRoute = ({ site }) => {
-  if (site === undefined) throw new Error('astro.config.mjs must set site for robots.txt');
-  const body = `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', site).href}\n`;
-  return new Response(body, { headers: { 'Content-Type': 'text/plain' } });
+  requireSiteOrigin(site);
+  return new Response(robotsTxt(), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -1,0 +1,48 @@
+---
+import { tierAccessText } from '../data/tiers';
+import type { AppPricing } from '../types/pricing';
+import type { TierAccess, TierGroup } from '../types/tiers';
+
+interface Props {
+  pricing: AppPricing;
+  groups: readonly TierGroup[];
+}
+
+const { pricing, groups } = Astro.props;
+
+const SYMBOLS: Readonly<Record<TierAccess['kind'], string>> = {
+  included: '✓',
+  includedWith: '✓',
+  limited: '◐',
+  notIncluded: '✕',
+};
+---
+<div class="overflow-x-auto">
+  <table>
+    <caption class="sr-only">What {pricing.appName} Free and {pricing.paidTierName} include</caption>
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        <th scope="col">Free</th>
+        <th scope="col">{pricing.paidTierName}</th>
+      </tr>
+    </thead>
+    {groups.map((group) => (
+      <tbody>
+        <tr>
+          <th scope="rowgroup" colspan="3" class="ss-tag text-accent">{group.name}</th>
+        </tr>
+        {group.features.map((row) => (
+          <tr>
+            <th scope="row" class="font-normal">{row.feature}</th>
+            {[row.free, row.paid].map((access) => (
+              <td>
+                <span aria-hidden="true" class="mr-1">{SYMBOLS[access.kind]}</span>{tierAccessText(access)}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>

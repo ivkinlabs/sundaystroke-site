@@ -1,5 +1,5 @@
 import type { StoreCall } from '../types/article';
-import type { StoreTarget } from '../types/apps';
+import type { AppKey, StoreTarget } from '../types/apps';
 
 export const TRACER_HOWTO_TARGET: StoreTarget = { app: 'tracer', campaign: 'web-tracer-howto' };
 
@@ -11,11 +11,16 @@ export const TRACER_COMPARE_TARGET: StoreTarget = { app: 'tracer', campaign: 'we
 
 export const GOLF_GPS_COMPARE_TARGET: StoreTarget = { app: 'golfGps', campaign: 'web-compare' };
 
+export const PRICING_TARGETS: Readonly<Record<AppKey, StoreTarget>> = {
+  tracer: { app: 'tracer', campaign: 'web-pricing' },
+  golfGps: { app: 'golfGps', campaign: 'web-pricing' },
+};
+
 export const TRACER_HOWTO_CALLS: readonly StoreCall[] = [
   {
     target: TRACER_HOWTO_TARGET,
     heading: 'Try it on your own video',
-    body: 'SundayStroke Tracer is free to try on iPhone.',
+    body: 'SundayStroke Tracer traces your golf shots and is free to try on iPhone.',
   },
 ];
 
@@ -28,7 +33,7 @@ export const HANDICAP_CALLS: readonly StoreCall[] = [
 ];
 
 export const TRACER_COMPARE_CALLS: readonly StoreCall[] = [
-  { target: { app: 'tracer', campaign: 'web-compare' }, heading: 'Try Tracer', body: 'Free to try on iPhone, for golf and disc golf.' },
+  { target: { app: 'tracer', campaign: 'web-compare' }, heading: 'Try Tracer', body: 'Traces golf and disc golf shots, free to try on iPhone.' },
 ];
 
 export const GOLF_GPS_COMPARE_CALLS: readonly StoreCall[] = [

@@ -1,9 +1,11 @@
 import { appStoreUrl, APP_STORE_PROVIDER_TOKEN } from '../data/campaigns';
 import { BRAND_NAME, PUBLISHER, SITE_URL, SUPPORT_EMAIL, CONTENT_BYLINE } from '../data/site';
 import { APP_ENTITIES, CRUMB_LABELS } from '../data/seo';
+import { APP_PRICING, PRICE_CURRENCY, PRICE_STOREFRONT, pricingPath, trialText } from '../data/pricing';
 import type { AppKey, StoreTarget } from '../types/apps';
 import type { FaqItem } from '../types/tutorial';
 import type { Crumb, JsonLdObject, PageFacts, SocialImage } from '../types/seo';
+import type { PricePlan } from '../types/pricing';
 
 const ORGANIZATION_ID: string = `${SITE_URL}/#organization`;
 const WEBSITE_ID: string = `${SITE_URL}/#website`;
@@ -42,7 +44,7 @@ function website(): JsonLdObject {
   return { '@type': 'WebSite', '@id': WEBSITE_ID, name: BRAND_NAME, url: absoluteUrl('/'), publisher: { '@id': ORGANIZATION_ID } };
 }
 
-export function softwareApplication(app: AppKey): JsonLdObject {
+export function softwareApplication(app: AppKey, withPlans: boolean): JsonLdObject {
   const entity = APP_ENTITIES[app];
   const installUrl = appStoreUrl(APP_TARGETS[app], APP_STORE_PROVIDER_TOKEN);
   return {
@@ -55,10 +57,41 @@ export function softwareApplication(app: AppKey): JsonLdObject {
     url: absoluteUrl(entity.pagePath),
     installUrl,
     downloadUrl: installUrl,
-    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    offers: appOffers(app, withPlans),
+    softwareRequirements: entity.requirements.minimumIos,
+    fileSize: entity.requirements.downloadSize,
     image: imageObject(entity.image),
     publisher: { '@id': ORGANIZATION_ID },
   };
+}
+
+function freeOffer(): JsonLdObject {
+  return { '@type': 'Offer', name: 'Free download', price: 0, priceCurrency: PRICE_CURRENCY };
+}
+
+function planOffer(app: AppKey, plan: PricePlan): JsonLdObject {
+  const pricing = APP_PRICING[app];
+  const trial: JsonLdObject = plan.trial.kind === 'days' ? { description: `Starts with a ${trialText(plan.trial).toLowerCase()}` } : {};
+  return {
+    ...trial,
+    '@type': 'Offer',
+    name: `${pricing.paidTierName} ${plan.label}`,
+    price: plan.priceUsd,
+    priceCurrency: PRICE_CURRENCY,
+    eligibleRegion: { '@type': 'Country', name: PRICE_STOREFRONT },
+    url: absoluteUrl(pricingPath(app)),
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: plan.priceUsd,
+      priceCurrency: PRICE_CURRENCY,
+      billingDuration: plan.period,
+    },
+  };
+}
+
+function appOffers(app: AppKey, withPlans: boolean): readonly JsonLdObject[] {
+  if (!withPlans) return [freeOffer()];
+  return [freeOffer(), ...APP_PRICING[app].plans.map((plan) => planOffer(app, plan))];
 }
 
 function shortTitle(title: string): string {
@@ -104,6 +137,7 @@ function breadcrumbList(page: PageFacts, url: string): JsonLdObject {
 function appsOnPage(page: PageFacts): readonly AppKey[] {
   switch (page.seo.kind) {
     case 'home':
+    case 'pricing':
       return ['tracer', 'golfGps'];
     case 'app':
       return [page.seo.app];
@@ -167,7 +201,7 @@ function article(page: PageFacts, url: string, headline: string, published: stri
 
 export function structuredData(page: PageFacts, url: string): JsonLdObject {
   const apps = appsOnPage(page);
-  const nodes: JsonLdObject[] = [organization(), website(), webPage(page, url, apps), ...apps.map(softwareApplication)];
+  const nodes: JsonLdObject[] = [organization(), website(), webPage(page, url, apps), ...apps.map((app) => softwareApplication(app, page.seo.kind === 'pricing'))];
   if (page.seo.kind !== 'home') nodes.push(breadcrumbList(page, url));
   if (page.seo.kind === 'article') nodes.push(article(page, url, page.seo.headline, page.seo.published, page.seo.modified));
   if (page.faqs.length > 0) nodes.push(faqPage(page.faqs, url));
