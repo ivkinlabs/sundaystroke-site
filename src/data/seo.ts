@@ -9,7 +9,7 @@ function og(file: string, alt: string): SocialImage {
 }
 
 export const TRACER_IMAGE: SocialImage = og('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
-export const DISC_IMAGE: SocialImage = og('disc', 'SundayStroke Tracer draws the flight of a disc golf throw on iPhone');
+export const DISC_IMAGE: SocialImage = og('disc', 'SundayStroke Tracer draws a tracer line along a disc golf throw on iPhone');
 export const GOLF_GPS_IMAGE: SocialImage = og('gps', 'SundayStroke Golf GPS shows the yardage before you swing');
 export const DEFAULT_IMAGE: SocialImage = og('home', 'SundayStroke golf apps for iPhone: yardage before the swing and the flight after');
 
@@ -21,13 +21,14 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/golf-gps/scorecard/': og('scorecard', 'Keep score and save the round in SundayStroke Golf GPS'),
   '/golf-gps/handicap/': og('gps-handicap', 'Follow an estimated handicap in SundayStroke Golf GPS'),
   '/learn/': og('learn', 'Tutorials for tracing a golf shot or a disc flight on iPhone'),
-  '/learn/film-a-golf-ball-flight/': og('learn-golf', 'How to trace a golf shot on iPhone with SundayStroke Tracer'),
+  '/learn/film-a-golf-ball-flight/': og('learn-golf', 'How to put a tracer on a golf shot video on iPhone with SundayStroke Tracer'),
   '/learn/film-a-disc-flight/': og('learn-disc', 'How to trace a disc golf throw on iPhone with SundayStroke Tracer'),
   '/learn/fix-a-trace-by-hand/': og('learn-fix', 'How to fix a tracer line by hand in SundayStroke Tracer'),
   '/golf-handicap/': og('handicap', 'How a golf handicap is calculated under the World Handicap System'),
   '/golf-handicap/calculator/': og('calculator', 'Estimate a golf handicap from your 18-hole rounds'),
   '/compare/tracer/': og('compare-tracer', 'Golf ball tracer apps for iPhone compared'),
   '/compare/golf-gps/': og('compare-gps', 'Free golf GPS apps for iPhone compared'),
+  '/pricing/': og('pricing', 'SundayStroke Tracer Premium and Golf GPS Pro prices'),
   '/sunday/': og('sunday', 'The Sunday post, a short weekly golf read from SundayStroke'),
   '/sunday/2026-11-01/': og('sunday-2026-11-01', 'The Sunday post, issue 1, 1 November 2026'),
   '/sunday/2026-11-22/': og('sunday-2026-11-22', 'The Sunday post, issue 2, 22 November 2026'),
@@ -48,10 +49,11 @@ export const APP_IMAGES: Readonly<Record<AppKey, SocialImage>> = {
 export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
   tracer: {
     name: 'SundayStroke Tracer',
-    description: 'Draws the flight of a golf ball or disc onto the videos you film on iPhone, with automatic golf ball tracking and an Any sport shot type for discs and putts.',
+    description: 'A golf ball tracer app for iPhone. Draws a TV-style tracer line along the flight of a golf ball or disc on the videos you film, with automatic golf ball tracking and an Any sport shot type for discs and putts.',
     category: 'MultimediaApplication',
     pagePath: '/tracer/',
     image: TRACER_IMAGE,
+    requirements: { minimumIos: 'iOS 26.0', downloadSize: '284.6 MB' },
   },
   golfGps: {
     name: 'SundayStroke Golf GPS',
@@ -59,6 +61,7 @@ export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
     category: 'SportsApplication',
     pagePath: '/golf-gps/',
     image: GOLF_GPS_IMAGE,
+    requirements: { minimumIos: 'iOS 16.4', downloadSize: '83.1 MB' },
   },
 };
 
@@ -73,5 +76,6 @@ export const CRUMB_LABELS: Readonly<Record<string, string>> = {
   '/golf-handicap/calculator/': 'Calculator',
   '/compare/tracer/': 'Tracer apps compared',
   '/compare/golf-gps/': 'Golf GPS apps compared',
+  '/pricing/': 'Pricing',
   '/sunday/': 'The Sunday post',
 };

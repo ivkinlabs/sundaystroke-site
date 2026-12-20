@@ -1,0 +1,41 @@
+---
+import { PRICE_STOREFRONT, priceRows } from '../data/pricing';
+import type { AppPricing } from '../types/pricing';
+
+interface Props {
+  pricing: AppPricing;
+}
+
+const { pricing } = Astro.props;
+---
+<div class="overflow-x-auto">
+  <table>
+    <caption class="sr-only">{pricing.appName} plans and {PRICE_STOREFRONT} prices</caption>
+    <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th scope="col">Price</th>
+        <th scope="col">Billed</th>
+        <th scope="col">Per week</th>
+        <th scope="col">Per month</th>
+        <th scope="col">Per year</th>
+        <th scope="col">Free trial</th>
+        <th scope="col">First charge</th>
+      </tr>
+    </thead>
+    <tbody>
+      {priceRows(pricing).map((row) => (
+        <tr>
+          <th scope="row">{row.plan}</th>
+          <td>{row.price}</td>
+          <td>{row.billed}</td>
+          <td>{row.perWeek}</td>
+          <td>{row.perMonth}</td>
+          <td>{row.perYear}</td>
+          <td>{row.trial}</td>
+          <td>{row.firstCharge}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NavBar from '../../components/NavBar.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Prose from '../../components/Prose.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import TierTable from '../../components/TierTable.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import TracerFaqList from '../../components/TracerFaqList.astro';
+import { sitePath } from '../../utils/paths';
+import { isoDate, yearOf } from '../../utils/dates';
+import { APPLE_SUBSCRIPTIONS_HELP_URL } from '../../data/site';
+import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, pricingAnchor } from '../../data/pricing';
+import { APP_ENTITIES } from '../../data/seo';
+import { PRICING_TARGETS } from '../../data/storeCalls';
+import { APP_KEYS } from '../../data/campaigns';
+import { PRICING_FAQS, cheapestAnswer, pricingAnswer, savingSentence, trialSentence } from '../../data/pricingCopy';
+import { APP_TIERS } from '../../data/tiers';
+
+const tracer = APP_PRICING.tracer;
+const golfGps = APP_PRICING.golfGps;
+---
+<Layout
+  title={`SundayStroke Tracer and Golf GPS Pro Prices (${yearOf(PRICES_CHECKED_ON)}): Every Plan`}
+  description={`What SundayStroke Tracer Premium and Golf GPS Pro cost on the ${PRICE_STOREFRONT} App Store, plan by plan, with the price per week, month and year, free trials and what each tier includes, feature by feature. Checked on ${PRICES_CHECKED_ON}.`}
+  banner={PRICING_TARGETS.tracer}
+  seo={{ kind: 'pricing' }}
+  faqs={PRICING_FAQS}
+>
+  <NavBar />
+  <main class="ss-ground pb-24 pt-32 md:pt-36">
+    <article class="container max-w-3xl">
+      <header class="mb-10 flex flex-col gap-5">
+        <span class="ss-eyebrow">Pricing</span>
+        <SectionHeading level="h1" text="SundayStroke pricing" />
+        <p class="ss-tag text-mist">
+          {PRICE_STOREFRONT} App Store prices · Checked on <time datetime={isoDate(PRICES_CHECKED_ON)}>{PRICES_CHECKED_ON}</time>
+        </p>
+      </header>
+
+      <Prose>
+        <p>
+          Each app sells its own subscription through the App Store. {pricingAnswer(tracer)}
+          {' '}{pricingAnswer(golfGps)}
+        </p>
+
+        <h2 id={pricingAnchor('tracer')}>Tracer Premium</h2>
+        <p>
+          Tracer draws the flight of a golf ball or disc onto your iPhone videos.
+          <a href={sitePath('/tracer/')}>What Tracer does</a>.
+        </p>
+        <PriceTable pricing={tracer} />
+        <p>
+          {cheapestAnswer(tracer)} {savingSentence(tracer)} {trialSentence(tracer)} A short plan suits a single round or a trip
+          you want to film.
+        </p>
+        <h3>What Free and {tracer.paidTierName} include</h3>
+        <TierTable pricing={tracer} groups={APP_TIERS.tracer} />
+      </Prose>
+      <div class="mt-8"><StoreButtons target={PRICING_TARGETS.tracer} /></div>
+
+      <Prose>
+        <h2 id={pricingAnchor('golfGps')}>Golf GPS Pro</h2>
+        <p>
+          Golf GPS gives you yardages on a satellite map of every hole and a scorecard, free and with no ads.
+          <a href={sitePath('/golf-gps/')}>What Golf GPS does</a>.
+        </p>
+        <PriceTable pricing={golfGps} />
+        <p>
+          {cheapestAnswer(golfGps)} {savingSentence(golfGps)} {trialSentence(golfGps)} The estimated handicap needs three saved
+          rounds, so
+          <a href={sitePath('/golf-gps/handicap/')}>see how it works</a> before you subscribe.
+        </p>
+        <h3>What Free and {golfGps.paidTierName} include</h3>
+        <TierTable pricing={golfGps} groups={APP_TIERS.golfGps} />
+      </Prose>
+      <div class="mt-8"><StoreButtons target={PRICING_TARGETS.golfGps} /></div>
+
+      <Prose>
+        <h2>What you need</h2>
+        <table>
+          <thead><tr><th scope="col">App</th><th scope="col">Requires</th><th scope="col">Download size</th></tr></thead>
+          <tbody>
+            {APP_KEYS.map((app) => (
+              <tr><th scope="row">{APP_ENTITIES[app].name}</th><td>iPhone with {APP_ENTITIES[app].requirements.minimumIos} or later</td><td>{APP_ENTITIES[app].requirements.downloadSize}</td></tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>Subscribe, restore and cancel</h2>
+        <ul>
+          <li>Subscriptions are sold and billed by Apple, and renew automatically until you cancel.</li>
+          <li>Cancel at least 24 hours before the period ends to stop the next renewal (<a href={APPLE_SUBSCRIPTIONS_HELP_URL}>Apple's instructions</a>).</li>
+          <li>Moving Tracer to a new iPhone with the same Apple ID? Tap Restore purchases in its Settings.</li>
+          <li>Full terms are in the <a href={sitePath('/terms')}>terms of use</a>.</li>
+        </ul>
+
+        <h2>Pricing questions</h2>
+        <TracerFaqList faqs={PRICING_FAQS} />
+
+        <h2>How we checked</h2>
+        <p>
+          Checked on {PRICES_CHECKED_ON}, from the in-app purchase list on each app's {PRICE_STOREFRONT} App Store listing. Per-week, per-month and per-year
+          figures scale the price to that length of time (a year is 52 weeks, a week is 12/52 of a month) and round to the cent. Prices in other countries differ, and the App
+          Store shows yours before you confirm.
+        </p>
+      </Prose>
+    </article>
+  </main>
+  <SiteFooter />
+</Layout>
