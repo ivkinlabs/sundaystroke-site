@@ -6,6 +6,10 @@ import type { TierAccess, TierFeature, TierGroup } from '../types/tiers';
 const INCLUDED: TierAccess = { kind: 'included' };
 const NOT_INCLUDED: TierAccess = { kind: 'notIncluded' };
 
+function includedWith(note: string): TierAccess {
+  return { kind: 'includedWith', note };
+}
+
 function limited(note: string): TierAccess {
   return { kind: 'limited', note };
 }
@@ -58,7 +62,7 @@ export const APP_TIERS: Readonly<Record<AppKey, readonly TierGroup[]>> = {
     {
       name: 'Saving',
       features: [
-        { feature: 'Saves and shares', free: limited('one a week, starting 7 days after you begin'), paid: limited('unlimited') },
+        { feature: 'Saves and shares', free: limited('one a week, starting 7 days after you begin'), paid: includedWith('unlimited') },
         paidOnly('Saves without a watermark or end card'),
         paidOnly('Full-resolution export, up to 4K'),
         inBoth('Frame rate and HDR kept on export'),
@@ -103,6 +107,7 @@ export function tierAccessText(access: TierAccess): string {
       return 'Included';
     case 'notIncluded':
       return 'Not included';
+    case 'includedWith':
     case 'limited':
       return access.note;
     default: {
@@ -119,13 +124,13 @@ export function freeLimit(groups: readonly TierGroup[], feature: string): string
 }
 
 function withNote(feature: string, access: TierAccess): string {
-  return access.kind === 'limited' ? `${feature} (${access.note})` : feature;
+  return access.kind === 'limited' || access.kind === 'includedWith' ? `${feature} (${access.note})` : feature;
 }
 
 export function planColumns(pricing: AppPricing, groups: readonly TierGroup[]): readonly PlanColumn[] {
   const features: readonly TierFeature[] = groups.flatMap((group) => group.features);
   return [
     { name: 'Free', items: features.filter((row) => row.free.kind !== 'notIncluded').map((row) => withNote(row.feature, row.free)) },
-    { name: pricing.paidTierName, items: features.filter((row) => row.free.kind !== 'included').map((row) => withNote(row.feature, row.paid)) },
+    { name: pricing.paidTierName, items: features.filter((row) => row.free.kind === 'limited' || row.free.kind === 'notIncluded').map((row) => withNote(row.feature, row.paid)) },
   ];
 }

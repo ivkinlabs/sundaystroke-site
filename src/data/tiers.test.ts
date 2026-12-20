@@ -7,7 +7,7 @@ const GROUPS: readonly TierGroup[] = [
   {
     name: 'Saving',
     features: [
-      { feature: 'Saves', free: { kind: 'limited', note: 'one a week' }, paid: { kind: 'limited', note: 'unlimited' } },
+      { feature: 'Saves', free: { kind: 'limited', note: 'one a week' }, paid: { kind: 'includedWith', note: 'unlimited' } },
       { feature: 'Export up to 4K', free: { kind: 'notIncluded' }, paid: { kind: 'included' } },
       { feature: 'HDR kept', free: { kind: 'included' }, paid: { kind: 'included' } },
     ],
@@ -42,7 +42,8 @@ describe('APP_TIERS', () => {
   it('says what each cell means in words', () => {
     expect(tierAccessText({ kind: 'included' })).toBe('Included');
     expect(tierAccessText({ kind: 'notIncluded' })).toBe('Not included');
-    expect(tierAccessText({ kind: 'limited', note: 'unlimited' })).toBe('unlimited');
+    expect(tierAccessText({ kind: 'limited', note: 'one a week' })).toBe('one a week');
+    expect(tierAccessText({ kind: 'includedWith', note: 'unlimited' })).toBe('unlimited');
   });
 
   it('never lists a feature twice in one app', () => {

@@ -1,4 +1,4 @@
-export type TierAccess = { kind: 'included' } | { kind: 'limited'; note: string } | { kind: 'notIncluded' };
+export type TierAccess = { kind: 'included' } | { kind: 'includedWith'; note: string } | { kind: 'limited'; note: string } | { kind: 'notIncluded' };
 
 export interface TierFeature {
   feature: string;
