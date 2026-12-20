@@ -90,7 +90,8 @@
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible,
-  input:focus-visible {
+  input:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
     outline: none;
     box-shadow: var(--shadow-focus);
   }
@@ -482,6 +483,10 @@
     max-width: 66ch;
   }
 
+  .ss-prose :where(h2, h3) {
+    text-wrap: balance;
+  }
+
   .ss-prose table {
     font-variant-numeric: tabular-nums;
   }
@@ -503,10 +508,14 @@
 
   .ss-table th,
   .ss-table td {
-    padding: 14px 16px 14px 0;
+    padding: 14px 16px;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
+  }
+
+  .ss-table :where(th, td):first-child {
+    padding-left: 0;
   }
 
   .ss-prose thead th,

@@ -16,7 +16,7 @@ const { pageTitle, description, eyebrow, headline, accent, lead, target, highlig
 ---
 <Layout title={pageTitle} description={description} banner={target} seo={{ kind: 'app', app: target.app }} faqs={faqs}>
   <NavBar />
-  <main>
+  <main id="main" tabindex="-1">
     <section class="ss-stage overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
       <div class={hasHeroMedia ? 'container grid max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20' : 'container max-w-6xl'}>
         <div class={hasHeroMedia ? 'flex min-w-0 flex-col items-start gap-8' : 'mx-auto flex max-w-4xl flex-col items-center gap-8 text-center'}>

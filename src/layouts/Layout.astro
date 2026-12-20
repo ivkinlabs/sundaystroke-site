@@ -79,6 +79,7 @@ const jsonLd: string = serializeJsonLd(structuredData(facts, canonicalUrl));
     {seo.kind !== 'notFound' && <script is:inline type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
+    <a href="#main" class="sr-only z-[60] rounded-pill bg-ink px-5 py-3 font-semibold text-ground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
     <slot />
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beaconConfig}></script>
   </body>

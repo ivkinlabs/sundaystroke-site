@@ -19,7 +19,7 @@ const seo: PageSeo = dates === null
 ---
 <Layout title={pageTitle} description={description} banner={banner} seo={seo} faqs={faqs}>
   <NavBar />
-  <main class="pb-24 pt-32 md:pb-32 md:pt-40">
+  <main id="main" tabindex="-1" class="pb-24 pt-32 md:pb-32 md:pt-40">
     <article class="container max-w-[760px]">
       <PageHeader path={Astro.url.pathname} heading={heading}>
         {dates !== null && (

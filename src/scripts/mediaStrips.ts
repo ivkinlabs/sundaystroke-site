@@ -3,6 +3,7 @@ import { requireIn } from './dom';
 const OWNER: string = 'Media strip';
 const EDGE_TOLERANCE: number = 4;
 const STEP_SHARE: number = 0.7;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 for (const strip of document.querySelectorAll('[data-media-strip]')) {
   const rail = requireIn<HTMLElement>(strip, '[data-rail]', OWNER);
@@ -17,7 +18,7 @@ for (const strip of document.querySelectorAll('[data-media-strip]')) {
   };
 
   const step = (direction: number): void => {
-    rail.scrollBy({ left: direction * rail.clientWidth * STEP_SHARE, behavior: 'smooth' });
+    rail.scrollBy({ left: direction * rail.clientWidth * STEP_SHARE, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   };
 
   prev.addEventListener('click', () => step(-1));
