@@ -1,6 +1,6 @@
 export type AppKey = 'tracer' | 'golfGps';
 
-type SharedCampaign = 'web-compare';
+type SharedCampaign = 'web-compare' | 'web-pricing' | 'web-llms';
 
 export type TracerCampaign = 'endcard' | 'web-tracer-hub' | 'web-tracer-home' | 'web-tracer-discgolf' | 'web-tracer-howto' | SharedCampaign;
 

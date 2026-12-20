@@ -5,6 +5,7 @@ import { decodeEntities } from '../src/lib/html.ts';
 import { isRetiredName, missingUiNames, retiredNamesIn } from '../src/lib/tracerUi.ts';
 import { TRACER_STRINGS } from '../src/data/tracerStrings.ts';
 import { aiTellsIn } from '../src/utils/aiTells.ts';
+import { APP_PRICING, formatUsd } from '../src/data/pricing.ts';
 
 const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
@@ -214,7 +215,35 @@ for (const file of files) {
   const page = `/${relative(DIST, file)}`.replace(/index\.html$/, '').replace(/\.html$/, '');
   if (movedFiles.has(file) === listed.has(page)) problems.push(`sitemap ${listed.has(page) ? 'lists a moved page' : 'does not list'} ${page}`);
 }
-if (!readFileSync(join(DIST, 'robots.txt'), 'utf8').includes(`https://${SITE_HOST}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
+const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+if (!robots.includes(`https://${SITE_HOST}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
+if (/^Disallow:\s*\/\s*$/m.test(robots)) problems.push('robots.txt blocks the whole site for a crawler');
+if (!robots.includes(`https://${SITE_HOST}/llms.txt`)) problems.push('robots.txt does not point to llms.txt');
+
+function priceProblems(name, text) {
+  return Object.values(APP_PRICING).flatMap((pricing) =>
+    pricing.plans
+      .filter((plan) => !text.includes(formatUsd(plan.priceUsd)))
+      .map((plan) => `${name}: no price for ${pricing.paidTierName} ${plan.label}`),
+  );
+}
+
+for (const name of ['llms.txt', 'llms-full.txt']) {
+  if (!existsSync(join(DIST, name))) {
+    problems.push(`${name} is missing`);
+    continue;
+  }
+  const text = readFileSync(join(DIST, name), 'utf8');
+  problems.push(...priceProblems(name, text));
+  for (const [, path] of text.matchAll(/https:\/\/sundaystroke\.com(\/[^\s)#]*)/g)) {
+    if (!resolveInternal(path)) problems.push(`${name}: links a missing page ${path}`);
+  }
+}
+
+const pricingPage = readFileSync(join(DIST, 'pricing/index.html'), 'utf8');
+problems.push(...priceProblems('pricing/index.html', decodedText(pricingPage)));
+if (!CHECKED_ON.test(decodedText(pricingPage))) problems.push('pricing/index.html: no "Checked on" date');
+if (!pricingPage.includes('"billingDuration":"P1Y"')) problems.push('pricing/index.html: offers have no billing period');
 
 const BANNER_PAGES = {
   'index.html': '6762449303',

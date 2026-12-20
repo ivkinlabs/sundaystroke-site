@@ -6,6 +6,7 @@ export type PageSeo =
   | { kind: 'home' }
   | { kind: 'app'; app: AppKey }
   | { kind: 'collection' }
+  | { kind: 'pricing' }
   | { kind: 'notFound' }
   | { kind: 'article'; headline: string; published: string; modified: string };
 
@@ -16,12 +17,18 @@ export interface SocialImage {
   height: number;
 }
 
+export interface AppRequirements {
+  minimumIos: string;
+  downloadSize: string;
+}
+
 export interface AppEntity {
   name: string;
   description: string;
   category: string;
   pagePath: string;
   image: SocialImage;
+  requirements: AppRequirements;
 }
 
 export interface Crumb {

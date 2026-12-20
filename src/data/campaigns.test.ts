@@ -9,6 +9,8 @@ const TRACER_CAMPAIGNS: Readonly<Record<TracerCampaign, true>> = {
   'web-tracer-discgolf': true,
   'web-tracer-howto': true,
   'web-compare': true,
+  'web-pricing': true,
+  'web-llms': true,
 };
 
 const GOLF_GPS_CAMPAIGNS: Readonly<Record<GolfGpsCampaign, true>> = {
@@ -17,6 +19,8 @@ const GOLF_GPS_CAMPAIGNS: Readonly<Record<GolfGpsCampaign, true>> = {
   'web-gps-scorecard': true,
   'web-gps-handicap': true,
   'web-compare': true,
+  'web-pricing': true,
+  'web-llms': true,
 };
 
 const EVERY_TARGET: readonly StoreTarget[] = [

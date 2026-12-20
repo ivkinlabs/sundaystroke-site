@@ -36,6 +36,7 @@ export const CONTENT_LINKS: readonly NavLink[] = [
 ];
 
 export const MORE_LINKS: readonly NavLink[] = [
+  { href: sitePath('/pricing/'), label: 'Pricing' },
   { href: sitePath('/compare/tracer/'), label: 'Compare tracer apps' },
   { href: sitePath('/compare/golf-gps/'), label: 'Compare golf GPS apps' },
   { href: sitePath('/golf-handicap/calculator/'), label: 'Handicap calculator' },

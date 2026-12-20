@@ -18,7 +18,7 @@ const APP_CARDS: readonly AppCard[] = [
     linkLabel: 'Meet Tracer',
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
-    body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
+    body: 'Film a swing or a throw, and Tracer draws a TV-style tracer along the flight of the ball or disc on your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
     image: '/media/home/tracer-card.webp',
     imageAlt: 'A golfer finishing her swing while Tracer draws the ball flight as a pink wave',
     loop: {
@@ -50,7 +50,7 @@ const [TRACER_CARD, GOLF_GPS_CARD] = APP_CARDS;
 const HERO_CARDS: readonly AppCard[] = [GOLF_GPS_CARD, TRACER_CARD];
 
 const TASKS: readonly (readonly [string, string, string])[] = [
-  ['Show the flight of a golf ball on your video', 'Tracer', '/tracer/'],
+  ['Put a TV-style tracer on your golf shots', 'Tracer', '/tracer/'],
   ['Trace a disc golf drive or putt', 'Tracer', '/tracer/disc-golf/'],
   ['See the yardage to your Target and to the pin', 'Golf GPS', '/golf-gps/'],
   ['Plan a layup short of a hazard', 'Golf GPS', '/golf-gps/'],
@@ -62,14 +62,14 @@ const GUIDES: readonly NavLink[] = [
   { href: sitePath('/learn/'), label: 'Tracer tutorials: film a golf ball flight, film a disc flight and fix a trace by hand' },
   { href: sitePath('/golf-handicap/'), label: 'How a golf handicap is calculated, with worked examples' },
   { href: sitePath('/golf-handicap/calculator/'), label: 'Golf handicap calculator for your 18-hole rounds' },
-  { href: sitePath('/compare/tracer/'), label: 'Golf ball tracer apps compared' },
+  { href: sitePath('/compare/tracer/'), label: 'Golf shot tracer apps compared' },
   { href: sitePath('/compare/golf-gps/'), label: 'Free golf GPS apps compared' },
   { href: sitePath('/sunday/'), label: 'The Sunday post, a short weekly read' },
 ];
 ---
 <Layout
-  title="Golf & Disc Golf Apps for iPhone | SundayStroke"
-  description="Golf GPS gives you free yardages on a satellite map of every hole and keeps your score. Tracer draws the flight of your golf ball or disc on your videos. Both are iPhone apps."
+  title="Golf Shot Tracer and GPS Apps for iPhone | SundayStroke"
+  description="Tracer is a golf shot tracer for your iPhone videos, for golf balls and discs. Golf GPS gives you free yardages on a satellite map of every hole and keeps your score."
   banner={HOME_BANNER}
   seo={{ kind: 'home' }}
   faqs={[]}

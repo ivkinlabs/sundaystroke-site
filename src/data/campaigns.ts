@@ -2,6 +2,8 @@ import type { AppKey, AppListing, Campaign, StoreTarget } from '../types/apps';
 
 export const APP_STORE_PROVIDER_TOKEN: string = '128684569';
 
+export const APP_KEYS: readonly AppKey[] = ['tracer', 'golfGps'];
+
 export const APPS: Readonly<Record<AppKey, AppListing>> = {
   tracer: { name: 'SundayStroke Tracer', appStoreId: '6821717424' },
   golfGps: { name: 'SundayStroke Golf GPS', appStoreId: '6762449303' },

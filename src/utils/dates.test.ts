@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { isoDate } from './dates';
+import { isoDate, yearOf } from './dates';
+
+describe('yearOf', () => {
+  it('reads the year from a display date', () => {
+    expect(yearOf('20 December 2026')).toBe('2026');
+  });
+});
 
 describe('isoDate', () => {
   it('turns a display date into an ISO date', () => {
