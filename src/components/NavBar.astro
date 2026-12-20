@@ -1,53 +1,51 @@
 ---
+import BrandMark from './BrandMark.astro';
 import { NAV_LINKS } from '../data/site';
 import { sitePath } from '../utils/paths';
----
-<header
-  id="site-nav"
-  data-scrolled="false"
-  class="fixed left-0 right-0 top-0 z-50 border-b border-transparent py-5 transition-[padding,background-color,border-color] duration-300 data-[scrolled=true]:border-line data-[scrolled=true]:py-3 data-[scrolled=true]:ss-glass"
->
-  <div class="container flex items-center justify-between gap-8">
-    <a href={sitePath('/')} class="ss-wordmark rounded-sm text-[22px] text-ice">SundayStroke</a>
 
-    <nav class="hidden items-center gap-6 md:flex">
+const appsHref: string = sitePath('/#apps');
+---
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
+  <div class="ss-stage ss-nav mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-pill py-2 pl-5 pr-2">
+    <a href={sitePath('/')} class="ss-wordmark rounded-sm text-[19px] text-on-stage">
+      <BrandMark size={22} />
+      SundayStroke
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
       {NAV_LINKS.map((link) => (
-        <a href={link.href} class="ss-link rounded-sm text-chip font-medium">{link.label}</a>
+        <a href={link.href} class="ss-link rounded-pill px-3 py-2 text-chip">{link.label}</a>
       ))}
     </nav>
 
-    <button
-      id="nav-menu-toggle"
-      type="button"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-raised text-ice md:hidden"
-      aria-label="Menu"
-      aria-expanded="false"
-      aria-controls="nav-mobile-menu"
-    >
-      <svg id="nav-menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="4" x2="20" y1="7" y2="7" />
-        <line x1="4" x2="20" y1="12" y2="12" />
-        <line x1="4" x2="20" y1="17" y2="17" />
-      </svg>
-      <svg id="nav-menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18" />
-        <path d="m6 6 12 12" />
-      </svg>
-    </button>
+    <div class="flex items-center gap-2">
+      <a href={appsHref} class="ss-btn ss-btn--primary ss-btn--compact hidden sm:inline-flex">Get the apps</a>
+      <button
+        id="nav-menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-on-stage lg:hidden"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-mobile-menu"
+      >
+        <svg id="nav-menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="9" y2="9" />
+          <line x1="4" x2="20" y1="15" y2="15" />
+        </svg>
+        <svg id="nav-menu-icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <div
-    id="nav-mobile-menu"
-    class="absolute left-0 right-0 top-full hidden rounded-b-sheet border-b border-line bg-graphite md:hidden"
-  >
-    <nav class="flex flex-col px-5 py-3">
+  <div id="nav-mobile-menu" class="ss-stage ss-nav mx-auto mt-2 hidden max-w-6xl rounded-lg p-2 lg:hidden">
+    <nav class="flex flex-col" aria-label="Menu">
       {NAV_LINKS.map((link) => (
-        <a
-          href={link.href}
-          data-mobile-link
-          class="flex min-h-[50px] items-center border-b border-line text-body text-ice last-of-type:border-b-0"
-        >{link.label}</a>
+        <a href={link.href} data-mobile-link class="flex min-h-[52px] items-center rounded-sm px-4 font-display text-[20px] font-semibold tracking-[-0.02em] text-on-stage hover:bg-white/10">{link.label}</a>
       ))}
+      <a href={appsHref} data-mobile-link class="ss-btn ss-btn--primary mt-2 sm:hidden">Get the apps</a>
     </nav>
   </div>
 </header>
@@ -59,19 +57,11 @@ import { sitePath } from '../utils/paths';
     return element;
   }
 
-  const nav = requireById('site-nav');
   const toggle = requireById('nav-menu-toggle');
   const menu = requireById('nav-mobile-menu');
   const iconOpen = requireById('nav-menu-icon-open');
   const iconClose = requireById('nav-menu-icon-close');
-  const desktop = window.matchMedia('(min-width: 768px)');
-
-  let ticking = false;
-
-  function syncScroll(): void {
-    nav.dataset.scrolled = window.scrollY > 20 ? 'true' : 'false';
-    ticking = false;
-  }
+  const desktop = window.matchMedia('(min-width: 1024px)');
 
   function isOpen(): boolean {
     return toggle.getAttribute('aria-expanded') === 'true';
@@ -83,13 +73,6 @@ import { sitePath } from '../utils/paths';
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);
   }
-
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(syncScroll);
-  }, { passive: true });
-  syncScroll();
 
   toggle.addEventListener('click', () => setOpen(!isOpen()));
 

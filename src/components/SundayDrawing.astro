@@ -22,5 +22,5 @@ const elements = drawingElements(drawing);
     <desc id={`${id}-desc`}>{drawing.alt}</desc>
     {elements.map(({ tag: Tag, attributes, text }) => <Tag {...attributes}>{text}</Tag>)}
   </svg>
-  <figcaption class="mt-3 text-sm leading-relaxed text-mist">{drawing.caption}</figcaption>
+  <figcaption class="mt-3 text-sm leading-relaxed text-ink-soft">{drawing.caption}</figcaption>
 </figure>

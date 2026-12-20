@@ -2,28 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 import NavBar from './NavBar.astro';
 import SiteFooter from './SiteFooter.astro';
-import SectionHeading from './SectionHeading.astro';
+import PageHeader from './PageHeader.astro';
 import Prose from './Prose.astro';
 import type { StoreTarget } from '../types/apps';
 
 interface Props {
   pageTitle: string;
   description: string;
-  eyebrow: string;
   heading: string;
   banner: StoreTarget | null;
 }
 
-const { pageTitle, description, eyebrow, heading, banner } = Astro.props;
+const { pageTitle, description, heading, banner } = Astro.props;
 ---
 <Layout title={pageTitle} description={description} banner={banner} faqs={[]}>
   <NavBar />
-  <main class="ss-ground pb-24 pt-32 md:pt-36">
-    <div class="container max-w-3xl">
-      <div class="mb-10 flex flex-col gap-5">
-        <span class="ss-eyebrow">{eyebrow}</span>
-        <SectionHeading level="h1" text={heading} />
-      </div>
+  <main id="main" tabindex="-1" class="pb-24 pt-32 md:pb-32 md:pt-40">
+    <div class="container max-w-[760px]">
+      <PageHeader path={Astro.url.pathname} heading={heading} />
 
       <Prose>
         <slot />

@@ -7,20 +7,20 @@ interface Props {
 
 const { table } = Astro.props;
 ---
-<div class="overflow-x-auto">
-  <table class="w-full border-collapse text-left text-body">
-    <caption class="ss-tag pb-3 text-left text-mist">{table.caption}</caption>
+<div class="overflow-x-auto rounded-lg bg-surface p-5 shadow-lift ring-1 ring-line md:p-7">
+  <table class="ss-table">
+    <caption class="pb-4 text-left text-subhead font-semibold text-ink">{table.caption}</caption>
     <thead>
-      <tr class="border-b border-line">
-        {table.columns.map((column) => <th scope="col" class="py-2 pr-4 font-semibold text-ice">{column}</th>)}
+      <tr>
+        {table.columns.map((column) => <th scope="col">{column}</th>)}
       </tr>
     </thead>
     <tbody>
       {table.rows.map((row) => (
-        <tr class="border-b border-line">
+        <tr class="[&:last-child>*]:border-b-0">
           {row.map((cell, index) => index === 0
-            ? <th scope="row" class="py-2 pr-4 align-top font-semibold text-ice">{cell}</th>
-            : <td class="py-2 pr-4 align-top text-mist">{cell}</td>)}
+            ? <th scope="row" class="font-semibold text-ink">{cell}</th>
+            : <td class="text-ink-body">{cell}</td>)}
         </tr>
       ))}
     </tbody>

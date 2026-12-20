@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import NavBar from '../../components/NavBar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import Prose from '../../components/Prose.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import TierTable from '../../components/TierTable.astro';
@@ -29,15 +29,13 @@ const golfGps = APP_PRICING.golfGps;
   faqs={PRICING_FAQS}
 >
   <NavBar />
-  <main class="ss-ground pb-24 pt-32 md:pt-36">
-    <article class="container max-w-3xl">
-      <header class="mb-10 flex flex-col gap-5">
-        <span class="ss-eyebrow">Pricing</span>
-        <SectionHeading level="h1" text="SundayStroke pricing" />
-        <p class="ss-tag text-mist">
+  <main id="main" tabindex="-1" class="pb-24 pt-32 md:pb-32 md:pt-40">
+    <article class="container max-w-[760px]">
+      <PageHeader path={Astro.url.pathname} heading="SundayStroke pricing">
+        <p class="ss-soft text-subhead">
           {PRICE_STOREFRONT} App Store prices · Checked on <time datetime={isoDate(PRICES_CHECKED_ON)}>{PRICES_CHECKED_ON}</time>
         </p>
-      </header>
+      </PageHeader>
 
       <Prose>
         <p>
@@ -58,7 +56,7 @@ const golfGps = APP_PRICING.golfGps;
         <h3>What Free and {tracer.paidTierName} include</h3>
         <TierTable pricing={tracer} groups={APP_TIERS.tracer} />
       </Prose>
-      <div class="mt-8"><StoreButtons target={PRICING_TARGETS.tracer} /></div>
+      <div class="mt-8"><StoreButtons target={PRICING_TARGETS.tracer} surface="ground" /></div>
 
       <Prose>
         <h2 id={pricingAnchor('golfGps')}>Golf GPS Pro</h2>
@@ -75,7 +73,7 @@ const golfGps = APP_PRICING.golfGps;
         <h3>What Free and {golfGps.paidTierName} include</h3>
         <TierTable pricing={golfGps} groups={APP_TIERS.golfGps} />
       </Prose>
-      <div class="mt-8"><StoreButtons target={PRICING_TARGETS.golfGps} /></div>
+      <div class="mt-8"><StoreButtons target={PRICING_TARGETS.golfGps} surface="ground" /></div>
 
       <Prose>
         <h2>What you need</h2>

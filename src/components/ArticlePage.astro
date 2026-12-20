@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import NavBar from './NavBar.astro';
 import SiteFooter from './SiteFooter.astro';
-import SectionHeading from './SectionHeading.astro';
+import PageHeader from './PageHeader.astro';
 import Prose from './Prose.astro';
 import StoreCalls from './StoreCalls.astro';
 import { AI_ASSISTED_NOTE, CONTENT_BYLINE } from '../data/site';
@@ -12,25 +12,23 @@ import type { PageSeo } from '../types/seo';
 
 type Props = ArticleProps;
 
-const { pageTitle, description, eyebrow, heading, dates, banner, calls, faqs } = Astro.props;
+const { pageTitle, description, heading, dates, banner, calls, faqs } = Astro.props;
 const seo: PageSeo = dates === null
   ? { kind: 'collection' }
   : { kind: 'article', headline: heading, published: isoDate(dates.published), modified: isoDate(dates.modified) };
 ---
 <Layout title={pageTitle} description={description} banner={banner} seo={seo} faqs={faqs}>
   <NavBar />
-  <main class="ss-ground pb-24 pt-32 md:pt-36">
-    <article class="container max-w-3xl">
-      <header class="mb-10 flex flex-col gap-5">
-        <span class="ss-eyebrow">{eyebrow}</span>
-        <SectionHeading level="h1" text={heading} />
+  <main id="main" tabindex="-1" class="pb-24 pt-32 md:pb-32 md:pt-40">
+    <article class="container max-w-[760px]">
+      <PageHeader path={Astro.url.pathname} heading={heading}>
         {dates !== null && (
-          <p class="ss-tag text-mist">
+          <p class="ss-soft text-subhead">
             By <span class="byline">{CONTENT_BYLINE}</span> · Published <time datetime={isoDate(dates.published)}>{dates.published}</time>
             {dates.modified !== dates.published && <> · Updated <time datetime={isoDate(dates.modified)}>{dates.modified}</time></>}
           </p>
         )}
-      </header>
+      </PageHeader>
 
       <Prose>
         <slot />
@@ -38,7 +36,7 @@ const seo: PageSeo = dates === null
 
       <StoreCalls calls={calls} />
 
-      {dates !== null && <footer class="ss-tag mt-12 border-t border-line pt-6 text-mist">{AI_ASSISTED_NOTE}</footer>}
+      {dates !== null && <footer class="ss-soft mt-14 border-t border-line pt-6 text-caption">{AI_ASSISTED_NOTE}</footer>}
     </article>
   </main>
   <SiteFooter />

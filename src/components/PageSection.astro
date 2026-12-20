@@ -5,10 +5,10 @@ interface Props {
 
 const { heading } = Astro.props;
 ---
-<section class="border-t border-line bg-void py-20">
-  <div class="container flex max-w-4xl flex-col gap-6">
-    <h2 class="ss-display text-[30px] md:text-[44px]">{heading}</h2>
-    <div class="flex max-w-2xl flex-col gap-4 text-body-lg text-mist">
+<section class="border-t border-line py-20 md:py-28">
+  <div class="container grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <h2 class="ss-display text-[32px] md:text-[44px] lg:sticky lg:top-28 lg:self-start">{heading}</h2>
+    <div class="ss-section-body flex min-w-0 max-w-[68ch] flex-col gap-5 text-body-lg text-ink-body">
       <slot />
     </div>
   </div>

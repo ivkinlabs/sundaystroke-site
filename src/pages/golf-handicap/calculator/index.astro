@@ -58,7 +58,6 @@ const CALCULATOR_FAQS: readonly FaqItem[] = [
 <ArticlePage
   pageTitle="Golf Handicap Calculator for 18-Hole Rounds"
   description="Estimate a golf handicap from 3 to 20 eighteen-hole scores, course ratings and slopes. A worked example shows the score differential and the best-of adjustment. Not an official index."
-  eyebrow="Tool · Golf handicap"
   heading="Golf handicap calculator"
   dates={{ published: HANDICAP_PUBLISHED, modified: HANDICAP_GUIDE_UPDATED }}
   banner={HANDICAP_TARGET}
@@ -72,7 +71,7 @@ const CALCULATOR_FAQS: readonly FaqItem[] = [
     <a href={sitePath('/golf-handicap/#score-differential')}>World Handicap System score differential</a>.
   </p>
   <form class="not-prose my-8 flex flex-col gap-4" id="handicap-form" data-max-rows={HANDICAP_SELECTION_WINDOW}>
-    <div class="grid grid-cols-3 gap-3 text-sm text-mist" aria-hidden="true">
+    <div class="grid grid-cols-3 gap-3 text-sm text-ink-soft" aria-hidden="true">
       <span>Adjusted gross score</span>
       <span>Course Rating</span>
       <span>Slope Rating</span>
@@ -81,14 +80,14 @@ const CALCULATOR_FAQS: readonly FaqItem[] = [
       {Array.from({ length: MIN_HANDICAP_ROUNDS }, (_, index) => (
         <fieldset class="handicap-row grid grid-cols-3 gap-3">
           <legend class="sr-only">Round {index + 1}</legend>
-          <input class="ss-card px-3 py-3 text-body-lg text-ice" name="score" type="text" inputmode="numeric" placeholder="Adj. gross" aria-label={`Round ${index + 1} adjusted gross score`} />
-          <input class="ss-card px-3 py-3 text-body-lg text-ice" name="rating" type="text" inputmode="decimal" placeholder="Rating" aria-label={`Round ${index + 1} course rating`} />
-          <input class="ss-card px-3 py-3 text-body-lg text-ice" name="slope" type="text" inputmode="numeric" placeholder="Slope" aria-label={`Round ${index + 1} slope`} />
+          <input class="ss-card w-full min-w-0 rounded-sm px-4 py-3 text-body-lg text-ink placeholder:text-ink-soft" name="score" type="text" inputmode="numeric" placeholder="Adj. gross" aria-label={`Round ${index + 1} adjusted gross score`} />
+          <input class="ss-card w-full min-w-0 rounded-sm px-4 py-3 text-body-lg text-ink placeholder:text-ink-soft" name="rating" type="text" inputmode="decimal" placeholder="Rating" aria-label={`Round ${index + 1} course rating`} />
+          <input class="ss-card w-full min-w-0 rounded-sm px-4 py-3 text-body-lg text-ink placeholder:text-ink-soft" name="slope" type="text" inputmode="numeric" placeholder="Slope" aria-label={`Round ${index + 1} slope`} />
         </fieldset>
       ))}
     </div>
     <button type="button" class="ss-btn ss-btn--secondary self-start" id="add-round">Add round</button>
-    <output class="ss-card block p-6 text-title-2 text-ice" id="handicap-result" aria-live="polite">{INITIAL_RESULT}</output>
+    <output class="ss-stage block rounded-lg p-7 font-display text-[26px] font-semibold tracking-[-0.02em] md:text-[30px]" id="handicap-result" aria-live="polite">{INITIAL_RESULT}</output>
   </form>
 
   <h2>How to fill it in</h2>

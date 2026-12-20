@@ -15,7 +15,6 @@ export interface ArticleDates {
 export interface ArticleProps {
   pageTitle: string;
   description: string;
-  eyebrow: string;
   heading: string;
   dates: ArticleDates | null;
   banner: StoreTarget | null;

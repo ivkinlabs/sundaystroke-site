@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 import { sitePath } from '../utils/paths';
 import type { MediaItem } from '../types/feature';
 
@@ -8,11 +9,25 @@ interface Props {
 
 const { media } = Astro.props;
 ---
-<div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-  {media.map((item) => (
-    <figure class="flex flex-col gap-2">
-      <img class="ss-media w-full" src={sitePath(item.src)} alt={item.alt} loading="lazy" width="600" />
-      <figcaption class="ss-tag text-mist">{item.caption}</figcaption>
-    </figure>
-  ))}
+<div class="flex flex-col gap-6" data-media-strip>
+  <div class="ss-rail [--rail-pad:max(20px,calc((100vw-72rem)/2+2rem))]" data-rail tabindex="0" role="region" aria-label="App screenshots">
+    {media.map((item) => (
+      <figure class="flex w-[220px] flex-col gap-3 sm:w-[248px]">
+        <img class="aspect-[640/1391] w-full rounded-[28px] bg-stage object-cover shadow-lift" src={sitePath(item.src)} alt={item.alt} loading="lazy" decoding="async" width="640" height="1391" />
+        <figcaption class="ss-soft px-1 text-caption">{item.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="container hidden max-w-6xl justify-end gap-2 md:flex" data-rail-controls>
+    <button type="button" class="ss-btn ss-btn--secondary h-11 min-h-0 w-11 p-0 disabled:opacity-40" data-rail-prev aria-label="Previous screenshots">
+      <Arrow direction="left" />
+    </button>
+    <button type="button" class="ss-btn ss-btn--secondary h-11 min-h-0 w-11 p-0 disabled:opacity-40" data-rail-next aria-label="Next screenshots">
+      <Arrow direction="right" />
+    </button>
+  </div>
 </div>
+
+<script>
+  import '../scripts/mediaStrips';
+</script>

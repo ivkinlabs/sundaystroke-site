@@ -1,3 +1,7 @@
+import { requireIn } from './dom';
+
+const OWNER: string = 'Video loop';
+
 interface LoopControls {
   video: HTMLVideoElement;
   button: HTMLButtonElement;
@@ -5,18 +9,12 @@ interface LoopControls {
   pauseIcon: SVGElement;
 }
 
-function requireIn<T extends Element>(root: Element, selector: string): T {
-  const element = root.querySelector<T>(selector);
-  if (!element) throw new Error(`Video loop is missing ${selector}`);
-  return element;
-}
-
 function controlsFor(root: Element): LoopControls {
   return {
-    video: requireIn<HTMLVideoElement>(root, 'video'),
-    button: requireIn<HTMLButtonElement>(root, 'button'),
-    playIcon: requireIn<SVGElement>(root, '[data-icon="play"]'),
-    pauseIcon: requireIn<SVGElement>(root, '[data-icon="pause"]'),
+    video: requireIn<HTMLVideoElement>(root, 'video', OWNER),
+    button: requireIn<HTMLButtonElement>(root, 'button', OWNER),
+    playIcon: requireIn<SVGElement>(root, '[data-icon="play"]', OWNER),
+    pauseIcon: requireIn<SVGElement>(root, '[data-icon="pause"]', OWNER),
   };
 }
 

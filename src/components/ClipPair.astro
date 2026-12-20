@@ -10,11 +10,13 @@ const { clips } = Astro.props;
 ---
 <div class={`not-prose my-10 grid gap-5 ${clips.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'mx-auto max-w-sm grid-cols-1'}`}>
   {clips.map((clip) => (
-    <figure class="flex flex-col gap-2">
-      <video class="ss-media w-full" controls muted playsinline loop preload="metadata" poster={sitePath(clip.poster)}>
-        <source src={sitePath(clip.src)} type="video/mp4" />
-      </video>
-      <figcaption class="ss-tag text-mist">{clip.label}</figcaption>
+    <figure class="flex flex-col gap-3">
+      <div class="ss-frame shadow-media">
+        <video class="block w-full" controls muted playsinline loop preload="metadata" poster={sitePath(clip.poster)}>
+          <source src={sitePath(clip.src)} type="video/mp4" />
+        </video>
+      </div>
+      <figcaption class="ss-soft px-1 text-caption">{clip.label}</figcaption>
     </figure>
   ))}
 </div>

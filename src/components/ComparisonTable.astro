@@ -7,25 +7,41 @@ interface Props {
 
 const { table } = Astro.props;
 ---
-<div class="overflow-x-auto">
-  <table>
+<div class="ss-compare not-prose my-10 hidden overflow-x-auto sm:block lg:mx-[calc(348px-min(50vw,576px))] lg:px-8">
+  <table class="ss-table min-w-[760px]">
     <thead>
       <tr>
-        <th></th>
-        {table.apps.map((app, index) => <th class={index === 0 ? 'text-volt' : undefined}>{app}</th>)}
+        <th scope="col"><span class="sr-only">Feature</span></th>
+        {table.apps.map((app, index) => <th scope="col" class={index === 0 ? 'text-ink' : undefined}>{app}</th>)}
       </tr>
     </thead>
     <tbody>
       {table.rows.map((row) => (
         <tr>
-          <th scope="row">{row.feature}</th>
+          <th scope="row" class="font-semibold text-ink">{row.feature}</th>
           {row.cells.map((cell) => (
-            <td class={cell.ours ? 'text-volt font-semibold' : undefined}>
-              {cell.text} <a class="text-mist text-xs" href={cell.sourceUrl}>({cell.sourceLabel})</a>
+            <td class={cell.ours ? 'bg-surface font-semibold text-ink' : 'text-ink-body'}>
+              {cell.text} <a class="ss-source-link" href={cell.sourceUrl}>({cell.sourceLabel})</a>
             </td>
           ))}
         </tr>
       ))}
     </tbody>
   </table>
+</div>
+
+<div class="not-prose my-10 flex flex-col gap-4 sm:hidden">
+  {table.rows.map((row) => (
+    <section class="ss-card p-5">
+      <h3 class="font-display text-title-3 text-ink">{row.feature}</h3>
+      <dl class="mt-3 flex flex-col">
+        {row.cells.map((cell, index) => (
+          <div class={`flex flex-col gap-1 border-t border-line py-3 ${cell.ours ? 'font-semibold text-ink' : 'text-ink-body'}`}>
+            <dt class="text-caption font-semibold text-ink-soft">{table.apps[index]}</dt>
+            <dd class="text-subhead">{cell.text} <a class="ss-source-link" href={cell.sourceUrl}>({cell.sourceLabel})</a></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
 </div>

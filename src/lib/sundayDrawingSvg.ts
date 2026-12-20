@@ -34,8 +34,8 @@ const LAYERS: Readonly<Record<SundayShapeKind, number>> = {
 };
 
 const DRAWING_COLORS = {
-  ground: 'var(--turf)',
-  fairway: 'var(--lane)',
+  ground: 'var(--drawing-ground)',
+  fairway: 'var(--drawing-fairway)',
   green: '#2f7d57',
   greenEdge: '#3f9a6d',
   sand: '#d9c58f',
@@ -43,12 +43,12 @@ const DRAWING_COLORS = {
   waterEdge: '#3b82b8',
   tree: '#123d2c',
   treeEdge: '#0a2219',
-  ink: 'var(--ice)',
-  quiet: 'var(--mist)',
-  flight: 'var(--volt)',
-  onFlight: 'var(--on-volt)',
-  flag: 'var(--flare)',
-  hole: 'var(--void)',
+  ink: 'var(--drawing-ink)',
+  quiet: 'var(--drawing-quiet)',
+  flight: 'var(--drawing-flight)',
+  onFlight: 'var(--drawing-on-flight)',
+  flag: 'var(--drawing-flag)',
+  hole: 'var(--drawing-hole)',
   ball: '#ffffff',
 } as const;
 

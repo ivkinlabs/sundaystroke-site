@@ -1,0 +1,30 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { sitePath } from '../utils/paths';
+import { parentCrumbs } from '../utils/structuredData';
+import type { Crumb } from '../types/seo';
+
+interface Props {
+  path: string;
+  heading: string;
+}
+
+const { path, heading } = Astro.props;
+const crumbs: readonly Crumb[] = parentCrumbs(path);
+---
+<header class="mb-12 flex flex-col gap-8 md:mb-16">
+  <nav class="ss-crumbs ss-rise" aria-label="Breadcrumb">
+    <ol class="flex flex-wrap items-center gap-2">
+      {crumbs.map((crumb, index) => (
+        <li class="flex items-center gap-2">
+          {index > 0 && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>}
+          <a href={sitePath(crumb.path)} class="rounded-sm">{crumb.name}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="ss-rise flex flex-col gap-6 [--delay:80ms]">
+    <SectionHeading level="h1" text={heading} />
+    <slot />
+  </div>
+</header>

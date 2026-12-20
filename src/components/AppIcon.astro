@@ -1,0 +1,13 @@
+---
+import { APP_ICONS } from '../data/appBrand';
+import { sitePath } from '../utils/paths';
+import type { AppKey } from '../types/apps';
+
+interface Props {
+  app: AppKey;
+  size: number;
+}
+
+const { app, size } = Astro.props;
+---
+<img class="ss-icon" src={sitePath(APP_ICONS[app])} alt="" width={size} height={size} loading="lazy" decoding="async" />

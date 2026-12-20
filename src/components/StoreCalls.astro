@@ -1,5 +1,6 @@
 ---
 import StoreButtons from './StoreButtons.astro';
+import AppIcon from './AppIcon.astro';
 import type { StoreCall } from '../types/article';
 
 interface Props {
@@ -8,12 +9,15 @@ interface Props {
 
 const { calls } = Astro.props;
 ---
-<div class="mt-14 grid gap-5" class:list={[calls.length > 1 && 'md:grid-cols-2']}>
+<div class="not-prose mt-16 grid gap-4" class:list={[calls.length > 1 && 'md:grid-cols-2']}>
   {calls.map((call) => (
-    <aside class="ss-card flex flex-col items-start gap-4 p-6">
-      <h2 class="text-title-2 text-ice">{call.heading}</h2>
-      <p class="text-body text-mist">{call.body}</p>
-      <StoreButtons target={call.target} />
+    <aside class="ss-stage flex flex-col items-start gap-5 rounded-lg p-7 md:p-8">
+      <div class="flex items-center gap-4">
+        <AppIcon app={call.target.app} size={52} />
+        <h2 class="ss-display text-[24px] md:text-[28px]">{call.heading}</h2>
+      </div>
+      <p class="ss-soft text-body">{call.body}</p>
+      <StoreButtons target={call.target} surface="stage" />
     </aside>
   ))}
 </div>

@@ -7,12 +7,12 @@ interface Props {
 
 const { highlights } = Astro.props;
 ---
-<div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+<div class="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
   {highlights.map((item) => (
-    <article class="ss-card flex flex-col gap-3 p-6">
-      <span class="ss-tag text-volt">{item.tag}</span>
-      <h2 class="text-title-2 text-ice">{item.title}</h2>
-      <p class="text-body text-mist">{item.body}</p>
+    <article class="flex flex-col items-start gap-4 border-t border-ink pt-6">
+      <h2 class="ss-display text-[28px] md:text-[32px]">{item.title}</h2>
+      <p class="ss-soft text-body">{item.body}</p>
+      <span class="mt-auto rounded-pill bg-chip px-3 py-1 text-caption font-semibold text-ink">{item.tag}</span>
     </article>
   ))}
 </div>

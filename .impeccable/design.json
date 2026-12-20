@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T14:29:55.752506+00:00",
+  "title": "Design System: SundayStroke",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "#f4f5f7",
+        "tonalRamp": [
+          "#22252b",
+          "#3a3f48",
+          "#5a606b",
+          "#7d838e",
+          "#a2a7b0",
+          "#c6cad1",
+          "#e3e5e9",
+          "#f4f5f7"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#26282c",
+          "#43464c",
+          "#64686f",
+          "#878b92",
+          "#abaeb4",
+          "#cfd1d5",
+          "#ececef",
+          "#ffffff"
+        ]
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "Chip Grey",
+        "canonical": "#e9ebef",
+        "tonalRamp": [
+          "#20232a",
+          "#383d46",
+          "#575d69",
+          "#7a818d",
+          "#a0a6b0",
+          "#c4c9d1",
+          "#dde0e6",
+          "#f2f3f6"
+        ]
+      },
+      "chip-hover": {
+        "role": "neutral",
+        "displayName": "Chip Grey Pressed",
+        "canonical": "#dde0e6",
+        "tonalRamp": [
+          "#20232a",
+          "#383d46",
+          "#575d69",
+          "#7a818d",
+          "#a0a6b0",
+          "#c4c9d1",
+          "#dde0e6",
+          "#f2f3f6"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe2e8",
+        "tonalRamp": [
+          "#1f232b",
+          "#373d48",
+          "#56606e",
+          "#7a8392",
+          "#a0a8b5",
+          "#c4c9d2",
+          "#dfe2e8",
+          "#f1f3f6"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#c4c9d2",
+        "tonalRamp": [
+          "#1f232b",
+          "#373d48",
+          "#56606e",
+          "#7a8392",
+          "#a0a8b5",
+          "#c4c9d2",
+          "#dfe2e8",
+          "#f1f3f6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0a0c10",
+        "tonalRamp": [
+          "#0a0c10",
+          "#1a1d24",
+          "#2a303a",
+          "#3f4652",
+          "#505867",
+          "#7a8290",
+          "#b0b6c0",
+          "#e6e8ec"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "#262a33",
+        "tonalRamp": [
+          "#0a0c10",
+          "#1a1d24",
+          "#262a33",
+          "#3f4652",
+          "#505867",
+          "#7a8290",
+          "#b0b6c0",
+          "#e6e8ec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#505867",
+        "tonalRamp": [
+          "#14171c",
+          "#262a33",
+          "#3a404c",
+          "#505867",
+          "#6c7482",
+          "#9299a5",
+          "#bcc1ca",
+          "#e6e8ec"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "#2a303a",
+        "tonalRamp": [
+          "#14171c",
+          "#2a303a",
+          "#3a404c",
+          "#505867",
+          "#6c7482",
+          "#9299a5",
+          "#bcc1ca",
+          "#e6e8ec"
+        ]
+      },
+      "stage": {
+        "role": "primary",
+        "displayName": "Night Stage",
+        "canonical": "#060709",
+        "tonalRamp": [
+          "#060709",
+          "#121419",
+          "#1b1e25",
+          "#2a2e37",
+          "#444a55",
+          "#6d7480",
+          "#a3abb8",
+          "#f3f5f8"
+        ]
+      },
+      "stage-raised": {
+        "role": "primary",
+        "displayName": "Raised Stage",
+        "canonical": "#121419",
+        "tonalRamp": [
+          "#060709",
+          "#121419",
+          "#1b1e25",
+          "#2a2e37",
+          "#444a55",
+          "#6d7480",
+          "#a3abb8",
+          "#f3f5f8"
+        ]
+      },
+      "stage-raised-hover": {
+        "role": "primary",
+        "displayName": "Raised Stage Hover",
+        "canonical": "#1b1e25",
+        "tonalRamp": [
+          "#060709",
+          "#121419",
+          "#1b1e25",
+          "#2a2e37",
+          "#444a55",
+          "#6d7480",
+          "#a3abb8",
+          "#f3f5f8"
+        ]
+      },
+      "stage-line": {
+        "role": "primary",
+        "displayName": "Stage Hairline",
+        "canonical": "rgba(255, 255, 255, 0.12)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.04)",
+          "rgba(255,255,255,0.08)",
+          "rgba(255,255,255,0.12)",
+          "rgba(255,255,255,0.2)",
+          "rgba(255,255,255,0.35)",
+          "rgba(255,255,255,0.55)",
+          "rgba(255,255,255,0.75)",
+          "rgba(255,255,255,0.92)"
+        ]
+      },
+      "on-stage": {
+        "role": "primary",
+        "displayName": "On-Stage White",
+        "canonical": "#f3f5f8",
+        "tonalRamp": [
+          "#060709",
+          "#1b1e25",
+          "#2a2e37",
+          "#444a55",
+          "#6d7480",
+          "#a3abb8",
+          "#d4d8df",
+          "#f3f5f8"
+        ]
+      },
+      "on-stage-soft": {
+        "role": "primary",
+        "displayName": "On-Stage Soft",
+        "canonical": "#a3abb8",
+        "tonalRamp": [
+          "#15181d",
+          "#272b33",
+          "#3d434d",
+          "#58606c",
+          "#7a8290",
+          "#a3abb8",
+          "#c8cdd5",
+          "#eceef2"
+        ]
+      },
+      "tracer": {
+        "role": "tertiary",
+        "displayName": "Tracer Cyan",
+        "canonical": "#22ccf2",
+        "tonalRamp": [
+          "#032a35",
+          "#004a63",
+          "#006f9a",
+          "#0098c4",
+          "#22ccf2",
+          "#6ddcf6",
+          "#aeeaf9",
+          "#e3f8fd"
+        ]
+      },
+      "tracer-ink": {
+        "role": "tertiary",
+        "displayName": "Tracer Ink",
+        "canonical": "#006f9a",
+        "tonalRamp": [
+          "#032a35",
+          "#004a63",
+          "#006f9a",
+          "#0098c4",
+          "#22ccf2",
+          "#6ddcf6",
+          "#aeeaf9",
+          "#e3f8fd"
+        ]
+      },
+      "gps": {
+        "role": "tertiary",
+        "displayName": "Golf GPS Pink",
+        "canonical": "#ff2d8c",
+        "tonalRamp": [
+          "#3a0420",
+          "#6b0539",
+          "#c40766",
+          "#e8167a",
+          "#ff2d8c",
+          "#ff6fae",
+          "#ffadd0",
+          "#ffe3ef"
+        ]
+      },
+      "gps-ink": {
+        "role": "tertiary",
+        "displayName": "GPS Ink",
+        "canonical": "#c40766",
+        "tonalRamp": [
+          "#3a0420",
+          "#6b0539",
+          "#c40766",
+          "#e8167a",
+          "#ff2d8c",
+          "#ff6fae",
+          "#ffadd0",
+          "#ffe3ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Hero display",
+        "purpose": "Home and app-page H1 on the stage; 40/60/76px responsive."
+      },
+      "display-page": {
+        "displayName": "Page display",
+        "purpose": "Content page H1s and big home section headings; 40/56/64px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s, 32-36px phone to 44-52px desktop."
+      },
+      "title-2": {
+        "displayName": "Title 2",
+        "purpose": "Card and store-call titles."
+      },
+      "title-3": {
+        "displayName": "Title 3",
+        "purpose": "Guide list rows and small titles."
+      },
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Leads and section bodies."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, FAQ answers, card bodies."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Card summaries, bylines, panel captions."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Nav links and compact buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Screenshot captions, table headers, footer headings, tag chips."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "SundayStroke wordmark beside the brand mark."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgba(10, 12, 16, 0.05), 0 16px 40px -20px rgba(10, 12, 16, 0.22)",
+        "purpose": "Screenshot rails on the ground, guide card hover, data tables, source cards."
+      },
+      {
+        "name": "media",
+        "value": "0 40px 80px -32px rgba(6, 7, 9, 0.55)",
+        "purpose": "Floating phone screenshots and video frames."
+      },
+      {
+        "name": "nav",
+        "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 40px -20px rgba(0, 0, 0, 0.5)",
+        "purpose": "Glass pill nav over rgba(10,12,16,0.88) with blur(20px) saturate(1.6)."
+      },
+      {
+        "name": "hairline",
+        "value": "inset 0 0 0 1px var(--line)",
+        "purpose": "Card edges instead of borders."
+      },
+      {
+        "name": "frame-ring",
+        "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.1)",
+        "purpose": "Video frame edge (::after)."
+      },
+      {
+        "name": "icon",
+        "value": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px -8px rgba(0, 0, 0, 0.5)",
+        "purpose": "App icon squircle."
+      },
+      {
+        "name": "focus",
+        "value": "0 0 0 2px var(--ground), 0 0 0 4px var(--accent)",
+        "purpose": "Focus ring; on stage 0 0 0 2px var(--stage), 0 0 0 4px var(--tracer)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrances, press and arrow nudges."
+      },
+      {
+        "name": "ss-rise",
+        "value": "900ms ease-out both; from opacity 0, translateY(24px), blur(8px); delay var(--delay) in 80-120ms steps",
+        "purpose": "Section and hero entrances."
+      },
+      {
+        "name": "ss-fade",
+        "value": "400ms ease-out both; opacity 0 to 1",
+        "purpose": "Replaces ss-rise under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "press",
+        "value": "transform scale(0.97) over 200ms",
+        "purpose": "Buttons and store badges on :active."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(3px) over 250ms",
+        "purpose": "Trailing arrows on link hover."
+      },
+      {
+        "name": "faq-plus",
+        "value": "rotate(45deg) over 300ms",
+        "purpose": "FAQ open state."
+      },
+      {
+        "name": "card-image",
+        "value": "scale(1.03) over 700ms",
+        "purpose": "Guide card image on hover."
+      },
+      {
+        "name": "color",
+        "value": "150ms ease",
+        "purpose": "Link and button colour changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill on the ground for the main non-store action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Get the apps</button>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-btn{appearance:none;border:0;cursor:pointer;font-family:var(--font-sans);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:16px;white-space:nowrap;transition:transform 200ms var(--ease-out),background-color 150ms ease}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-btn-primary{background:var(--ink);color:var(--ground)}.ds-btn-primary:hover{background:#262a33}"
+    },
+    {
+      "name": "Primary Button on Stage",
+      "kind": "button",
+      "refersTo": "button-primary-stage",
+      "description": "Inverted white pill used inside .ss-stage, e.g. the nav CTA.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-btn ds-btn-primary\">Get the apps</button></div>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-btn{appearance:none;border:0;cursor:pointer;font-family:var(--font-sans);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:16px;white-space:nowrap;transition:transform 200ms var(--ease-out),background-color 150ms ease}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-stage{background:var(--stage);padding:24px;border-radius:20px;--shadow-focus:0 0 0 2px var(--stage),0 0 0 4px var(--tracer)}.ds-btn-primary{background:var(--on-stage);color:var(--stage)}.ds-btn-primary:hover{background:#fff}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Chip-grey pill with an arrow for 'Meet' links beside the store badge.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-secondary\">Meet Tracer<svg class=\"ds-arrow\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-btn{appearance:none;border:0;cursor:pointer;font-family:var(--font-sans);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:16px;white-space:nowrap;transition:transform 200ms var(--ease-out),background-color 150ms ease}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-btn-secondary{background:var(--chip);color:var(--ink);text-decoration:none}.ds-btn-secondary:hover{background:#dde0e6}.ds-arrow{transition:transform 250ms var(--ease-out)}.ds-btn-secondary:hover .ds-arrow{transform:translateX(3px)}"
+    },
+    {
+      "name": "App Store Badge",
+      "kind": "button",
+      "refersTo": "store-badge",
+      "description": "Black badge on the ground, white badge on the stage; the only download call.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-light\"><a class=\"ds-badge\" href=\"#\" style=\"background:#000;color:#fff\"><svg width=\"18\" height=\"22\" viewBox=\"0 0 17 21\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M14.1 11.1c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.5 5.3 1.9 6.3 1 7.9c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.6-1-2.6-4.3zM11.6 3.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z\"/></svg><span><small>Download on the</small>App Store</span></a></div><div class=\"ds-dark\"><a class=\"ds-badge\" href=\"#\" style=\"background:#fff;color:#000\"><svg width=\"18\" height=\"22\" viewBox=\"0 0 17 21\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M14.1 11.1c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.5 5.3 1.9 6.3 1 7.9c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.6-1-2.6-4.3zM11.6 3.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z\"/></svg><span><small>Download on the</small>App Store</span></a></div></div>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-badge{display:inline-flex;align-items:center;gap:8px;width:150px;height:50px;box-sizing:border-box;padding:0 12px;border-radius:10px;text-decoration:none;font-family:-apple-system,system-ui,sans-serif;font-size:20px;font-weight:500;line-height:1;transition:transform 200ms var(--ease-out)}.ds-badge small{display:block;font-size:10px;margin-bottom:2px}.ds-badge:active{transform:scale(.97)}.ds-badge:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-row{display:flex;gap:16px}.ds-light{background:var(--ground);padding:20px;border-radius:20px}.ds-dark{background:var(--stage);padding:20px;border-radius:20px}"
+    },
+    {
+      "name": "Glass Pill Nav",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating dark glass pill with wordmark, chip links and a compact CTA.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-word\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 10V3h7M22 3h7v7M29 22v7h-7M10 29H3v-7\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/><path d=\"M16 9.5a6.5 6.5 0 0 0 0 13z\" fill=\"#22ccf2\"/><path d=\"M16 9.5a6.5 6.5 0 0 1 0 13z\" fill=\"#ff2d8c\"/></svg>SundayStroke</a><nav class=\"ds-links\"><a href=\"#\">Tracer</a><a href=\"#\">Golf GPS</a><a href=\"#\">Learn</a><a href=\"#\">Support</a></nav><a class=\"ds-cta\" href=\"#\">Get the apps</a></header>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(10,12,16,.88);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 16px 40px -20px rgba(0,0,0,.5);color:var(--on-stage);font-family:var(--font-sans)}.ds-word{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:650;font-size:19px;letter-spacing:-.03em;color:var(--on-stage);text-decoration:none}.ds-links{display:flex;gap:4px}.ds-links a{padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--on-stage-soft);text-decoration:none;transition:color 150ms ease}.ds-links a:hover{color:var(--on-stage)}.ds-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--on-stage);color:var(--stage);font-weight:600;font-size:15px;text-decoration:none}.ds-nav a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--stage),0 0 0 4px var(--tracer)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with a 20px radius and an inset hairline; Lift shadow on hover when linked.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-t\">Film a golf ball flight</span><span class=\"ds-card-s\">Set up the shot so Tracer can find the strike.</span><span class=\"ds-card-c\">Golf</span></a>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-card{display:flex;flex-direction:column;gap:8px;max-width:280px;padding:20px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-family:var(--font-sans);transition:box-shadow 300ms ease}.ds-card:hover{box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(10,12,16,.05),0 16px 40px -20px rgba(10,12,16,.22)}.ds-card:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-card-t{font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}.ds-card-s{font-size:15px;line-height:1.5;color:var(--ink-soft)}.ds-card-c{font-size:13px;font-weight:600;color:var(--ink-soft)}"
+    },
+    {
+      "name": "Store Call",
+      "kind": "card",
+      "refersTo": "store-call",
+      "description": "Inset dark card closing a light reading page: icon, display heading, soft line, white badge.",
+      "html": "<aside class=\"ds-call\"><div class=\"ds-call-h\"><span class=\"ds-icon\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" fill=\"none\"><path d=\"M3 10V3h7M22 3h7v7M29 22v7h-7M10 29H3v-7\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"square\"/><circle cx=\"16\" cy=\"16\" r=\"4\" fill=\"#22ccf2\"/></svg></span><h2>Trace your next drive</h2></div><p>Film the swing and Tracer draws the flight onto your video.</p><a class=\"ds-badge\" href=\"#\" style=\"background:#fff;color:#000\"><svg width=\"18\" height=\"22\" viewBox=\"0 0 17 21\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M14.1 11.1c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.5 5.3 1.9 6.3 1 7.9c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.6-1-2.6-4.3zM11.6 3.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4z\"/></svg><span><small>Download on the</small>App Store</span></a></aside>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-badge{display:inline-flex;align-items:center;gap:8px;width:150px;height:50px;box-sizing:border-box;padding:0 12px;border-radius:10px;text-decoration:none;font-family:-apple-system,system-ui,sans-serif;font-size:20px;font-weight:500;line-height:1;transition:transform 200ms var(--ease-out)}.ds-badge small{display:block;font-size:10px;margin-bottom:2px}.ds-badge:active{transform:scale(.97)}.ds-badge:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-call{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:380px;padding:32px;border-radius:32px;background:var(--stage);color:var(--on-stage);font-family:var(--font-sans);--shadow-focus:0 0 0 2px var(--stage),0 0 0 4px var(--tracer)}.ds-call-h{display:flex;align-items:center;gap:16px}.ds-call h2{margin:0;font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:-.035em;line-height:1.02}.ds-call p{margin:0;font-size:17px;line-height:1.6;color:var(--on-stage-soft)}.ds-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:22.5%;background:#0b0d12;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 20px -8px rgba(0,0,0,.5)}"
+    },
+    {
+      "name": "Highlight Column",
+      "kind": "custom",
+      "refersTo": "tag-chip",
+      "description": "Ink top rule, display title, soft body and a chip tag.",
+      "html": "<article class=\"ds-hl\"><h2>No tripod needed</h2><p>The line stays anchored when the phone moves.</p><span class=\"ds-tag\">Handheld</span></article>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-hl{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:320px;padding-top:24px;border-top:1px solid var(--ink);font-family:var(--font-sans)}.ds-hl h2{margin:0;font-family:var(--font-display);font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.02;color:var(--ink)}.ds-hl p{margin:0;font-size:17px;line-height:1.6;color:var(--ink-soft)}.ds-tag{padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:13px;font-weight:600}"
+    },
+    {
+      "name": "FAQ",
+      "kind": "custom",
+      "description": "Native details between hairlines with a rotating plus.",
+      "html": "<div class=\"ds-faq\"><details open><summary>Are Tracer and Golf GPS one app?</summary><p>No. Each has its own App Store download.</p></details><details><summary>Are they free?</summary><p>Both are free to download.</p></details></div>",
+      "css": ":host{--ground:#f4f5f7;--surface:#fff;--chip:#e9ebef;--line:#dfe2e8;--line-strong:#c4c9d2;--ink:#0a0c10;--ink-soft:#505867;--ink-body:#2a303a;--stage:#060709;--stage-raised:#121419;--stage-line:rgba(255,255,255,.12);--on-stage:#f3f5f8;--on-stage-soft:#a3abb8;--tracer:#22ccf2;--tracer-ink:#006f9a;--gps:#ff2d8c;--gps-ink:#c40766;--accent:var(--tracer-ink);--font-display:'Funnel Display',ui-sans-serif,system-ui,sans-serif;--font-sans:'Funnel Sans',ui-sans-serif,system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1);--shadow-focus:0 0 0 2px var(--ground),0 0 0 4px var(--accent)}.ds-faq{border-top:1px solid var(--line);font-family:var(--font-sans);color:var(--ink)}.ds-faq details{border-bottom:1px solid var(--line)}.ds-faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-.015em;border-radius:4px}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::after{content:'';flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:transform 300ms var(--ease-out)}.ds-faq details[open] summary::after{transform:rotate(45deg)}.ds-faq summary:focus-visible{outline:none;box-shadow:var(--shadow-focus)}.ds-faq p{margin:0;max-width:68ch;padding-bottom:24px;font-size:17px;line-height:1.6;color:var(--ink-soft)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Stage and Ground",
+    "overview": "The site presents two golf apps the way a modern product company presents hardware. Real footage, the hero, a product showcase, paid plans, store calls and the footer sit on a near-black stage (#060709) where video and App Store screenshots carry the colour. Everything meant for reading sits on a cool near-white ground (#f4f5f7) with white surfaces, so a search visitor landing on a guide gets a calm page at a comfortable measure. The two grounds alternate down the home page and never blend.\n\nThe palette is neutral on purpose. Colour comes from the product: the Tracer cyan and Golf GPS pink appear only as the apps' own identity (their icons, small dots, the split half-discs in the brand mark), and the footage brings the rest. Headlines are large, tight Funnel Display in sentence case, often with a second clause muted to half strength instead of a coloured accent word. Forms are soft and generous: pill buttons and a floating dark glass pill nav, 20 to 32px radii on cards, frames and stage panels.\n\nThis world replaced the earlier dark-neon \"Floodlit\" look on the website only; the apps keep Floodlit. It rejects the dark-neon app-landing default (glowing gradients, neon type on black everywhere) and the country-club golf look (greens, serif crests, plaid).",
+    "keyCharacteristics": [
+      "Two grounds only: light ground for reading, dark stage for footage and conversion.",
+      "App colours are identity markers, never decoration or UI accent fills.",
+      "Sentence-case Funnel Display headlines at -0.035em, second clause muted.",
+      "Pill controls, 20/28/32px rounded frames, inset 1px hairlines instead of borders.",
+      "Real video loops and real App Store screenshots, shown large."
+    ],
+    "rules": [
+      {
+        "name": "The Two Grounds Rule",
+        "body": "A section is either ground or stage, switched by the `.ss-stage` class, which rebinds `--line` to a 12% white hairline, `--accent` to Tracer Cyan, the focus ring to cyan on stage, and sets `color-scheme: dark`. Never invent a third ground (no mid-grey bands, no tinted sections, no gradients between the two).",
+        "section": "colors"
+      },
+      {
+        "name": "The Identity-Only Rule",
+        "body": "Tracer Cyan and Golf GPS Pink mark which app something belongs to. They are never used for buttons, backgrounds, headline accent words or decorative glows. The one functional exception is `accent` (Tracer Ink on ground, Tracer Cyan on stage) for links, focus and check marks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Muted Clause Rule",
+        "body": "Emphasis in a headline is the second clause at 52% of the current colour (`.ss-accent`, `color-mix(in srgb, currentColor 52%, transparent)`), not a colour change.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every heading is sentence case with negative tracking. No uppercase labels, no letter-spaced small caps, no kicker lines above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The 66ch Rule",
+        "body": "Prose paragraphs, lists and headings stop at 66ch (`.ss-prose`); section bodies and FAQ answers at 68ch. Reading pages sit in a 760px column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Border Rule",
+        "body": "Containers draw their edge with an inset box-shadow hairline so radii stay crisp and nothing shifts on hover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put footage, the hero, plans, store calls and the footer on the stage (#060709) and reading on the ground (#f4f5f7), switching with `.ss-stage`.",
+      "**Do** use Tracer Cyan (#22ccf2) and Golf GPS Pink (#ff2d8c) only to say which app something is: icons, 8px dots, the brand mark, screenshot marks.",
+      "**Do** use Tracer Ink (#006f9a) for links and check marks on light pages; on the stage `accent` becomes cyan automatically.",
+      "**Do** set headlines in Funnel Display 600 at -0.035em, sentence case, with the second clause muted through `.ss-accent`.",
+      "**Do** keep prose at 66ch inside a 760px column.",
+      "**Do** use the black App Store badge on the ground and the white one on the stage.",
+      "**Do** close long reading pages with the inset dark store call card.",
+      "**Do** give every entrance `ss-rise` and keep the reduced-motion fade."
+    ],
+    "donts": [
+      "**Don't** put a kicker, eyebrow or uppercase label above a heading; the only line above a hero heading is the app icon lockup with the app's own name.",
+      "**Don't** fill buttons, backgrounds or headline words with cyan or pink, and don't add neon glows or gradients; that is the old Floodlit site look.",
+      "**Don't** add a third ground, tinted section bands or golf-green country-club styling.",
+      "**Don't** draw card edges with CSS borders or drop shadows when the inset hairline does the job; save the Media shadow for floating phone shots and video.",
+      "**Don't** use square or small-radius buttons; every control is a pill.",
+      "**Don't** present the two apps as one: each gets its own icon, badge and store link."
+    ]
+  }
+}

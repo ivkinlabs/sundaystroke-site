@@ -5,11 +5,12 @@ import Prose from '../../components/Prose.astro';
 import HeroVideo from '../../components/HeroVideo.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
+import { TRACER_GOLF_SCREENS } from '../../data/tracerScreens';
 import { TRACER_FAQS } from '../../data/tracer';
 import { APP_TIERS, planColumns } from '../../data/tiers';
 import { APP_PRICING, pricingPath } from '../../data/pricing';
 import { planChoices, trialSentence } from '../../data/pricingCopy';
-import type { Highlight, MediaItem } from '../../types/feature';
+import type { Highlight } from '../../types/feature';
 import type { VideoLoop } from '../../types/video';
 import type { TracingModeRow } from '../../types/tutorial';
 
@@ -38,12 +39,6 @@ const PREVIEW: VideoLoop = {
   caption: 'Real swings, traced in the app.',
 };
 
-const MEDIA: readonly MediaItem[] = [
-  { src: '/media/tracer/screens/golf-glow.webp', alt: 'A golfer finishing her swing as the ball flight burns up the screen as a glowing line', caption: 'Golf · a glowing line' },
-  { src: '/media/tracer/screens/golf-motion.webp', alt: 'Golfers on the range with the flight drawn in four motion effects, and the sliders that set them', caption: 'Golf · motion effects' },
-  { src: '/media/tracer/screens/golf-finds-the-ball.webp', alt: 'A golfer watching his drive as Tracer follows the ball to the top of its flight', caption: 'Golf · automatic tracking' },
-  { src: '/media/tracer/screens/golf-fix-by-hand.webp', alt: 'A golfer at address while the start of the line is moved onto the ball by hand', caption: 'Golf · fix it by hand' },
-];
 
 const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
@@ -63,7 +58,7 @@ const MODE_ROWS: readonly TracingModeRow[] = [
   target={{ app: 'tracer', campaign: 'web-tracer-home' }}
   highlights={HIGHLIGHTS}
   plans={planColumns(APP_PRICING.tracer, APP_TIERS.tracer)}
-  media={MEDIA}
+  media={TRACER_GOLF_SCREENS}
   faqs={TRACER_FAQS}
 >
   <HeroVideo slot="hero-media" name="Tracer" loop={PREVIEW} />
@@ -173,10 +168,10 @@ const MODE_ROWS: readonly TracingModeRow[] = [
 
   <PageSection heading="Need a hand?">
     <p>
-      Follow the <a class="text-volt" href={sitePath('/learn/')}>step-by-step tutorials</a>, read the
-      <a class="text-volt" href={sitePath('/support')}>support page</a>, or learn
-      <a class="text-volt" href={sitePath('/manual-tracing')}>how to trace by hand</a> when automatic tracking misses. Comparing apps? See
-      <a class="text-volt" href={sitePath('/compare/tracer/')}>golf tracer apps compared</a>.
+      Follow the <a class="text-accent" href={sitePath('/learn/')}>step-by-step tutorials</a>, read the
+      <a class="text-accent" href={sitePath('/support')}>support page</a>, or learn
+      <a class="text-accent" href={sitePath('/manual-tracing')}>how to trace by hand</a> when automatic tracking misses. Comparing apps? See
+      <a class="text-accent" href={sitePath('/compare/tracer/')}>golf tracer apps compared</a>.
     </p>
   </PageSection>
 </FeaturePage>

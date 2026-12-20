@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import NavBar from './NavBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import StoreButtons from './StoreButtons.astro';
+import AppIcon from './AppIcon.astro';
 import HighlightGrid from './HighlightGrid.astro';
 import PlanColumns from './PlanColumns.astro';
 import MediaStrip from './MediaStrip.astro';
@@ -15,16 +16,21 @@ const { pageTitle, description, eyebrow, headline, accent, lead, target, highlig
 ---
 <Layout title={pageTitle} description={description} banner={target} seo={{ kind: 'app', app: target.app }} faqs={faqs}>
   <NavBar />
-  <main>
-    <section class="ss-ground pb-20 pt-36 md:pt-44">
-      <div class={hasHeroMedia ? 'container grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_280px] lg:gap-16' : 'container max-w-4xl'}>
-        <div class="flex min-w-0 flex-col items-start gap-7">
-          <span class="ss-eyebrow">{eyebrow}</span>
-          <h1 class="ss-display text-[38px] sm:text-[56px] lg:text-[72px]">
-            {headline}<br /><span class="ss-accent">{accent}</span>
+  <main id="main" tabindex="-1">
+    <section class="ss-stage overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+      <div class={hasHeroMedia ? 'container grid max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20' : 'container max-w-6xl'}>
+        <div class={hasHeroMedia ? 'flex min-w-0 flex-col items-start gap-8' : 'mx-auto flex max-w-4xl flex-col items-center gap-8 text-center'}>
+          <div class="ss-rise flex items-center gap-3.5">
+            <AppIcon app={target.app} size={56} />
+            <span class="ss-soft text-subhead">{eyebrow}</span>
+          </div>
+          <h1 class="ss-display ss-rise text-[44px] [--delay:80ms] sm:text-[60px] lg:text-[76px]">
+            {headline} <span class="ss-accent">{accent}</span>
           </h1>
-          <p class="max-w-2xl text-body-lg text-mist">{lead}</p>
-          <StoreButtons target={target} />
+          <p class="ss-soft ss-rise max-w-2xl text-body-lg [--delay:160ms]">{lead}</p>
+          <div class="ss-rise [--delay:240ms]">
+            <StoreButtons target={target} surface="stage" />
+          </div>
           <slot name="hero" />
         </div>
         <slot name="hero-media" />
@@ -32,23 +38,21 @@ const { pageTitle, description, eyebrow, headline, accent, lead, target, highlig
     </section>
 
     {media.length > 0 && (
-      <section class="border-t border-line bg-void py-16">
-        <div class="container max-w-5xl">
-          <MediaStrip media={media} />
-        </div>
+      <section class="pt-20 md:pt-28">
+        <MediaStrip media={media} />
       </section>
     )}
 
-    <section class="border-t border-line bg-void py-20">
-      <div class="container max-w-5xl">
+    <section class="py-20 md:py-28">
+      <div class="container max-w-6xl">
         <HighlightGrid highlights={highlights} />
       </div>
     </section>
 
     {plans.length > 0 && (
-      <section class="border-t border-line bg-void py-20">
-        <div class="container flex max-w-5xl flex-col gap-8">
-          <h2 class="ss-display text-[30px] md:text-[44px]">What's free</h2>
+      <section class="border-t border-line py-20 md:py-28">
+        <div class="container flex max-w-6xl flex-col gap-10">
+          <h2 class="ss-display text-[36px] md:text-[52px]">What's free</h2>
           <PlanColumns plans={plans} />
         </div>
       </section>

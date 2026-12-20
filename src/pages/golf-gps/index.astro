@@ -50,9 +50,9 @@ const HIGHLIGHTS: readonly Highlight[] = [
   media={GOLF_GPS_SCREENS}
   faqs={GOLF_GPS_FAQ}
 >
-  <p slot="hero" class="max-w-2xl text-body text-mist">
+  <p slot="hero" class="ss-soft max-w-2xl text-body">
     This is the short version on the SundayStroke site. The full rangefinder, scorecard and shot-tracking guide for the same app is
-    <a class="text-volt" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
+    <a class="ss-text-link" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
   </p>
   <PageSection heading="Yardages to the Target and the pin on a satellite map">
     <p>
@@ -97,7 +97,7 @@ const HIGHLIGHTS: readonly Highlight[] = [
   <PageSection heading="Keep score and save every round">
     <p>
       You enter your strokes for each hole with plus and minus, and the app adds up your front nine, back nine, total and
-      score against par. Every finished round is saved to your history and can be shared as an image. <a class="text-volt" href={sitePath('/golf-gps/scorecard/')}>How the scorecard works</a>.
+      score against par. Every finished round is saved to your history and can be shared as an image. <a class="text-accent" href={sitePath('/golf-gps/scorecard/')}>How the scorecard works</a>.
     </p>
   </PageSection>
 
@@ -105,11 +105,11 @@ const HIGHLIGHTS: readonly Highlight[] = [
     <GolfGpsFigure item={GOLF_GPS_HANDICAP_SCREEN} />
     <p>
       Golf GPS Pro turns your saved rounds into an estimated handicap and shows its trend. It uses your tee’s rating and slope and your lowest score
-      differentials, like the World Handicap System, but it is an estimate, not an official Handicap Index. <a class="text-volt" href={sitePath('/golf-gps/handicap/')}>How the estimated handicap works</a>.
+      differentials, like the World Handicap System, but it is an estimate, not an official Handicap Index. <a class="text-accent" href={sitePath('/golf-gps/handicap/')}>How the estimated handicap works</a>.
     </p>
     <p>
       Pro also adds stats and trends across your rounds, and shot tracking. Tap Track shot to drop a pin at your ball and see how far the shot went.
-      Pro is {planChoices(APP_PRICING.golfGps)}: <a class="text-volt" href={sitePath(pricingPath('golfGps'))}>Golf GPS Pro pricing</a>.
+      Pro is {planChoices(APP_PRICING.golfGps)}: <a class="text-accent" href={sitePath(pricingPath('golfGps'))}>Golf GPS Pro pricing</a>.
     </p>
   </PageSection>
 
@@ -117,13 +117,13 @@ const HIGHLIGHTS: readonly Highlight[] = [
 
   <PageSection heading="More about Golf GPS">
     <p>
-      See how <a class="text-volt" href={sitePath('/compare/golf-gps/')}>free golf GPS apps compare</a>, read
-      <a class="text-volt" href={sitePath('/golf-handicap/')}>how a golf handicap is calculated</a>, or work out your own with the
-      <a class="text-volt" href={sitePath('/golf-handicap/calculator/')}>handicap calculator</a>.
+      See how <a class="text-accent" href={sitePath('/compare/golf-gps/')}>free golf GPS apps compare</a>, read
+      <a class="text-accent" href={sitePath('/golf-handicap/')}>how a golf handicap is calculated</a>, or work out your own with the
+      <a class="text-accent" href={sitePath('/golf-handicap/calculator/')}>handicap calculator</a>.
     </p>
     <p>
       This page is the short version on the SundayStroke site. The full rangefinder, scorecard and shot-tracking guide for the same app is
-      <a class="text-volt" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>, so the two sites describe one product instead of competing.
+      <a class="text-accent" href={GOLF_GPS_SITE_URL}>golfgps.ai</a>, so the two sites describe one product instead of competing.
     </p>
   </PageSection>
 </FeaturePage>

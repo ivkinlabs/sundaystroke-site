@@ -23,7 +23,6 @@ const storyAnchor = (section: SundaySection, at: number): string => `${anchor(se
 <ArticlePage
   pageTitle={issue.pageTitle}
   description={issue.summary}
-  eyebrow={`The Sunday post · Issue ${issue.number}`}
   heading={issue.title}
   dates={{ published: issue.date, modified: issue.date }}
   banner={null}
@@ -33,20 +32,20 @@ const storyAnchor = (section: SundaySection, at: number): string => `${anchor(se
   {issue.editorNote !== null && (
     <section aria-labelledby="editors-note">
       <h2 id="editors-note" class="!mt-0">Editor’s note</h2>
-      <p class="text-lg leading-relaxed !text-ice">{issue.editorNote}</p>
+      <p class="text-lg leading-relaxed !text-ink">{issue.editorNote}</p>
     </section>
   )}
 
   {isLongIssue(issue) ? <SundayLongIssue issue={issue} /> : (
     <>
       <nav aria-labelledby="in-this-issue" class="ss-card not-prose my-10 p-5">
-        <h2 id="in-this-issue" class="ss-eyebrow">In this issue</h2>
+        <h2 id="in-this-issue" class="ss-tag text-ink-soft">In this issue</h2>
         {issue.sections.map((section) => (
           <div class="mt-4">
-            <a href={`#${anchor(section.key)}`} class="ss-tag text-mist hover:text-ice">{SUNDAY_SECTION_HEADINGS[section.key]}</a>
+            <a href={`#${anchor(section.key)}`} class="ss-tag text-ink-soft hover:text-ink">{SUNDAY_SECTION_HEADINGS[section.key]}</a>
             <ol class="mt-2 flex flex-col gap-2">
               {section.items.map((item, at) => (
-                <li><a href={`#${storyAnchor(section, at)}`} class="text-ice hover:text-volt">{item.headline}</a></li>
+                <li><a href={`#${storyAnchor(section, at)}`} class="text-ink hover:text-accent">{item.headline}</a></li>
               ))}
             </ol>
           </div>

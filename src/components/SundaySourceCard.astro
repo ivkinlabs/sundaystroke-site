@@ -11,7 +11,7 @@ const { label, url, preview } = Astro.props;
 ---
 <a
   href={url}
-  class="not-prose mt-5 flex flex-col overflow-hidden sm:flex-row rounded-xl border border-line bg-raised text-ice no-underline transition-colors hover:border-volt focus-visible:border-volt"
+  class="not-prose mt-5 flex flex-col overflow-hidden sm:flex-row rounded border border-line bg-surface text-ink no-underline shadow-lift transition-colors hover:border-accent focus-visible:border-accent"
 >
   {preview !== null && preview.image !== null && (
     <img
@@ -24,11 +24,11 @@ const { label, url, preview } = Astro.props;
     />
   )}
   <span class="flex min-w-0 flex-col gap-1.5 p-4">
-    <span class="ss-tag text-mist">{preview?.siteName ?? label}</span>
+    <span class="ss-tag text-ink-soft">{preview?.siteName ?? label}</span>
     <span class="font-semibold leading-snug">{preview?.title ?? 'The full story'}</span>
     {preview !== null && preview.description !== '' && (
-      <span class="text-sm leading-relaxed text-mist">{preview.description}</span>
+      <span class="text-sm leading-relaxed text-ink-soft">{preview.description}</span>
     )}
-    <span class="text-sm text-volt">Read the original story <span aria-hidden="true">→</span></span>
+    <span class="text-sm text-accent">Read the original story <span aria-hidden="true">→</span></span>
   </span>
 </a>

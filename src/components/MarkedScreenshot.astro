@@ -11,7 +11,7 @@ const { shot } = Astro.props;
 <figure class="not-prose my-8 grid gap-5 sm:grid-cols-[minmax(0,17rem)_1fr] sm:items-start">
   <div class="relative mx-auto w-full max-w-[17rem]">
     <img
-      class="ss-media h-auto w-full"
+      class="h-auto w-full rounded-[28px] bg-stage shadow-media"
       src={sitePath(shot.image.src)}
       alt={shot.image.alt}
       width={shot.image.width}
@@ -24,10 +24,10 @@ const { shot } = Astro.props;
     ))}
   </div>
   <figcaption class="flex flex-col gap-3">
-    <span class="text-sm text-silver">{shot.caption}</span>
+    <span class="text-sm text-ink-soft">{shot.caption}</span>
     <ol class="flex flex-col gap-2">
       {shot.marks.map((mark, index) => (
-        <li class="flex items-start gap-3 text-sm text-ice">
+        <li class="flex items-start gap-3 text-sm text-ink">
           <span class="ss-mark-badge" aria-hidden="true">{index + 1}</span>
           <span>{mark.label}</span>
         </li>
