@@ -1,0 +1,17 @@
+---
+import type { FaqItem } from '../types/tutorial';
+
+interface Props {
+  items: readonly FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+<div class="ss-faq">
+  {items.map((item) => (
+    <details>
+      <summary><h3>{item.question}</h3></summary>
+      <p>{item.answer}</p>
+    </details>
+  ))}
+</div>

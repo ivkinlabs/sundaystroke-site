@@ -2,14 +2,17 @@
 import { APPS, APP_STORE_PROVIDER_TOKEN, appStoreUrl } from '../data/campaigns';
 import { sitePath } from '../utils/paths';
 import type { StoreTarget } from '../types/apps';
+import type { Surface } from '../types/surface';
 
 interface Props {
   target: StoreTarget;
+  surface: Surface;
 }
 
-const { target } = Astro.props;
+const { target, surface } = Astro.props;
 const name: string = APPS[target.app].name;
+const badge: string = surface === 'stage' ? '/badges/app-store-white.svg' : '/badges/app-store-black.svg';
 ---
 <a href={appStoreUrl(target, APP_STORE_PROVIDER_TOKEN)} class="ss-store-badge">
-  <img src={sitePath('/badges/app-store-white.svg')} alt={`Download ${name} on the App Store`} width="144" height="48" />
+  <img src={sitePath(badge)} alt={`Download ${name} on the App Store`} width="150" height="50" />
 </a>

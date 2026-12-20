@@ -5,6 +5,7 @@ import Prose from '../../../components/Prose.astro';
 import ClipPair from '../../../components/ClipPair.astro';
 import TracerFaqList from '../../../components/TracerFaqList.astro';
 import { sitePath } from '../../../utils/paths';
+import { TRACER_DISC_SCREENS } from '../../../data/tracerScreens';
 import type { Highlight, MediaItem } from '../../../types/feature';
 import type { Clip, FaqItem, TroubleshootingItem } from '../../../types/tutorial';
 
@@ -26,12 +27,6 @@ const HIGHLIGHTS: readonly Highlight[] = [
   },
 ];
 
-const MEDIA: readonly MediaItem[] = [
-  { src: '/media/tracer/screens/disc-traced.webp', alt: 'A disc golfer on a wooded trail watching a glowing line follow his drive', caption: 'Disc golf · the whole flight' },
-  { src: '/media/tracer/screens/disc-follows.webp', alt: 'A disc golfer by a pond with his throw drawn in a pink and white gradient', caption: 'Disc golf · follows the disc' },
-  { src: '/media/tracer/screens/disc-by-hand.webp', alt: 'A disc golfer below a stone ruin while the line is adjusted by hand in the editor', caption: 'Disc golf · fine tune by hand' },
-  { src: '/media/tracer/screens/disc-landing.webp', alt: 'A disc golfer in autumn woods with his throw drawn as a white line to the landing', caption: 'Disc golf · to the landing' },
-];
 
 const DISC_CLIPS: readonly Clip[] = [
   { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' },
@@ -77,7 +72,7 @@ const FAQS: readonly FaqItem[] = [
   target={{ app: 'tracer', campaign: 'web-tracer-discgolf' }}
   highlights={HIGHLIGHTS}
   plans={[]}
-  media={MEDIA}
+  media={TRACER_DISC_SCREENS}
   faqs={FAQS}
 >
   <PageSection heading="Watch a traced disc flight">

@@ -72,16 +72,20 @@ export function pageName(page: PageFacts): string {
   return shortTitle(page.title);
 }
 
-export function breadcrumbTrail(page: PageFacts): readonly Crumb[] {
-  const segments = page.path.split('/').filter((segment) => segment !== '');
+export function parentCrumbs(path: string): readonly Crumb[] {
+  const segments = path.split('/').filter((segment) => segment !== '');
   const parents = segments
     .slice(0, -1)
     .map((_, index) => `/${segments.slice(0, index + 1).join('/')}/`)
-    .flatMap((path): Crumb[] => {
-      const label = CRUMB_LABELS[path];
-      return label === undefined ? [] : [{ name: label, path }];
+    .flatMap((parentPath): Crumb[] => {
+      const label = CRUMB_LABELS[parentPath];
+      return label === undefined ? [] : [{ name: label, path: parentPath }];
     });
-  return [{ name: 'Home', path: '/' }, ...parents, { name: pageName(page), path: page.path }];
+  return [{ name: 'Home', path: '/' }, ...parents];
+}
+
+export function breadcrumbTrail(page: PageFacts): readonly Crumb[] {
+  return [...parentCrumbs(page.path), { name: pageName(page), path: page.path }];
 }
 
 function breadcrumbList(page: PageFacts, url: string): JsonLdObject {

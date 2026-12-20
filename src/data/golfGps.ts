@@ -1,6 +1,6 @@
+import type { FaqItem } from '../types/tutorial';
 import type { MediaItem, PlanColumn } from '../types/feature';
 import type {
-  GolfGpsFaqItem,
   GolfGpsScoredHole,
   GolfGpsScoreSummary,
   GolfGpsStep,
@@ -85,7 +85,7 @@ export const GOLF_GPS_ROUND_STEPS: readonly GolfGpsStep[] = [
   },
 ];
 
-export const GOLF_GPS_FAQ: readonly GolfGpsFaqItem[] = [
+export const GOLF_GPS_FAQ: readonly FaqItem[] = [
   {
     question: 'Does the yardage go to today’s flag?',
     answer: 'It goes to the pin in the course data. If today’s flag is somewhere else, long-press the pin and drag it to the flag. The app keeps your pin for that hole until you reset it.',
@@ -149,7 +149,7 @@ export const STABLEFORD_POINTS: GolfGpsTableData = {
   ],
 };
 
-export const SCORECARD_FAQ: readonly GolfGpsFaqItem[] = [
+export const SCORECARD_FAQ: readonly FaqItem[] = [
   {
     question: 'Does the scorecard count strokes automatically?',
     answer: 'No. You enter the score for each hole. The app updates your totals and score against par and saves the round.',
@@ -187,7 +187,7 @@ export const HANDICAP_COMPARISON: GolfGpsTableData = {
   ],
 };
 
-export const HANDICAP_FAQ: readonly GolfGpsFaqItem[] = [
+export const HANDICAP_FAQ: readonly FaqItem[] = [
   {
     question: 'Can I use this as my official Handicap Index?',
     answer: 'No. Golf GPS gives you an estimate for following your own game. For an official Handicap Index, join a golf club or your national golf federation and post your scores there.',

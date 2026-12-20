@@ -8,7 +8,5 @@ export interface AppCard {
   eyebrow: string;
   title: string;
   body: string;
-  image: string;
-  imageAlt: string;
   loop: VideoLoop;
 }

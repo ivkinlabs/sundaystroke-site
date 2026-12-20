@@ -3,13 +3,20 @@ import Layout from '../layouts/Layout.astro';
 import NavBar from '../components/NavBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import Prose from '../components/Prose.astro';
 import AppLoopFigure from '../components/AppLoopFigure.astro';
+import AppIcon from '../components/AppIcon.astro';
+import MediaStrip from '../components/MediaStrip.astro';
+import Arrow from '../components/Arrow.astro';
+import PageSection from '../components/PageSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { TRACER_DISC_SCREENS, TRACER_GOLF_SCREENS } from '../data/tracerScreens';
+import { GOLF_GPS_SCREENS } from '../data/golfGps';
 import { sitePath } from '../utils/paths';
 import { GOLF_GPS_SITE_URL } from '../data/site';
 import { HOME_BANNER } from '../data/storeCalls';
 import type { AppCard } from '../types/hub';
 import type { NavLink } from '../types/navigation';
+import type { FaqItem } from '../types/tutorial';
 
 const APP_CARDS: readonly AppCard[] = [
   {
@@ -19,8 +26,6 @@ const APP_CARDS: readonly AppCard[] = [
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
     body: 'Film a swing or a throw, and Tracer draws the flight of the ball or disc onto your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
-    image: '/media/home/tracer-card.webp',
-    imageAlt: 'A golfer finishing her swing while Tracer draws the ball flight as a pink wave',
     loop: {
       src: '/media/tracer/app-preview.mp4',
       poster: '/media/home/tracer-drive.webp',
@@ -35,8 +40,6 @@ const APP_CARDS: readonly AppCard[] = [
     eyebrow: 'On the course',
     title: 'Golf GPS',
     body: 'Drag the Target on a satellite map of the hole and read two yardages, to the Target and on to the pin. The yardages and the scorecard are free, with no ads. Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
-    image: '/media/home/golf-gps-card.webp',
-    imageAlt: 'Golf GPS showing the planned shot and its yardages on a satellite map of the hole',
     loop: {
       src: '/media/home/golf-gps-flight.mp4',
       poster: '/media/home/golf-gps-flight.webp',
@@ -48,6 +51,8 @@ const APP_CARDS: readonly AppCard[] = [
 
 const [TRACER_CARD, GOLF_GPS_CARD] = APP_CARDS;
 const HERO_CARDS: readonly AppCard[] = [GOLF_GPS_CARD, TRACER_CARD];
+const [GPS_MAP, GPS_SCORECARD, , GPS_SHOTS] = GOLF_GPS_SCREENS;
+const GPS_SHOWCASE = [GPS_SCORECARD, GPS_MAP, GPS_SHOTS];
 
 const TASKS: readonly (readonly [string, string, string])[] = [
   ['Show the flight of a golf ball on your video', 'Tracer', '/tracer/'],
@@ -56,6 +61,16 @@ const TASKS: readonly (readonly [string, string, string])[] = [
   ['Plan a layup short of a hazard', 'Golf GPS', '/golf-gps/'],
   ['Keep score and save every round', 'Golf GPS', '/golf-gps/scorecard/'],
   ['Follow an estimated handicap over time', 'Golf GPS Pro', '/golf-gps/handicap/'],
+];
+
+const HOME_FAQS: readonly FaqItem[] = [
+  { question: 'Are Tracer and Golf GPS one app?', answer: 'No. Tracer edits your videos; Golf GPS helps you during a round. Each has its own App Store download.' },
+  {
+    question: 'Are they free?',
+    answer: 'Both are free to download. Tracer is free to try, with Premium for unlimited saves without a watermark. Golf GPS gives you yardages and the scorecard for free, with no ads; Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
+  },
+  { question: 'Do they work for disc golf?', answer: 'Tracer does: with the Any sport shot type it follows a disc once you put the cursor on it at release. Golf GPS is for golf courses.' },
+  { question: 'Who makes SundayStroke?', answer: 'SundayStroke apps are made by Ivkin Labs LLC for iPhone.' },
 ];
 
 const GUIDES: readonly NavLink[] = [
@@ -77,98 +92,156 @@ const GUIDES: readonly NavLink[] = [
   <link slot="head" rel="preload" as="image" href={sitePath('/media/home/golf-gps-flight.webp')} fetchpriority="high" />
   <NavBar />
   <main>
-    <section class="ss-ground pb-14 pt-28 md:pt-40">
-      <div class="container grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12 lg:gap-y-7">
-        <div class="flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-1 lg:gap-7 lg:self-end">
-          <span class="ss-eyebrow">Golf and disc golf apps for iPhone</span>
-          <h1 class="ss-display text-[28px] sm:text-[44px] xl:text-[52px]">
+    <section class="ss-stage relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
+      <div class="container max-w-6xl">
+        <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
+          <h1 class="ss-display ss-rise text-[40px] sm:text-[60px] lg:text-[76px]">
             See the yardage before you swing <span class="ss-accent">and the ball flight after.</span>
           </h1>
+          <p class="ss-soft ss-rise mt-5 max-w-2xl sm:mt-7 text-body sm:text-body-lg [--delay:120ms]">Golf GPS shows the yardage to your Target and to the pin on a satellite map of each hole, and keeps your score as you play.
+            Tracer draws the flight of your ball or disc onto the video you filmed. Both are free downloads on the App Store.</p>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-          {HERO_CARDS.map((card, index) => <AppLoopFigure href={card.href} name={card.title} loop={card.loop} priority={index === 0} />)}
-        </div>
-        <p class="max-w-xl text-body text-mist sm:text-body-lg lg:col-start-1 lg:row-start-2 lg:self-start">Golf GPS shows the yardage to your Target and to the pin on a satellite map of each hole, and keeps your score as you play.
-          Tracer draws the flight of your ball or disc onto the video you filmed. Both are free downloads on the App Store.</p>
-      </div>
-    </section>
-
-    <section class="border-t border-line bg-void py-20">
-      <div class="container flex max-w-5xl flex-col gap-10">
-        <h2 class="ss-display text-[30px] md:text-[44px]">Get Golf GPS or Tracer</h2>
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {APP_CARDS.map((card) => (
-            <article class="ss-card flex flex-col gap-5 p-6">
-              <a href={card.href} class="block">
-                <img class="ss-media aspect-[4/5] w-full object-cover" src={sitePath(card.image)} alt={card.imageAlt} loading="lazy" width="800" height="1000" />
-              </a>
-              <span class="ss-tag text-volt">{card.eyebrow}</span>
-              <h3 class="ss-display text-[30px] md:text-[40px]"><a href={card.href}>{card.title}</a></h3>
-              <p class="text-body text-mist">{card.body}</p>
-              <div class="flex flex-wrap items-center gap-4">
-                <a href={card.href} class="ss-btn ss-btn--secondary">{card.linkLabel}</a>
-                <StoreButtons target={card.target} />
-              </div>
-            </article>
+        <div id="apps" class="mt-8 grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-6">
+          {HERO_CARDS.map((card, index) => (
+            <div class="ss-rise" style={`--delay: ${240 + index * 120}ms`}>
+              <AppLoopFigure card={card} priority={index === 0} />
+            </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="border-t border-line bg-void py-20">
-      <div class="container max-w-4xl">
-        <Prose>
-          <h2>Which SundayStroke app do you need?</h2>
-          <p>Pick by what you want to do: Golf GPS during the round, Tracer for the clips afterwards.</p>
-          <div class="overflow-x-auto">
-            <table>
-              <thead><tr><th>You want to</th><th>Use</th></tr></thead>
-              <tbody>
-                {TASKS.map(([task, app, href]) => (
-                  <tr><td>{task}</td><td><a href={sitePath(href)}>{app}</a></td></tr>
-                ))}
-              </tbody>
-            </table>
+    <section class="pb-20 pt-24 md:pb-28 md:pt-36" aria-labelledby="tracer-heading">
+      <div class="container max-w-6xl">
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div class="flex flex-col items-start gap-7">
+            <AppIcon app="tracer" size={72} />
+            <h2 id="tracer-heading" class="ss-display text-[44px] md:text-[64px]">
+              <a href={TRACER_CARD.href} class="rounded-sm">{TRACER_CARD.title}</a> <span class="ss-accent">for golf and disc golf.</span>
+            </h2>
           </div>
+          <div class="flex flex-col items-start gap-7">
+            <p class="ss-soft max-w-[60ch] text-body-lg">{TRACER_CARD.body}</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <StoreButtons target={TRACER_CARD.target} surface="ground" />
+              <a href={TRACER_CARD.href} class="ss-btn ss-btn--secondary">{TRACER_CARD.linkLabel}<Arrow direction="right" /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-14 md:mt-20">
+        <MediaStrip media={[...TRACER_GOLF_SCREENS, ...TRACER_DISC_SCREENS]} />
+      </div>
+    </section>
 
-          <h2>How Tracer draws the line</h2>
-          <p>
+    <section class="ss-stage overflow-hidden py-24 md:py-36" aria-labelledby="gps-heading">
+      <div class="container grid max-w-6xl items-center gap-16 lg:grid-cols-2 lg:gap-20">
+        <div class="order-2 flex justify-center gap-3 sm:gap-5 lg:order-1">
+          {GPS_SHOWCASE.map((screen, index) => (
+            <img
+              class={`aspect-[600/1300] w-[31%] max-w-[210px] rounded-[26px] bg-stage object-cover shadow-media ring-1 ring-white/20 ${index === 1 ? '-translate-y-6 sm:-translate-y-10' : 'translate-y-4 sm:translate-y-6'}`}
+              src={sitePath(screen.src)}
+              alt={screen.alt}
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="1300"
+            />
+          ))}
+        </div>
+        <div class="order-1 flex flex-col items-start gap-7 lg:order-2">
+          <AppIcon app="golfGps" size={72} />
+          <h2 id="gps-heading" class="ss-display text-[44px] md:text-[64px]">
+            <a href={GOLF_GPS_CARD.href} class="rounded-sm">{GOLF_GPS_CARD.title}</a> <span class="ss-accent">before you swing.</span>
+          </h2>
+          <p class="ss-soft max-w-[56ch] text-body-lg">{GOLF_GPS_CARD.body}</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <StoreButtons target={GOLF_GPS_CARD.target} surface="stage" />
+            <a href={GOLF_GPS_CARD.href} class="ss-btn ss-btn--secondary">{GOLF_GPS_CARD.linkLabel}<Arrow direction="right" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <PageSection heading="Which SundayStroke app do you need?">
+      <p>Pick by what you want to do: Golf GPS during the round, Tracer for the clips afterwards.</p>
+      <div class="overflow-x-auto">
+        <table class="ss-table">
+          <thead><tr><th scope="col">You want to</th><th scope="col">Use</th></tr></thead>
+          <tbody>
+            {TASKS.map(([task, app, href]) => (
+              <tr>
+                <td>{task}</td>
+                <td class="whitespace-nowrap">
+                  <a href={sitePath(href)} class="ss-text-link inline-flex items-center gap-2 rounded-sm">
+                    <span class={app === 'Tracer' ? 'ss-dot-tracer' : 'ss-dot-gps'} aria-hidden="true"></span>{app}
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </PageSection>
+
+    <section class="border-t border-line py-24 md:py-32">
+      <div class="container grid max-w-6xl gap-14 md:grid-cols-2 md:gap-16">
+        <article class="flex flex-col gap-5">
+          <span class="ss-dot-tracer h-3 w-3" aria-hidden="true"></span>
+          <h2 class="ss-display text-[30px] md:text-[36px]">How Tracer draws the line</h2>
+          <p class="ss-soft text-body">
             Tap Trace a shot and pick the swing: Tracer finds the strike and follows the ball. If the start
             is wrong, tap Start, then Change start frame; if the line slips, move the landing by hand or reset the trace. The line stays in place
             when the phone moves, so you don't need a tripod.
           </p>
-          <p>
+          <p class="ss-soft text-body">
             Then choose the look: one of ten, the width and fade of the line, and, with Premium, a distance label you type in that
             counts up while the ball flies. Save to Photos and share. The free version includes automatic tracking and one save a week,
             starting 7 days after you begin, with a small watermark and an end card; Premium removes them and adds more looks and effects.
           </p>
-
-          <h2>Golf GPS on the course</h2>
-          <p>
+        </article>
+        <article class="flex flex-col gap-5">
+          <span class="ss-dot-gps h-3 w-3" aria-hidden="true"></span>
+          <h2 class="ss-display text-[30px] md:text-[36px]">Golf GPS on the course</h2>
+          <p class="ss-soft text-body">
             Open Golf GPS and it finds the courses near you. On each hole you see a satellite map with your shot drawn as a dotted
             trail to the Target and on to the pin. Drag the Target to plan a layup: the app shows how far it is from you and how far it
             leaves you from the pin. If today’s flag is somewhere else, long-press the pin and drag it there. Tap plus or minus to enter your strokes; totals and your score against par update as you go, and every
-            round is saved. The full rangefinder, scorecard and shot-tracking guide for the same Golf GPS app is at <a href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
+            round is saved. The full rangefinder, scorecard and shot-tracking guide for the same Golf GPS app is at <a href={GOLF_GPS_SITE_URL} class="ss-text-link">golfgps.ai</a>.
           </p>
+        </article>
+      </div>
+    </section>
 
-          <h2>Start with a practical guide</h2>
-          <ul>
-            {GUIDES.map((guide) => <li><a href={guide.href}>{guide.label}</a></li>)}
-          </ul>
+    <PageSection heading="Start with a practical guide">
+      <ul class="border-t border-line">
+        {GUIDES.map((guide) => (
+          <li>
+            <a href={guide.href} class="group flex items-center justify-between gap-6 border-b border-line py-5 text-title-3 text-ink no-underline transition-colors hover:text-accent">
+              <span>{guide.label}</span>
+              <Arrow direction="right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </PageSection>
 
-          <h2>Questions</h2>
-          <h3>Are Tracer and Golf GPS one app?</h3>
-          <p>No. Tracer edits your videos; Golf GPS helps you during a round. Each has its own App Store download.</p>
-          <h3>Are they free?</h3>
-          <p>
-            Both are free to download. Tracer is free to try, with Premium for unlimited saves without a watermark. Golf GPS gives you
-            yardages and the scorecard for free, with no ads; Golf GPS Pro adds an estimated handicap, stats and shot tracking.
-          </p>
-          <h3>Do they work for disc golf?</h3>
-          <p>Tracer does: with the Any sport shot type it follows a disc once you put the cursor on it at release. Golf GPS is for golf courses.</p>
-          <h3>Who makes SundayStroke?</h3>
-          <p>SundayStroke apps are made by Ivkin Labs LLC for iPhone.</p>
-        </Prose>
+    <PageSection heading="Questions">
+      <FaqAccordion items={HOME_FAQS} />
+    </PageSection>
+
+    <section class="px-3 pb-3 md:px-5 md:pb-5">
+      <div class="ss-stage mx-auto flex max-w-[88rem] flex-col items-center gap-10 rounded-lg px-6 py-20 text-center md:py-28">
+        <h2 class="ss-display max-w-3xl text-[40px] md:text-[64px]">Both are free downloads <span class="ss-accent">on the App Store.</span></h2>
+        <div class="flex flex-col gap-4 sm:flex-row sm:gap-6">
+          {APP_CARDS.map((card) => (
+            <div class="flex items-center gap-4 rounded-lg bg-stage-raised p-3 pr-4 ring-1 ring-white/10">
+              <AppIcon app={card.target.app} size={56} />
+              <span class="min-w-[5.5rem] text-left font-display text-[20px] font-semibold tracking-[-0.02em]">{card.title}</span>
+              <StoreButtons target={card.target} surface="stage" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   </main>

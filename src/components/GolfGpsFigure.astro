@@ -8,7 +8,7 @@ interface Props {
 
 const { item } = Astro.props;
 ---
-<figure class="flex max-w-[260px] flex-col gap-2">
-  <img class="ss-media w-full" src={sitePath(item.src)} alt={item.alt} loading="lazy" width="600" />
-  <figcaption class="ss-tag text-mist">{item.caption}</figcaption>
+<figure class="flex max-w-[260px] flex-col gap-3">
+  <img class="aspect-[600/1300] w-full rounded-[28px] bg-stage object-cover shadow-media" src={sitePath(item.src)} alt={item.alt} loading="lazy" decoding="async" width="600" height="1300" />
+  <figcaption class="ss-soft px-1 text-caption">{item.caption}</figcaption>
 </figure>

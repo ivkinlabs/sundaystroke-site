@@ -7,14 +7,14 @@ const { name } = Astro.props;
 ---
 <button
   type="button"
-  class="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-raised text-ice"
+  class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black/65"
   aria-label={`Play the ${name} video`}
   data-name={name}
 >
-  <svg data-icon="play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg data-icon="play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M7 4v16l13-8z" />
   </svg>
-  <svg data-icon="pause" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg data-icon="pause" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
   </svg>
 </button>

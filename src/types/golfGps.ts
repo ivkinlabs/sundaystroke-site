@@ -1,8 +1,3 @@
-export interface GolfGpsFaqItem {
-  question: string;
-  answer: string;
-}
-
 export interface GolfGpsTableData {
   caption: string;
   columns: readonly string[];
