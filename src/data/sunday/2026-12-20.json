@@ -1,0 +1,441 @@
+{
+  "format": "long",
+  "slug": "2026-12-20",
+  "number": 6,
+  "date": "Sunday 20 December 2026",
+  "title": "The Sunday post, issue 6",
+  "pageTitle": "Woad and Fitzpatrick Win, Whose Turn in Foursomes & the 20-Foot Ring | SundayStroke",
+  "summary": "Woad and Fitzpatrick win the Grant Thornton, whose turn it is in foursomes after a penalty, and an approach drill for shorter putts.",
+  "editorNote": null,
+  "lead": {
+    "headline": "Woad and Fitzpatrick hold on in Florida",
+    "paragraphs": [
+      "Lottie Woad and Alex Fitzpatrick, both from England, won the Grant Thornton Invitational in Florida last Sunday, the mixed team event the PGA Tour and the LPGA Tour play together. They closed with a 7-under 65 to finish on 28-under 260 and win by two shots. That total tied the tournament record that Andrew Novak and Lauren Coughlin set last year.",
+      "The pair started the last round three ahead, and the lead shrank to one shot on the front nine. Alison Lee and Kurt Kitayama then went past them for a while after closing with a 59 in the modified four-ball format. Fitzpatrick said the two of them struggled to get the ball close early on, and that you won't hole many from 25 feet.",
+      "The back nine turned it round, as it had on Friday and Saturday. They made five birdies over the last six holes. Woad, 22, picked her approach to the 16th as her best shot of the week: a five-iron she held up into the wind, which left Fitzpatrick a short putt. She said it felt daunting even with two balls in play. Fitzpatrick finished the job with a birdie putt on the 18th.",
+      "Esther Henseleit of Germany and Jacob Bridgeman of the United States came second on 26 under. Ruoning Yin of China and Akshay Bhatia of the US were a shot further back in third. For Fitzpatrick it means a clean sweep of team events, after he won the Zurich Classic of New Orleans with his older brother, Matt."
+    ],
+    "take": "On the front nine the pair kept leaving themselves putts from 25 feet, and their lead nearly went. On the back nine Woad hit a five-iron close on the 16th and Fitzpatrick had a short putt. Your Sunday round turns on the same shot. A birdie or a saved par usually starts with the approach that comes before the putt. Next time you practise, give half the session to approach shots and count how many finish inside 20 feet.",
+    "source": {
+      "label": "Sky Sports",
+      "url": "https://www.skysports.com/golf/news/12176/13623539/grant-thornton-invitational-lottie-woad-and-alex-fitzpatrick-shine-on-back-nine-to-seal-pga-tour-victory",
+      "published": "2026-12-13",
+      "preview": {
+        "title": "Grant Thornton Invitational: Lottie Woad and Alex Fitzpatrick shine on back nine to seal PGA Tour victory",
+        "siteName": "Sky Sports",
+        "description": "England duo Lottie Woad and Alex Fitzpatrick ended the day 28 under par; Pair tie tournament record; Fitzpatrick maintains clean sweep",
+        "image": "https://e0.365dm.com/26/12/1600x900/skysports-alex-fitzpatrick_7432513.jpg?20261213215050&outputformat=webp"
+      }
+    }
+  },
+  "rule": {
+    "headline": "In foursomes, a penalty stroke never changes whose turn it is",
+    "reference": "Rule 22.3",
+    "paragraphs": [
+      "In foursomes, two partners play one ball and take turns. They alternate who plays first from the tee on each hole, so if you hit the opening tee shot, your partner tees off on the second. After that first stroke, you take turns until the ball is holed.",
+      "Penalty strokes do not change the order. If your tee shot goes out of bounds, your partner plays the next stroke from the tee, and that is the side's third. A provisional ball is played by the partner whose turn is next. If a stroke is cancelled or replayed under a Rule, the partner who made it plays again.",
+      "Play in the wrong order and the side gets the general penalty: loss of the hole in match play, two penalty strokes in stroke play. In stroke play the right partner must then play from where the wrong stroke was made, and the strokes made in the wrong order do not count. If the side does not correct it before teeing off on the next hole, or before returning the scorecard after the last hole, it is disqualified.",
+      "The common mistake comes straight after a drive goes out of bounds: the same player tees up another ball. That ball was the partner's to hit."
+    ],
+    "drawing": {
+      "title": "Out of bounds in foursomes: your partner hits next",
+      "alt": "A hole with white out-of-bounds stakes along the left. Player A's tee shot crosses the stakes and is out of bounds. Player B then plays the side's third stroke from the same tee, down the fairway toward the green.",
+      "caption": "A's drive goes out of bounds. B plays the side's third stroke from the tee.",
+      "shapes": [
+        {
+          "kind": "fairway",
+          "points": [
+            {
+              "x": 30,
+              "y": 215
+            },
+            {
+              "x": 330,
+              "y": 85
+            },
+            {
+              "x": 360,
+              "y": 130
+            },
+            {
+              "x": 70,
+              "y": 240
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "from": {
+            "x": 20,
+            "y": 120
+          },
+          "to": {
+            "x": 300,
+            "y": 20
+          },
+          "style": "white-stakes"
+        },
+        {
+          "kind": "green",
+          "at": {
+            "x": 345,
+            "y": 100
+          },
+          "radius": 30
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 350,
+            "y": 98
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 55,
+            "y": 222
+          }
+        },
+        {
+          "kind": "golfer",
+          "at": {
+            "x": 35,
+            "y": 205
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 55,
+              "y": 222
+            },
+            {
+              "x": 110,
+              "y": 120
+            },
+            {
+              "x": 150,
+              "y": 55
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 150,
+            "y": 55
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 55,
+              "y": 222
+            },
+            {
+              "x": 160,
+              "y": 150
+            },
+            {
+              "x": 250,
+              "y": 145
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 250,
+            "y": 145
+          }
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 170,
+            "y": 45
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 270,
+            "y": 160
+          },
+          "number": 2
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 150,
+            "y": 208
+          },
+          "text": "1 A, out of bounds"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 118,
+            "y": 230
+          },
+          "text": "2 B hits 3rd from tee"
+        }
+      ]
+    },
+    "source": {
+      "label": "The R&A",
+      "url": "https://www.randa.org/en/rog/the-rules-of-golf/rule-22",
+      "published": null,
+      "preview": {
+        "title": "The R&A",
+        "siteName": "R&A",
+        "description": "The R&A seeks to engage in and support activities for the benefit of the sport of golf from The Royal and Ancient Golf Club of St Andrews.",
+        "image": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/d49ae07b-518f-4e19-87da-650ba3351d38/randaLogoDark.png"
+      }
+    }
+  },
+  "drill": {
+    "headline": "The 20-foot ring",
+    "paragraphs": [
+      "This drill works on the shot before the putt, the one Woad hit close on the 16th. You pick one flag and score only the balls that stop inside a ring about seven paces, or 20 feet, around the hole. You play from three distances in turn, so no two swings in a row are the same, as on the course. Write your score out of 15 down each time. You know it works when that number climbs from one session to the next."
+    ],
+    "steps": [
+      "Find a practice green where you can pitch in from 20 to 50 yards.",
+      "Pace about seven steps from the hole in four directions and push a tee in at each.",
+      "Set five balls at each of three spots: 20, 35 and 50 yards out from the hole.",
+      "Play one ball from each spot in turn until all 15 are gone.",
+      "Score a point for each ball that stops inside the tees and write the total down."
+    ],
+    "drawing": {
+      "title": "The 20-foot ring",
+      "alt": "A practice green with a flag in the middle and four tees about 20 feet from the hole, making a ring. Three balls, numbered 1 to 3, sit 20, 35 and 50 yards out from the hole, and each is pitched toward the flag.",
+      "caption": "Pitch from 1, 2 and 3 in turn. Score a point for every ball that stops inside the tees.",
+      "shapes": [
+        {
+          "kind": "green",
+          "at": {
+            "x": 300,
+            "y": 115
+          },
+          "radius": 85
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 300,
+            "y": 115
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 300,
+            "y": 70
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 345,
+            "y": 115
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 300,
+            "y": 160
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 255,
+            "y": 115
+          }
+        },
+        {
+          "kind": "line",
+          "from": {
+            "x": 300,
+            "y": 115
+          },
+          "to": {
+            "x": 345,
+            "y": 115
+          },
+          "style": "measure"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 308,
+            "y": 140
+          },
+          "text": "20 ft"
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 185,
+            "y": 200
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 115,
+            "y": 210
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 45,
+            "y": 220
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 185,
+              "y": 200
+            },
+            {
+              "x": 235,
+              "y": 140
+            },
+            {
+              "x": 280,
+              "y": 130
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 115,
+              "y": 210
+            },
+            {
+              "x": 190,
+              "y": 95
+            },
+            {
+              "x": 278,
+              "y": 108
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 45,
+              "y": 220
+            },
+            {
+              "x": 150,
+              "y": 55
+            },
+            {
+              "x": 290,
+              "y": 92
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 185,
+            "y": 218
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 115,
+            "y": 228
+          },
+          "number": 2
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 45,
+            "y": 236
+          },
+          "number": 3
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 26
+          },
+          "text": "1 20 yds, 2 35 yds, 3 50 yds"
+        }
+      ]
+    }
+  },
+  "quickHits": [
+    {
+      "headline": "McIlroy will design the 2031 Ryder Cup course",
+      "line": "Rory McIlroy will work with Gil Hanse and Jim Wagner on a new course at Camiral on the Costa Brava, his first design. It should open late in 2029, before the Ryder Cup returns to Spain for the first time since 1997.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/golf/news/12176/13624444/rory-mcilroy-to-design-2031-ryder-cup-venue-at-camiral-in-spain-alongside-golf-course-architect-gil-hanse",
+        "published": "2026-12-16",
+        "preview": {
+          "title": "Rory McIlroy to design 2031 Ryder Cup venue at Camiral in Spain alongside golf course architect Gil Hanse",
+          "siteName": "Sky Sports",
+          "description": "Rory McIlroy will take his first step into the golf course architecture industry, with the Northern Irishman set to design the venue for the 2031 Ryder Cup; the tournament will be hosted at Camiral…",
+          "image": "https://e0.365dm.com/26/12/1600x900/skysports-rory-mcilroy-golf_7425863.jpg?20261206092633&outputformat=webp"
+        }
+      }
+    },
+    {
+      "headline": "Golf missing from the first list for Brisbane 2032",
+      "line": "The IOC Executive Board left golf out of the 38 disciplines it recommended for the 2032 Olympics. Golf is one of nine current sports facing more assessment, and a final decision is due in April 2027.",
+      "source": {
+        "label": "Golf Monthly",
+        "url": "https://www.golfmonthly.com/news/golfs-place-at-2032-olympics-in-doubt-following-ioc-announcement",
+        "published": "2026-12-17",
+        "preview": {
+          "title": "Golf's Place At 2032 Olympics In Doubt Following IOC Announcement",
+          "siteName": "Golf Monthly",
+          "description": "Golf has been omitted from an initial list of 38 disciplines recommended for inclusion at the Brisbane Games",
+          "image": "https://cdn.mos.cms.futurecdn.net/umcHLvfh2Q52tVDcm8omNH-2500-80.jpg"
+        }
+      }
+    },
+    {
+      "headline": "Sale eagles the last to win in Mauritius",
+      "line": "Julien Sale of France hit his approach from the rough to four feet on the 18th and holed the eagle putt for a one-shot win at the AfrAsia Bank Mauritius Open, a month after earning his DP World Tour card.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/golf/news/12176/13623257/dp-world-tour-julien-sale-claims-maiden-title-with-dramatic-eagle-on-final-hole-at-afrasia-bank-mauritius-open",
+        "published": "2026-12-13",
+        "preview": {
+          "title": "DP World Tour: Julien Sale claims maiden title with dramatic eagle on final hole at AfrAsia Bank Mauritius Open",
+          "siteName": "Sky Sports",
+          "description": "Julien Sale eagled the final hole at the AfrAsia Bank Mauritius Open to leapfrog Austin Bautista to win his first DP World Tour title on Sunday; watch the 2027 DP World Tour season live on Sky Sports",
+          "image": "https://e0.365dm.com/26/12/1600x900/skysports-julien-sale_7432032.jpg?20261213141927&outputformat=webp"
+        }
+      }
+    }
+  ],
+  "events": []
+}
