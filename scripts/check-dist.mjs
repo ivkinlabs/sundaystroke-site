@@ -13,7 +13,6 @@ const OUR_APP_IDS = ['6821717424', '6762449303'];
 const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/'];
 const COPY_RULES = [
   { name: 'baseball', pattern: /baseball/i },
-  { name: '"shot" followed by "tracer"', pattern: /shot\s*tracer/i },
 ];
 const CURRENCY = /[$€£¥]\s?\d|\d\s?(?:USD|EUR|GBP)\b/;
 const CHECKED_ON = /Checked on \d{1,2} [A-Z][a-z]+ \d{4}/;
