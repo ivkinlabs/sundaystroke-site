@@ -283,7 +283,7 @@ const DISC: Tutorial = {
           [mark(60, 27.2, 'The cross on the disc, the next point.'), mark(78, 38, 'The line so far, back to the release.'), mark(28.5, 85, 'The earlier points on the timeline.')],
         ),
         p('Scroll the timeline forward until the disc has clearly changed direction, and drag the cross onto it again. On the lake throw the disc climbs to the left, then drops toward the hut on the far bank. The second point sits on the climb, where the line first starts to curve.'),
-        p('Previous frame and Next frame step one frame at a time. Delete point removes the point on the frame you are on; use it rather than adding another point beside a wrong one.'),
+        p('Previous frame and Next frame step one frame at a time. Delete point removes a point you placed on that frame; use it rather than adding another point beside a wrong one.'),
       ],
     },
     {
@@ -426,7 +426,7 @@ const FIX: Tutorial = {
           'Scroll the timeline to the first frame where the line leaves the ball or disc.',
           'Drag the cross back onto it. The drag adds a point, or moves the one already on this frame.',
           'Move on to the next place it drifts and repeat. Points matter most where the flight bends.',
-          'Previous frame and Next frame step one frame at a time, and Delete point removes the point on the frame you are on.',
+          'Previous frame and Next frame step one frame at a time, and Delete point removes a point you placed on that frame.',
         ]),
         screenshot(
           learnImage('fix-step-fog', 'A disc throw in fog with a cyan line leaving the thrower toward the gray sky', 540, 960),
@@ -439,7 +439,7 @@ const FIX: Tutorial = {
     {
       heading: 'Fix 3: remove wrong tracking',
       blocks: [
-        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On a Disc golf or Other sport line, tap a wrong mark on the timeline, then Delete point.'),
+        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On a Disc golf line, drag Trim end on the tracked stretch back before it. Delete point removes a point you placed.'),
       ],
     },
     {
