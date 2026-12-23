@@ -9,15 +9,15 @@ import type { FaqItem, TracingModeRow } from '../../types/tutorial';
 
 const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'A golf ball in the air: drive, iron, wedge or chip', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Trace a golf shot' },
-  { clip: 'A disc golf drive, approach or putt', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a disc golf throw' },
-  { clip: 'A golf putt rolling on the green', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a putt' },
+  { clip: 'A disc golf drive, approach or putt', mode: 'Disc golf', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a disc golf throw' },
+  { clip: 'A golf putt rolling on the green', mode: 'Other sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Trace a putt' },
   { clip: 'A line that drifts, stops early or crosses a tree', mode: 'The mode you traced it in', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Fix a tracer line' },
 ];
 
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Which guide should I start with?',
-    answer: 'Use the golf guide for automatic golf ball tracing, the disc guide for Any sport, and the repair guide when an existing trace needs correcting.',
+    answer: 'Use the golf guide for automatic golf ball tracing, the disc guide for Disc golf and Other sport, and the repair guide when an existing trace needs correcting.',
   },
   {
     question: 'Do I need a tripod or a computer?',
@@ -35,8 +35,8 @@ const FAQS: readonly FaqItem[] = [
   faqs={FAQS}
 >
   <p>
-    Three guides, each worked on a real clip from <a href={sitePath('/tracer/')}>SundayStroke Tracer</a>. Golf mode follows a golf ball
-    on its own. Any sport mode is for discs, putts and anything else: the line runs through key points, which you place or Track Disc places on a disc.
+    Three guides, each worked on a real clip from <a href={sitePath('/tracer/')}>SundayStroke Tracer</a>. Golf follows a golf ball
+    on its own. Disc golf follows a disc once you tap it at the release. Other sport is for putts and anything else: the line runs through points you place.
   </p>
 
   <div class="not-prose my-10 grid gap-6 sm:grid-cols-3">

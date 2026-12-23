@@ -4,7 +4,7 @@ const IDENTIFIER: RegExp = /^(?:(?=\S{4,}$)[A-Z][a-z0-9]*[A-Z]\S*|[0-9A-F]{6}|[A
 const MOST_WORDS = 5;
 const MOST_CHARACTERS = 40;
 
-export const SENTINEL_STRINGS: readonly string[] = ['Trace a shot', 'Record a shot', 'Next', 'Export', 'Track Disc', 'Reset trace'];
+export const SENTINEL_STRINGS: readonly string[] = ['Trace a shot', 'Record a shot', 'Next', 'Export', 'Disc golf', 'Reset trace'];
 
 function isUiString(value: string): boolean {
   return value.length <= MOST_CHARACTERS && value.trim() === value && value.split(/\s+/).length <= MOST_WORDS && !IDENTIFIER.test(value);

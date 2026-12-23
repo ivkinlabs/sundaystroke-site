@@ -21,9 +21,9 @@ const HIGHLIGHTS: readonly Highlight[] = [
     body: 'Tap Trace a shot and pick the swing. Tracer finds the strike and follows the ball through the air. Move the start and the landing by hand whenever you want.',
   },
   {
-    tag: 'Any sport',
-    title: 'Draw any flight',
-    body: 'For discs, putts and anything else. Tracer can follow a disc once you put the cursor on it at release, and you add or move points wherever the line drifts.',
+    tag: 'Disc golf',
+    title: 'Follows your disc',
+    body: 'Tap the disc at the release and Tracer follows it through the flight. For a putt or any other sport, pick Other sport and place a few points.',
   },
   {
     tag: 'No tripod',
@@ -42,15 +42,15 @@ const PREVIEW: VideoLoop = {
 
 const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
-  { clip: 'Putts rolling on the green', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc and putt guide' },
-  { clip: 'Disc golf drives, approaches and putts', mode: 'Any sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc flight guide' },
-  { clip: 'Anything else you want to draw by hand', mode: 'Any sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Points guide' },
+  { clip: 'Putts rolling on the green', mode: 'Other sport', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc and putt guide' },
+  { clip: 'Disc golf drives, approaches and putts', mode: 'Disc golf', guideSlug: 'film-a-disc-flight', guideLabel: 'Disc flight guide' },
+  { clip: 'Anything else you want to draw by hand', mode: 'Other sport', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Points guide' },
 ];
 
 ---
 <FeaturePage
   pageTitle="Golf Shot Tracer App for iPhone | SundayStroke Tracer"
-  description="A golf shot tracer app for iPhone. Automatic ball tracking draws a TV-style tracer line on your shots, no tripod needed. Discs and putts too. Free to try."
+  description="A golf ball tracer app for iPhone. Automatic ball tracking draws a TV-style tracer line on your shots, no tripod needed. Disc golf and putts too. Free to try."
   eyebrow="SundayStroke Tracer · Golf ball tracer"
   headline="Golf ball tracer"
   accent="for your iPhone videos."
@@ -110,12 +110,12 @@ const MODE_ROWS: readonly TracingModeRow[] = [
     </Prose>
   </PageSection>
 
-  <PageSection heading="Trace discs and putts with Any sport">
+  <PageSection heading="Trace discs and putts">
     <Prose>
       <p>
-        Any sport is the second shot type in Settings, for flights that are not a golf ball in the air. Put the cursor on a disc at release
-        and tap Track Disc, and Tracer can follow it; wherever the line drifts, add or move points on the disc. For a putt or anything else,
-        place a few points and Tracer draws a smooth line through them.
+        Shot type in Settings has three choices: Golf, Disc golf and Other sport. With Disc golf, scroll to the release and tap the disc,
+        and Tracer follows it; wherever the line drifts, drag the cross to add or move a point on the disc. Other sport has no tracking:
+        for a putt or anything else, place a few points and Tracer draws a smooth line through them.
       </p>
       <table>
         <thead><tr><th>Your clip</th><th>Shot type</th><th>Guide</th></tr></thead>
@@ -134,7 +134,7 @@ const MODE_ROWS: readonly TracingModeRow[] = [
       <h3>Styles</h3>
       <p>
         Ten looks, from Floodlit and White to gradients and Custom, your own two colors. The Line sheet sets Width, Fade, Light (Depth on
-        an Any sport shot) and Tail. Premium adds the other eight looks, the tail, nine motion effects such as Electricity and Wave, and landing effects beyond None and Ping.
+        a Disc golf or Other sport shot) and Tail. Premium adds the other eight looks, the tail, nine motion effects such as Electricity and Wave, and landing effects beyond None and Ping.
       </p>
       <h3>The distance label</h3>
       <p>
