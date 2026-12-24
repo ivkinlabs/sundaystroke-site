@@ -11,9 +11,9 @@ import type { Clip, FaqItem, TroubleshootingItem } from '../../../types/tutorial
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
-    tag: 'Any sport',
+    tag: 'Disc golf',
     title: 'Follows your disc',
-    body: 'Put the cursor on the disc at release, tap Track Disc, and Tracer can follow it through the flight. Add or move points wherever the line drifts.',
+    body: 'Scroll to the release and tap the disc, and Tracer follows it through the flight. Add or move points wherever the line drifts.',
   },
   {
     tag: 'Any throw',
@@ -35,14 +35,14 @@ const DISC_CLIPS: readonly Clip[] = [
 const FIXES: readonly TroubleshootingItem[] = [
   { problem: 'The line cuts inside the turn', cause: 'No point at the widest part', fix: 'Add a point on the disc where the turn is widest' },
   { problem: 'The line hooks too early', cause: 'The fade point is on the wrong frame', fix: 'Move it to the frame where the disc starts to fade' },
-  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Delete the points on the wrong object and add points on the disc' },
+  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Tap the trash button on each wrong frame, then drag the cross onto the disc' },
   { problem: 'The line jumps suddenly', cause: 'The Stabilization setting may not suit the clip', fix: 'Try changing Stabilization from Smart to Fast in Settings' },
 ];
 
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Does Tracer follow a disc automatically?',
-    answer: 'Yes, with the Any sport shot type. Put the cursor on the disc at release and tap Track Disc. You add or move points by hand where the line drifts.',
+    answer: 'Yes, with the Disc golf shot type. Scroll to the release and tap the disc, and Tracer follows it. You add or move points by hand where the line drifts.',
   },
   {
     question: 'Can it trace a disc hidden by a tree?',
@@ -58,17 +58,17 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Is it free?',
-    answer: 'Any sport and the disc tracking are free, with the Floodlit and White lines and one free save a week, starting 7 days after you begin, with a small watermark and an end card. Premium adds unlimited saves without them, more looks, the motion effects, segments and the distance label. The yearly plan starts with a 7-day free trial.',
+    answer: 'Disc golf and the disc tracking are free, with the Floodlit and White lines and one free save a week, starting 7 days after you begin, with a small watermark and an end card. Premium adds unlimited saves without them, more looks, the motion effects, segments and the distance label. The yearly plan starts with a 7-day free trial.',
   },
 ];
 ---
 <FeaturePage
   pageTitle="Disc Golf Tracer App for iPhone | SundayStroke"
-  description="Trace disc golf shots on iPhone: add a flight line to your disc golf videos. With Any sport, Tracer follows the disc from release; add or move points, then style and save."
+  description="Trace disc golf shots on iPhone: add a flight line to your disc golf videos. With the Disc golf shot type, tap the disc at release and Tracer follows it; add or move points, then style and save."
   eyebrow="SundayStroke Tracer · Disc golf"
   headline="Disc golf tracer"
   accent="for your iPhone videos."
-  lead="Film your throw, put the cursor on the disc at release, and Tracer follows it through the flight. Add or move points by hand wherever the line drifts."
+  lead="Film your throw, tap the disc at release, and Tracer follows it through the flight. Add or move points by hand wherever the line drifts."
   target={{ app: 'tracer', campaign: 'web-tracer-discgolf' }}
   highlights={HIGHLIGHTS}
   plans={[]}
@@ -88,14 +88,15 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="How Tracer follows a disc's changing flight">
     <Prose>
       <p>
-        Disc throws use the Any sport shot type rather than Golf. In Settings, under Shot type, pick Any sport. Then tap Trace a shot,
-        pick your throw, scroll to the frame just after release on the Start frame step and tap Next. Move the cursor onto the disc,
-        tap Track Disc, then Start tracking, and Tracer can follow it from there.
+        Disc throws use the Disc golf shot type rather than Golf. In Settings, under Shot type, pick Disc golf. Then tap Trace a shot
+        and pick your throw. On the Release screen, scroll to the frame just after release and tap the disc, and Tracer follows it from
+        there. If it loses the disc, tap Tap again on a clearer frame, or Draw by hand to place the points yourself.
       </p>
       <h3>Mark release, turns and landing</h3>
       <p>
-        Watch the playback. Where the line leaves the disc, tap Add to put a point on it; Prev and Next step between points, Delete removes
-        one, and Full Editor gives the clip more room. Start with a few useful points, such as just after release, a clear change of
+        Watch the playback. Where the line leaves the disc, drag the cross onto it: that adds a point on that frame, or moves the one
+        already there, and a magnifier shows the disc under your finger. The arrow buttons step one frame at a time and the trash button
+        removes the point on the current frame. Start with a few useful points, such as just after release, a clear change of
         direction and the landing, and add more only where the visible flight needs them.
       </p>
       <h3>Adjust points when the line drifts</h3>

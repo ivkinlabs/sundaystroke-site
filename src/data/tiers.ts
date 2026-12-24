@@ -28,8 +28,8 @@ export const APP_TIERS: Readonly<Record<AppKey, readonly TierGroup[]>> = {
       name: 'Tracing',
       features: [
         inBoth('Automatic golf ball tracking: finds the strike and follows the ball'),
-        inBoth('Any sport shot type for discs, putts and anything else'),
-        inBoth('Track Disc follows a disc from release'),
+        inBoth('Disc golf shot type: tap the disc at release and Tracer follows it'),
+        inBoth('Other sport shot type: draw putts and anything else through points'),
         inBoth('Move the start and the landing, or reset the trace'),
         inBoth('Draw by hand when tracking loses the ball'),
         inBoth('Stabilization (Smart, Fast or Off) for handheld clips'),
@@ -40,7 +40,7 @@ export const APP_TIERS: Readonly<Record<AppKey, readonly TierGroup[]>> = {
       features: [
         inBoth('Floodlit and White looks'),
         paidOnly('Eight more looks: Volt, Gold, Flare, Lime, three blue gradients and Custom with your own two colors'),
-        inBoth('Width, Fade and Light (Depth on an Any sport shot)'),
+        inBoth('Width, Fade and Light (Depth on a Disc golf or Other sport shot)'),
         paidOnly('Tail'),
       ],
     },
