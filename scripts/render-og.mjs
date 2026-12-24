@@ -8,6 +8,7 @@ const CARDS = [
   ['home', 'SundayStroke', 'Yardage before the swing.\nThe flight after.'],
   ['tracer', 'Golf ball tracer', 'Draw the flight\non your iPhone video.'],
   ['disc', 'Disc golf', 'Trace a throw\non iPhone.'],
+  ['mac', 'Tracer for Mac', 'Trace your flights\non your Mac.', 'Mac'],
   ['gps', 'SundayStroke Golf GPS', 'Know the yardage\nbefore you swing.'],
   ['scorecard', 'Scorecard', 'Keep score\nand save the round.'],
   ['gps-handicap', 'Handicap tracker', 'Follow an estimated\nhandicap.'],
@@ -36,7 +37,7 @@ function escapeXml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function cardSvg(kicker, title) {
+function cardSvg(kicker, title, platform) {
   const rows = title.split('\n');
   const size = rows.length > 2 ? 56 : 68;
   const text = rows
@@ -53,14 +54,14 @@ function cardSvg(kicker, title) {
   <rect x="80" y="78" width="84" height="8" fill="#39E5FF"/>
   <text x="80" y="148" fill="#39E5FF" font-family="Inter, Liberation Sans, sans-serif" font-size="26" font-weight="600" letter-spacing="2">${escapeXml(kicker.toUpperCase())}</text>
   ${text}
-  <text x="80" y="560" fill="#8C9AAB" font-family="Inter, Liberation Sans, sans-serif" font-size="26">SundayStroke · iPhone</text>
+  <text x="80" y="560" fill="#8C9AAB" font-family="Inter, Liberation Sans, sans-serif" font-size="26">SundayStroke · ${escapeXml(platform)}</text>
 </svg>`;
 }
 
 await mkdir('public/og', { recursive: true });
 
-for (const [name, kicker, title] of CARDS) {
-  const png = await sharp(Buffer.from(cardSvg(kicker, title))).png().toBuffer();
+for (const [name, kicker, title, platform = 'iPhone'] of CARDS) {
+  const png = await sharp(Buffer.from(cardSvg(kicker, title, platform))).png().toBuffer();
   const meta = await sharp(png).metadata();
   if (meta.width !== WIDTH || meta.height !== HEIGHT) {
     throw new Error(`${name} rendered at ${meta.width}x${meta.height}`);

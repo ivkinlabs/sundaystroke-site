@@ -29,6 +29,8 @@ export const APP_LINKS: readonly NavLink[] = [
   { href: sitePath('/golf-gps/'), label: 'Golf GPS' },
 ];
 
+export const MAC_LINK: NavLink = { href: sitePath('/mac/'), label: 'Tracer for Mac' };
+
 export const CONTENT_LINKS: readonly NavLink[] = [
   { href: sitePath('/learn/'), label: 'Learn' },
   { href: sitePath('/golf-handicap/'), label: 'Handicap' },

@@ -11,7 +11,7 @@ const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
 const FROZEN_PAGES = ['privacy', 'terms', 'support', 'community', 'manual-tracing'];
 const OUR_APP_IDS = ['6821717424', '6762449303'];
-const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/'];
+const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/', 'mac/'];
 const COPY_RULES = [
   { name: 'baseball', pattern: /baseball/i },
 ];

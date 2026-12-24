@@ -1,7 +1,7 @@
 ---
 import BrandMark from './BrandMark.astro';
 import FooterColumn from './FooterColumn.astro';
-import { APP_LINKS, CONTENT_LINKS, HELP_LINKS, LEGAL_LINKS, MORE_LINKS, PUBLISHER, SUPPORT_EMAIL } from '../data/site';
+import { APP_LINKS, CONTENT_LINKS, HELP_LINKS, LEGAL_LINKS, MAC_LINK, MORE_LINKS, PUBLISHER, SUPPORT_EMAIL } from '../data/site';
 import { sitePath } from '../utils/paths';
 
 const currentYear = new Date().getFullYear();
@@ -21,7 +21,7 @@ const currentYear = new Date().getFullYear();
         <a href={`mailto:${SUPPORT_EMAIL}`} class="ss-link self-start rounded-sm text-subhead underline decoration-[var(--stage-line)] underline-offset-4">{SUPPORT_EMAIL}</a>
       </div>
 
-      <FooterColumn heading="Apps" links={APP_LINKS} />
+      <FooterColumn heading="Apps" links={[...APP_LINKS, MAC_LINK]} />
       <FooterColumn heading="Read" links={[...CONTENT_LINKS, ...MORE_LINKS]} />
       <FooterColumn heading="Help" links={HELP_LINKS} />
       <FooterColumn heading="Legal" links={LEGAL_LINKS} />

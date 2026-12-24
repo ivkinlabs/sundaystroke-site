@@ -8,6 +8,7 @@ const TRACER_CAMPAIGNS: Readonly<Record<TracerCampaign, true>> = {
   'web-tracer-home': true,
   'web-tracer-discgolf': true,
   'web-tracer-howto': true,
+  'web-tracer-mac': true,
   'web-compare': true,
   'web-pricing': true,
   'web-llms': true,
