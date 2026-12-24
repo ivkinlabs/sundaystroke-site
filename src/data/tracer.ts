@@ -3,7 +3,7 @@ import type { FaqItem } from '../types/tutorial';
 export const TRACER_FAQS: readonly FaqItem[] = [
   {
     question: 'Does Tracer work as a golf shot tracer?',
-    answer: 'Yes. On iPhone it finds the strike, follows the ball and draws a TV-style tracer line along the shot on your swing video. Any sport draws the same kind of line for a disc or a putt.',
+    answer: 'Yes. On iPhone it finds the strike, follows the ball and draws a TV-style tracer line along the shot on your swing video. Disc golf draws the same kind of line for a disc, and Other sport for a putt.',
   },
   {
     question: 'Do I need a tripod?',
