@@ -283,7 +283,7 @@ const DISC: Tutorial = {
           [mark(60, 27.2, 'The cross on the disc, the next point.'), mark(78, 38, 'The line so far, back to the release.'), mark(28.5, 85, 'The earlier points on the timeline.')],
         ),
         p('Scroll the timeline forward until the disc has clearly changed direction, and drag the cross onto it again. On the lake throw the disc climbs to the left, then drops toward the hut on the far bank. The second point sits on the climb, where the line first starts to curve.'),
-        p('The arrow buttons under the clip step one frame back or forward, and Delete point removes the point on the frame you are on. Tap a mark on the timeline to jump to that point. If you put a point on the wrong frame, delete it rather than adding another beside it.'),
+        p('The arrow buttons under the clip step one frame back or forward, and the trash button removes the point on the frame you are on. Tap a timeline mark to jump to its point. If you put a point on the wrong frame, delete it rather than adding another beside it.'),
       ],
     },
     {
@@ -427,7 +427,7 @@ const FIX: Tutorial = {
           'Scroll the timeline to the first frame where the line leaves the ball or disc.',
           'Drag the cross back onto it. On a frame with no point, the drag adds one.',
           'Move on to the next place it drifts and repeat. Points matter most where the flight bends.',
-          'The arrow buttons step one frame at a time, and Delete point removes the point on the current frame.',
+          'The arrow buttons step one frame at a time, and the trash button removes the point on the current frame.',
         ]),
         screenshot(
           learnImage('fix-step-fog', 'A disc throw in fog with a cyan line leaving the thrower toward the gray sky', 540, 960),
@@ -440,7 +440,7 @@ const FIX: Tutorial = {
     {
       heading: 'Fix 3: remove wrong tracking',
       blocks: [
-        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On a Disc golf or Other sport line, tap the marks of the wrong points on the timeline and tap Delete point on each.'),
+        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On a Disc golf or Other sport line, tap the mark of each wrong point on the timeline and tap the trash button.'),
       ],
     },
     {
@@ -472,14 +472,14 @@ const FIX: Tutorial = {
       heading: 'Check the repair before you save',
       blocks: [
         p('Play the repaired part twice. The line should grow with the ball, not ahead of it, and end where the ball or disc lands. Then tap Next and save from the Export chip.'),
-        linked('For every button and gesture in both modes, see the ', MANUAL_LINK, '.'),
+        linked('For every button and gesture, see the ', MANUAL_LINK, '.'),
       ],
     },
   ],
   faqs: [
     { question: 'Do I have to start again?', answer: 'No. Correct the start, landing or points first. When the whole Golf line is wrong, Reset trace runs the automatic detection again.' },
     { question: 'Can I switch a golf trace to Disc golf or Other sport?', answer: 'Yes. On the home screen, touch and hold the video, open Sport and pick the new one. A video that has a line asks first, because the change clears its line so you can trace it again.' },
-    { question: 'Does hiding part of the line work for discs too?', answer: 'Yes. Segments work on the traced line in both modes.' },
+    { question: 'Does hiding part of the line work for discs too?', answer: 'Yes. Segments work on the traced line with every shot type.' },
   ],
   relatedSlugs: ['film-a-golf-ball-flight', 'film-a-disc-flight'],
   productLink: TRACER_LINK,

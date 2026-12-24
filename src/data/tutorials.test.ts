@@ -90,6 +90,8 @@ describe('tutorials', () => {
   it('teach the disc guide as points that define the curve, without picking an apex or hiding segments', () => {
     const disc: string = tutorialText(tutorialBySlug('film-a-disc-flight'));
     expect(disc).toMatch(/\bpoints?\b/i);
+    expect(disc).toMatch(/Release screen/);
+    expect(disc).toMatch(/tap the disc/i);
     expect(disc).not.toMatch(/\bapex\b|top of the arc|highest point/i);
     expect(disc).not.toMatch(/\bSegments\b/);
   });

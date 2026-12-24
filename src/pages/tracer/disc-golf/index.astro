@@ -35,7 +35,7 @@ const DISC_CLIPS: readonly Clip[] = [
 const FIXES: readonly TroubleshootingItem[] = [
   { problem: 'The line cuts inside the turn', cause: 'No point at the widest part', fix: 'Add a point on the disc where the turn is widest' },
   { problem: 'The line hooks too early', cause: 'The fade point is on the wrong frame', fix: 'Move it to the frame where the disc starts to fade' },
-  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Delete point on each wrong frame, then drag the cross onto the disc' },
+  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Tap the trash button on each wrong frame, then drag the cross onto the disc' },
   { problem: 'The line jumps suddenly', cause: 'The Stabilization setting may not suit the clip', fix: 'Try changing Stabilization from Smart to Fast in Settings' },
 ];
 
@@ -95,7 +95,7 @@ const FAQS: readonly FaqItem[] = [
       <h3>Mark release, turns and landing</h3>
       <p>
         Watch the playback. Where the line leaves the disc, drag the cross onto it: that adds a point on that frame, or moves the one
-        already there, and a magnifier shows the disc under your finger. The arrow buttons step one frame at a time and Delete point
+        already there, and a magnifier shows the disc under your finger. The arrow buttons step one frame at a time and the trash button
         removes the point on the current frame. Start with a few useful points, such as just after release, a clear change of
         direction and the landing, and add more only where the visible flight needs them.
       </p>
