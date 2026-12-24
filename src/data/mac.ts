@@ -18,7 +18,7 @@ export const MAC_FEATURES: readonly MacFeature[] = [
   },
   {
     title: 'Disc golf from one click',
-    body: 'Open a disc golf video with ⌥⌘O, click the disc as it leaves the hand and press Track Disc (⌘T). Trim either end of the line, add points to bend it onto the disc and drag where it lands.',
+    body: 'Open a disc golf video with ⌥⌘O, click the disc as it leaves the hand, and the app follows it. Track Disc (⌘T) tracks again from a point you placed. Trim either end of the line, add points to bend it onto the disc and drag where it lands.',
   },
   {
     title: 'Any other sport by hand',
@@ -40,8 +40,9 @@ export const MAC_FEATURES: readonly MacFeature[] = [
 
 export const MAC_NOT_YET: readonly string[] = [
   'Motion effects on the line, slow motion at impact and the ball speed slider',
-  'Correcting the camera tilt by hand and the hang time readout',
-  'Opening projects made on your iPhone',
+  'Correcting the camera tilt by hand, the hang time readout and the tracking show',
+  'Cancelling a golf track while it runs, and choosing by hand which part of a long video to trace',
+  'Duplicating and deleting projects, and picking up the unfinished one',
   'Sign in, Premium and deleting an account',
   'Settings, in-app help and sending feedback from the app',
 ];
@@ -57,7 +58,7 @@ export const MAC_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'How do I install it?',
-    answer: 'Download the zip, open it from your Downloads folder to unzip it, drag SundayStroke into Applications and open it. The app is signed and notarized by Apple, so it opens like any other app.',
+    answer: 'Download the zip, open it from your Downloads folder to unzip it, drag SundayStroke into Applications and open it. The app is signed by us and notarized by Apple, so it opens like any other app.',
   },
   {
     question: 'How does it update?',
