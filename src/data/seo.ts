@@ -17,6 +17,7 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/': DEFAULT_IMAGE,
   '/tracer/': TRACER_IMAGE,
   '/tracer/disc-golf/': DISC_IMAGE,
+  '/mac/': og('mac', 'SundayStroke Tracer for Mac draws the flight of a golf ball or disc on your Mac videos'),
   '/golf-gps/': GOLF_GPS_IMAGE,
   '/golf-gps/scorecard/': og('scorecard', 'Keep score and save the round in SundayStroke Golf GPS'),
   '/golf-gps/handicap/': og('gps-handicap', 'Follow an estimated handicap in SundayStroke Golf GPS'),
@@ -68,6 +69,7 @@ export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
 export const CRUMB_LABELS: Readonly<Record<string, string>> = {
   '/tracer/': 'Tracer',
   '/tracer/disc-golf/': 'Disc golf',
+  '/mac/': 'Tracer for Mac',
   '/golf-gps/': 'Golf GPS',
   '/golf-gps/scorecard/': 'Scorecard',
   '/golf-gps/handicap/': 'Handicap tracker',

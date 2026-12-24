@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NavBar from '../../components/NavBar.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import HighlightGrid from '../../components/HighlightGrid.astro';
+import PageSection from '../../components/PageSection.astro';
+import Prose from '../../components/Prose.astro';
+import TracerFaqList from '../../components/TracerFaqList.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { sitePath } from '../../utils/paths';
+import { MAC_DOWNLOAD_URL, MAC_FAQS, MAC_FEATURES, MAC_NOT_YET, MAC_REQUIREMENTS } from '../../data/mac';
+import type { Highlight } from '../../types/feature';
+
+const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight => ({ tag: 'On the Mac today', title: feature.title, body: feature.body }));
+---
+<Layout
+  title="SundayStroke Tracer for Mac | SundayStroke"
+  description="Download SundayStroke Tracer for Mac: trace golf, disc golf and any other flight on your Mac videos, a whole range session at once. Free download for Apple silicon Macs on macOS 26, no account needed."
+  banner={null}
+  faqs={MAC_FAQS}
+>
+  <NavBar />
+  <main id="main" tabindex="-1">
+    <section class="ss-stage overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+      <div class="container max-w-6xl">
+        <div class="mx-auto flex max-w-4xl flex-col items-center gap-8 text-center">
+          <div class="ss-rise flex items-center gap-3.5">
+            <AppIcon app="tracer" size={56} />
+            <span class="ss-soft text-subhead">SundayStroke Tracer · Mac</span>
+          </div>
+          <h1 class="ss-display ss-rise text-[44px] [--delay:80ms] sm:text-[60px] lg:text-[76px]">
+            Tracer for Mac. <span class="ss-accent">Your flights, on the big screen.</span>
+          </h1>
+          <p class="ss-soft ss-rise max-w-2xl text-body-lg [--delay:160ms]">
+            Drop in a golf, disc golf or range video and draw its flight on your Mac. No account, no sign-in.
+          </p>
+          <div class="ss-rise flex flex-col items-center gap-3 [--delay:240ms]">
+            <a href={MAC_DOWNLOAD_URL} class="ss-btn ss-btn--primary" data-mac-download>Download for Mac</a>
+            <p class="ss-soft text-caption">{MAC_REQUIREMENTS.chip} · {MAC_REQUIREMENTS.minimumMacos} · Free</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28">
+      <div class="container max-w-6xl">
+        <HighlightGrid highlights={HIGHLIGHTS} />
+      </div>
+    </section>
+
+    <PageSection heading="Without an account">
+      <Prose>
+        <p>
+          The Mac app has no sign-in yet. Everything above works without an account, and nothing in it is locked behind Premium.
+          It keeps its own library on your Mac and does not open projects made on your iPhone.
+        </p>
+        <h3>Not on the Mac yet</h3>
+        <ul>
+          {MAC_NOT_YET.map((line) => <li>{line}</li>)}
+        </ul>
+        <p>These are on the iPhone today. For them, get Tracer for iPhone:</p>
+        <StoreButtons target={{ app: 'tracer', campaign: 'web-tracer-mac' }} surface="ground" />
+      </Prose>
+    </PageSection>
+
+    <PageSection heading="System requirements">
+      <Prose>
+        <ul>
+          <li>{MAC_REQUIREMENTS.chip}. Intel Macs are not supported.</li>
+          <li>{MAC_REQUIREMENTS.minimumMacos}.</li>
+        </ul>
+        <p>
+          <a href={MAC_DOWNLOAD_URL}>Download SundayStroke for Mac</a>. The download always serves the newest version, and the
+          app updates itself after that.
+        </p>
+      </Prose>
+    </PageSection>
+
+    <PageSection heading="Questions">
+      <Prose>
+        <TracerFaqList faqs={MAC_FAQS} />
+        <p>
+          On your iPhone? See <a href={sitePath('/tracer/')}>Tracer for iPhone</a>. Something wrong with the Mac app? Write to us from the
+          <a href={sitePath('/support')}>support page</a>.
+        </p>
+      </Prose>
+    </PageSection>
+  </main>
+  <SiteFooter />
+</Layout>

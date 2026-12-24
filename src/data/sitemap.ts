@@ -14,6 +14,7 @@ const STATIC_PAGES: readonly string[] = [
   '/',
   '/tracer/',
   '/tracer/disc-golf/',
+  '/mac/',
   '/golf-gps/',
   '/golf-gps/scorecard/',
   '/golf-gps/handicap/',

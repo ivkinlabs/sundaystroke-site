@@ -31,6 +31,7 @@ export const CRAWLER_GROUP_LABELS: Readonly<Record<CrawlerPurpose, string>> = {
 export const PAGE_INTENTS: readonly PageLink[] = [
   { path: '/tracer/', title: 'Golf ball tracer app for iPhone', summary: 'Add a TV-style tracer to the golf shots on a swing video on iPhone, filmed handheld, without a tripod or a computer.' },
   { path: '/tracer/disc-golf/', title: 'Disc golf tracer app for iPhone', summary: 'Draw the flight of a disc golf drive, approach or putt on an iPhone video.' },
+  { path: '/mac/', title: 'SundayStroke Tracer for Mac', summary: 'A free download for Apple silicon Macs on macOS 26 that traces golf, disc golf and range session videos, with no account needed.' },
   { path: '/golf-gps/', title: 'SundayStroke Golf GPS for iPhone', summary: 'Yardages to a movable Target and the pin on a satellite map of each hole, a scorecard and saved rounds, free and without ads.' },
   { path: '/golf-gps/scorecard/', title: 'Free golf scorecard app for iPhone', summary: 'Keep score hole by hole, see the total against par and save every round.' },
   { path: '/golf-gps/handicap/', title: 'Golf handicap tracker app for iPhone', summary: 'Follow an estimated handicap from the rounds you play, without joining a club.' },
