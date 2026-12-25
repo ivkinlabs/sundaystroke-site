@@ -9,7 +9,7 @@ import { APP_PRICING, formatUsd } from '../src/data/pricing.ts';
 
 const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
-const FROZEN_PAGES = ['privacy', 'terms', 'support', 'community', 'manual-tracing'];
+const FROZEN_PAGES = ['privacy', 'terms', 'support', 'community', 'manual-tracing', 'survey'];
 const OUR_APP_IDS = ['6821717424', '6762449303'];
 const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/', 'mac/'];
 const COPY_RULES = [

@@ -1,0 +1,81 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import { APP_NAME, SUPPORT_EMAIL } from '../data/site';
+import { SURVEY_FOUND, SURVEY_HONEYPOT, SURVEY_SCALES, SURVEY_SPORT, SURVEY_WISH_MAX } from '../data/survey';
+import { sitePath } from '../utils/paths';
+import { scaleValues } from '../utils/survey';
+import type { SurveyQuestion } from '../types/survey';
+
+const CHOICE_QUESTIONS: readonly SurveyQuestion<string, string>[] = [SURVEY_FOUND, SURVEY_SPORT];
+---
+<ContentPage
+  pageTitle={`Survey · ${APP_NAME}`}
+  description={`Five quick questions about ${APP_NAME}: how you found it, what you trace and what we should build next.`}
+  heading="Help us shape SundayStroke"
+  banner={null}
+>
+  <p>
+    Five questions, about a minute. We read every answer when we decide what to build and fix next. We don't ask for your
+    name or email; the <a href={sitePath('/privacy')}>Privacy Policy</a> says what we keep.
+  </p>
+
+  <form class="not-prose my-8 flex flex-col gap-8" id="survey-form" novalidate>
+    {CHOICE_QUESTIONS.map((question) => (
+      <fieldset class="flex flex-col gap-3">
+        <legend class="mb-3 font-display text-[20px] font-semibold text-ink">{question.question}</legend>
+        {question.choices.map((choice) => (
+          <label class="ss-card flex cursor-pointer items-center gap-3 rounded-sm px-4 py-3 text-body-lg text-ink">
+            <input type="radio" name={question.name} value={choice.value} required />
+            {choice.label}
+          </label>
+        ))}
+      </fieldset>
+    ))}
+
+    {SURVEY_SCALES.map((scale) => (
+      <fieldset class="flex flex-col gap-3">
+        <legend class="mb-3 font-display text-[20px] font-semibold text-ink">{scale.question}</legend>
+        <div class="flex flex-col gap-2 self-start">
+          <div class="flex flex-wrap gap-2">
+            {scaleValues(scale).map((value) => (
+              <label class="ss-card flex min-w-[48px] cursor-pointer flex-col items-center gap-1 rounded-sm px-3 py-2 text-body-lg text-ink">
+                <input type="radio" name={scale.name} value={String(value)} required aria-label={`${value}${value === scale.lowest ? `, ${scale.lowestLabel}` : value === scale.highest ? `, ${scale.highestLabel}` : ''}`} />
+                <span aria-hidden="true">{value}</span>
+              </label>
+            ))}
+          </div>
+          <p class="flex justify-between text-sm text-ink-soft" aria-hidden="true">
+            <span>{scale.lowest}: {scale.lowestLabel}</span>
+            <span>{scale.highest}: {scale.highestLabel}</span>
+          </p>
+        </div>
+      </fieldset>
+    ))}
+
+    <label class="flex flex-col gap-3">
+      <span class="font-display text-[20px] font-semibold text-ink">What one thing should we build or fix next? <span class="text-ink-soft">(optional)</span></span>
+      <textarea class="ss-card min-h-[140px] w-full rounded-sm px-4 py-3 text-body-lg text-ink" name="wish" maxlength={SURVEY_WISH_MAX}></textarea>
+    </label>
+
+    <label class="sr-only" aria-hidden="true">
+      Leave this empty
+      <input type="text" name={SURVEY_HONEYPOT} tabindex="-1" autocomplete="off" />
+    </label>
+
+    <div class="flex flex-col gap-3">
+      <button type="submit" class="ss-btn ss-btn--primary self-start" id="survey-send">Send answers</button>
+      <p class="text-ink-soft" id="survey-status" aria-live="polite"></p>
+      <p class="text-ink" id="survey-failure" role="alert" hidden>
+        Your answers didn't send. Try again in a minute, or email them to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+      </p>
+    </div>
+  </form>
+
+  <div class="ss-stage my-8 rounded-lg p-7" id="survey-thanks" tabindex="-1" hidden>
+    <p class="font-display text-[26px] font-semibold">Thank you. Your answers reached us.</p>
+  </div>
+</ContentPage>
+
+<script>
+  import '../scripts/surveyForm';
+</script>
