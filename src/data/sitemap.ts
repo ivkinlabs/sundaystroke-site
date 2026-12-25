@@ -30,6 +30,7 @@ const STATIC_PAGES: readonly string[] = [
   '/support',
   '/community',
   '/manual-tracing',
+  '/survey',
 ];
 
 function lastmodFor(path: string): string {

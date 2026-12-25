@@ -8,7 +8,7 @@ export const APPLE_SUBSCRIPTIONS_HELP_URL: string = 'https://support.apple.com/e
 export const SUPPORT_EMAIL: string = 'support@sundaystroke.com';
 export const PRIVACY_EMAIL: string = 'privacy@sundaystroke.com';
 export const LEGAL_EFFECTIVE_DATE: string = '25 October 2026';
-export const PRIVACY_EFFECTIVE_DATE: string = '9 December 2026';
+export const PRIVACY_EFFECTIVE_DATE: string = '25 December 2026';
 export const GOLF_GPS_SITE_URL: string = 'https://golfgps.ai';
 export const AI_ASSISTED_NOTE: string = 'AI-assisted, checked by a person';
 export const CONTENT_BYLINE: string = 'The SundayStroke team';
@@ -46,7 +46,7 @@ export const MORE_LINKS: readonly NavLink[] = [
 
 export const NAV_LINKS: readonly NavLink[] = [...APP_LINKS, ...CONTENT_LINKS, { href: sitePath('/support'), label: 'Support' }];
 
-export const FROZEN_PATHS: readonly string[] = ['/privacy', '/terms', '/support', '/community', '/manual-tracing'];
+export const FROZEN_PATHS: readonly string[] = ['/privacy', '/terms', '/support', '/community', '/manual-tracing', '/survey'];
 
 export const SITE_URL: string = 'https://sundaystroke.com';
 export const BRAND_NAME: string = 'SundayStroke';

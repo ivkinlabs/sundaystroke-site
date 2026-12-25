@@ -1,6 +1,7 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
 import { APP_NAME, PRIVACY_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../data/site';
+import { sitePath } from '../utils/paths';
 ---
 <ContentPage
   pageTitle={`Privacy Policy · ${APP_NAME}`}
@@ -30,6 +31,7 @@ import { APP_NAME, PRIVACY_EFFECTIVE_DATE, PRIVACY_EMAIL, PUBLISHER } from '../d
     <li><strong>Crash and error reports</strong>, so we can fix problems.</li>
     <li><strong>Purchases</strong>: your subscription status, so you can use and restore it.</li>
     <li><strong>Messages you send us</strong> through the feedback form, with the name and email you give.</li>
+    <li><strong>Survey answers</strong> you send from our <a href={sitePath('/survey')}>survey page</a>: your choices, two scores and your comment. The survey asks for no name, email or account ID.</li>
     <li><strong>Sign in with Apple</strong>, only if you choose it in Settings: the ID Apple creates for your account with our app, so your other devices open the same account and your subscription. We don't ask Apple for your name or email.</li>
   </ul>
   <p>This information is linked to an anonymous ID the app creates, not to your name.</p>
