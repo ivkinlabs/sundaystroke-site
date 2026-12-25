@@ -1,41 +1,58 @@
-import { SURVEY_CHOICE_QUESTIONS, SURVEY_HONEYPOT, SURVEY_SCALES } from '../data/survey';
-import type { SurveyPlatform, SurveyReading } from '../types/survey';
+import { SURVEY_FOUND, SURVEY_HONEYPOT, SURVEY_SCALES, SURVEY_SPORT } from '../data/survey';
+import type { SurveyPlatform, SurveyQuestion, SurveyReading, SurveyScale } from '../types/survey';
 
 const APPS: readonly SurveyPlatform[] = ['ios', 'mac'];
-const APPLE_MOBILE = /\b(?:iPhone|iPad|iPod)\b/;
 
-export function surveyPlatform(search: string, userAgent: string): SurveyPlatform {
+type Picked<Value extends string> = { ok: true; value: Value } | { ok: false; missing: string };
+
+export function surveyPlatform(search: string): SurveyPlatform {
   const from = new URLSearchParams(search).get('from');
-  const named = APPS.find((app) => app === from);
-  if (named !== undefined) return named;
-  return APPLE_MOBILE.test(userAgent) ? 'ios' : 'web';
+  return APPS.find((app) => app === from) ?? 'web';
+}
+
+export function scaleValues(scale: SurveyScale): readonly number[] {
+  return Array.from({ length: scale.highest - scale.lowest + 1 }, (_, index) => scale.lowest + index);
+}
+
+function pickChoice<Name extends string, Value extends string>(values: ReadonlyMap<string, string>, question: SurveyQuestion<Name, Value>): Picked<Value> {
+  const given = values.get(question.name);
+  const choice = question.choices.find((option) => option.value === given);
+  return choice === undefined ? { ok: false, missing: question.question } : { ok: true, value: choice.value };
+}
+
+function pickScore(values: ReadonlyMap<string, string>, scale: SurveyScale): { ok: true; value: number } | { ok: false; missing: string } {
+  const text = values.get(scale.name) ?? '';
+  const score = Number(text);
+  if (text === '' || !Number.isInteger(score) || score < scale.lowest || score > scale.highest) return { ok: false, missing: scale.question };
+  return { ok: true, value: score };
+}
+
+function scale(name: SurveyScale['name']): SurveyScale {
+  const found = SURVEY_SCALES.find((candidate) => candidate.name === name);
+  if (found === undefined) throw new Error(`No survey scale ${name}`);
+  return found;
 }
 
 export function readSurvey(values: ReadonlyMap<string, string>, platform: SurveyPlatform): SurveyReading {
-  const choices: Record<string, string> = {};
-  for (const question of SURVEY_CHOICE_QUESTIONS) {
-    const value = values.get(question.name) ?? '';
-    if (!question.choices.some((choice) => choice.value === value)) return { ok: false, missing: question.question };
-    choices[question.name] = value;
-  }
-  const scores: Record<string, number> = {};
-  for (const scale of SURVEY_SCALES) {
-    const text = values.get(scale.name) ?? '';
-    const score = Number(text);
-    if (text === '' || !Number.isInteger(score) || score < scale.lowest || score > scale.highest) return { ok: false, missing: scale.question };
-    scores[scale.name] = score;
-  }
+  const found = pickChoice(values, SURVEY_FOUND);
+  if (!found.ok) return found;
+  const sport = pickChoice(values, SURVEY_SPORT);
+  if (!sport.ok) return sport;
+  const tracking = pickScore(values, scale('tracking'));
+  if (!tracking.ok) return tracking;
+  const recommend = pickScore(values, scale('recommend'));
+  if (!recommend.ok) return recommend;
   const wish = (values.get('wish') ?? '').trim();
   return {
     ok: true,
     body: {
       platform,
-      found: choices.found,
-      sport: choices.sport,
-      tracking: scores.tracking,
-      recommend: scores.recommend,
+      found: found.value,
+      sport: sport.value,
+      tracking: tracking.value,
+      recommend: recommend.value,
       wish: wish === '' ? null : wish,
-      company: values.get(SURVEY_HONEYPOT) ?? '',
+      leave_empty: values.get(SURVEY_HONEYPOT) ?? '',
     },
   };
 }

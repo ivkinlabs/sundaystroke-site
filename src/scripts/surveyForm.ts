@@ -24,7 +24,7 @@ function formValues(): ReadonlyMap<string, string> {
 async function submit(event: SubmitEvent): Promise<void> {
   event.preventDefault();
   failure.hidden = true;
-  const reading = readSurvey(formValues(), surveyPlatform(window.location.search, navigator.userAgent));
+  const reading = readSurvey(formValues(), surveyPlatform(window.location.search));
   if (!reading.ok) {
     status.textContent = `Please answer: ${reading.missing}`;
     return;

@@ -1,12 +1,12 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
 import { APP_NAME, SUPPORT_EMAIL } from '../data/site';
-import { SURVEY_CHOICE_QUESTIONS, SURVEY_HONEYPOT, SURVEY_SCALES, SURVEY_WISH_MAX } from '../data/survey';
+import { SURVEY_FOUND, SURVEY_HONEYPOT, SURVEY_SCALES, SURVEY_SPORT, SURVEY_WISH_MAX } from '../data/survey';
 import { sitePath } from '../utils/paths';
+import { scaleValues } from '../utils/survey';
+import type { SurveyQuestion } from '../types/survey';
 
-function scaleValues(lowest: number, highest: number): readonly number[] {
-  return Array.from({ length: highest - lowest + 1 }, (_, index) => lowest + index);
-}
+const CHOICE_QUESTIONS: readonly SurveyQuestion<string, string>[] = [SURVEY_FOUND, SURVEY_SPORT];
 ---
 <ContentPage
   pageTitle={`Survey · ${APP_NAME}`}
@@ -20,7 +20,7 @@ function scaleValues(lowest: number, highest: number): readonly number[] {
   </p>
 
   <form class="not-prose my-8 flex flex-col gap-8" id="survey-form" novalidate>
-    {SURVEY_CHOICE_QUESTIONS.map((question) => (
+    {CHOICE_QUESTIONS.map((question) => (
       <fieldset class="flex flex-col gap-3">
         <legend class="mb-3 font-display text-[20px] font-semibold text-ink">{question.question}</legend>
         {question.choices.map((choice) => (
@@ -36,18 +36,18 @@ function scaleValues(lowest: number, highest: number): readonly number[] {
       <fieldset class="flex flex-col gap-3">
         <legend class="mb-3 font-display text-[20px] font-semibold text-ink">{scale.question}</legend>
         <div class="flex flex-col gap-2 self-start">
-        <div class="flex flex-wrap gap-2">
-          {scaleValues(scale.lowest, scale.highest).map((value) => (
-            <label class="ss-card flex min-w-[48px] cursor-pointer flex-col items-center gap-1 rounded-sm px-3 py-2 text-body-lg text-ink">
-              <input type="radio" name={scale.name} value={String(value)} required aria-label={`${value}${value === scale.lowest ? `, ${scale.lowestLabel}` : value === scale.highest ? `, ${scale.highestLabel}` : ''}`} />
-              <span aria-hidden="true">{value}</span>
-            </label>
-          ))}
-        </div>
-        <p class="flex justify-between text-sm text-ink-soft" aria-hidden="true">
-          <span>{scale.lowest}: {scale.lowestLabel}</span>
-          <span>{scale.highest}: {scale.highestLabel}</span>
-        </p>
+          <div class="flex flex-wrap gap-2">
+            {scaleValues(scale).map((value) => (
+              <label class="ss-card flex min-w-[48px] cursor-pointer flex-col items-center gap-1 rounded-sm px-3 py-2 text-body-lg text-ink">
+                <input type="radio" name={scale.name} value={String(value)} required aria-label={`${value}${value === scale.lowest ? `, ${scale.lowestLabel}` : value === scale.highest ? `, ${scale.highestLabel}` : ''}`} />
+                <span aria-hidden="true">{value}</span>
+              </label>
+            ))}
+          </div>
+          <p class="flex justify-between text-sm text-ink-soft" aria-hidden="true">
+            <span>{scale.lowest}: {scale.lowestLabel}</span>
+            <span>{scale.highest}: {scale.highestLabel}</span>
+          </p>
         </div>
       </fieldset>
     ))}

@@ -1,34 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import { readSurvey, surveyPlatform } from './survey';
-
-const IPHONE_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1';
-const MAC_SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15';
+import { SURVEY_SCALES } from '../data/survey';
+import { readSurvey, scaleValues, surveyPlatform } from './survey';
 
 describe('surveyPlatform', () => {
   it('takes the app named in ?from', () => {
-    expect(surveyPlatform('?from=mac', IPHONE_SAFARI)).toBe('mac');
-    expect(surveyPlatform('?from=ios', MAC_SAFARI)).toBe('ios');
-  });
-
-  it('counts an iPhone browser as the phone app when nothing is named', () => {
-    expect(surveyPlatform('', IPHONE_SAFARI)).toBe('ios');
+    expect(surveyPlatform('?from=mac')).toBe('mac');
+    expect(surveyPlatform('?from=ios')).toBe('ios');
   });
 
   it('counts anything else as the web', () => {
-    expect(surveyPlatform('', MAC_SAFARI)).toBe('web');
-    expect(surveyPlatform('?from=android', MAC_SAFARI)).toBe('web');
+    expect(surveyPlatform('')).toBe('web');
+    expect(surveyPlatform('?from=android')).toBe('web');
+  });
+});
+
+describe('scaleValues', () => {
+  it('lists every score from the lowest to the highest', () => {
+    expect(scaleValues(SURVEY_SCALES[0])).toEqual([1, 2, 3, 4, 5]);
+    expect(scaleValues(SURVEY_SCALES[1])).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 });
 
 function answers(overrides: Record<string, string> = {}): ReadonlyMap<string, string> {
-  return new Map(Object.entries({ found: 'friend', sport: 'disc_golf', tracking: '4', recommend: '0', wish: '  Trace two throws in one video. ', company: '', ...overrides }));
+  return new Map(Object.entries({ found: 'friend', sport: 'disc_golf', tracking: '4', recommend: '0', wish: '  Trace two throws in one video. ', leave_empty: '', ...overrides }));
 }
 
 describe('readSurvey', () => {
   it('builds the body the feedback service takes', () => {
     expect(readSurvey(answers(), 'mac')).toEqual({
       ok: true,
-      body: { platform: 'mac', found: 'friend', sport: 'disc_golf', tracking: 4, recommend: 0, wish: 'Trace two throws in one video.', company: '' },
+      body: { platform: 'mac', found: 'friend', sport: 'disc_golf', tracking: 4, recommend: 0, wish: 'Trace two throws in one video.', leave_empty: '' },
     });
   });
 
@@ -49,7 +50,7 @@ describe('readSurvey', () => {
   });
 
   it('passes the hidden field on, so the service can drop a bot', () => {
-    const reading = readSurvey(answers({ company: 'Cheap Golf Deals' }), 'web');
-    expect(reading.ok && reading.body.company).toBe('Cheap Golf Deals');
+    const reading = readSurvey(answers({ leave_empty: 'Cheap Golf Deals' }), 'web');
+    expect(reading.ok && reading.body.leave_empty).toBe('Cheap Golf Deals');
   });
 });
