@@ -28,6 +28,12 @@ function rangeText(range: WordRange): string {
 }
 
 describe('the Sunday writer prompt', () => {
+  it('fixes what the checker rejects and checks again before it gives up', () => {
+    expect(PROMPT).toContain('A failed check is not the end of the run');
+    expect(PROMPT).toContain('up to 3 checks in all');
+    expect(PROMPT).not.toContain("Don't touch the issue file after it.");
+  });
+
   it('writes the long issue, not story sections', () => {
     expect(PROMPT).toContain('`format` = "long"');
     expect(PROMPT).toContain('SundayLongIssue');
