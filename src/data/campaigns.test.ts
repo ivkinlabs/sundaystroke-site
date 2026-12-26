@@ -50,6 +50,19 @@ describe('appStoreUrl', () => {
     );
   });
 
+  it('opens the Disc golf custom product page from the disc golf page', () => {
+    const params = new URL(appStoreUrl({ app: 'tracer', campaign: 'web-tracer-discgolf' }, '123456')).searchParams;
+    expect(params.get('ppid')).toBe('12db2d05-b290-480e-9965-d5b008e0a484');
+    expect(params.get('ct')).toBe('web-tracer-discgolf');
+  });
+
+  it('opens the default product page from every other campaign', () => {
+    const others = EVERY_TARGET.filter((target) => target.campaign !== 'web-tracer-discgolf');
+    for (const target of others) {
+      expect(new URL(appStoreUrl(target, '123456')).searchParams.has('ppid')).toBe(false);
+    }
+  });
+
   it('refuses an empty provider token', () => {
     expect(() => appStoreUrl({ app: 'tracer', campaign: 'web-tracer-howto' }, '')).toThrow();
   });
