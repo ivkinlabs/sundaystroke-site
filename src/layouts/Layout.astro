@@ -82,5 +82,11 @@ const jsonLd: string = serializeJsonLd(structuredData(facts, canonicalUrl));
     <a href="#main" class="sr-only z-[60] rounded-pill bg-ink px-5 py-3 font-semibold text-ground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
     <slot />
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beaconConfig}></script>
+    <script>
+      import { SITE_ANALYTICS } from '../data/siteAnalytics';
+      import { startSiteAnalytics } from '../lib/startSiteAnalytics';
+
+      startSiteAnalytics(SITE_ANALYTICS);
+    </script>
   </body>
 </html>

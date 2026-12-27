@@ -19,9 +19,12 @@ const canonical: string = new URL(desktopPath, SITE_URL).href;
     <script>
       import { APP_STORE_PROVIDER_TOKEN } from '../data/campaigns';
       import { endCardDestination } from '../data/endCard';
+      import { SITE_ANALYTICS } from '../data/siteAnalytics';
+      import { startSiteAnalytics } from '../lib/startSiteAnalytics';
       import { sitePath } from '../utils/paths';
 
       const destination: string = endCardDestination(navigator.userAgent, navigator.maxTouchPoints, APP_STORE_PROVIDER_TOKEN);
+      startSiteAnalytics(SITE_ANALYTICS);
       window.location.replace(destination.startsWith('/') ? sitePath(destination) : destination);
     </script>
   </head>
