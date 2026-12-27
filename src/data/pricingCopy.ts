@@ -55,7 +55,7 @@ export const PRICING_FAQS: readonly FaqItem[] = [
   },
   {
     question: `Is ${TRACER.appName} free?`,
-    answer: `Yes, to download and to try. The free version includes automatic golf ball tracking, Any sport for discs and putts, the Floodlit and White lines, and saves and shares ${freeLimit(APP_TIERS.tracer, 'Saves and shares')}, with a small watermark and an end card. Premium removes the watermark and the end card and makes saves unlimited.`,
+    answer: `Yes, to download and to try. The free version includes automatic golf ball tracking, disc tracking, putts drawn by hand, the Floodlit and White lines, and saves and shares ${freeLimit(APP_TIERS.tracer, 'Saves and shares')}, with a small watermark and an end card. Premium removes the watermark and the end card and makes saves unlimited.`,
   },
   {
     question: `What is the cheapest way to get Tracer ${TRACER.paidTierName}?`,

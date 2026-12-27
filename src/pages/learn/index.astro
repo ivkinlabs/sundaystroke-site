@@ -5,7 +5,7 @@ import TracerFaqList from '../../components/TracerFaqList.astro';
 import { TUTORIALS } from '../../data/tutorials';
 import { sitePath } from '../../utils/paths';
 import { TRACER_HOWTO_CALLS, TRACER_HOWTO_TARGET } from '../../data/storeCalls';
-import type { FaqItem, TracingModeRow } from '../../types/tutorial';
+import type { FaqItem, FilmingPositionRow, TracingModeRow } from '../../types/tutorial';
 
 const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'A golf ball in the air: drive, iron, wedge or chip', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Trace a golf shot' },
@@ -14,10 +14,30 @@ const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'A line that drifts, stops early or crosses a tree', mode: 'The mode you traced it in', guideSlug: 'fix-a-trace-by-hand', guideLabel: 'Fix a tracer line' },
 ];
 
+const FILMING_ROWS: readonly FilmingPositionRow[] = [
+  { shot: 'Golf drive or iron', stand: '3 to 4 meters behind the golfer, a step to the side', keepInFrame: 'The strike, the sky and the landing' },
+  { shot: 'Disc golf drive', stand: '3 to 5 meters behind the tee pad, a step to the side of the run-up', keepInFrame: 'The release and as much of the flight as fits' },
+  { shot: 'Disc golf approach', stand: 'To the side, far enough back for the whole curve', keepInFrame: 'The release, the top of the flight and the basket' },
+  { shot: 'Disc golf putt', stand: 'Behind the putter, or 2 to 3 meters to the side of the basket', keepInFrame: 'The release and the chains' },
+  { shot: 'Golf putt', stand: 'Behind the ball, phone low', keepInFrame: 'The hole, for the whole roll' },
+];
+
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Which guide should I start with?',
     answer: 'Use the golf guide for automatic golf ball tracing, the disc guide for Disc golf and Other sport, and the repair guide when an existing trace needs correcting.',
+  },
+  {
+    question: 'How long does a trace take?',
+    answer: 'Golf tracking starts once you pick the clip, and disc tracking once you mark the disc. After that it depends on the clip: a clear golf shot may need nothing more than a look at the landing, while a disc that passes behind trees needs a few points.',
+  },
+  {
+    question: 'Can I use a video someone sent me?',
+    answer: 'Yes, once it is saved in Photos. Ask for the original file: chat apps often shrink a video, and a smaller picture makes the ball or disc harder to follow.',
+  },
+  {
+    question: 'Which features in the guides need Premium?',
+    answer: 'Tracking, correcting the line and the Floodlit and White looks are free. The guides say so wherever a step uses Premium, such as the distance label, the tail or see-through segments.',
   },
   {
     question: 'Do I need a tripod or a computer?',
@@ -36,7 +56,7 @@ const FAQS: readonly FaqItem[] = [
 >
   <p>
     Three guides, each worked on a real clip from <a href={sitePath('/tracer/')}>SundayStroke Tracer</a>. Golf mode follows a golf ball
-    on its own. Disc golf follows a disc from the frame where you tap it at the release. Other sport is for putts and anything else: the line runs through points you place.
+    on its own. Disc golf follows a disc from the frame where you mark it at the release. Other sport is for putts and anything else: the line runs through points you place.
   </p>
 
   <div class="not-prose my-10 grid gap-6 sm:grid-cols-3">
@@ -53,6 +73,33 @@ const FAQS: readonly FaqItem[] = [
       ))}
     </tbody>
   </table>
+
+  <h2>The five steps every trace shares</h2>
+  <ol>
+    <li><strong>Pick the clip.</strong> Tap Trace a shot and choose the video from Photos.</li>
+    <li><strong>Set the start.</strong> Golf finds the strike for you. For a disc, scroll to the release, tap the disc and tap Track the disc.</li>
+    <li><strong>Check both ends.</strong> The line should begin on the ball or disc and end where it comes down. Most bad traces are wrong at one end.</li>
+    <li><strong>Pick a look.</strong> Tap Next, then choose a line that stands out from the background.</li>
+    <li><strong>Save it.</strong> Tap the Export chip, then Save or Share.</li>
+  </ol>
+
+  <h2>Where to stand when you film</h2>
+  <p>A clip where you can see the flight is a clip that traces well. Use the 1x lens, and keep recording until it lands.</p>
+  <table>
+    <thead><tr><th>Shot</th><th>Where to stand</th><th>Keep in the picture</th></tr></thead>
+    <tbody>
+      {FILMING_ROWS.map((row) => <tr><td>{row.shot}</td><td>{row.stand}</td><td>{row.keepInFrame}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2>What makes a clip hard to trace</h2>
+  <ul>
+    <li><strong>White on white.</strong> A white ball or disc against pale cloud is the hardest case. Trees, a hill or blue sky behind the early flight help.</li>
+    <li><strong>The wide lens.</strong> On 0.5x, a ball or disc shrinks to a few pixels.</li>
+    <li><strong>A late start or an early stop.</strong> Without the strike or the landing in the clip, one end of the line is a guess.</li>
+    <li><strong>A body in the way.</strong> If the player hides the ball at the strike, step to the side before the next one.</li>
+    <li><strong>Things that cross the flight.</strong> Birds, branches and other balls can pull a line away. <a href={sitePath('/learn/fix-a-trace-by-hand/')}>Fixing a line</a> covers each case.</li>
+  </ul>
 
   <h2>Questions</h2>
   <TracerFaqList faqs={FAQS} />

@@ -9,7 +9,7 @@ import Prose from '../../components/Prose.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { sitePath } from '../../utils/paths';
-import { MAC_DOWNLOAD_URL, MAC_FAQS, MAC_FEATURES, MAC_NOT_YET, MAC_REQUIREMENTS } from '../../data/mac';
+import { MAC_DOWNLOAD_URL, MAC_FAQS, MAC_FEATURES, MAC_NOT_YET, MAC_REQUIREMENTS, MAC_SHORTCUTS } from '../../data/mac';
 import type { Highlight } from '../../types/feature';
 
 const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight => ({ tag: 'On the Mac today', title: feature.title, body: feature.body }));
@@ -48,6 +48,59 @@ const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight =
         <HighlightGrid highlights={HIGHLIGHTS} />
       </div>
     </section>
+
+    <PageSection heading="Trace a golf shot on your Mac">
+      <Prose>
+        <ol>
+          <li>Drop the video on the window, or press ⌘O and pick it.</li>
+          <li>Wait while the app finds the strike and follows the ball.</li>
+          <li>Play it back. If the line starts wrong, move the playhead to the strike and track again with ⇧⌘T.</li>
+          <li>Drag the landing to where the ball came down, then drag the top of the line up or down if the flight is too high or too flat.</li>
+          <li>Pick a line style and a landing effect, then export with ⌥⌘E.</li>
+        </ol>
+        <p>
+          A big screen makes the small corrections easier. You can see a ball that is only a few pixels wide, and the arrow keys
+          move one frame at a time.
+        </p>
+      </Prose>
+    </PageSection>
+
+    <PageSection heading="Trace a disc golf throw on your Mac">
+      <Prose>
+        <ol>
+          <li>Press ⌥⌘O and pick the throw.</li>
+          <li>Move the playhead to the frame where the disc has left the hand, and click the disc. The app follows it and draws the line.</li>
+          <li>If the line goes wrong, place a point on the disc and press ⌘T to track again from there.</li>
+          <li>Trim either end, add points where the line leaves the disc and drag the landing into place.</li>
+          <li>Style the line and export it.</li>
+        </ol>
+        <p>
+          Which frame to click, and where to film from, is the same as on the phone. See
+          <a href={sitePath('/tracer/disc-golf/')}>the disc golf page</a> for both.
+        </p>
+      </Prose>
+    </PageSection>
+
+    <PageSection heading="Turn a range session into clips">
+      <Prose>
+        <p>
+          Leave the camera running for the whole bucket, then press ⇧⌘O and pick the recording. The app lists every shot it finds in a
+          grid. Check them, keep the ones you like, and save each as its own traced shot. You can export them as separate movies or join them
+          into one video.
+        </p>
+      </Prose>
+    </PageSection>
+
+    <PageSection heading="Keyboard shortcuts">
+      <Prose>
+        <table>
+          <thead><tr><th>To do this</th><th>Press</th></tr></thead>
+          <tbody>
+            {MAC_SHORTCUTS.map((shortcut) => <tr><td>{shortcut.action}</td><td>{shortcut.keys}</td></tr>)}
+          </tbody>
+        </table>
+      </Prose>
+    </PageSection>
 
     <PageSection heading="Without an account">
       <Prose>

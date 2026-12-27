@@ -2,22 +2,65 @@
 import ArticlePage from '../../components/ArticlePage.astro';
 import { SUNDAY_PAGES } from '../../data/sunday';
 import { sitePath } from '../../utils/paths';
+import { isLongIssue } from '../../lib/sundayIssue';
+import type { SundayLongIssue } from '../../types/sunday';
 
+const LONG_ISSUES: readonly SundayLongIssue[] = SUNDAY_PAGES.filter(isLongIssue);
 ---
 <ArticlePage
-  pageTitle="The Sunday post · SundayStroke"
-  description="The week in golf and disc golf for club golfers: results, rules and tour news, with a link to every original story. Browse every issue of The Sunday post."
+  pageTitle="The Sunday post: weekly golf news, rules and drills · SundayStroke"
+  description="The week in golf and disc golf for club golfers: results, one rule explained, one drill to try, and a link to every original story. Browse every issue."
   heading="The Sunday post"
   dates={null}
   banner={null}
   calls={[]}
   faqs={[]}
 >
-  <p>The Sunday post is the week in golf and disc golf for club golfers: results, rules and tour news, with a link to every original story. Browse the issues below.</p>
-  <h2>Issues</h2>
+  <p>
+    The Sunday post is the week in golf and disc golf for club golfers: results, rules and tour news, with a link to every original
+    story. It takes about five minutes to read, and a new issue comes out on Sundays.
+  </p>
+
+  <h2>What is in an issue</h2>
   <ul>
-    {SUNDAY_PAGES.map((issue) => (
-      <li><a href={sitePath(`/sunday/${issue.slug}/`)}>Issue {issue.number}, {issue.date}</a>: {issue.summary}</li>
+    <li><strong>The lead.</strong> One story from the week, told in full, with our take on what it means for your own Sunday round.</li>
+    <li><strong>The rule of the week.</strong> One Rule of Golf that club golfers often get wrong, with a drawing and its number in the rule book.</li>
+    <li><strong>The drill.</strong> Something you can practise alone, with a drawing of the set-up.</li>
+    <li><strong>Quick hits.</strong> The other stories worth knowing, in a sentence or two each.</li>
+    <li><strong>This week's events.</strong> In weeks when there is something on: what, where, and a link to each event page.</li>
+  </ul>
+  <p>The first three issues were shorter, with news and a rule or a tip.</p>
+
+  <h2>Issues</h2>
+  {SUNDAY_PAGES.map((issue) => (
+    <>
+      <h3><a href={sitePath(`/sunday/${issue.slug}/`)}>Issue {issue.number}, {issue.date}</a></h3>
+      <p>{issue.summary}</p>
+      {isLongIssue(issue) && (
+        <ul>
+          <li><strong>Lead:</strong> {issue.lead.headline}</li>
+          <li><strong>Rule:</strong> {issue.rule.headline}</li>
+          <li><strong>Drill:</strong> {issue.drill.headline}</li>
+        </ul>
+      )}
+    </>
+  ))}
+
+  <h2>Every rule so far</h2>
+  <p>Looking for a ruling? Each links to the issue that explains it.</p>
+  <table>
+    <thead><tr><th>Rule</th><th>What it settles</th></tr></thead>
+    <tbody>
+      {LONG_ISSUES.map((issue) => (
+        <tr><td><a href={sitePath(`/sunday/${issue.slug}/`)}>{issue.rule.reference}</a></td><td>{issue.rule.headline}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Every drill so far</h2>
+  <ul>
+    {LONG_ISSUES.map((issue) => (
+      <li><a href={sitePath(`/sunday/${issue.slug}/`)}>{issue.drill.headline}</a>: {issue.drill.paragraphs[0]}</li>
     ))}
   </ul>
 </ArticlePage>

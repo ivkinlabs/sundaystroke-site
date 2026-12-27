@@ -1,5 +1,5 @@
 import type { FaqItem } from '../types/tutorial';
-import type { MacFeature, MacRequirements } from '../types/mac';
+import type { MacFeature, MacRequirements, MacShortcut } from '../types/mac';
 
 export const MAC_PAGE_PATH: string = '/mac/';
 export const MAC_RELEASE_BUCKET: string = 'https://pub-a8419a343cb544959b5d5d7eecb9f55d.r2.dev';
@@ -34,17 +34,27 @@ export const MAC_FEATURES: readonly MacFeature[] = [
   },
   {
     title: 'Style it and share it',
-    body: 'Line styles and a custom gradient, width, fade, light, depth and tail, landing effects, colour segments and a distance label with the number you type. Then Export Video (⌥⌘E), Share Video or Add Video to Photos.',
+    body: 'Line styles and a custom gradient, width, fade, light, depth and tail, motion and landing effects, slow motion at impact, colour segments and a distance label with the number you type. Then Export Video (⌥⌘E), Share Video or Add Video to Photos.',
   },
 ];
 
+export const MAC_SHORTCUTS: readonly MacShortcut[] = [
+  { action: 'Open a golf video', keys: '⌘O' },
+  { action: 'Open a disc golf video', keys: '⌥⌘O' },
+  { action: 'Open a video of another sport', keys: '⌃⌘O' },
+  { action: 'Find every shot in a long recording', keys: '⇧⌘O' },
+  { action: 'Track the golf ball again from the playhead', keys: '⇧⌘T' },
+  { action: 'Track the disc again from the point at the playhead', keys: '⌘T' },
+  { action: 'Reset the trace', keys: '⌥⌘R' },
+  { action: 'Export the video', keys: '⌥⌘E' },
+];
+
 export const MAC_NOT_YET: readonly string[] = [
-  'Motion effects on the line, slow motion at impact and the ball speed slider',
-  'Correcting the camera tilt by hand, the hang time readout and the tracking show',
-  'Cancelling a golf track while it runs, and choosing by hand which part of a long video to trace',
-  'Duplicating and deleting projects, and picking up the unfinished one',
+  'Correcting the camera tilt by hand, and the hang time card',
+  'Cancelling a golf track while it runs',
+  'Picking up the unfinished project when you open the app',
+  'One video that draws the line of every shot in it together',
   'Sign in, Premium and deleting an account',
-  'Settings, in-app help and sending feedback from the app',
 ];
 
 export const MAC_FAQS: readonly FaqItem[] = [

@@ -19,7 +19,7 @@ Most visitors arrive from search on a guide, comparison, handicap or Sunday post
 
 sundaystroke.com is the home of the SundayStroke brand, a family of two separate iPhone apps:
 
-- **SundayStroke Tracer** (App Store name "SundayStroke: Golf Ball Tracer", id 6821717424). Draws the flight of a golf ball or disc onto a video. It finds the strike and follows the ball on its own; Any sport mode follows a disc. No tripod needed: the line stays anchored when the phone moves. Looks, motion effects and landing effects; manual correction when tracking misses. Free with limited watermarked saves; Premium removes the watermark and unlocks more looks and effects.
+- **SundayStroke Tracer** (App Store name "SundayStroke: Golf Ball Tracer", id 6821717424). Draws the flight of a golf ball or disc onto a video. It finds the strike and follows the ball on its own; the Disc golf shot type follows a disc from the frame where it is marked. No tripod needed: the line stays anchored when the phone moves. Looks, motion effects and landing effects; manual correction when tracking misses. Free with limited watermarked saves; Premium removes the watermark and unlocks more looks and effects.
 - **SundayStroke Golf GPS** (App Store name "SundayStroke: GPS & Scorecard", id 6762449303, home-screen name "Golf GPS"). Yardages to the Target and the pin on a satellite map of each hole, a movable Target for layups, a scorecard that adds up, saved rounds. Free with no ads. Golf GPS Pro adds an estimated handicap, stats and shot tracking. Also has its own site at golfgps.ai.
 
 Success: a visitor understands which app does what within seconds, sees each app working, and taps through to the right App Store listing. Search readers get a clear, trustworthy answer and find the app that does the job.
@@ -35,7 +35,7 @@ Visitors read on a phone more than a desktop, often from a search result, someti
 ## Capabilities and Constraints
 
 - Astro 4 static site, Tailwind 3, deployed to GitHub Pages from `main`.
-- Frozen pages (privacy, terms, support, community, manual tracing) keep their exact text; only the owner approves changes.
+- Frozen pages (privacy, terms, support, community, manual tracing) keep their exact text; only the owner approves changes. The owner asked for fuller support, community and manual tracing pages on 2026-12-27.
 - Copy rules: target "shot tracer" and "golf shot tracer" hard in titles, H1s and metadata (owner decision, 2026-12-20); no prices; no "AI" claims about the apps; never claim nothing is uploaded; Tracer does not measure distance (the distance label shows the number the user types); the Golf GPS handicap is an estimate, not an official Handicap Index.
 - Each app is its own free download; never present them as one app.
 

@@ -37,10 +37,10 @@ export const TRACER_RIVALS = {
 } as const;
 
 export const TRACER_ADVANTAGES: readonly string[] = [
-  'Any sport follows a disc after you put the cursor on it at release, so one app covers golf and disc golf.',
+  'Disc golf follows a disc after you mark it at the release, so one app covers golf and disc golf.',
   'Automatic golf ball tracking is included in the free version.',
   'No tripod is required: the line stays in place when the camera moves.',
-  'On a golf trace, move the start and the landing. In Any sport, add and move key points.',
+  'On a golf trace, move the start and the landing. On a disc, bend the line with points and trim either end.',
 ];
 
 export const TRACER_TABLE: ComparisonTableData = {
@@ -49,7 +49,7 @@ export const TRACER_TABLE: ComparisonTableData = {
     {
       feature: 'Disc golf flights',
       cells: [
-        ours('Yes, and it follows the disc after you select it', 'our disc golf page', DISC_PAGE),
+        ours('Yes, and it follows the disc after you mark it', 'our disc golf page', DISC_PAGE),
         theirs(NOT_IN_LISTING, TRACER_RIVALS.visualVertigo),
         theirs(NOT_IN_LISTING, TRACER_RIVALS.golfTracer),
         theirs(NOT_IN_LISTING, TRACER_RIVALS.trackYourShots),
