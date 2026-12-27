@@ -228,7 +228,7 @@ function priceProblems(name, text) {
   );
 }
 
-for (const name of ['llms.txt', 'llms-full.txt']) {
+for (const name of ['llms.txt', 'llms-full.txt', 'pricing.md']) {
   if (!existsSync(join(DIST, name))) {
     problems.push(`${name} is missing`);
     continue;
@@ -243,6 +243,7 @@ for (const name of ['llms.txt', 'llms-full.txt']) {
 const pricingPage = readFileSync(join(DIST, 'pricing/index.html'), 'utf8');
 problems.push(...priceProblems('pricing/index.html', decodedText(pricingPage)));
 if (!CHECKED_ON.test(decodedText(pricingPage))) problems.push('pricing/index.html: no "Checked on" date');
+if (!/<link rel="alternate" type="text\/markdown" href="\/pricing\.md"/.test(pricingPage)) problems.push('pricing/index.html: does not link its Markdown version');
 if (!pricingPage.includes('"billingDuration":"P1Y"')) problems.push('pricing/index.html: offers have no billing period');
 
 const BANNER_PAGES = {

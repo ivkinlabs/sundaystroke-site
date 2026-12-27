@@ -3,32 +3,34 @@ import FeaturePage from '../../components/FeaturePage.astro';
 import PageSection from '../../components/PageSection.astro';
 import Prose from '../../components/Prose.astro';
 import HeroVideo from '../../components/HeroVideo.astro';
+import PhoneSteps from '../../components/PhoneSteps.astro';
+import EffectGallery from '../../components/EffectGallery.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
-import { TRACER_GOLF_SCREENS } from '../../data/tracerScreens';
+import { TRACER_EFFECT_GROUPS, TRACER_GOLF_SCREENS, TRACER_GOLF_STEPS } from '../../data/tracerScreens';
 import { TRACER_FAQS } from '../../data/tracer';
 import { APP_TIERS, planColumns } from '../../data/tiers';
 import { APP_PRICING, pricingPath } from '../../data/pricing';
 import { planChoices, trialSentence } from '../../data/pricingCopy';
-import type { Highlight } from '../../types/feature';
+import type { PictureCard } from '../../types/feature';
 import type { VideoLoop } from '../../types/video';
 import type { TracingModeRow } from '../../types/tutorial';
 
-const HIGHLIGHTS: readonly Highlight[] = [
+const HIGHLIGHTS: readonly PictureCard[] = [
   {
-    tag: 'Golf',
     title: 'Automatic ball tracking',
-    body: 'Tap Trace a shot and pick the swing. Tracer finds the strike and follows the ball through the air. Move the start and the landing by hand whenever you want.',
+    body: 'Pick a swing and Tracer finds the strike and follows the ball through the air. Move the start and the landing by hand whenever you want.',
+    picture: { src: '/media/tracer/features/whole-flight.webp', alt: 'A golf shot over a large oak tree, traced from the club to the landing' },
   },
   {
-    tag: 'Disc golf',
     title: 'Follows a disc too',
     body: 'Tap the disc at release and Tracer follows it. For putts and other sports, Other sport draws the line through points you place.',
+    picture: { src: '/media/tracer/features/disc-follow.webp', alt: 'A disc golfer by a pond with the flight of the disc drawn in pink and blue' },
   },
   {
-    tag: 'No tripod',
     title: 'The line stays put',
-    body: 'The line stays in place when the camera moves, so you can film with the phone in your hands.',
+    body: 'The line stays in place when the camera moves, so you can film with the phone in your hands. No tripod needed.',
+    picture: { src: '/media/tracer/features/landing-scope.webp', alt: 'A golfer watching a white line come down to a marked landing on the fairway' },
   },
 ];
 
@@ -62,27 +64,23 @@ const MODE_ROWS: readonly TracingModeRow[] = [
   faqs={TRACER_FAQS}
 >
   <HeroVideo slot="hero-media" name="Tracer" loop={PREVIEW} />
-  <PageSection heading="How to add a tracer to your golf shots on iPhone">
-    <Prose>
-      <h3>Import your clip</h3>
-      <p>
-        In Settings, check that Shot type says Golf. On the home screen, tap Trace a shot and pick your swing from Photos. Tracer finds
-        the strike and follows the ball; if the start is wrong, tap Start, then Change start frame. To film in the app instead, tap
-        Record a shot, then Record: while it records, Tracer cuts each shot into its own clip.
-      </p>
-      <h3>Review automatic tracking and adjust the flight</h3>
-      <p>
-        Play the clip and watch the line against the ball. If the landing is off, tap Landing and move the pin onto the frame where the
-        ball lands. When Tracer did not see the ball come down, Landing also shows a diamond on the highest point: drag it to set the
-        height. If the whole trace went wrong, open the menu at the top, tap Reset trace and confirm with Reset to run the detection again.
-      </p>
-      <h3>Style the line and save your video</h3>
-      <p>
-        Tap Next, pick a look in Style and set the Line, then tap the Export chip: Save puts the video in Photos and Share sends it on. The full walkthrough,
-        with filming tips, is in <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to add a golf ball tracer to an iPhone video</a>.
-      </p>
-    </Prose>
-  </PageSection>
+  <Fragment slot="showcase">
+    <PhoneSteps heading="How to add a tracer to your golf shots on iPhone" steps={TRACER_GOLF_STEPS}>
+      <div class="ss-section-body flex max-w-[68ch] flex-col gap-5 text-body text-ink-body">
+        <p>
+          To film in the app instead, tap Record a shot, then Record: while it records, Tracer cuts each shot into its own clip. If tracking
+          began on the wrong frame, tap Start, then Change start frame.
+        </p>
+        <p>
+          When Tracer did not see the ball come down, Landing also shows a diamond on the highest point: drag it to set the height. If the
+          whole trace went wrong, open the menu at the top, tap Reset trace and confirm with Reset to run the detection again. The full
+          walkthrough, with filming tips, is in
+          <a class="ss-text-link" href={sitePath('/learn/film-a-golf-ball-flight/')}>how to add a golf ball tracer to an iPhone video</a>.
+        </p>
+      </div>
+    </PhoneSteps>
+    <EffectGallery heading="Make the line yours" groups={TRACER_EFFECT_GROUPS} />
+  </Fragment>
 
   <PageSection heading="How to film for a good trace">
     <Prose>

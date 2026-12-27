@@ -7,14 +7,37 @@ export interface Highlight {
   body: string;
 }
 
+export interface Picture {
+  src: string;
+  alt: string;
+}
+
+export interface PictureCard {
+  title: string;
+  body: string;
+  picture: Picture;
+}
+
+export type EffectAccess = 'Free' | 'Premium';
+
+export interface EffectTile {
+  name: string;
+  access: EffectAccess;
+  picture: Picture;
+}
+
+export interface EffectGroup {
+  title: string;
+  body: string;
+  tiles: readonly EffectTile[];
+}
+
 export interface PlanColumn {
   name: string;
   items: readonly string[];
 }
 
-export interface MediaItem {
-  src: string;
-  alt: string;
+export interface MediaItem extends Picture {
   caption: string;
 }
 
@@ -26,7 +49,7 @@ export interface FeaturePageProps {
   accent: string;
   lead: string;
   target: StoreTarget;
-  highlights: readonly Highlight[];
+  highlights: readonly PictureCard[];
   plans: readonly PlanColumn[];
   media: readonly MediaItem[];
   faqs: readonly FaqItem[];

@@ -4,6 +4,7 @@ import NavBar from '../../components/NavBar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Prose from '../../components/Prose.astro';
+import PlanCards from '../../components/PlanCards.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import TierTable from '../../components/TierTable.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
@@ -11,7 +12,7 @@ import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
 import { isoDate, yearOf } from '../../utils/dates';
 import { APPLE_SUBSCRIPTIONS_HELP_URL } from '../../data/site';
-import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, pricingAnchor } from '../../data/pricing';
+import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, PRICING_MARKDOWN_PATH, pricingAnchor } from '../../data/pricing';
 import { APP_ENTITIES } from '../../data/seo';
 import { PRICING_TARGETS } from '../../data/storeCalls';
 import { APP_KEYS } from '../../data/campaigns';
@@ -28,6 +29,7 @@ const golfGps = APP_PRICING.golfGps;
   seo={{ kind: 'pricing' }}
   faqs={PRICING_FAQS}
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={sitePath(PRICING_MARKDOWN_PATH)} title="SundayStroke pricing in Markdown" />
   <NavBar />
   <main id="main" tabindex="-1" class="pb-24 pt-32 md:pb-32 md:pt-40">
     <article class="container max-w-[760px]">
@@ -48,6 +50,8 @@ const golfGps = APP_PRICING.golfGps;
           Tracer draws the flight of a golf ball or disc onto your iPhone videos.
           <a href={sitePath('/tracer/')}>What Tracer does</a>.
         </p>
+        <PlanCards pricing={tracer} />
+        <h3>Every {tracer.appName} plan compared</h3>
         <PriceTable pricing={tracer} />
         <p>
           {cheapestAnswer(tracer)} {savingSentence(tracer)} {trialSentence(tracer)} A short plan suits a single round or a trip
@@ -64,6 +68,8 @@ const golfGps = APP_PRICING.golfGps;
           Golf GPS gives you yardages on a satellite map of every hole and a scorecard, free and with no ads.
           <a href={sitePath('/golf-gps/')}>What Golf GPS does</a>.
         </p>
+        <PlanCards pricing={golfGps} />
+        <h3>Every {golfGps.appName} plan compared</h3>
         <PriceTable pricing={golfGps} />
         <p>
           {cheapestAnswer(golfGps)} {savingSentence(golfGps)} {trialSentence(golfGps)} The estimated handicap needs three saved
@@ -102,6 +108,9 @@ const golfGps = APP_PRICING.golfGps;
           Checked on {PRICES_CHECKED_ON}, from the in-app purchase list on each app's {PRICE_STOREFRONT} App Store listing. Per-week, per-month and per-year
           figures scale the price to that length of time (a year is 52 weeks, a week is 12/52 of a month) and round to the cent. Prices in other countries differ, and the App
           Store shows yours before you confirm.
+        </p>
+        <p>
+          Asking an AI assistant about these prices? Give it the <a href={sitePath(PRICING_MARKDOWN_PATH)}>plain Markdown version of this page</a>.
         </p>
       </Prose>
     </article>

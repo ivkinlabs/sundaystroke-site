@@ -1,8 +1,9 @@
 import { APP_KEYS, APP_STORE_PROVIDER_TOKEN, appStoreUrl } from '../data/campaigns';
 import { APP_ENTITIES } from '../data/seo';
 import { BRAND_NAME, GOLF_GPS_SITE_URL, PUBLISHER, SITE_URL, SUPPORT_EMAIL } from '../data/site';
-import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, PRICING_PATH, cheapestPerMonth, formatUsd, monthlyEquivalent, priceRows } from '../data/pricing';
-import { PRICING_FAQS, pricingAnswer } from '../data/pricingCopy';
+import { APP_PRICING, PRICES_CHECKED_ON, PRICE_CURRENCY, PRICE_STOREFRONT, PRICING_MARKDOWN_PATH, PRICING_PATH, cheapestPerMonth, formatUsd, monthlyEquivalent, priceRows } from '../data/pricing';
+import { PRICING_FAQS, cheapestAnswer, planSentence, pricingAnswer, savingSentence } from '../data/pricingCopy';
+import { MAC_PAGE_PATH } from '../data/mac';
 import { TRACER_FAQS } from '../data/tracer';
 import { GOLF_GPS_FAQ, HANDICAP_FAQ, SCORECARD_FAQ } from '../data/golfGps';
 import { APP_TIERS, tierAccessText } from '../data/tiers';
@@ -17,10 +18,11 @@ const CRAWLER_PURPOSES: readonly CrawlerPurpose[] = ['search', 'user', 'training
 const LLMS_PATH: string = '/llms.txt';
 const LLMS_FULL_PATH: string = '/llms-full.txt';
 
-const SUMMARY: string = `${BRAND_NAME} makes two iPhone golf apps, published by ${PUBLISHER}. SundayStroke Tracer is a golf shot tracer app: it draws a TV-style tracer line along the flight of a golf ball or disc on videos you film on iPhone. SundayStroke Golf GPS gives free yardages on a satellite map of every hole, a scorecard and saved rounds, with no ads.`;
+const SUMMARY: string = `${BRAND_NAME} makes two iPhone golf apps and a Mac version of one of them, published by ${PUBLISHER}. SundayStroke Tracer is a golf shot tracer app: it draws a TV-style tracer line along the flight of a golf ball or disc on videos you film on iPhone. SundayStroke Golf GPS gives free yardages on a satellite map of every hole, a scorecard and saved rounds, with no ads.`;
 
 const PLAIN_FACTS: readonly string[] = [
-  'Both apps are for iPhone and are sold on the App Store.',
+  'Tracer and Golf GPS are separate iPhone apps on the App Store, each with its own subscription.',
+  `Tracer for Mac is a free download with no account and no paid plan: ${absoluteUrl(MAC_PAGE_PATH)}`,
   'Tracer does not measure how far a shot went. Its distance label shows a number the golfer types in.',
   'Tracer traces videos you pick from Photos or record in the app. It works handheld, without a tripod.',
   'Golf GPS Pro shows an estimated handicap. It is not an official Handicap Index from a club or federation.',
@@ -82,6 +84,7 @@ export function llmsTxt(): string {
     '',
     ...APP_KEYS.map((app) => `- ${pricingAnswer(APP_PRICING[app])}`),
     `- [Every plan, price per week, month and year, free trials and what each tier includes](${absoluteUrl(PRICING_PATH)})`,
+    `- [The same prices in Markdown](${absoluteUrl(PRICING_MARKDOWN_PATH)})`,
     '',
     '## Pages by what the person wants to do',
     '',
@@ -151,6 +154,40 @@ function appSection(app: AppKey, faqs: readonly FaqItem[]): readonly string[] {
     '',
     ...faqSection(faqs),
   ];
+}
+
+function pricingSection(app: AppKey): readonly string[] {
+  const entity = APP_ENTITIES[app];
+  const pricing = APP_PRICING[app];
+  return [
+    `## ${entity.name}: ${pricing.paidTierName} prices`,
+    '',
+    `${pricingAnswer(pricing)} ${cheapestAnswer(pricing)} ${savingSentence(pricing)}`,
+    '',
+    ...pricing.plans.map((plan) => `- ${planSentence(pricing, plan)}`),
+    '',
+    ...priceTable(app),
+    '',
+    ...tierTable(app),
+    '',
+    `Requires an iPhone with ${entity.requirements.minimumIos} or later. [App Store](${storeLink(app)}). [App page](${absoluteUrl(entity.pagePath)}).`,
+    '',
+  ];
+}
+
+export function pricingMarkdown(): string {
+  return [
+    `# ${BRAND_NAME} pricing`,
+    '',
+    `> Prices in ${PRICE_CURRENCY} from the ${PRICE_STOREFRONT} App Store, checked on ${PRICES_CHECKED_ON}. Other countries have their own prices.`,
+    '',
+    `Source page: ${absoluteUrl(PRICING_PATH)}`,
+    '',
+    ...APP_KEYS.flatMap(pricingSection),
+    '## Pricing questions',
+    '',
+    ...faqSection(PRICING_FAQS),
+  ].join('\n');
 }
 
 export function llmsFullTxt(): string {

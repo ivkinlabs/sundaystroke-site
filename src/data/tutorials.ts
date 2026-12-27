@@ -62,10 +62,6 @@ function phoneCapture(name: string, alt: string): TutorialImage {
   return learnImage(name, alt, 540, 1173);
 }
 
-function editingFrame(name: string, alt: string): TutorialImage {
-  return learnImage(name, alt, 540, 869);
-}
-
 const TRACER_LINK: TutorialLink = { href: sitePath('/tracer/'), label: 'SundayStroke Tracer for golf' };
 const DISC_LINK: TutorialLink = { href: sitePath('/tracer/disc-golf/'), label: 'SundayStroke Tracer for disc golf' };
 const MANUAL_LINK: TutorialLink = { href: sitePath('/manual-tracing'), label: 'manual tracing reference' };
@@ -75,6 +71,8 @@ const DISC_AFTER: Clip = { src: '/media/learn/disc-golf-result.mp4', poster: '/m
 
 const DISTANCE_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The example drive with a 247 YD distance tag, a gold line and the landing marked at 5.6 s');
 const TOOL_STRIP_CAPTURE: TutorialImage = phoneCapture('golf-step-distance', 'The effects editor on the example drive, with a gold line, the 247 YD distance tag from Step 5 and the tool strip under the clip');
+
+const POINTS_CAPTURE: TutorialImage = phoneCapture('disc-step-points', 'A disc line by a stone ruin, the cross on a point, points on the timeline');
 
 const RANGE_LANDING: TutorialImage = phoneCapture(
   'golf-step-landing',
@@ -229,7 +227,7 @@ const DISC: Tutorial = {
   summary: 'Set Disc golf, tap the disc at the release, fix the line with points, set the line and save.',
   answer: [
     'In Settings, set Shot type to Disc golf. Tap Trace a shot and pick the throw. On the Release screen, scroll to the release, tap the disc and tap Track the disc: Tracer follows it through the flight. Where the line leaves the disc, tap Points and drag it back on. Tracer bends the line smoothly through each point you set.',
-    'Every step uses the lake throw in these two clips: the throw as filmed, then the traced flight.',
+    'The numbers come from the lake throw in these two clips: the throw as filmed, then the traced flight.',
   ],
   clips: {
     before: { src: '/media/learn/disc-golf-original.mp4', poster: '/media/learn/disc-golf-original.jpg', label: 'Before: the raw throw, 3.6 seconds' },
@@ -264,12 +262,12 @@ const DISC: Tutorial = {
       heading: 'Step 2: put a point back on the disc',
       blocks: [
         screenshot(
-          editingFrame('disc-step-release', 'The lake throw in Tracer right after release, the cross on the disc and the first red stretch of line'),
-          'The lake throw a moment after the release.',
+          POINTS_CAPTURE,
+          'Another throw, by a stone ruin, drawn by hand.',
           [
-            mark(55.5, 26, 'The cross on the disc. Drag it there.'),
-            mark(50, 77.3, 'The hint above the timeline says what to do next.'),
-            mark(35.5, 85, 'Each point is a mark on the timeline.'),
+            mark(55.5, 11.5, 'The cross on the disc. Drag it there.'),
+            mark(94, 67.7, 'The hint above the timeline says what to do next.'),
+            mark(22.7, 74.3, 'Each point is a mark on the timeline.'),
           ],
         ),
         p('A tracked line has four tools: Start, Trim, Points and Landing. Tap Points to correct the frame you see. With Draw by hand you place every point, as in the picture.'),
@@ -280,11 +278,11 @@ const DISC: Tutorial = {
       heading: 'Step 3: add a point where the flight bends',
       blocks: [
         screenshot(
-          editingFrame('disc-step-follow', 'The cross on the disc higher in the sky, the red line trailing back toward the thrower'),
-          'Half a second later, climbing to the left.',
-          [mark(60, 27.2, 'The cross on the disc, the next point.'), mark(78, 38, 'The line so far, back to the release.'), mark(28.5, 85, 'The earlier points on the timeline.')],
+          phoneCapture('disc-step-bend', 'A drive through the woods drawn as one long glowing curve that climbs from the thrower and drops to the left'),
+          'A wooded drive with one long bend.',
+          [mark(30, 21, 'The flight starts to drop: add a point.'), mark(65, 24.6, 'The climb after the release.')],
         ),
-        p('Scroll the timeline forward until the disc has clearly changed direction, and drag the cross onto it again. On the lake throw the disc climbs to the left, then drops toward the hut on the far bank. The second point sits on the climb, where the line first starts to curve.'),
+        p('Scroll the timeline forward until the disc has clearly changed direction, and drag the cross onto it again. The picture shows a finished line: the bend on the left is the spot to mark. On the lake throw that spot is on the climb, where the line first starts to curve.'),
         p('The arrow buttons under the clip step one frame back or forward, and the trash button removes the point on the frame you are on. Tap a timeline mark to jump to its point.'),
       ],
     },
@@ -292,9 +290,9 @@ const DISC: Tutorial = {
       heading: 'Step 4: end the curve at the landing',
       blocks: [
         screenshot(
-          editingFrame('disc-step-landing', 'The whole disc flight drawn as a curve, the cross at the landing next to a hut across the lake'),
-          'The last point, where the disc comes down.',
-          [mark(37, 45, 'The cross where the disc lands, by the hut.'), mark(56, 33.5, 'The curve Tracer draws through the points before it.')],
+          phoneCapture('disc-step-landing', 'The whole lake throw traced, 2.9 seconds on the counter, with the Start, Trim, Points and Landing tools below'),
+          'The lake throw, tracked to the hut on the far bank.',
+          [mark(40.8, 35.8, 'The end of the line, where the disc lands by the hut.'), mark(67.5, 93.8, 'Landing moves that end.'), mark(44, 93.8, 'Trim cuts an end that ran on.')],
         ),
         p('The last point goes on the frame where the disc lands, hits the chains or leaves the picture. Play the clip back. Where the line runs ahead of the disc or cuts a corner it did not fly, scroll to that frame and drag the cross back onto the disc.'),
         p('On a tracked line, tap Landing to drag the end to where the disc came down, or Trim to cut an end that ran on.'),
@@ -420,9 +418,9 @@ const FIX: Tutorial = {
         p('When tracking loses the ball, the app offers Change impact frame, Try again and Draw by hand. Draw by hand starts a rough curve from your start point. Shape it with Start, Landing, Shape and Speed until it sits on the ball, then play it back.'),
         sub('Disc golf and Other sport: move a point'),
         screenshot(
-          editingFrame('fix-step-keypoint', 'A disc line over a lake, the cross on a point and its yellow dot on the timeline'),
+          POINTS_CAPTURE,
           'A disc line: the cross moves the point at the current frame.',
-          [mark(57, 27.8, 'The cross on the disc at this frame.'), mark(13, 85, 'That point on the timeline.')],
+          [mark(55.5, 11.5, 'The cross on the disc at this frame.'), mark(50, 74.3, 'That point on the timeline.')],
         ),
         p('A Disc golf or Other sport line is a smooth curve through points. When it drifts, move or add a point where it goes wrong instead of redrawing everything.'),
         steps([

@@ -1,0 +1,21 @@
+---
+import { sitePath } from '../utils/paths';
+import type { EffectTile } from '../types/feature';
+
+interface Props {
+  tiles: readonly EffectTile[];
+}
+
+const { tiles } = Astro.props;
+---
+{tiles.map((tile) => (
+  <figure class="not-prose m-0 flex flex-col gap-3">
+    <div class="overflow-hidden rounded bg-stage">
+      <img class="m-0 aspect-[3/4] w-full object-cover" src={sitePath(tile.picture.src)} alt={tile.picture.alt} width="480" height="640" loading="lazy" decoding="async" />
+    </div>
+    <figcaption class="flex flex-wrap items-baseline justify-between gap-x-2 px-1">
+      <span class="text-subhead font-semibold">{tile.name}</span>
+      <span class="ss-soft text-caption">{tile.access}</span>
+    </figcaption>
+  </figure>
+))}

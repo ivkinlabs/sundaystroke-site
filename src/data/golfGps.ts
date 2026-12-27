@@ -1,5 +1,5 @@
 import type { FaqItem } from '../types/tutorial';
-import type { MediaItem } from '../types/feature';
+import type { MediaItem, Picture } from '../types/feature';
 import type {
   GolfGpsScoredHole,
   GolfGpsScoreSummary,
@@ -21,6 +21,12 @@ export const GOLF_GPS_HANDICAP_SCREEN: MediaItem = {
   alt: 'The estimated handicap and its trend across rounds',
   caption: 'Estimated handicap',
 };
+
+export const GOLF_GPS_SCORE_ENTRY: Picture = { src: '/media/golf-gps/features/score-entry.webp', alt: 'The plus and minus buttons under the map, with the score for the hole at 4, par' };
+
+export const GOLF_GPS_HISTORY: Picture = { src: '/media/golf-gps/features/history.webp', alt: 'Saved rounds listed by month with the score on every hole' };
+
+export const GOLF_GPS_ROUND_SUMMARY: Picture = { src: '/media/golf-gps/features/round-summary.webp', alt: 'A finished round of 80, 8 over par, with birdies, pars and bogeys counted' };
 
 export const GOLF_GPS_YARDAGE_EXAMPLE: GolfGpsTableData = {
   caption: 'An example par 4 from the tee (made-up numbers)',

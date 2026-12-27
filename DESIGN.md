@@ -274,7 +274,13 @@ Soft and generous. Pills (999px) for every button, chip, nav bar and video contr
 
 **App loop panel (signature).** A 32px-radius Raised Stage card with a 10% white ring. A solid header strip holds the app icon, the app name in Funnel Display, its short descriptor, the loop caption (from 640px), the white badge and a "Meet" link; the video sits below it (square on phone, 4:5 from 640px), never under text, because the loops carry their own in-app type. A 40px round blurred pause/play toggle sits at the video's top right.
 
-**Highlight columns.** Three columns, each with a 1px Ink top rule, a display title, a soft body and a Chip Grey tag pill pinned to the column bottom (never above the title).
+**Picture cards.** Three columns on app pages, each a 4:5 picture (20px radius, no shadow) of the feature at work above a display title and a soft body.
+
+**Phone steps.** A numbered row of three full phone captures (280px, 28px radius, Media shadow), each with a display title and the exact taps below it.
+
+**Effect gallery.** A stage section of 3:4 footage tiles, one per effect, with the effect's name and Free or Premium under each. Five columns on desktop, two on a phone. On the disc golf page three tiles sit inline in the reading column, on the ground.
+
+**Highlight columns.** Used where no real capture exists yet (the Mac page). Three columns, each with a 1px Ink top rule, a display title, a soft body and a Chip Grey tag pill pinned to the column bottom (never above the title).
 
 **Plan columns.** Two 32px-radius panels: the free plan is a light card, the paid plan is a stage panel. Items carry an `accent` check mark.
 

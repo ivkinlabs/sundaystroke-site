@@ -1,0 +1,21 @@
+---
+import { sitePath } from '../utils/paths';
+import type { PictureCard } from '../types/feature';
+
+interface Props {
+  cards: readonly PictureCard[];
+}
+
+const { cards } = Astro.props;
+---
+<div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-3">
+  {cards.map((card) => (
+    <article class="flex flex-col gap-4">
+      <div class="mb-2 overflow-hidden rounded bg-stage">
+        <img class="aspect-[4/5] w-full object-cover" src={sitePath(card.picture.src)} alt={card.picture.alt} width="720" height="900" loading="lazy" decoding="async" />
+      </div>
+      <h2 class="ss-display text-[28px] md:text-[32px]">{card.title}</h2>
+      <p class="ss-soft text-body">{card.body}</p>
+    </article>
+  ))}
+</div>

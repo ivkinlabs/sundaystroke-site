@@ -36,7 +36,7 @@ Visitors read on a phone more than a desktop, often from a search result, someti
 
 - Astro 4 static site, Tailwind 3, deployed to GitHub Pages from `main`.
 - Frozen pages (privacy, terms, support, community, manual tracing) keep their exact text; only the owner approves changes. The owner asked for fuller support, community and manual tracing pages on 2026-12-27.
-- Copy rules: target "shot tracer" and "golf shot tracer" hard in titles, H1s and metadata (owner decision, 2026-12-20); no prices; no "AI" claims about the apps; never claim nothing is uploaded; Tracer does not measure distance (the distance label shows the number the user types); the Golf GPS handicap is an estimate, not an official Handicap Index.
+- Copy rules: target "shot tracer" and "golf shot tracer" hard in titles, H1s and metadata (owner decision, 2026-12-20); no prices outside `/pricing/`, `/pricing.md` and the llms files; no "AI" claims about the apps; never claim nothing is uploaded; Tracer does not measure distance (the distance label shows the number the user types); the Golf GPS handicap is an estimate, not an official Handicap Index.
 - Each app is its own free download; never present them as one app.
 
 ## Brand Commitments
@@ -50,7 +50,7 @@ Visitors read on a phone more than a desktop, often from a search result, someti
 
 ## Evidence on Hand
 
-- Traced clips and stills: `public/media/learn/`, `public/media/home/`, `public/media/tracer/app-preview.mp4` (approved preview video v7), `public/media/tracer/screens/*.webp`.
+- Traced clips and stills: `public/media/learn/`, `public/media/home/`, `public/media/tracer/app-preview.mp4` (approved preview video v7), `public/media/tracer/screens/*.webp` (App Store screenshots), `public/media/tracer/{steps,features,effects}/*.webp` (app captures and effect tiles from the tracer repo), `public/media/golf-gps/features/*.webp`.
 - Golf GPS app captures: `public/media/golf-gps/`.
 - Final Tracer store screenshots (1320x2868): `~/my/sundaystroke-factory-1697-before/store/screenshots/export/` (golf and disc golf sets).
 - Cleared raw footage: `~/my/store-footage/` (see its README for rights).

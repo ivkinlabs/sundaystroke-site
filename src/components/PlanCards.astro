@@ -1,0 +1,20 @@
+---
+import { pricePerPeriod } from '../data/pricing';
+import { planSentence } from '../data/pricingCopy';
+import type { AppPricing } from '../types/pricing';
+
+interface Props {
+  pricing: AppPricing;
+}
+
+const { pricing } = Astro.props;
+---
+<ul class={`not-prose my-8 grid max-w-none list-none grid-cols-1 gap-4 p-0 ${pricing.plans.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+  {pricing.plans.map((plan) => (
+    <li class="ss-card flex flex-col gap-3 p-6">
+      <span class="text-subhead font-semibold text-ink">{pricing.paidTierName}, {plan.label.toLowerCase()}</span>
+      <span class="ss-display text-[28px] text-ink">{pricePerPeriod(plan)}</span>
+      <span class="ss-soft text-subhead">{planSentence(pricing, plan)}</span>
+    </li>
+  ))}
+</ul>

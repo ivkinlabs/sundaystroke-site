@@ -7,9 +7,10 @@ import AppLoopFigure from '../components/AppLoopFigure.astro';
 import AppIcon from '../components/AppIcon.astro';
 import MediaStrip from '../components/MediaStrip.astro';
 import Arrow from '../components/Arrow.astro';
+import PhoneSteps from '../components/PhoneSteps.astro';
 import PageSection from '../components/PageSection.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
-import { TRACER_DISC_SCREENS, TRACER_GOLF_SCREENS } from '../data/tracerScreens';
+import { TRACER_GOLF_STEPS, TRACER_HOME_SCREENS } from '../data/tracerScreens';
 import { GOLF_GPS_SCREENS } from '../data/golfGps';
 import { sitePath } from '../utils/paths';
 import { GOLF_GPS_SITE_URL } from '../data/site';
@@ -130,7 +131,7 @@ const GUIDES: readonly NavLink[] = [
         </div>
       </div>
       <div class="mt-14 md:mt-20">
-        <MediaStrip media={[...TRACER_GOLF_SCREENS, ...TRACER_DISC_SCREENS]} />
+        <MediaStrip media={TRACER_HOME_SCREENS} />
       </div>
     </section>
 
@@ -184,34 +185,25 @@ const GUIDES: readonly NavLink[] = [
       </div>
     </PageSection>
 
-    <section class="border-t border-line py-24 md:py-32">
-      <div class="container grid max-w-6xl gap-14 md:grid-cols-2 md:gap-16">
-        <article class="flex flex-col gap-5">
-          <span class="ss-dot-tracer h-3 w-3" aria-hidden="true"></span>
-          <h2 class="ss-display text-[30px] md:text-[36px]">How Tracer draws the line</h2>
-          <p class="ss-soft text-body">
-            Tap Trace a shot and pick the swing: Tracer finds the strike and follows the ball. If the start
-            is wrong, tap Start, then Change start frame; if the line slips, move the landing by hand or reset the trace. The line stays in place
-            when the phone moves, so you don't need a tripod.
-          </p>
-          <p class="ss-soft text-body">
-            Then choose the look: one of ten, the width and fade of the line, and, with Premium, a distance label you type in that
-            counts up while the ball flies. Save to Photos and share. The free version includes automatic tracking and one save a week,
-            starting 7 days after you begin, with a small watermark and an end card; Premium removes them and adds more looks and effects.
-          </p>
-        </article>
-        <article class="flex flex-col gap-5">
-          <span class="ss-dot-gps h-3 w-3" aria-hidden="true"></span>
-          <h2 class="ss-display text-[30px] md:text-[36px]">Golf GPS on the course</h2>
-          <p class="ss-soft text-body">
-            Open Golf GPS and it finds the courses near you. On each hole you see a satellite map with your shot drawn as a dotted
-            trail to the Target and on to the pin. Drag the Target to plan a layup: the app shows how far it is from you and how far it
-            leaves you from the pin. If today’s flag is somewhere else, long-press the pin and drag it there. Tap plus or minus to enter your strokes; totals and your score against par update as you go, and every
-            round is saved. The full rangefinder, scorecard and shot-tracking guide for the same Golf GPS app is at <a href={GOLF_GPS_SITE_URL} class="ss-text-link">golfgps.ai</a>.
-          </p>
-        </article>
-      </div>
-    </section>
+    <PhoneSteps heading="How Tracer draws the line" steps={TRACER_GOLF_STEPS}>
+      <p class="ss-soft max-w-[68ch] text-body">
+        The free version includes automatic tracking and one save a week, starting 7 days after you begin, with a small watermark and an
+        end card. Premium removes them and adds more looks, the motion effects and a distance label you type in that counts up while the
+        ball flies.
+      </p>
+    </PhoneSteps>
+
+    <PageSection heading="Golf GPS on the course">
+      <p>
+        Open Golf GPS and it finds the courses near you. On each hole you see a satellite map with your shot drawn as a dotted
+        trail to the Target and on to the pin. Drag the Target to plan a layup: the app shows how far it is from you and how far it
+        leaves you from the pin. If today’s flag is somewhere else, long-press the pin and drag it there.
+      </p>
+      <p>
+        Tap plus or minus to enter your strokes; totals and your score against par update as you go, and every
+        round is saved. The full rangefinder, scorecard and shot-tracking guide for the same Golf GPS app is at <a href={GOLF_GPS_SITE_URL} class="ss-text-link">golfgps.ai</a>.
+      </p>
+    </PageSection>
 
     <PageSection heading="Start with a practical guide">
       <ul class="border-t border-line">
