@@ -1,0 +1,26 @@
+---
+import { sitePath } from '../utils/paths';
+import type { PictureCard } from '../types/feature';
+
+interface Props {
+  heading: string;
+  steps: readonly PictureCard[];
+}
+
+const { heading, steps } = Astro.props;
+---
+<section class="border-t border-line py-20 md:py-28">
+  <div class="container flex max-w-6xl flex-col gap-12 md:gap-16">
+    <h2 class="ss-display max-w-3xl text-[36px] md:text-[52px]">{heading}</h2>
+    <ol class="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-3">
+      {steps.map((step, index) => (
+        <li class="flex flex-col gap-4">
+          <img class="mx-auto mb-3 aspect-[640/1391] w-full max-w-[280px] rounded-[28px] bg-stage object-cover shadow-media md:mx-0" src={sitePath(step.picture.src)} alt={step.picture.alt} width="640" height="1391" loading="lazy" decoding="async" />
+          <h3 class="ss-display text-[24px] md:text-[28px]"><span class="ss-accent">{index + 1}.</span> {step.title}</h3>
+          <p class="ss-soft text-body">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+    <slot />
+  </div>
+</section>

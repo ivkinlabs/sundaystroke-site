@@ -1,0 +1,25 @@
+---
+import EffectTiles from './EffectTiles.astro';
+import type { EffectGroup } from '../types/feature';
+
+interface Props {
+  heading: string;
+  groups: readonly EffectGroup[];
+}
+
+const { heading, groups } = Astro.props;
+---
+<section class="ss-stage py-20 md:py-28">
+  <div class="container flex max-w-6xl flex-col gap-14 md:gap-20">
+    <h2 class="ss-display max-w-3xl text-[36px] md:text-[52px]">{heading}</h2>
+    {groups.map((group) => (
+      <div class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
+        <div class="col-span-2 flex flex-col gap-4 md:col-span-1 lg:pr-4">
+          <h3 class="ss-display text-[28px]">{group.title}</h3>
+          <p class="ss-soft text-body">{group.body}</p>
+        </div>
+        <EffectTiles tiles={group.tiles} />
+      </div>
+    ))}
+  </div>
+</section>

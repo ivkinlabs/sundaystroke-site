@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { llmsFullTxt, llmsTxt, requireSiteOrigin, robotsTxt } from './aiDiscovery';
+import { llmsFullTxt, llmsTxt, pricingMarkdown, requireSiteOrigin, robotsTxt } from './aiDiscovery';
 import { AI_CRAWLERS, HOW_TO_PAGES, PAGE_INTENTS, REFERENCE_PAGES } from '../data/aiDiscovery';
-import { APP_PRICING, formatUsd } from '../data/pricing';
+import { APP_PRICING, PRICES_CHECKED_ON, formatUsd } from '../data/pricing';
 
 describe('robotsTxt', () => {
   it('allows every crawler, names each AI crawler and points to the sitemap and llms.txt', () => {
@@ -68,6 +68,25 @@ describe('llmsFullTxt', () => {
   it('asks each question once', () => {
     const questions = llmsFullTxt().split('\n').filter((line) => line.startsWith('### ') && line.endsWith('?'));
     expect(new Set(questions).size).toBe(questions.length);
+  });
+});
+
+describe('pricingMarkdown', () => {
+  it('states each plan in a sentence that stands on its own', () => {
+    const text = pricingMarkdown();
+    expect(text).toContain('- The yearly Premium plan in SundayStroke Tracer costs $39.99 a year, which works out to $3.33 a month. It starts with a 7-day free trial.');
+    expect(text).toContain('- The weekly Premium plan in SundayStroke Tracer costs $4.99 a week, which works out to $21.62 a month. It has no free trial.');
+    expect(text).toContain('- The monthly Golf GPS Pro plan in SundayStroke Golf GPS costs $4.99 a month. Any free trial is shown in the app before you buy.');
+  });
+
+  it('dates the prices, names the storefront and links the page it mirrors', () => {
+    const text = pricingMarkdown();
+    expect(text).toContain(`US App Store, checked on ${PRICES_CHECKED_ON}`);
+    expect(text).toContain('Source page: https://sundaystroke.com/pricing/');
+  });
+
+  it('is linked from llms.txt', () => {
+    expect(llmsTxt()).toContain('https://sundaystroke.com/pricing.md');
   });
 });
 

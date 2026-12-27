@@ -5,6 +5,7 @@ export const PRICES_CHECKED_ON: string = '20 December 2026';
 export const PRICE_STOREFRONT: string = 'US';
 export const PRICE_CURRENCY: string = 'USD';
 export const PRICING_PATH: string = '/pricing/';
+export const PRICING_MARKDOWN_PATH: string = '/pricing.md';
 
 const PRICING_ANCHORS: Readonly<Record<AppKey, string>> = {
   tracer: 'tracer',
@@ -130,11 +131,15 @@ export function firstChargeText(trial: FreeTrial): string {
 
 export function planSummary(plan: PricePlan): string {
   const trial = plan.trial.kind === 'days' ? ` with a ${trialText(plan.trial).toLowerCase()}` : '';
-  return `${formatUsd(plan.priceUsd)} ${PER_PERIOD[plan.period]}${trial}`;
+  return `${pricePerPeriod(plan)}${trial}`;
 }
 
 export function periodAdjective(plan: PricePlan): string {
   return PERIOD_ADJECTIVE[plan.period];
+}
+
+export function pricePerPeriod(plan: PricePlan): string {
+  return `${formatUsd(plan.priceUsd)} ${PER_PERIOD[plan.period]}`;
 }
 
 function planWhere(pricing: AppPricing, prefer: (candidate: number, current: number) => boolean): PricePlan {

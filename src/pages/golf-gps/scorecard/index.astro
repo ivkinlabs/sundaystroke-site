@@ -5,6 +5,9 @@ import GolfGpsTable from '../../../components/GolfGpsTable.astro';
 import GolfGpsFaq from '../../../components/GolfGpsFaq.astro';
 import { sitePath } from '../../../utils/paths';
 import {
+  GOLF_GPS_SCORE_ENTRY,
+  GOLF_GPS_HISTORY,
+  GOLF_GPS_ROUND_SUMMARY,
   RULE_21_URL,
   SCORECARD_EXAMPLE_HOLES,
   SCORECARD_FAQ,
@@ -13,24 +16,24 @@ import {
   formatToPar,
   summarizeScore,
 } from '../../../data/golfGps';
-import type { Highlight, MediaItem } from '../../../types/feature';
+import type { MediaItem, PictureCard } from '../../../types/feature';
 import type { GolfGpsTableData } from '../../../types/golfGps';
 
-const HIGHLIGHTS: readonly Highlight[] = [
+const HIGHLIGHTS: readonly PictureCard[] = [
   {
-    tag: 'On the course',
     title: 'Enter scores with plus and minus',
     body: 'Enter your strokes for the hole with plus or minus and play on. Your total and score against par update as you go.',
+    picture: GOLF_GPS_SCORE_ENTRY,
   },
   {
-    tag: 'After the round',
     title: 'Every round saved',
     body: 'Finished rounds are saved to your history, with each hole, your front nine, back nine and score against par.',
+    picture: GOLF_GPS_HISTORY,
   },
   {
-    tag: 'Share',
     title: 'Share a round as an image',
     body: 'Send your finished card to your group chat or post it, straight from your phone.',
+    picture: GOLF_GPS_ROUND_SUMMARY,
   },
 ];
 

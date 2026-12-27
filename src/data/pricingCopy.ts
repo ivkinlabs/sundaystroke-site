@@ -1,9 +1,11 @@
-import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, cheapestPerMonth, formatUsd, monthlyEquivalent, periodAdjective, planSummary, priciestPerMonth, trialText, yearlyCost } from './pricing';
+import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, cheapestPerMonth, formatUsd, monthlyEquivalent, periodAdjective, planSummary, pricePerPeriod, priciestPerMonth, trialText, yearlyCost } from './pricing';
 import { GOLF_GPS_FREE_FAQ } from './golfGps';
+import { MAC_REQUIREMENTS } from './mac';
 import { APP_TIERS, freeLimit } from './tiers';
-import type { AppPricing } from '../types/pricing';
+import type { AppPricing, FreeTrial, PricePlan } from '../types/pricing';
 import type { FaqItem } from '../types/tutorial';
 
+const UNLISTED_TRIAL: string = 'Any free trial is shown in the app before you buy.';
 const TRACER: AppPricing = APP_PRICING.tracer;
 const GOLF_GPS: AppPricing = APP_PRICING.golfGps;
 
@@ -23,12 +25,32 @@ export function planChoices(pricing: AppPricing): string {
 
 export function trialSentence(pricing: AppPricing): string {
   const withTrial = pricing.plans.filter((plan) => plan.trial.kind === 'days');
-  if (pricing.plans.every((plan) => plan.trial.kind === 'notListed')) return 'Any free trial is shown in the app before you buy.';
+  if (pricing.plans.every((plan) => plan.trial.kind === 'notListed')) return UNLISTED_TRIAL;
   if (withTrial.length === 0) return 'No plan has a free trial.';
   return withTrial
     .map((plan) => `The ${periodAdjective(plan)} plan starts with a ${trialText(plan.trial).toLowerCase()}.`)
     .concat(withTrial.length < pricing.plans.length ? ['The other plans have none.'] : [])
     .join(' ');
+}
+
+function planTrialSentence(trial: FreeTrial): string {
+  switch (trial.kind) {
+    case 'days':
+      return `It starts with a ${trialText(trial).toLowerCase()}.`;
+    case 'none':
+      return 'It has no free trial.';
+    case 'notListed':
+      return UNLISTED_TRIAL;
+    default: {
+      const exhaustive: never = trial;
+      throw new Error(`Unhandled trial: ${JSON.stringify(exhaustive)}`);
+    }
+  }
+}
+
+export function planSentence(pricing: AppPricing, plan: PricePlan): string {
+  const perMonth = plan.period === 'P1M' ? '' : `, which works out to ${formatUsd(monthlyEquivalent(plan))} a month`;
+  return `The ${periodAdjective(plan)} ${pricing.paidTierName} plan in ${pricing.appName} costs ${pricePerPeriod(plan)}${perMonth}. ${planTrialSentence(plan.trial)}`;
 }
 
 export function savingSentence(pricing: AppPricing): string {
@@ -69,6 +91,10 @@ export const PRICING_FAQS: readonly FaqItem[] = [
   {
     question: 'Does one subscription cover both apps?',
     answer: `No. Tracer ${TRACER.paidTierName} is sold in Tracer and ${GOLF_GPS.paidTierName} is sold in Golf GPS. Each app has its own subscription.`,
+  },
+  {
+    question: 'How much does SundayStroke Tracer for Mac cost?',
+    answer: `Nothing today. The Mac app is a free download from sundaystroke.com, needs no account and has no paid plan. Requirements: ${MAC_REQUIREMENTS.chip}, ${MAC_REQUIREMENTS.minimumMacos}.`,
   },
   {
     question: 'How do I cancel?',

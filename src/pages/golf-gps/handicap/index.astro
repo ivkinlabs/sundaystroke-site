@@ -5,24 +5,24 @@ import GolfGpsTable from '../../../components/GolfGpsTable.astro';
 import GolfGpsSteps from '../../../components/GolfGpsSteps.astro';
 import GolfGpsFaq from '../../../components/GolfGpsFaq.astro';
 import { sitePath } from '../../../utils/paths';
-import { HANDICAP_COMPARISON, HANDICAP_FAQ, HANDICAP_STEPS } from '../../../data/golfGps';
-import type { Highlight, MediaItem } from '../../../types/feature';
+import { GOLF_GPS_HISTORY, HANDICAP_COMPARISON, HANDICAP_FAQ, HANDICAP_STEPS } from '../../../data/golfGps';
+import type { MediaItem, PictureCard } from '../../../types/feature';
 
-const HIGHLIGHTS: readonly Highlight[] = [
+const HIGHLIGHTS: readonly PictureCard[] = [
   {
-    tag: 'From your rounds',
     title: 'No sums to do',
     body: 'Play 3 rounds and Golf GPS Pro works out an estimated handicap from your scores and the rating and slope of the tee you played.',
+    picture: GOLF_GPS_HISTORY,
   },
   {
-    tag: 'Trend',
     title: 'See which way it moves',
     body: 'Each new round updates the estimate, so you can see whether your game is getting better.',
+    picture: { src: '/media/golf-gps/features/trend.webp', alt: 'The handicap trend falling from 10.2 to 8.4 over six updates' },
   },
   {
-    tag: 'Honest',
     title: 'An estimate, not an official index',
     body: 'Golf GPS Pro uses a simplified calculation to estimate your handicap from saved rounds. Its hole-score limit, nine-hole treatment and omitted adjustments can produce a different result from an official Handicap Index. For an official index, join a club or your national federation.',
+    picture: { src: '/media/golf-gps/features/estimate.webp', alt: 'An estimated handicap of 8.4, based on 8 eligible rounds' },
   },
 ];
 

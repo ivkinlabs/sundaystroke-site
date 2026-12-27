@@ -3,30 +3,31 @@ import FeaturePage from '../../../components/FeaturePage.astro';
 import PageSection from '../../../components/PageSection.astro';
 import Prose from '../../../components/Prose.astro';
 import ClipPair from '../../../components/ClipPair.astro';
+import EffectTiles from '../../../components/EffectTiles.astro';
 import TracerFaqList from '../../../components/TracerFaqList.astro';
 import { sitePath } from '../../../utils/paths';
-import { TRACER_DISC_SCREENS } from '../../../data/tracerScreens';
+import { DISC_EFFECTS, TRACER_DISC_SCREENS } from '../../../data/tracerScreens';
 import { APP_TIERS, planColumns } from '../../../data/tiers';
 import { APP_PRICING, pricingPath } from '../../../data/pricing';
 import { planChoices, trialSentence } from '../../../data/pricingCopy';
-import type { Highlight } from '../../../types/feature';
+import type { PictureCard } from '../../../types/feature';
 import type { Clip, CorrectionToolRow, FaqItem, ThrowRow, TroubleshootingItem } from '../../../types/tutorial';
 
-const HIGHLIGHTS: readonly Highlight[] = [
+const HIGHLIGHTS: readonly PictureCard[] = [
   {
-    tag: 'Automatic tracking',
     title: 'Follows your disc',
-    body: 'Tap the disc as it leaves your hand, then tap Track the disc. Tracer follows it through the air and draws the line. You can move any part of it afterwards.',
+    body: 'Tap the disc as it leaves your hand, then tap Track the disc. Tracer follows it through the air and draws the line.',
+    picture: { src: '/media/tracer/features/disc-follow.webp', alt: 'A throw across a pond with the line following the disc and 2.9 seconds on the counter' },
   },
   {
-    tag: 'Any throw',
-    title: 'Drives to putts',
-    body: 'Hyzers, anhyzers, rollers, upshots and putts: if you can see the disc in the video, you can draw its line.',
+    title: 'Bend it onto the disc',
+    body: 'Hyzers, anhyzers, rollers and putts: if you can see the disc, you can put the line on it. Drag a point wherever it drifts.',
+    picture: { src: '/media/tracer/features/disc-points.webp', alt: 'A cross on the disc in front of a stone ruin, with the line bent through it' },
   },
   {
-    tag: 'Phone only',
-    title: 'No tripod, no computer',
-    body: 'Film in your hands or with the phone leaning on your bag, trace it in the app and post it before the next tee.',
+    title: 'Mark where it lands',
+    body: 'Film with the phone in your hands or leaning on your bag, then finish the line with an effect where the disc comes down.',
+    picture: { src: '/media/tracer/features/disc-landing.webp', alt: 'A throw through autumn woods with a scope on the spot where the disc lands' },
   },
 ];
 
@@ -237,6 +238,7 @@ const FAQS: readonly FaqItem[] = [
 
   <PageSection heading="Style the line and add a distance">
     <Prose>
+      <div class="not-prose mb-8 grid grid-cols-3 gap-3 sm:gap-4"><EffectTiles tiles={DISC_EFFECTS} /></div>
       <p>Tap Next to open the effects editor. The tools run along the bottom:</p>
       <ul>
         <li><strong>Style:</strong> the look of the line. Against dark woods, Floodlit and White read well. Against a bright sky, pick a strong color.</li>

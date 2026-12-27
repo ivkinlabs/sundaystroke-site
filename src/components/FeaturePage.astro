@@ -4,7 +4,7 @@ import NavBar from './NavBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import StoreButtons from './StoreButtons.astro';
 import AppIcon from './AppIcon.astro';
-import HighlightGrid from './HighlightGrid.astro';
+import PictureCards from './PictureCards.astro';
 import PlanColumns from './PlanColumns.astro';
 import MediaStrip from './MediaStrip.astro';
 import type { FeaturePageProps } from '../types/feature';
@@ -45,9 +45,11 @@ const { pageTitle, description, eyebrow, headline, accent, lead, target, highlig
 
     <section class="py-20 md:py-28">
       <div class="container max-w-6xl">
-        <HighlightGrid highlights={highlights} />
+        <PictureCards cards={highlights} />
       </div>
     </section>
+
+    <slot name="showcase" />
 
     {plans.length > 0 && (
       <section class="border-t border-line py-20 md:py-28">
