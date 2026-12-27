@@ -1,0 +1,409 @@
+{
+  "format": "long",
+  "slug": "2026-12-27",
+  "number": 7,
+  "date": "Sunday 27 December 2026",
+  "title": "The Sunday post, issue 7",
+  "pageTitle": "Woods Takes His Exemption, Frost on Your Ball & the Towel Strike Drill | SundayStroke",
+  "summary": "Tiger Woods uses his career money exemption for 2027, why you can't brush frost off your lie, and a chipping drill for firm winter turf.",
+  "editorNote": null,
+  "lead": {
+    "headline": "Woods uses his career money exemption for 2027",
+    "paragraphs": [
+      "Tiger Woods will use his one-time exemption for players in the top 25 of the PGA Tour's career money list, so he can play the Tour in 2027. The news came out on Wednesday, when the Tour published its 2027 priority ranking. Woods turns 51 on 30 December. The exemption gets him into more fields and gives him more freedom over where and how often he plays.",
+      "Woods already had some starts. Players with 80 or more Tour wins get a special sponsor exemption into the Signature Events, and his status puts him in the Masters, the US PGA Championship and The Open next year. It does not put him in the US Open. He still has one exemption left for the top 50 on the career money list. That one could get him into the new Championship Series in 2028, as long as he plays 15 events in 2027. He last made 15 or more starts in the 2017-18 season.",
+      "Woods played five times in 2024. His last start was a missed cut at The Open, and injury and trouble off the course then kept him out for more than two years. Since then he has had two more spine operations and Achilles surgery. He returned at the Hero World Challenge this month, failed to break par and finished 19th and last. He has said he could make his PGA Tour Champions debut next year, and he plays in the TGL season opener on Sunday.",
+      "Matt Kuchar, 48, Webb Simpson, 41, and Davis Love III, 62, also took career money exemptions. Apart from his top-50 exemption, there are no exemptions into the Championship Series from 2028. Woods chaired the committee behind the new system, and otherwise his ways in are to finish inside the top 95 in 2027 or to get a medical exemption. At the Hero he said a player who doesn't play well doesn't stay, and that if he doesn't earn his place next year, he won't get in."
+    ],
+    "take": "Woods chaired the committee that made good scores the only way to keep a place, and next year he has to pass that test himself. In club golf, your handicap comes from the cards you hand in, so a season of skipped bad rounds tells you nothing about your game. If 2027 is the year you play more, pick a number of rounds you will finish and post, and count them the way Woods now has to count his starts.",
+    "source": {
+      "label": "Sky Sports",
+      "url": "https://www.skysports.com/golf/news/12176/13627158/tiger-woods-could-play-extended-pga-tour-schedule-in-2027-after-taking-up-career-money-exemption",
+      "published": "2026-12-23",
+      "preview": {
+        "title": "Tiger Woods could play extended PGA Tour schedule in 2027 after taking up career money exemption",
+        "siteName": "Sky Sports",
+        "description": "Tiger Woods has given himself the opportunity to play an extended 2027 schedule on the PGA Tour after taking up a career money exemption; watch Woods in action as the TGL season begins on Sunday…",
+        "image": "https://e0.365dm.com/26/12/1600x900/skysports-tiger-woods-hero_7440757.jpg?20261223215032&outputformat=webp"
+      }
+    }
+  },
+  "rule": {
+    "headline": "Leave the frost around your ball alone",
+    "reference": "Rule 8.1a",
+    "paragraphs": [
+      "Your ball stops in a patch of frost and you want to brush it away. The Rules say no. Rule 8.1a lists actions you must not take if they improve the conditions affecting your stroke: the lie of your ball, the area of your stance and swing, your line of play and the relief area where you drop. Removing dew, frost or water is on that list. Frost is not a loose impediment, so you can't clear it as you would a leaf or a twig.",
+      "In the teeing area you may remove dew, frost or water before you play from it. Outside a bunker you may ground the club lightly right in front of or right behind the ball, but you must not press it down. In a bunker you can't touch the sand there. On the putting green you may remove sand and loose soil and repair damage. Frost on the green stays where it is.",
+      "The penalty is the general penalty: two strokes in stroke play, loss of the hole in match play. You can't undo it by putting the frost back. The Rules allow that kind of repair only when you moved or bent an object and can put it back as it was, or moved a loose impediment or a movable obstruction into place and take it away again.",
+      "The common mistake is a practice swing beside the ball that scrapes the frost off your lie or your line."
+    ],
+    "drawing": {
+      "title": "Frost: clear it on the tee, leave it everywhere else",
+      "alt": "A hole seen from above. On the tee, the golfer may clear frost before playing. The drive finishes on the fairway in a frosty patch, where the frost must be left alone. On the green, frost on the putting line also stays.",
+      "caption": "Clear frost only in the teeing area. On the fairway and the green, play it as you find it.",
+      "shapes": [
+        {
+          "kind": "fairway",
+          "points": [
+            {
+              "x": 30,
+              "y": 220
+            },
+            {
+              "x": 320,
+              "y": 70
+            },
+            {
+              "x": 360,
+              "y": 115
+            },
+            {
+              "x": 75,
+              "y": 245
+            }
+          ]
+        },
+        {
+          "kind": "green",
+          "at": {
+            "x": 335,
+            "y": 85
+          },
+          "radius": 32
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 345,
+            "y": 80
+          }
+        },
+        {
+          "kind": "tee",
+          "at": {
+            "x": 55,
+            "y": 228
+          }
+        },
+        {
+          "kind": "golfer",
+          "at": {
+            "x": 35,
+            "y": 210
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 55,
+              "y": 228
+            },
+            {
+              "x": 120,
+              "y": 140
+            },
+            {
+              "x": 190,
+              "y": 155
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 190,
+            "y": 155
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 318,
+            "y": 100
+          }
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 318,
+              "y": 100
+            },
+            {
+              "x": 345,
+              "y": 82
+            }
+          ],
+          "style": "roll"
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 70,
+            "y": 200
+          },
+          "number": 1
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 205,
+            "y": 175
+          },
+          "number": 2
+        },
+        {
+          "kind": "marker",
+          "at": {
+            "x": 322,
+            "y": 112
+          },
+          "number": 3
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 22
+          },
+          "text": "1 Tee, may clear frost"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 44
+          },
+          "text": "2 Fairway, leave frost"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 14,
+            "y": 66
+          },
+          "text": "3 Green, leave frost"
+        }
+      ]
+    },
+    "source": {
+      "label": "The R&A",
+      "url": "https://www.randa.org/en/rog/the-rules-of-golf/rule-8",
+      "published": null,
+      "preview": {
+        "title": "The R&A",
+        "siteName": "R&A",
+        "description": "The R&A seeks to engage in and support activities for the benefit of the sport of golf from The Royal and Ancient Golf Club of St Andrews.",
+        "image": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/d49ae07b-518f-4e19-87da-650ba3351d38/randaLogoDark.png"
+      }
+    }
+  },
+  "drill": {
+    "headline": "The towel strike drill",
+    "paragraphs": [
+      "Firm winter turf punishes a chip that touches the ground before the ball. This drill trains ball first, then turf. A folded towel sits behind the ball, and any stroke that brushes it was heavy. Hit from a mat or a practice area with grass and keep score out of 20. You know it works when the towel stays still on more swings each session and the ball comes off the face at the same height every time."
+    ],
+    "steps": [
+      "Fold a small towel and lay it flat a hand's width behind the ball.",
+      "Pick a flag or target about 15 yards away.",
+      "Chip 10 balls with your usual wedge and count every one that misses the towel.",
+      "Move the towel a little closer to the ball once you miss it eight times out of 10.",
+      "Chip 10 more and write down your score out of 20."
+    ],
+    "drawing": {
+      "title": "The towel strike drill",
+      "alt": "A golfer stands at a ball on a practice area. A folded towel lies flat a hand's width behind the ball. The chip flies over a short stretch of grass toward a flag about 15 yards away.",
+      "caption": "Chip without touching the towel. Move it closer once you miss it eight times out of 10.",
+      "shapes": [
+        {
+          "kind": "fairway",
+          "points": [
+            {
+              "x": 20,
+              "y": 230
+            },
+            {
+              "x": 20,
+              "y": 120
+            },
+            {
+              "x": 380,
+              "y": 120
+            },
+            {
+              "x": 380,
+              "y": 230
+            }
+          ]
+        },
+        {
+          "kind": "green",
+          "at": {
+            "x": 320,
+            "y": 160
+          },
+          "radius": 45
+        },
+        {
+          "kind": "flag",
+          "at": {
+            "x": 325,
+            "y": 160
+          }
+        },
+        {
+          "kind": "golfer",
+          "at": {
+            "x": 75,
+            "y": 150
+          }
+        },
+        {
+          "kind": "ball",
+          "at": {
+            "x": 100,
+            "y": 185
+          }
+        },
+        {
+          "kind": "line",
+          "from": {
+            "x": 88,
+            "y": 177
+          },
+          "to": {
+            "x": 88,
+            "y": 193
+          },
+          "style": "measure"
+        },
+        {
+          "kind": "path",
+          "points": [
+            {
+              "x": 100,
+              "y": 185
+            },
+            {
+              "x": 200,
+              "y": 120
+            },
+            {
+              "x": 310,
+              "y": 165
+            }
+          ],
+          "style": "flight"
+        },
+        {
+          "kind": "line",
+          "from": {
+            "x": 100,
+            "y": 208
+          },
+          "to": {
+            "x": 320,
+            "y": 208
+          },
+          "style": "measure"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 24,
+            "y": 190
+          },
+          "text": "Towel"
+        },
+        {
+          "kind": "label",
+          "at": {
+            "x": 185,
+            "y": 230
+          },
+          "text": "15 yds"
+        }
+      ]
+    }
+  },
+  "quickHits": [
+    {
+      "headline": "The Duvals win the PNC by three",
+      "line": "David Duval and his son Brady closed with a 59 to win the PNC Championship on 27 under, three clear of Henrik Stenson and his son Karl. Duval also won it 10 years ago with his stepson Nick Karavites.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/golf/news/12176/13626185/pnc-championship-david-duval-and-son-brady-power-to-three-shot-win-over-henrik-stensons-team-as-brooks-koepka-surges-on-day-two",
+        "published": "2026-12-20",
+        "preview": {
+          "title": "PNC Championship: David Duval and son Brady power to three-shot win over Henrik Stenson's team as Brooks Koepka surges on day two",
+          "siteName": "Sky Sports",
+          "description": "After taking the overnight lead on Saturday, David Duval and his son Brady surged to seal a three-shot win at the PNC Championship; Henrik Stenson and his son Karl finished second at 24 under par…",
+          "image": "https://e0.365dm.com/26/12/1600x900/skysports-david-duval-brady_7438996.jpg?20261220232047&outputformat=webp"
+        }
+      }
+    },
+    {
+      "headline": "New York win the first WTGL title",
+      "line": "New York beat Motor City 7-3 in the deciding match to take the first WTGL SoFi Cup. Yana Wilson, 20, stayed unbeaten in singles, and Rose Zhang found the green with a driver on the 190-yard 14th.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/golf/news/12176/13627176/wtgl-yana-wilson-delivers-another-clutch-putt-as-new-york-win-the-inaugural-title-with-victory-over-motor-city",
+        "published": "2026-12-24",
+        "preview": {
+          "title": "WTGL: Yana Wilson delivers another clutch putt as New York win the inaugural title with victory over Motor City",
+          "siteName": "Sky Sports",
+          "description": "New York Golf Club made history by defeating Motor City Golf Club 7-3 to capture the inaugural WTGL SoFi Cup at the SoFi Center in Palm Beach Gardens; Rose Zhang, Linn Grant and Yana Wilson delivered…",
+          "image": "https://e0.365dm.com/26/12/1600x900/skysports-danielle-kang-lydia-ko_7440824.jpg?20261224071717&outputformat=webp"
+        }
+      }
+    },
+    {
+      "headline": "PGA Tour fall series drops to six events",
+      "line": "The Mexico Open and the Austin Championship are off the 2027 FedExCup Fall schedule. The top 95 in the fall standings will earn places in the new Championship Series for 2028.",
+      "source": {
+        "label": "Golf Monthly",
+        "url": "https://www.golfmonthly.com/news/pga-tour-mexico-open-austin-championship-dropped",
+        "published": "2026-12-21",
+        "preview": {
+          "title": "Historic National Open Dropped From Reduced PGA Tour Schedule",
+          "siteName": "Golf Monthly",
+          "description": "Two PGA Tour tournaments have been dropped from a slimmed-down FedExCup Fall schedule in 2027 ahead of significant changes the following season",
+          "image": "https://cdn.mos.cms.futurecdn.net/AbG9dKCtqokmFjFr98haWn-2500-80.jpg"
+        }
+      }
+    },
+    {
+      "headline": "Ian Poulter will caddie for his son in Dubai",
+      "line": "Luke Poulter, a Walker Cup winner at Lahinch, has an amateur invitation to the Dubai Desert Classic in late January. His father Ian will carry the bag at the Rolex Series event.",
+      "source": {
+        "label": "Golf Monthly",
+        "url": "https://www.golfmonthly.com/news/ian-poulter-caddie-luke-dp-world-tour-debut",
+        "published": "2026-12-23",
+        "preview": {
+          "title": "Ian Poulter To Caddie For Son Luke In Amateur's DP World Tour Debut",
+          "siteName": "Golf Monthly",
+          "description": "The Postman will carry his son's bag at the Dubai Desert Classic next month after Luke was given an amateur invitation into the Rolex Series event",
+          "image": "https://cdn.mos.cms.futurecdn.net/wVjCB4UiMQmQNjcNKeoQgJ-2500-80.jpg"
+        }
+      }
+    },
+    {
+      "headline": "Luton Hoo bids for the 2035 Ryder Cup",
+      "line": "The Bedfordshire venue closed in October 2025 to build a new course, designed with Justin Rose and Gary Player. England last hosted at The Belfry in 2002, and Hulton Park near Bolton is also bidding.",
+      "source": {
+        "label": "Golf Monthly",
+        "url": "https://www.golfmonthly.com/news/luton-hoo-launches-2035-ryder-cup-bid",
+        "published": "2026-12-23",
+        "preview": {
+          "title": "‘Augusta Of Europe’ Launches 2035 Ryder Cup Bid",
+          "siteName": "Golf Monthly",
+          "description": "Luton Hoo's aim to become the first English host of the Ryder Cup in more than 30 years has taken another step forward this week...",
+          "image": "https://cdn.mos.cms.futurecdn.net/khNtuMjJciDJ7DhyUsTov3-1500-80.webp"
+        }
+      }
+    }
+  ],
+  "events": []
+}
