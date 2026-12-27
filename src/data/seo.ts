@@ -9,7 +9,7 @@ function og(file: string, alt: string): SocialImage {
 }
 
 export const TRACER_IMAGE: SocialImage = og('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
-export const DISC_IMAGE: SocialImage = og('disc', 'SundayStroke Tracer draws a tracer line along a disc golf throw on iPhone');
+export const DISC_IMAGE: SocialImage = og('disc', 'SundayStroke Tracer is a disc golf shot tracer that draws the flight of a throw on iPhone');
 export const GOLF_GPS_IMAGE: SocialImage = og('gps', 'SundayStroke Golf GPS shows the yardage before you swing');
 export const DEFAULT_IMAGE: SocialImage = og('home', 'SundayStroke golf apps for iPhone: yardage before the swing and the flight after');
 

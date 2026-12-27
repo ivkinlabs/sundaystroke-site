@@ -7,3 +7,8 @@ export interface MacFeature {
   title: string;
   body: string;
 }
+
+export interface MacShortcut {
+  action: string;
+  keys: string;
+}

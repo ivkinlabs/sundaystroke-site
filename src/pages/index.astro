@@ -25,7 +25,7 @@ const APP_CARDS: readonly AppCard[] = [
     linkLabel: 'Meet Tracer',
     eyebrow: 'Golf and disc golf',
     title: 'Tracer',
-    body: 'Film a swing or a throw, and Tracer draws a TV-style tracer along the flight of the ball or disc on your video. It finds the strike and follows a golf ball on its own; set Shot type to Any sport and it follows a disc from release. The line stays put when the phone moves, so you can film without a tripod.',
+    body: 'Film a swing or a throw, and Tracer draws a TV-style tracer along the flight of the ball or disc on your video. It finds the strike and follows a golf ball on its own; set Shot type to Disc golf, tap the disc at release, and it follows that too. The line stays put when the phone moves, so you can film without a tripod.',
     loop: {
       src: '/media/tracer/app-preview.mp4',
       poster: '/media/home/tracer-drive.webp',
@@ -56,7 +56,7 @@ const GPS_SHOWCASE = [GPS_SCORECARD, GPS_MAP, GPS_SHOTS];
 
 const TASKS: readonly (readonly [string, string, string])[] = [
   ['Put a TV-style tracer on your golf shots', 'Tracer', '/tracer/'],
-  ['Trace a disc golf drive or putt', 'Tracer', '/tracer/disc-golf/'],
+  ['Add a shot tracer to a disc golf drive or putt', 'Tracer', '/tracer/disc-golf/'],
   ['See the yardage to your Target and to the pin', 'Golf GPS', '/golf-gps/'],
   ['Plan a layup short of a hazard', 'Golf GPS', '/golf-gps/'],
   ['Keep score and save every round', 'Golf GPS', '/golf-gps/scorecard/'],
@@ -69,7 +69,7 @@ const HOME_FAQS: readonly FaqItem[] = [
     question: 'Are they free?',
     answer: 'Both are free to download. Tracer is free to try, with Premium for unlimited saves without a watermark. Golf GPS gives you yardages and the scorecard for free, with no ads; Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
   },
-  { question: 'Do they work for disc golf?', answer: 'Tracer does: with the Any sport shot type it follows a disc once you put the cursor on it at release. Golf GPS is for golf courses.' },
+  { question: 'Do they work for disc golf?', answer: 'Tracer does: with the Disc golf shot type it follows a disc once you mark it at the release. Golf GPS is for golf courses.' },
   { question: 'Who makes SundayStroke?', answer: 'SundayStroke apps are made by Ivkin Labs LLC for iPhone.' },
 ];
 

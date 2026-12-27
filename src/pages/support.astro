@@ -1,44 +1,111 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
-import { APP_NAME, PRIVACY_EMAIL, SUPPORT_EMAIL } from '../data/site';
+import { APP_NAME, GOLF_GPS_SITE_URL, PRIVACY_EMAIL, SUPPORT_EMAIL } from '../data/site';
 import { sitePath } from '../utils/paths';
+import { pricingPath } from '../data/pricing';
+import { APP_TIERS, freeLimit } from '../data/tiers';
 ---
 <ContentPage
   pageTitle={`Support · ${APP_NAME}`}
-  description={`Get help with ${APP_NAME}: contact, FAQ, restoring purchases, cancelling and deleting your data.`}
+  description={`Get help with ${APP_NAME}: tracing golf and disc golf, tracking problems, saving, Premium, restoring purchases, cancelling and deleting your data.`}
   heading="Support"
   banner={{ app: 'tracer', campaign: 'web-tracer-howto' }}
 >
+  <p>
+    Find your problem below, or go straight to
+    <a href="#faq">tracing</a>, <a href="#saving">saving</a>, <a href="#premium">Premium</a>, <a href="#restore">restoring a purchase</a>,
+    <a href="#cancel">cancelling</a> or <a href="#delete-data">deleting your data</a>.
+  </p>
+
   <h2>Contact us</h2>
   <p>
     Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>, or use "Report an issue" in the app's Settings.
     To help us find your data, include your user ID: in Settings, tap the version number and the app copies it to
     your clipboard.
   </p>
+  <p>Tell us which iPhone you have, what you were tracing and what happened. A screenshot helps.</p>
 
   <h2 id="faq">FAQ</h2>
   <h3>How do I trace a golf ball?</h3>
   <p>
     Open Tracer, tap Trace a shot and pick the swing from Photos. Tracer finds the strike and follows the ball. If the line
     starts in the wrong place, tap Start, then Change start frame. Check the landing, then play it back before you save.
-  </p>
-  <h3>Automatic tracking missed the ball. What now?</h3>
-  <p>
-    When tracking loses the ball, the app offers Change impact frame, Try again and Draw by hand. Draw by hand is covered in
-    <a href={sitePath('/manual-tracing')}>manual tracing</a>.
+    The <a href={sitePath('/learn/film-a-golf-ball-flight/')}>golf guide</a> goes through it on a real drive.
   </p>
   <h3>Does it work for disc golf?</h3>
   <p>
-    Yes. In Settings, set Shot type to Any sport, tap Trace a shot and set the start at the release. Add key points along the
-    flight, or use Track Disc when the disc is easy to see. A putt uses Any sport too, because the ball rolls instead of flying.
+    Yes. In Settings, set Shot type to Disc golf and tap Trace a shot. Scroll to the release, tap the disc, then tap Track the disc.
+    Drives, approaches and disc putts all work this way. See <a href={sitePath('/tracer/disc-golf/')}>Tracer for disc golf</a>.
+  </p>
+  <h3>How do I trace a golf putt?</h3>
+  <p>
+    Set Shot type to Other sport. The ball rolls instead of flying, so you place a few points on it by hand and Tracer draws a
+    smooth line through them.
+  </p>
+  <h3>Automatic tracking missed the ball. What now?</h3>
+  <p>
+    When tracking loses the ball, the app offers Change impact frame, Try again and Draw by hand. Check the impact frame first: it should
+    be the frame where the club meets the ball. Draw by hand is covered in <a href={sitePath('/manual-tracing')}>manual tracing</a>.
+  </p>
+  <h3>Tracking lost the disc. What now?</h3>
+  <p>
+    Choose Tap again and mark the disc on a clearer frame, soon after it leaves the hand. If the disc is hard to see even for you, tap Draw by hand
+    and place the points yourself.
+  </p>
+  <h3>The line is close, but not right. Do I have to start again?</h3>
+  <p>
+    No. On a golf shot, move the start and the landing. On a tracked disc, use Start, Trim, Points and Landing. To run the golf
+    detection again from the beginning, open the menu at the top, tap Reset trace and confirm with Reset.
+  </p>
+  <h3>The line jumps or slides when the camera moves</h3>
+  <p>
+    In Settings, change Stabilization from Smart to Fast and trace the clip again. If the phone sat still, choose Off, which is
+    the quickest.
   </p>
   <h3>How should I film?</h3>
   <p>
     Film from behind the player in good light, start just before the swing or throw and stop a few seconds after the
-    landing. Portrait or landscape both work, and a hand-held phone is fine.
+    landing. Portrait or landscape both work, and a hand-held phone is fine. Use the 1x lens: on 0.5x the ball or disc is too small to follow.
   </p>
+  <h3>Does Tracer know how far my shot went?</h3>
+  <p>No. The distance label shows the number you type, with a counter that runs up to it during the flight.</p>
   <h3>Do I need an account?</h3>
-  <p>No. The app creates an anonymous account for you; there is nothing to sign in to.</p>
+  <p>
+    No. The app creates an anonymous account for you, and you can use everything without signing in. Sign in with Apple in Settings is
+    optional: it lets your plan follow you to your other iPhones and iPads. The Mac app has no sign-in yet.
+  </p>
+  <h3>Is there a Mac version?</h3>
+  <p>Yes, for Apple silicon Macs on macOS 26 or later. See <a href={sitePath('/mac/')}>Tracer for Mac</a>.</p>
+
+  <h2 id="saving">Saving and sharing</h2>
+  <h3>How do I save a video?</h3>
+  <p>
+    In the effects editor, tap the Export chip. Save puts the video in Photos, and Share sends it to a chat or another app.
+  </p>
+  <h3>Why can't I save yet?</h3>
+  <p>
+    On the free plan you can save {freeLimit(APP_TIERS.tracer, 'Saves and shares')}. Settings shows when the next one is ready,
+    under Next free save. Premium saves are unlimited.
+  </p>
+  <h3>The app can't save to Photos</h3>
+  <p>
+    Open the iPhone's own Settings, find SundayStroke in the list of apps and allow access to Photos. Then go back to the app and save again.
+    If the phone is almost full, free up some space first.
+  </p>
+  <h3>How do I remove the watermark?</h3>
+  <p>Save with Premium. Free saves carry a small watermark and an end card, and Premium saves have neither.</p>
+
+  <h2 id="premium">Premium</h2>
+  <h3>What does Premium add?</h3>
+  <p>
+    Unlimited saves without a watermark or an end card, export up to 4K, more line looks, the tail, motion effects, more landing effects,
+    see-through segments and the distance label. Tracking and correcting a line are free. Every plan is on the
+    <a href={sitePath(pricingPath('tracer'))}>pricing page</a>.
+  </p>
+  <h3>Does Tracer Premium include Golf GPS Pro?</h3>
+  <p>
+    No. They are separate apps with separate subscriptions. For help with Golf GPS, see <a href={GOLF_GPS_SITE_URL}>golfgps.ai</a>.
+  </p>
 
   <h2 id="restore">Restore purchases</h2>
   <ol>
@@ -46,6 +113,10 @@ import { sitePath } from '../utils/paths';
     <li>Open the app's Settings.</li>
     <li>Tap "Restore purchases".</li>
   </ol>
+  <p>
+    If the app says it found no subscription, check in your Apple ID settings that it has not expired, and that you bought it with the same
+    Apple ID. If both look right, email us with your user ID.
+  </p>
 
   <h2 id="cancel">Cancel a subscription</h2>
   <p>Subscriptions are managed by Apple, in your Apple ID settings:</p>
@@ -65,5 +136,5 @@ import { sitePath } from '../utils/paths';
       <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> with your user ID. We reply within 30 days.
     </li>
   </ol>
-  <p>Details are in the <a href={sitePath('/privacy')}>Privacy Policy</a>.</p>
+  <p>Deleting your account does not cancel a subscription. Details are in the <a href={sitePath('/privacy')}>Privacy Policy</a>.</p>
 </ContentPage>
