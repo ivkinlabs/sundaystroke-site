@@ -10,8 +10,11 @@ export type PageSeo =
   | { kind: 'notFound' }
   | { kind: 'article'; headline: string; published: string; modified: string };
 
+export type SocialImageType = 'image/jpeg' | 'image/png';
+
 export interface SocialImage {
   path: string;
+  type: SocialImageType;
   alt: string;
   width: number;
   height: number;

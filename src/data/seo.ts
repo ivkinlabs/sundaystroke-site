@@ -1,45 +1,53 @@
 import type { AppKey } from '../types/apps';
-import type { AppEntity, SocialImage } from '../types/seo';
+import type { AppEntity, SocialImage, SocialImageType } from '../types/seo';
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 
-function og(file: string, alt: string): SocialImage {
-  return { path: `/og/${file}.png`, alt, width: OG_WIDTH, height: OG_HEIGHT };
+function ogImage(path: string, type: SocialImageType, alt: string): SocialImage {
+  return { path, type, alt, width: OG_WIDTH, height: OG_HEIGHT };
 }
 
-export const TRACER_IMAGE: SocialImage = og('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
-export const DISC_IMAGE: SocialImage = og('disc', 'SundayStroke Tracer draws a tracer line along a disc golf throw on iPhone');
-export const GOLF_GPS_IMAGE: SocialImage = og('gps', 'SundayStroke Golf GPS shows the yardage before you swing');
-export const DEFAULT_IMAGE: SocialImage = og('home', 'SundayStroke golf apps for iPhone: yardage before the swing and the flight after');
+function shareCard(file: string, alt: string): SocialImage {
+  return ogImage(`/og/${file}.jpg`, 'image/jpeg', alt);
+}
+
+function textCard(file: string, alt: string): SocialImage {
+  return ogImage(`/og/${file}.png`, 'image/png', alt);
+}
+
+export const TRACER_IMAGE: SocialImage = shareCard('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
+export const DISC_IMAGE: SocialImage = shareCard('disc', 'SundayStroke Tracer draws a tracer line along a disc golf throw on iPhone');
+export const GOLF_GPS_IMAGE: SocialImage = shareCard('gps', 'SundayStroke Golf GPS shows the yardage before you swing');
+export const DEFAULT_IMAGE: SocialImage = shareCard('home', 'Three phones: a traced golf shot, a traced disc golf throw and a Golf GPS hole map with yardages');
 
 export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/': DEFAULT_IMAGE,
   '/tracer/': TRACER_IMAGE,
   '/tracer/disc-golf/': DISC_IMAGE,
-  '/mac/': og('mac', 'SundayStroke Tracer for Mac draws the flight of a golf ball or disc on your Mac videos'),
+  '/mac/': shareCard('mac', 'SundayStroke Tracer for Mac draws the flight of a golf ball or disc on your Mac videos'),
   '/golf-gps/': GOLF_GPS_IMAGE,
-  '/golf-gps/scorecard/': og('scorecard', 'Keep score and save the round in SundayStroke Golf GPS'),
-  '/golf-gps/handicap/': og('gps-handicap', 'Follow an estimated handicap in SundayStroke Golf GPS'),
-  '/learn/': og('learn', 'Tutorials for tracing a golf shot or a disc flight on iPhone'),
-  '/learn/film-a-golf-ball-flight/': og('learn-golf', 'How to put a tracer on a golf shot video on iPhone with SundayStroke Tracer'),
-  '/learn/film-a-disc-flight/': og('learn-disc', 'How to trace a disc golf throw on iPhone with SundayStroke Tracer'),
-  '/learn/fix-a-trace-by-hand/': og('learn-fix', 'How to fix a tracer line by hand in SundayStroke Tracer'),
-  '/golf-handicap/': og('handicap', 'How a golf handicap is calculated under the World Handicap System'),
-  '/golf-handicap/calculator/': og('calculator', 'Estimate a golf handicap from your 18-hole rounds'),
-  '/compare/tracer/': og('compare-tracer', 'Golf ball tracer apps for iPhone compared'),
-  '/compare/golf-gps/': og('compare-gps', 'Free golf GPS apps for iPhone compared'),
-  '/pricing/': og('pricing', 'SundayStroke Tracer Premium and Golf GPS Pro prices'),
-  '/sunday/': og('sunday', 'The Sunday post, a short weekly golf read from SundayStroke'),
-  '/sunday/2026-11-01/': og('sunday-2026-11-01', 'The Sunday post, issue 1, 1 November 2026'),
-  '/sunday/2026-11-22/': og('sunday-2026-11-22', 'The Sunday post, issue 2, 22 November 2026'),
-  '/sunday/2026-11-29/': og('sunday-2026-11-29', 'The Sunday post, issue 3, 29 November 2026'),
-  '/sunday/2026-12-06/': og('sunday-2026-12-06', 'The Sunday post, issue 4, 6 December 2026'),
-  '/support': og('support', 'Support for SundayStroke Tracer'),
-  '/manual-tracing': og('manual', 'How to trace a golf ball or disc by hand in SundayStroke Tracer'),
-  '/community': og('community', 'Share a video traced with SundayStroke Tracer'),
-  '/privacy': og('privacy', 'SundayStroke privacy policy'),
-  '/terms': og('terms', 'SundayStroke terms of use'),
+  '/golf-gps/scorecard/': shareCard('scorecard', 'Keep score and save the round in SundayStroke Golf GPS'),
+  '/golf-gps/handicap/': shareCard('gps-handicap', 'Follow an estimated handicap in SundayStroke Golf GPS'),
+  '/learn/': shareCard('learn', 'Tutorials for tracing a golf shot or a disc flight on iPhone'),
+  '/learn/film-a-golf-ball-flight/': shareCard('learn-golf', 'How to put a tracer on a golf shot video on iPhone with SundayStroke Tracer'),
+  '/learn/film-a-disc-flight/': shareCard('learn-disc', 'How to trace a disc golf throw on iPhone with SundayStroke Tracer'),
+  '/learn/fix-a-trace-by-hand/': shareCard('learn-fix', 'How to fix a tracer line by hand in SundayStroke Tracer'),
+  '/golf-handicap/': textCard('handicap', 'How a golf handicap is calculated under the World Handicap System'),
+  '/golf-handicap/calculator/': textCard('calculator', 'Estimate a golf handicap from your 18-hole rounds'),
+  '/compare/tracer/': shareCard('compare-tracer', 'Golf ball tracer apps for iPhone compared'),
+  '/compare/golf-gps/': shareCard('compare-gps', 'Free golf GPS apps for iPhone compared'),
+  '/pricing/': shareCard('pricing', 'SundayStroke Tracer Premium and Golf GPS Pro prices'),
+  '/sunday/': textCard('sunday', 'The Sunday post, a short weekly golf read from SundayStroke'),
+  '/sunday/2026-11-01/': textCard('sunday-2026-11-01', 'The Sunday post, issue 1, 1 November 2026'),
+  '/sunday/2026-11-22/': textCard('sunday-2026-11-22', 'The Sunday post, issue 2, 22 November 2026'),
+  '/sunday/2026-11-29/': textCard('sunday-2026-11-29', 'The Sunday post, issue 3, 29 November 2026'),
+  '/sunday/2026-12-06/': textCard('sunday-2026-12-06', 'The Sunday post, issue 4, 6 December 2026'),
+  '/support': textCard('support', 'Support for SundayStroke Tracer'),
+  '/manual-tracing': textCard('manual', 'How to trace a golf ball or disc by hand in SundayStroke Tracer'),
+  '/community': textCard('community', 'Share a video traced with SundayStroke Tracer'),
+  '/privacy': textCard('privacy', 'SundayStroke privacy policy'),
+  '/terms': textCard('terms', 'SundayStroke terms of use'),
 };
 
 export const APP_IMAGES: Readonly<Record<AppKey, SocialImage>> = {

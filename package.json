@@ -10,6 +10,7 @@
     "astro": "astro",
     "check": "npm run build",
     "test": "vitest run",
+    "render:share-cards": "node scripts/render-share-cards.ts",
     "sync:tracer-strings": "node scripts/sync-tracer-strings.ts"
   },
   "dependencies": {
