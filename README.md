@@ -8,6 +8,8 @@ npm run dev
 npm run build
 ```
 
+Link preview cards (`public/og/`): the ones with footage and app screens are described in `scripts/share-cards/cards.ts` and rendered with `CHROME_PATH=<chrome binary> npm run render:share-cards`; the text-only ones come from `scripts/render-og.mjs`. Chat apps cache a preview by its image address, so give a changed card a new file name.
+
 The site is served at `https://sundaystroke.com`. `astro.config.mjs` sets `site` to that origin, and `public/CNAME` contains `sundaystroke.com` (the apex, which is the canonical host). DNS for the apex is four A records to GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`). `www` is a CNAME to `ivkinlabs.github.io`.
 
 `https://www.sundaystroke.com` still presents the `*.github.io` certificate. GitHub's Pages API lists a certificate request for both names stuck in state `new`, and HTTPS is not enforced. The token available to this repo can read Pages settings and cannot update them. The owner has to finish that in the GitHub UI:
