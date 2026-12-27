@@ -19,7 +19,7 @@ import type {
 } from '../types/tutorial';
 
 export const TUTORIALS_PUBLISHED: string = '29 October 2026';
-export const TUTORIALS_UPDATED: string = '11 December 2026';
+export const TUTORIALS_UPDATED: string = '27 December 2026';
 
 function p(text: string): ParagraphBlock {
   return { kind: 'paragraph', text };
@@ -228,7 +228,7 @@ const DISC: Tutorial = {
   description: 'Trace a disc golf drive or a putt on iPhone with the Disc golf shot type: tap the disc at the release and Tracer follows it, then fix the line with points. Worked on a real lake throw.',
   summary: 'Set Disc golf, tap the disc at the release, fix the line with points, set the line and save.',
   answer: [
-    'In Settings, set Shot type to Disc golf. Tap Trace a shot and pick the throw. On the Release screen, scroll to the release and tap the disc: Tracer follows it through the flight. Where the line leaves the disc, drag the cross back onto it. Each of those is a point, and Tracer draws a smooth curve through them.',
+    'In Settings, set Shot type to Disc golf. Tap Trace a shot and pick the throw. On the Release screen, scroll to the release, tap the disc and tap Track the disc: Tracer follows it through the flight. Where the line leaves the disc, tap Points and drag it back on. Tracer bends the line smoothly through each point you set.',
     'Every step uses the lake throw in these two clips: the throw as filmed, then the traced flight.',
   ],
   clips: {
@@ -245,7 +245,7 @@ const DISC: Tutorial = {
           { label: 'Points', value: 'On the release, on the climb to the left and at the landing by the hut, then one more wherever the line leaves the disc' },
           { label: 'Line', value: 'Width 92, Fade 2.0 s, Depth 1, Tail 20%' },
         ]),
-        p('The curve is only as good as the points under it. Each point says where the disc is on one frame, and Tracer bends the line to pass through all of them. Put a point wherever the disc changes direction, and leave the straight parts alone. A straight putt needs two or three points. A drive that turns and then fades needs one more at each change.'),
+        p('The curve is only as good as the points under it. Each point says where the disc is on one frame, and Tracer bends the line to pass through all of them. Put a point wherever the disc changes direction, and leave the straight parts alone.'),
       ],
     },
     {
@@ -254,9 +254,10 @@ const DISC: Tutorial = {
         steps([
           'Open Settings and, under Shot type, pick Disc golf. New shots use it until you change it.',
           'On the home screen, tap Trace a shot and pick the throw from Photos.',
-          'On the Release screen, scroll the timeline to the frame where the disc has left the hand and is clear of the arm, then tap the disc. Tracer follows it from there.',
+          'On the Release screen, scroll the timeline to the frame where the disc has left the hand and is clear of the arm, then tap the disc. Drag anywhere to fine-tune the mark.',
+          'Tap Track the disc. Tracer follows it from there.',
         ]),
-        p('Golf looks for a golf ball in the air, so it cannot follow a disc. Disc golf follows the disc from your tap. If tracking loses it, tap Tap again and pick a clearer frame, or tap Draw by hand and place the points yourself.'),
+        p('Golf looks for a golf ball in the air, so it cannot follow a disc. Disc golf follows the disc from your mark. If tracking loses it, use Tap again on a clearer frame, or Draw by hand.'),
       ],
     },
     {
@@ -271,6 +272,7 @@ const DISC: Tutorial = {
             mark(35.5, 85, 'Each point is a mark on the timeline.'),
           ],
         ),
+        p('A tracked line has four tools: Start, Trim, Points and Landing. Tap Points to correct the frame you see. With Draw by hand you place every point, as in the picture.'),
         p('Drag the cross onto the disc. On a frame with no point, that adds one; on a frame that has one, it moves it. While you drag, a magnifier shows the disc under your finger.'),
       ],
     },
@@ -283,7 +285,7 @@ const DISC: Tutorial = {
           [mark(60, 27.2, 'The cross on the disc, the next point.'), mark(78, 38, 'The line so far, back to the release.'), mark(28.5, 85, 'The earlier points on the timeline.')],
         ),
         p('Scroll the timeline forward until the disc has clearly changed direction, and drag the cross onto it again. On the lake throw the disc climbs to the left, then drops toward the hut on the far bank. The second point sits on the climb, where the line first starts to curve.'),
-        p('The arrow buttons under the clip step one frame back or forward, and the trash button removes the point on the frame you are on. Tap a timeline mark to jump to its point. If you put a point on the wrong frame, delete it rather than adding another beside it.'),
+        p('The arrow buttons under the clip step one frame back or forward, and the trash button removes the point on the frame you are on. Tap a timeline mark to jump to its point.'),
       ],
     },
     {
@@ -295,7 +297,7 @@ const DISC: Tutorial = {
           [mark(37, 45, 'The cross where the disc lands, by the hut.'), mark(56, 33.5, 'The curve Tracer draws through the points before it.')],
         ),
         p('The last point goes on the frame where the disc lands, hits the chains or leaves the picture. Play the clip back. Where the line runs ahead of the disc or cuts a corner it did not fly, scroll to that frame and drag the cross back onto the disc.'),
-        p('Against a gray sky or a busy treeline, tracking can lose the disc. Tap Draw by hand on the Release screen and place every point yourself.'),
+        p('On a tracked line, tap Landing to drag the end to where the disc came down, or Trim to cut an end that ran on.'),
         linked('When the line still misses, see how to ', FIX_LINK, '.'),
       ],
     },
@@ -440,7 +442,7 @@ const FIX: Tutorial = {
     {
       heading: 'Fix 3: remove wrong tracking',
       blocks: [
-        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On a Disc golf or Other sport line, tap the mark of each wrong point on the timeline and tap the trash button.'),
+        p('When tracking picks up something that is not your ball or disc, end the line before the wrong object appears. On a Golf line, move the landing pin back to where the ball comes down. On a tracked disc line, use Trim at the ends and Points in the middle. On a line drawn with points, tap each wrong mark on the timeline, then the trash button.'),
       ],
     },
     {

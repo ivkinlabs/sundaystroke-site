@@ -1,17 +1,47 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
 import { APP_NAME, SUPPORT_EMAIL } from '../data/site';
+import { sitePath } from '../utils/paths';
 ---
 <ContentPage
   pageTitle={`Community · ${APP_NAME}`}
-  description={`Share your Tracer videos and reach the ${APP_NAME} team.`}
+  description={`Share your traced golf and disc golf videos, get better clips and reach the ${APP_NAME} team.`}
   heading="Community"
   banner={{ app: 'tracer', campaign: 'web-tracer-howto' }}
 >
+  <p>
+    Tracer is for golfers and disc golfers who film their shots and want other people to see where they went. Here is how to share
+    a video, what makes a good one, and how to reach the people who make the app.
+  </p>
+
   <h2>Share your videos</h2>
   <p>
     Post your traced videos wherever you share golf and disc golf, and tag <strong>@sundaystroke</strong> or keep the
     SundayStroke logo on the video, so other players can find the app. We love seeing them.
+  </p>
+  <ol>
+    <li>When the line looks right, tap the Export chip in the effects editor.</li>
+    <li>Tap Save to put the video in Photos, or Share to send it straight to a chat or another app.</li>
+    <li>Post it, and say what the shot was: the hole, the club or the disc, and what happened next.</li>
+  </ol>
+
+  <h2>What makes a good traced video</h2>
+  <ul>
+    <li><strong>Show the whole flight.</strong> Start a second or two before the swing or throw and keep filming until it lands.</li>
+    <li><strong>Pick a line people can see.</strong> A strong color against bright sky, Floodlit or White against trees.</li>
+    <li><strong>Use one effect at a time.</strong> A moving line and a landing effect together can hide the shot.</li>
+    <li><strong>Only add a distance you know.</strong> Tracer shows the number you type, so take it from a rangefinder or a marker on the course.</li>
+    <li><strong>Post the odd ones too.</strong> A slice around a tree or a roller that runs forever is often more fun to watch than a straight drive.</li>
+  </ul>
+  <p>
+    Where to stand and how to hold the phone is in the <a href={sitePath('/learn/film-a-golf-ball-flight/')}>golf guide</a> and the
+    <a href={sitePath('/learn/film-a-disc-flight/')}>disc golf guide</a>.
+  </p>
+
+  <h2>Filming other people</h2>
+  <p>
+    Ask before you post someone else's swing or throw, and check first when children are in the picture. On the course, film from
+    where you are not in the way: behind the player, out of the landing area, and quiet while they play.
   </p>
 
   <h2>Talk to us</h2>
@@ -19,10 +49,25 @@ import { APP_NAME, SUPPORT_EMAIL } from '../data/site';
     Ideas, questions and bug reports are welcome. Use "Suggest a feature" or "Report an issue" in the app's Settings, or
     email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
   </p>
+  <p>For a bug, these help us find it fast:</p>
+  <ul>
+    <li>what you were tracing: golf, disc golf or something else;</li>
+    <li>what you expected and what happened instead;</li>
+    <li>the app version, from the bottom of Settings;</li>
+    <li>a screenshot, or the clip itself if you are happy to send it.</li>
+  </ul>
+  <p>Stuck on a trace right now? The <a href={sitePath('/support')}>support page</a> has the common fixes.</p>
 
   <h2>Help us make it better</h2>
   <p>
-    If you would like to help, whether by testing new features, coding or spreading the word, write to
+    The <a href={sitePath('/survey')}>survey</a> is the quickest way to tell us what to work on next. If you would like to do more,
+    whether by testing new features, coding or spreading the word, write to
     <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+  </p>
+
+  <h2>Read along</h2>
+  <p>
+    <a href={sitePath('/sunday/')}>The Sunday post</a> is our weekly read: a story from the week in golf, one rule explained and one
+    drill to try.
   </p>
 </ContentPage>

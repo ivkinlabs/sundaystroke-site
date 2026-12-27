@@ -2,17 +2,56 @@
 import ContentPage from '../components/ContentPage.astro';
 import { APP_NAME } from '../data/site';
 import { sitePath } from '../utils/paths';
+import type { ShotTypeRow, TroubleshootingItem } from '../types/tutorial';
+
+const SHOT_TYPES: readonly ShotTypeRow[] = [
+  { shotType: 'Golf', use: 'A golf ball in the air', tracking: 'Finds the strike and follows the ball' },
+  { shotType: 'Disc golf', use: 'A drive, an approach or a putt with a disc', tracking: 'Follows the disc from the frame where you mark it' },
+  { shotType: 'Other sport', use: 'A golf putt that rolls, or anything else', tracking: 'Nothing is tracked: you place every point' },
+];
+
+const PROBLEMS: readonly TroubleshootingItem[] = [
+  { problem: 'The line starts beside the ball or disc', cause: 'The start is on the wrong spot or frame', fix: 'On a golf or tracked disc line, tap Start and move it. On a line drawn with points, drag the cross onto the ball or disc.' },
+  { problem: 'The line ends in mid-air', cause: 'The line stops before the landing frame', fix: 'On a golf line, tap Landing, go to the frame where it lands and drag the pin there. On a disc line, go to that frame and add a point on the disc.' },
+  { problem: 'The line runs on after the disc is gone', cause: 'Tracking picked up something else', fix: 'On a tracked disc line, tap Trim and drag the end of the track back. On a golf line, tap Landing and move the pin.' },
+  { problem: 'The line is right at both ends and wrong in the middle', cause: 'The flight bends where the line does not', fix: 'On a tracked disc line, tap Points and drag the line onto the disc. On a golf line drawn by hand, tap Shape. On a line drawn with points, add one there.' },
+  { problem: 'The line runs ahead of the ball', cause: 'The speed does not match the flight', fix: 'On a golf line drawn by hand, tap Speed and adjust it.' },
+  { problem: 'The line jumps when the camera moves', cause: 'The Stabilization setting does not suit the clip', fix: 'Change it from Smart to Fast in Settings and trace the clip again.' },
+];
 ---
 <ContentPage
   pageTitle={`Manual tracing · ${APP_NAME}`}
-  description="How to trace a golf ball or disc by hand when automatic tracking misses it."
+  description="How to trace a golf ball, disc or putt by hand when automatic tracking misses it: every tool, step by step, for golf, disc golf and other sports."
   heading="Manual tracing"
   banner={{ app: 'tracer', campaign: 'web-tracer-howto' }}
 >
   <p>
     Automatic tracking can lose the ball in poor light, against a busy background or in a very shaky video. You can
-    draw the flight by hand instead. Shot type in Settings decides which tools you get: Golf for a ball in the air, Any sport
-    for a disc, a putt or anything else.
+    correct the line it drew, or draw the flight by hand instead. This is the reference for every tool. For worked examples on real
+    clips, see the <a href={sitePath('/learn/')}>tutorials</a>.
+  </p>
+
+  <h2>Start with the right shot type</h2>
+  <p>Shot type in Settings decides which tools you get. New shots use it, and shots you already traced keep theirs.</p>
+  <table>
+    <thead><tr><th>Shot type</th><th>For</th><th>What Tracer does</th></tr></thead>
+    <tbody>
+      {SHOT_TYPES.map((row) => <tr><td>{row.shotType}</td><td>{row.use}</td><td>{row.tracking}</td></tr>)}
+    </tbody>
+  </table>
+  <p>
+    Picked the wrong one? On the home screen, touch and hold the video, open Sport and choose another. If the video already has a line,
+    the app asks first, because the change clears it.
+  </p>
+
+  <h2>Golf: correct a tracked flight</h2>
+  <ul>
+    <li><strong>Start</strong> moves the beginning of the line onto the ball. Change start frame picks another frame for the strike.</li>
+    <li><strong>Landing</strong> sets where and when the ball comes down. Go to the frame where it lands and drag the pin there. When Tracer did not see the landing, a diamond also appears on the highest point of the line: drag it to set the height.</li>
+    <li><strong>Camera tilt</strong> changes how steeply the line climbs. Use it when both ends are right and the whole flight looks too flat or too steep.</li>
+  </ul>
+  <p>
+    When the whole trace has gone wrong, open the menu at the top, tap Reset trace and confirm with Reset. Tracer runs its automatic detection again.
   </p>
 
   <h2>Golf: draw the flight by hand</h2>
@@ -20,30 +59,74 @@ import { sitePath } from '../utils/paths';
     <li>In Settings, check that Shot type says Golf. On the home screen, tap Trace a shot and pick the video.</li>
     <li>When tracking loses the ball, choose Draw by hand. It starts a rough curve from your start point.</li>
     <li>If the line begins on the wrong frame, tap Start, then Change start frame, and move to the frame where the club meets the ball.</li>
-    <li>Tap Landing and drag the pin to where the ball comes down. Scrub the timeline to that frame. If the height is wrong, drag the diamond on the highest point of the line.</li>
+    <li>Tap Landing and drag the end to where the ball comes down, on the frame where it lands.</li>
+    <li>Tap Shape and drag the curve until it follows the ball: higher for a wedge, flatter for a stinger, bent for a draw or a fade.</li>
+    <li>Tap Speed if the line runs ahead of the ball or falls behind it. The ball leaves fast and slows down, and this sets by how much.</li>
     <li>Play it back. Move the start or the landing again if the line leaves the ball.</li>
   </ol>
+
+  <h2 id="disc-golf">Disc golf: correct a tracked line</h2>
   <p>
-    When the whole trace has gone wrong, open the menu at the top, tap Reset trace and confirm with Reset. Tracer runs its automatic detection again.
+    On the Release screen, scroll to the frame where the disc is clear of the hand, tap it and tap Track the disc. When the line
+    is drawn, four tools fix it:
+  </p>
+  <ul>
+    <li><strong>Start</strong> moves the first point of the line onto the disc.</li>
+    <li><strong>Trim</strong> has a handle at each end of the track. Drag one in to cut a part that is wrong.</li>
+    <li><strong>Points</strong> bends the line. Go to a frame where it misses and drag the line onto the disc. The line eases back to the track within half a second on each side.</li>
+    <li><strong>Landing</strong> moves the end of the line onto the spot where the disc came down. If the track stopped early, go to the landing frame and use Points instead.</li>
+  </ul>
+  <p>
+    If tracking loses the disc early, Tap again returns you to the Release screen. Pick a frame where the disc is
+    sharper, or tap Draw by hand.
   </p>
 
-  <h2>Disc golf, putts and anything else: Any sport</h2>
+  <h2 id="points">Disc golf and Other sport: draw with points</h2>
+  <p>
+    Draw by hand on a disc, and every Other sport shot, works the same way. You place points on the flight and Tracer runs a
+    smooth curve through them.
+  </p>
   <ol>
-    <li>In Settings, set Shot type to Any sport. Tap Trace a shot and pick the video.</li>
-    <li>On the start frame, drag the timeline to the release, when the disc or ball is clear of the hand, then continue.</li>
-    <li>Zoom in with two fingers if you need to, and drag the cursor onto the disc or ball. That places a key point.</li>
-    <li>Scroll forward and add a point wherever the flight changes direction. Leave the straight parts alone. Prev and Next jump between points, and Delete removes the one you are on.</li>
-    <li>Play it back. Where the line leaves the disc or ball, drag the cursor back onto it.</li>
+    <li>Set Shot type, tap Trace a shot and pick the video.</li>
+    <li>Scroll to the start: the release for a throw, or the first frame the ball rolls for a putt.</li>
+    <li>On the Release screen for a disc, tap Draw by hand. On the start frame of an Other sport shot, tap Next.</li>
+    <li>Drag the cross onto the disc or ball. That places a point, and a magnifier shows what is under your finger.</li>
+    <li>Scroll forward and add a point wherever the flight changes direction. Leave the straight parts alone.</li>
+    <li>Put the last point where it lands, drops in or leaves the picture.</li>
+    <li>Play it back. Where the line leaves the disc or ball, drag the cross back onto it.</li>
   </ol>
   <p>
-    On a clean background, with the cursor on the disc at the release, Track Disc can follow it and add the points for you. Against a gray sky or a busy treeline, placing the points yourself is often quicker.
+    The arrow buttons step one frame at a time, and the trash button removes the point on the current frame. A straight putt needs
+    two or three points. A drive that turns and then fades needs one more at each bend.
   </p>
+
+  <h2>Hide the line behind a tree</h2>
+  <ol>
+    <li>Tap Next to open the effects editor, then tap Segments.</li>
+    <li>Tap Cut on the frame where the ball or disc goes behind the tree, and again where it comes out.</li>
+    <li>Select the middle segment, tap Color and drag its opacity to 0.</li>
+  </ol>
+  <p>This is part of Premium, and it works with every shot type.</p>
+
+  <h2>What you see and what to do</h2>
+  <table>
+    <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+    <tbody>
+      {PROBLEMS.map((item) => <tr><td>{item.problem}</td><td>{item.cause}</td><td>{item.fix}</td></tr>)}
+    </tbody>
+  </table>
 
   <h2>Tips</h2>
   <ul>
     <li>Use two fingers to zoom in on the video for precise point placement.</li>
+    <li>Fix the start and the landing first. A line that is right at both ends often needs nothing else.</li>
     <li>Add more points where the flight curves sharply, and fewer on the straight parts.</li>
-    <li>If the line jumps while the camera moves, change Stabilization in Settings. It offers Smart, Fast and Off. Fast is the one to try on a handheld clip. Off is the quickest when the phone sat still.</li>
+    <li>If a correction makes things worse, undo it and try the frame before or after.</li>
+    <li>Stabilization in Settings offers Smart, Fast and Off. Fast is the one to try when the line jumps on a handheld clip. Off is the quickest when the phone sat still.</li>
+    <li>Watch the finished line once at full speed. Small errors you can see frame by frame often vanish in motion.</li>
   </ul>
-  <p>Still stuck? See <a href={sitePath('/support')}>Support</a>.</p>
+  <p>
+    Still stuck? See <a href={sitePath('/support')}>Support</a>, or follow
+    <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line</a> on a real clip.
+  </p>
 </ContentPage>

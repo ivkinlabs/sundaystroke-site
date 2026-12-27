@@ -17,7 +17,7 @@ function textCard(file: string, alt: string): SocialImage {
 }
 
 export const TRACER_IMAGE: SocialImage = shareCard('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
-export const DISC_IMAGE: SocialImage = shareCard('disc', 'SundayStroke Tracer draws a tracer line along a disc golf throw on iPhone');
+export const DISC_IMAGE: SocialImage = shareCard('disc', 'SundayStroke Tracer is a disc golf shot tracer that draws the flight of a throw on iPhone');
 export const GOLF_GPS_IMAGE: SocialImage = shareCard('gps', 'SundayStroke Golf GPS shows the yardage before you swing');
 export const DEFAULT_IMAGE: SocialImage = shareCard('home', 'Three phones: a traced golf shot, a traced disc golf throw and a Golf GPS hole map with yardages');
 

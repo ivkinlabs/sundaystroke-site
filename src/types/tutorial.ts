@@ -122,3 +122,27 @@ export interface TracingModeRow {
   guideSlug: string;
   guideLabel: string;
 }
+
+export interface ShotTypeRow {
+  shotType: string;
+  use: string;
+  tracking: string;
+}
+
+export interface CorrectionToolRow {
+  tool: string;
+  effect: string;
+  useWhen: string;
+}
+
+export interface ThrowRow {
+  throwType: string;
+  expectedLine: string;
+  lookClosely: string;
+}
+
+export interface FilmingPositionRow {
+  shot: string;
+  stand: string;
+  keepInFrame: string;
+}

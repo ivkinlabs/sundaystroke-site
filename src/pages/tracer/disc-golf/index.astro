@@ -6,14 +6,17 @@ import ClipPair from '../../../components/ClipPair.astro';
 import TracerFaqList from '../../../components/TracerFaqList.astro';
 import { sitePath } from '../../../utils/paths';
 import { TRACER_DISC_SCREENS } from '../../../data/tracerScreens';
-import type { Highlight, MediaItem } from '../../../types/feature';
-import type { Clip, FaqItem, TroubleshootingItem } from '../../../types/tutorial';
+import { APP_TIERS, planColumns } from '../../../data/tiers';
+import { APP_PRICING, pricingPath } from '../../../data/pricing';
+import { planChoices, trialSentence } from '../../../data/pricingCopy';
+import type { Highlight } from '../../../types/feature';
+import type { Clip, CorrectionToolRow, FaqItem, ThrowRow, TroubleshootingItem } from '../../../types/tutorial';
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
-    tag: 'Disc golf',
+    tag: 'Automatic tracking',
     title: 'Follows your disc',
-    body: 'Scroll to the release and tap the disc, and Tracer follows it through the flight. Add or move points wherever the line drifts.',
+    body: 'Tap the disc as it leaves your hand, then tap Track the disc. Tracer follows it through the air and draws the line. You can move any part of it afterwards.',
   },
   {
     tag: 'Any throw',
@@ -27,22 +30,51 @@ const HIGHLIGHTS: readonly Highlight[] = [
   },
 ];
 
-
 const DISC_CLIPS: readonly Clip[] = [
-  { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The traced disc flight' },
+  { src: '/media/learn/disc-golf-original.mp4', poster: '/media/learn/disc-golf-original.jpg', label: 'The throw as filmed' },
+  { src: '/media/learn/disc-golf-result.mp4', poster: '/media/learn/disc-golf-result.jpg', label: 'The same throw, traced' },
+];
+
+const TOOLS: readonly CorrectionToolRow[] = [
+  { tool: 'Start', effect: 'Moves the first point of the line', useWhen: 'The line begins beside the hand or a moment late' },
+  { tool: 'Trim', effect: 'Cuts a wrong part off either end', useWhen: 'The track ran on after the disc was gone' },
+  { tool: 'Points', effect: 'Puts the line on the disc on the frame you see', useWhen: 'The line cuts a corner, drifts wide or stops before the landing' },
+  { tool: 'Landing', effect: 'Drags the end to where the disc came down', useWhen: 'The last point sits beside the spot where the disc came down' },
+];
+
+const FLIGHTS: readonly ThrowRow[] = [
+  { throwType: 'Hyzer', expectedLine: 'One steady curve that falls toward the fade side', lookClosely: 'The landing. The end of a hyzer drops fast, so the last half second needs the closest look' },
+  { throwType: 'Flat drive with turn and fade', expectedLine: 'An S: a drift one way at speed, then a hook back as the disc slows', lookClosely: 'The two bends: the widest point of the turn, and the frame where the fade starts' },
+  { throwType: 'Anhyzer', expectedLine: 'A long curve toward the turn side, sometimes straightening late', lookClosely: 'The middle of the flight, where the disc is far away and still moving sideways' },
+  { throwType: 'Roller', expectedLine: 'A short flight, then a long run along the ground', lookClosely: 'The touchdown. Add a point there and more along the roll, because the disc changes direction on the ground' },
+  { throwType: 'Upshot', expectedLine: 'A low, short curve', lookClosely: 'The release and the landing. There is little in between to correct' },
+  { throwType: 'Putt', expectedLine: 'A small arc to the chains', lookClosely: 'The last frame before the chains. Two or three points are enough if you draw it by hand' },
 ];
 
 const FIXES: readonly TroubleshootingItem[] = [
-  { problem: 'The line cuts inside the turn', cause: 'No point at the widest part', fix: 'Add a point on the disc where the turn is widest' },
-  { problem: 'The line hooks too early', cause: 'The fade point is on the wrong frame', fix: 'Move it to the frame where the disc starts to fade' },
-  { problem: 'The line follows a bird or branch', cause: 'Something crossed the disc', fix: 'Tap the trash button on each wrong frame, then drag the cross onto the disc' },
-  { problem: 'The line jumps suddenly', cause: 'The Stabilization setting may not suit the clip', fix: 'Try changing Stabilization from Smart to Fast in Settings' },
+  { problem: 'The line cuts inside the turn', cause: 'The track lost the disc at the widest part', fix: 'Tap Points, go to the widest frame and drag the line onto the disc.' },
+  { problem: 'The line hooks too early', cause: 'The line bends before the disc starts to fade', fix: 'Tap Points and correct the frame where the fade begins.' },
+  { problem: 'The line follows a bird or branch', cause: 'Something crossed in front of the disc', fix: 'If it happens near the end, use Trim. In the middle, use Points on the frames that are wrong.' },
+  { problem: 'Tracking stops soon after release', cause: 'The disc was blurred or still near the arm on the frame you marked', fix: 'Go back to the Release screen and mark the disc on a frame where it is clear of the hand.' },
+  { problem: 'The line jumps suddenly', cause: 'The Stabilization setting may not suit the clip', fix: 'Change Stabilization from Smart to Fast in Settings, then trace the clip again.' },
 ];
 
 const FAQS: readonly FaqItem[] = [
   {
+    question: 'Is there a shot tracer for disc golf?',
+    answer: 'Yes. SundayStroke Tracer has a Disc golf shot type on iPhone. You pick a throw from Photos, tap the disc at the release and tap Track the disc, and the app draws the flight on your video.',
+  },
+  {
     question: 'Does Tracer follow a disc automatically?',
-    answer: 'Yes, with the Disc golf shot type. Scroll to the release and tap the disc, and Tracer follows it. You add or move points by hand where the line drifts.',
+    answer: 'Yes, from the frame where you mark it. You place one mark on the disc at the release and Tracer follows it from there. Start, Trim, Points and Landing correct the line where it drifts.',
+  },
+  {
+    question: 'Can I trace a throw I filmed last year?',
+    answer: 'Yes. Any throw in your Photos library will do, as long as you can see the disc in the video. Pick a clip that starts before the release and ends after the landing.',
+  },
+  {
+    question: 'Does it work for forehands and left-handed throws?',
+    answer: 'Yes. Tracer follows the disc in the picture, so the grip, the hand and the direction of the curve make no difference.',
   },
   {
     question: 'Can it trace a disc hidden by a tree?',
@@ -54,7 +86,15 @@ const FAQS: readonly FaqItem[] = [
   },
   {
     question: 'Can I show how far the throw went?',
-    answer: 'Yes, with Premium. Tap Distance, type the number and tap Set, and a counter runs up during the flight. Tracer does not measure it, so use a number you measured separately.',
+    answer: 'Yes, with Premium. Tap Distance, type the number and tap Set, and a counter runs up during the flight in feet, meters or yards. Tracer does not work the number out for you, so use one you got from a rangefinder or by pacing it out.',
+  },
+  {
+    question: 'Can I try it without a video of my own?',
+    answer: 'Yes, until you add your first video. Tap Trace a shot and cancel the picker, and the app offers a sample disc throw to trace.',
+  },
+  {
+    question: 'Does it work on a Mac?',
+    answer: 'There is a Mac app too, for Apple silicon Macs on macOS 26. It tracks a disc from one click and is a free download from this site.',
   },
   {
     question: 'Is it free?',
@@ -63,78 +103,120 @@ const FAQS: readonly FaqItem[] = [
 ];
 ---
 <FeaturePage
-  pageTitle="Disc Golf Tracer App for iPhone | SundayStroke"
-  description="Trace disc golf shots on iPhone: add a flight line to your disc golf videos. With the Disc golf shot type, tap the disc at release and Tracer follows it; add or move points, then style and save."
+  pageTitle="Disc Golf Shot Tracer App for iPhone | SundayStroke"
+  description="A disc golf shot tracer for iPhone. Tap the disc at release and Tracer follows it, then draws the flight on your video. Fix the line, style it, save it. Free to try."
   eyebrow="SundayStroke Tracer · Disc golf"
-  headline="Disc golf tracer"
+  headline="Disc golf shot tracer"
   accent="for your iPhone videos."
-  lead="Film your throw, tap the disc at release, and Tracer follows it through the flight. Add or move points by hand wherever the line drifts."
+  lead="Film your throw, tap the disc at release, and Tracer follows it through the flight and draws the line on your video. Works on drives, approaches and putts, with no tripod."
   target={{ app: 'tracer', campaign: 'web-tracer-discgolf' }}
   highlights={HIGHLIGHTS}
-  plans={[]}
+  plans={planColumns(APP_PRICING.tracer, APP_TIERS.tracer)}
   media={TRACER_DISC_SCREENS}
   faqs={FAQS}
 >
-  <PageSection heading="Watch a traced disc flight">
+  <PageSection heading="See a disc golf throw before and after">
     <Prose>
       <p>
-        A real throw traced in the app. The line shows the path of the
-        throw from release to landing.
+        One real drive across a lake, filmed on a phone from behind the thrower. In the first clip the disc is a speck after a second.
+        In the second, the line shows where it climbed, where it turned and where it came down by the hut on the far bank.
       </p>
       <ClipPair clips={DISC_CLIPS} />
     </Prose>
   </PageSection>
 
-  <PageSection heading="How Tracer follows a disc's changing flight">
+  <PageSection heading="How to add a shot tracer to a disc golf video">
     <Prose>
+      <ol>
+        <li><strong>Choose the shot type.</strong> In Settings, under Shot type, pick Disc golf. New shots use it until you change it.</li>
+        <li><strong>Pick the throw.</strong> On the home screen, tap Trace a shot and choose the video from Photos.</li>
+        <li><strong>Find the release.</strong> Scroll to the frame where the disc has left your hand and is clear of your arm.</li>
+        <li><strong>Mark the disc.</strong> Tap it. A magnifier shows the mark up close, and you can drag anywhere on the picture to fine-tune it.</li>
+        <li><strong>Start the tracking.</strong> Tap Track the disc. Tracer follows it to the end of the flight and draws the line.</li>
+        <li><strong>Check the line.</strong> Play it back and correct anything that is off with Start, Trim, Points and Landing.</li>
+        <li><strong>Style and save.</strong> Tap Next, pick a look, then tap the Export chip and Save or Share.</li>
+      </ol>
       <p>
-        Disc throws use the Disc golf shot type rather than Golf. In Settings, under Shot type, pick Disc golf. Then tap Trace a shot
-        and pick your throw. On the Release screen, scroll to the frame just after release and tap the disc, and Tracer follows it from
-        there. If it loses the disc, tap Tap again on a clearer frame, or Draw by hand to place the points yourself.
+        The frame you mark matters more than anything else you do here. At release the disc is still large and sharp. A few frames earlier the
+        arm is in the way, and a second later the disc is only a few pixels wide.
       </p>
-      <h3>Mark release, turns and landing</h3>
+      <p>The full walkthrough, with marked screens, is in <a href={sitePath('/learn/film-a-disc-flight/')}>how to trace a disc golf throw on iPhone</a>.</p>
+    </Prose>
+  </PageSection>
+
+  <PageSection heading="Fix the line after tracking">
+    <Prose>
+      <p>A tracked disc line stays editable. Four tools sit under the video, and every change can be undone.</p>
+      <table>
+        <thead><tr><th>Tool</th><th>What it does</th><th>Use it when</th></tr></thead>
+        <tbody>
+          {TOOLS.map((row) => <tr><td>{row.tool}</td><td>{row.effect}</td><td>{row.useWhen}</td></tr>)}
+        </tbody>
+      </table>
       <p>
-        Watch the playback. Where the line leaves the disc, drag the cross onto it: that adds a point on that frame, or moves the one
-        already there, and a magnifier shows the disc under your finger. The arrow buttons step one frame at a time and the trash button
-        removes the point on the current frame. Start with a few useful points, such as just after release, a clear change of
-        direction and the landing, and add more only where the visible flight needs them.
+        A point bends the line smoothly for about half a second on each side and leaves the rest of the flight alone. Correct the worst
+        frame first and play it again: one point often fixes the frames around it.
       </p>
-      <h3>Adjust points when the line drifts</h3>
+      <h3>What went wrong, and what to do</h3>
       <table>
         <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
         <tbody>
           {FIXES.map((fix) => <tr><td>{fix.problem}</td><td>{fix.cause}</td><td>{fix.fix}</td></tr>)}
         </tbody>
       </table>
-      <p>The full walkthrough is in <a href={sitePath('/learn/film-a-disc-flight/')}>how to trace a disc golf throw on iPhone</a>.</p>
+      <p>
+        If tracking can't follow the disc at all, tap Draw by hand on the Release screen and place the points yourself: one at the
+        release, one at each change of direction and one at the landing.
+      </p>
     </Prose>
   </PageSection>
 
-  <PageSection heading="Drives, approaches and putts">
+  <PageSection heading="What the line shows for each kind of throw">
+    <Prose>
+      <p>
+        A golf ball mostly goes up and comes down. A disc turns, glides and fades, so its line has more shape and more places
+        to check.
+      </p>
+      <table>
+        <thead><tr><th>Throw</th><th>The line you should see</th><th>Where to look closely</th></tr></thead>
+        <tbody>
+          {FLIGHTS.map((row) => <tr><td>{row.throwType}</td><td>{row.expectedLine}</td><td>{row.lookClosely}</td></tr>)}
+        </tbody>
+      </table>
+      <p>
+        A right-hand backhand fades to the left and a right-hand forehand fades to the right. For a left-handed player it is the other way round.
+      </p>
+    </Prose>
+  </PageSection>
+
+  <PageSection heading="Where to film drives, approaches and putts">
     <Prose>
       <ul>
-        <li><strong>Drives:</strong> film from 3 to 5 meters behind the tee pad, a step to the side of the run-up. Keep the release and as much of the flight as you can in frame.</li>
-        <li><strong>Approaches:</strong> film from the side, roughly level with the peak, to show height and the release angle.</li>
-        <li><strong>Putts:</strong> film from behind the putter or beside the basket, with both release and chains in the frame. Two or three points are enough.</li>
+        <li><strong>Drives:</strong> 10 to 15 feet (3 to 5 meters) behind the tee pad, a step to the side of the run-up. Keep the release and as much of the flight as you can in frame.</li>
+        <li><strong>Approaches:</strong> from the side, far enough back that the whole curve fits, to show the height and the release angle.</li>
+        <li><strong>Putts:</strong> from behind the putter at waist height, or 2 to 3 meters to one side of the basket, with both the release and the chains in the frame.</li>
+        <li><strong>Wooded holes:</strong> from behind, in line with the gap. From the side, trunks hide the disc for most of the flight.</li>
       </ul>
+      <p>Stay out of the landing area, and off the line of play for anyone else on the hole.</p>
     </Prose>
   </PageSection>
 
-  <PageSection heading="Film handheld and keep the flight visible">
+  <PageSection heading="Film so the disc stays visible">
     <Prose>
       <p>
         No tripod needed. Hold the phone in both hands with your elbows tucked, or lean it on your bag. The line stays in place when the camera
         moves.
       </p>
       <ul>
-        <li>Use the 1x lens. The 0.5x lens makes the disc tiny in the air.</li>
-        <li>Lock focus and exposure by touching and holding on the tee pad before the throw.</li>
-        <li>Throw a bright disc: orange, pink and yellow stand out against trees; white disappears against cloud.</li>
-        <li>Keep recording until the disc lands.</li>
+        <li><strong>Use the 1x lens.</strong> The 0.5x lens makes the disc tiny in the air.</li>
+        <li><strong>Lock focus and exposure.</strong> Touch and hold on the tee pad before the throw.</li>
+        <li><strong>Throw a bright disc.</strong> Orange, pink and yellow stand out against trees. White disappears against cloud.</li>
+        <li><strong>Look at the background.</strong> Dark trees or clear blue sky make the disc easy to see. Fog, gray cloud and a busy treeline are the hardest.</li>
+        <li><strong>Follow the disc slowly.</strong> If you pan, keep the disc away from the edge of the picture.</li>
+        <li><strong>Keep recording until the disc lands.</strong> A clip that stops early has no landing to show.</li>
       </ul>
       <p>
-        On your own on the course? <a href={sitePath('/learn/film-a-disc-flight/')}>How to trace a disc golf throw on iPhone</a> covers
-        where to prop the phone for each kind of throw.
+        On your own on the course? Lean the phone on your bag behind the tee pad, angled up so the flight fits, press record and throw.
       </p>
     </Prose>
   </PageSection>
@@ -142,27 +224,58 @@ const FAQS: readonly FaqItem[] = [
   <PageSection heading="Finish the line behind trees and obstacles">
     <Prose>
       <p>
-        When the disc passes behind a trunk, place a point where it goes behind and one where it comes out. Then, in Segments (Premium), cut the
-        line at both frames, select the middle segment and set its Color opacity to 0. See <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line</a>.
+        When the disc passes behind a trunk, correct the line at the frame where it goes in and the frame where it comes out. Then, in Segments (Premium), cut the
+        line at both frames, select the middle segment and set its Color opacity to 0. The line stops at the bark and carries on past it, so
+        the disc looks as if it flew behind the tree.
+      </p>
+      <p>
+        If the disc never comes back into view, end the line where you last saw it. See
+        <a href={sitePath('/learn/fix-a-trace-by-hand/')}>how to fix a tracer line</a> for each step.
       </p>
     </Prose>
   </PageSection>
 
   <PageSection heading="Style the line and add a distance">
     <Prose>
+      <p>Tap Next to open the effects editor. The tools run along the bottom:</p>
+      <ul>
+        <li><strong>Style:</strong> the look of the line. Against dark woods, Floodlit and White read well. Against a bright sky, pick a strong color.</li>
+        <li><strong>Line:</strong> Width, Fade and Depth. Go wider for a long drive you will watch on a phone, thinner for a putt.</li>
+        <li><strong>Landing:</strong> an effect where the disc comes down. None and Ping are free.</li>
+        <li><strong>Motion:</strong> moving effects such as Electricity, Wave and Vapor Trail, with Premium.</li>
+        <li><strong>Distance:</strong> type the number and tap Set, also with Premium, and a counter runs up as the disc flies. Tracer shows the number you type.</li>
+      </ul>
+      <p>Then tap the Export chip. Save puts the video in Photos, and Share sends it to a chat or another app.</p>
+    </Prose>
+  </PageSection>
+
+  <PageSection heading="One app for disc golf and golf">
+    <Prose>
       <p>
-        Tap Next. In Style, choose a look that stands out from the trees and sky; in Line, set Width, Fade and Depth. With Premium, add another
-        color or a gradient, a Motion effect such as Electricity or Wave, the tail or a landing effect beyond Ping. To show how far the throw went, tap Distance,
-        type the number and tap Set, also with Premium, and a counter runs up as the disc flies. Then tap the Export chip, and Save or Share.
+        The Golf shot type looks for a golf ball in the air, so it can't follow a disc. Pick Disc golf for throws, Golf for ball golf shots, and
+        Other sport for a rolling putt on the green, where you place the points yourself. Each video keeps the type you traced it with.
+      </p>
+      <p>
+        Choosing between apps? See <a href={sitePath('/compare/tracer/')}>tracer apps for iPhone compared</a>, including which listings
+        mention disc golf. Editing on a computer? See <a href={sitePath('/mac/')}>Tracer for Mac</a>.
       </p>
     </Prose>
   </PageSection>
 
-  <PageSection heading="Free access, Premium and common questions">
+  <PageSection heading="Free access and Premium">
+    <Prose>
+      <p>
+        The disc tracking and all four correction tools are free. Premium comes as {planChoices(APP_PRICING.tracer)}. {trialSentence(APP_PRICING.tracer)}
+        See <a href={sitePath(pricingPath('tracer'))}>Tracer Premium pricing</a> for every plan.
+      </p>
+    </Prose>
+  </PageSection>
+
+  <PageSection heading="Disc golf tracer questions">
     <Prose>
       <TracerFaqList faqs={FAQS} />
       <p>
-        Golf too: see <a href={sitePath('/tracer/')}>Tracer for golf</a>. For every button and gesture, see the
+        Ball golf too: see <a href={sitePath('/tracer/')}>Tracer for golf</a>. For every tool, see the
         <a href={sitePath('/manual-tracing')}>manual tracing reference</a>.
       </p>
     </Prose>
