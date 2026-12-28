@@ -21,3 +21,8 @@ export interface ShareCard {
   apps: readonly AppKey[];
   art: CardArt;
 }
+
+export interface CardFingerprint {
+  source: string;
+  image: string;
+}
