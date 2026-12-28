@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
+import { chromePath } from './chromePath.ts';
 import { cardHtml } from './share-cards/cardHtml.ts';
 import { SHARE_CARDS } from './share-cards/cards.ts';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 
-const chrome: string | undefined = process.env['CHROME_PATH'];
-if (chrome === undefined || chrome === '') throw new Error('Set CHROME_PATH to a Chrome or Chromium binary');
+const chrome: string = chromePath();
 
 const workDir: string = mkdtempSync(join(tmpdir(), 'share-cards-'));
 try {
