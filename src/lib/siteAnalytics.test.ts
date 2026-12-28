@@ -4,7 +4,7 @@ import { deviceKind, shouldMeasure, siteEvent, storeTapProps, visitProps } from 
 const SITE_URL = 'https://example.golf';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X)';
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';
-const APP_NAMES = { '123': 'golf_gps' };
+const APP_NAMES = { '123': 'golf_gps', 'golf.example.tracer': 'tracer' };
 
 describe('shouldMeasure', () => {
   const visitor = { hostname: 'example.golf', webdriver: false, optedOut: false };
@@ -52,7 +52,17 @@ describe('storeTapProps', () => {
   it('names the app and the campaign App Store Connect reports downloads under', () => {
     expect(storeTapProps('https://apps.apple.com/app/apple-store/id123?pt=9&ct=web-gps-home&mt=8', APP_NAMES)).toEqual({
       app: 'golf_gps',
+      store: 'app_store',
       store_campaign: 'web-gps-home',
+    });
+  });
+
+  it('names the app and the campaign Play Console reports installs under', () => {
+    const referrer = encodeURIComponent('utm_source=example.golf&utm_medium=web&utm_campaign=web-tracer-home');
+    expect(storeTapProps(`https://play.google.com/store/apps/details?id=golf.example.tracer&referrer=${referrer}`, APP_NAMES)).toEqual({
+      app: 'tracer',
+      store: 'google_play',
+      store_campaign: 'web-tracer-home',
     });
   });
 
@@ -60,6 +70,7 @@ describe('storeTapProps', () => {
     expect(storeTapProps(`${SITE_URL}/learn/`, APP_NAMES)).toBeNull();
     expect(storeTapProps('mailto:a@example.golf', APP_NAMES)).toBeNull();
     expect(storeTapProps('https://apps.apple.com/us/app/other/id999?ct=x', APP_NAMES)).toBeNull();
+    expect(storeTapProps('https://play.google.com/store/apps/details?id=golf.example.tracer', APP_NAMES)).toBeNull();
   });
 });
 

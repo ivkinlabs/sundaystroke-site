@@ -8,39 +8,12 @@ import EffectGallery from '../../components/EffectGallery.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import { sitePath } from '../../utils/paths';
 import { TRACER_EFFECT_GROUPS, TRACER_GOLF_SCREENS, TRACER_GOLF_STEPS } from '../../data/tracerScreens';
+import { TRACER_HIGHLIGHTS, TRACER_PREVIEW } from '../../data/tracerShowcase';
 import { TRACER_FAQS } from '../../data/tracer';
 import { APP_TIERS, planColumns } from '../../data/tiers';
 import { APP_PRICING, pricingPath } from '../../data/pricing';
 import { planChoices, trialSentence } from '../../data/pricingCopy';
-import type { PictureCard } from '../../types/feature';
-import type { VideoLoop } from '../../types/video';
 import type { TracingModeRow } from '../../types/tutorial';
-
-const HIGHLIGHTS: readonly PictureCard[] = [
-  {
-    title: 'Automatic ball tracking',
-    body: 'Pick a swing and Tracer finds the strike and follows the ball through the air. Move the start and the landing by hand whenever you want.',
-    picture: { src: '/media/tracer/features/whole-flight.webp', alt: 'A golf shot over a large oak tree, traced from the club to the landing' },
-  },
-  {
-    title: 'Follows a disc too',
-    body: 'Tap the disc at release and Tracer follows it. For putts and other sports, Other sport draws the line through points you place.',
-    picture: { src: '/media/tracer/features/disc-follow.webp', alt: 'A disc golfer by a pond with the flight of the disc drawn in pink and blue' },
-  },
-  {
-    title: 'The line stays put',
-    body: 'The line stays in place when the camera moves, so you can film with the phone in your hands. No tripod needed.',
-    picture: { src: '/media/tracer/features/landing-scope.webp', alt: 'A golfer watching a white line come down to a marked landing on the fairway' },
-  },
-];
-
-const PREVIEW: VideoLoop = {
-  src: '/media/tracer/app-preview.mp4',
-  poster: '/media/tracer/app-preview.webp',
-  description: 'Golf swings traced in the app, with the line in different looks and motion effects, a distance counter and the landing',
-  caption: 'Real swings, traced in the app.',
-};
-
 
 const MODE_ROWS: readonly TracingModeRow[] = [
   { clip: 'Golf shots in the air: drives, irons, wedges, chips', mode: 'Golf', guideSlug: 'film-a-golf-ball-flight', guideLabel: 'Golf tracer guide' },
@@ -58,12 +31,13 @@ const MODE_ROWS: readonly TracingModeRow[] = [
   accent="for your iPhone videos."
   lead="Film your swing or your throw, pick it in Tracer, and it draws a TV-style tracer along the shot on your video. No tripod, no computer. Share it straight from your phone."
   target={{ app: 'tracer', campaign: 'web-tracer-home' }}
-  highlights={HIGHLIGHTS}
+  firstStore="appStore"
+  highlights={TRACER_HIGHLIGHTS}
   plans={planColumns(APP_PRICING.tracer, APP_TIERS.tracer)}
   media={TRACER_GOLF_SCREENS}
   faqs={TRACER_FAQS}
 >
-  <HeroVideo slot="hero-media" name="Tracer" loop={PREVIEW} />
+  <HeroVideo slot="hero-media" name="Tracer" loop={TRACER_PREVIEW} />
   <Fragment slot="showcase">
     <PhoneSteps heading="How to add a tracer to your golf shots on iPhone" steps={TRACER_GOLF_STEPS}>
       <div class="ss-section-body flex max-w-[68ch] flex-col gap-5 text-body text-ink-body">
@@ -153,7 +127,7 @@ const MODE_ROWS: readonly TracingModeRow[] = [
       <p>
         The table above lists what each plan includes. Premium comes as {planChoices(APP_PRICING.tracer)}.
         {trialSentence(APP_PRICING.tracer)} See <a href={sitePath(pricingPath('tracer'))}>Tracer Premium pricing</a> for every plan and what it
-        costs a month. The App Store shows your price before you subscribe.
+        costs a month. The App Store or Google Play shows your price before you subscribe.
       </p>
     </Prose>
   </PageSection>

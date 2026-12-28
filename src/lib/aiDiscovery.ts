@@ -1,9 +1,11 @@
-import { APP_KEYS, APP_STORE_PROVIDER_TOKEN, appStoreUrl } from '../data/campaigns';
+import { APP_KEYS, APP_STORE_PROVIDER_TOKEN, appStoreUrl, googlePlayUrl } from '../data/campaigns';
 import { APP_ENTITIES } from '../data/seo';
+import { requirementText } from '../utils/requirements';
 import { BRAND_NAME, GOLF_GPS_SITE_URL, PUBLISHER, SITE_URL, SUPPORT_EMAIL } from '../data/site';
 import { APP_PRICING, PRICES_CHECKED_ON, PRICE_CURRENCY, PRICE_STOREFRONT, PRICING_MARKDOWN_PATH, PRICING_PATH, cheapestPerMonth, formatUsd, monthlyEquivalent, priceRows } from '../data/pricing';
 import { PRICING_FAQS, cheapestAnswer, planSentence, pricingAnswer, savingSentence } from '../data/pricingCopy';
 import { MAC_PAGE_PATH } from '../data/mac';
+import { ANDROID_PAGE_PATH, ANDROID_REQUIREMENT } from '../data/android';
 import { TRACER_FAQS } from '../data/tracer';
 import { GOLF_GPS_FAQ, HANDICAP_FAQ, SCORECARD_FAQ } from '../data/golfGps';
 import { APP_TIERS, tierAccessText } from '../data/tiers';
@@ -11,17 +13,18 @@ import { TUTORIALS } from '../data/tutorials';
 import { AI_CRAWLERS, CRAWLER_GROUP_LABELS, HOW_TO_PAGES, PAGE_INTENTS, REFERENCE_PAGES } from '../data/aiDiscovery';
 import { absoluteUrl } from '../utils/structuredData';
 import type { AppKey } from '../types/apps';
-import type { CrawlerPurpose, PageLink } from '../types/aiDiscovery';
+import type { CrawlerPurpose, PageLink, StoreLink } from '../types/aiDiscovery';
 import type { FaqItem } from '../types/tutorial';
 
 const CRAWLER_PURPOSES: readonly CrawlerPurpose[] = ['search', 'user', 'training'];
 const LLMS_PATH: string = '/llms.txt';
 const LLMS_FULL_PATH: string = '/llms-full.txt';
 
-const SUMMARY: string = `${BRAND_NAME} makes two iPhone golf apps and a Mac version of one of them, published by ${PUBLISHER}. SundayStroke Tracer is a golf shot tracer app: it draws a TV-style tracer line along the flight of a golf ball or disc on videos you film on iPhone. SundayStroke Golf GPS gives free yardages on a satellite map of every hole, a scorecard and saved rounds, with no ads.`;
+const SUMMARY: string = `${BRAND_NAME} makes two golf apps, SundayStroke Tracer for iPhone, Android and Mac and SundayStroke Golf GPS for iPhone, published by ${PUBLISHER}. SundayStroke Tracer is a golf shot tracer app: it draws a TV-style tracer line along the flight of a golf ball or disc on videos you film on your phone. SundayStroke Golf GPS gives free yardages on a satellite map of every hole, a scorecard and saved rounds, with no ads.`;
 
 const PLAIN_FACTS: readonly string[] = [
-  'Tracer and Golf GPS are separate iPhone apps on the App Store, each with its own subscription.',
+  'Tracer and Golf GPS are separate apps, each with its own subscription. Tracer is on the App Store and Google Play; Golf GPS is on the App Store only.',
+  `Tracer for Android needs ${ANDROID_REQUIREMENT} and has the same features as the iPhone app: ${absoluteUrl(ANDROID_PAGE_PATH)}`,
   `Tracer for Mac is a free download with no account and no paid plan: ${absoluteUrl(MAC_PAGE_PATH)}`,
   'Tracer does not measure how far a shot went. Its distance label shows a number the golfer types in.',
   'Tracer traces videos you pick from Photos or record in the app. It works handheld, without a tripod.',
@@ -34,8 +37,16 @@ export function requireSiteOrigin(site: URL | undefined): void {
   if (site.origin !== new URL(SITE_URL).origin) throw new Error(`astro.config.mjs site ${site.origin} does not match SITE_URL ${SITE_URL}`);
 }
 
-function storeLink(app: AppKey): string {
-  return appStoreUrl({ app, campaign: 'web-llms' }, APP_STORE_PROVIDER_TOKEN);
+function storeLinks(app: AppKey): readonly StoreLink[] {
+  const play = googlePlayUrl({ app, campaign: 'web-llms' });
+  const appStore: StoreLink = { name: 'App Store', url: appStoreUrl({ app, campaign: 'web-llms' }, APP_STORE_PROVIDER_TOKEN) };
+  return play === null ? [appStore] : [appStore, { name: 'Google Play', url: play }];
+}
+
+function storeLinkText(app: AppKey): string {
+  return storeLinks(app)
+    .map((link) => `[${link.name}](${link.url})`)
+    .join(', ');
 }
 
 function pageLine(page: PageLink): string {
@@ -46,7 +57,7 @@ function appLine(app: AppKey): string {
   const entity = APP_ENTITIES[app];
   const pricing = APP_PRICING[app];
   const cheapest = cheapestPerMonth(pricing);
-  return `- [${entity.name}](${absoluteUrl(entity.pagePath)}): ${entity.description} Free download; ${pricing.paidTierName} from ${formatUsd(monthlyEquivalent(cheapest))} a month on the ${cheapest.label.toLowerCase()} plan. [App Store](${storeLink(app)})`;
+  return `- [${entity.name}](${absoluteUrl(entity.pagePath)}): ${entity.description} Free download; ${pricing.paidTierName} from ${formatUsd(monthlyEquivalent(cheapest))} a month on the ${cheapest.label.toLowerCase()} plan. ${storeLinkText(app)}`;
 }
 
 export function robotsTxt(): string {
@@ -142,9 +153,9 @@ function appSection(app: AppKey, faqs: readonly FaqItem[]): readonly string[] {
     entity.description,
     '',
     `- Page: ${absoluteUrl(entity.pagePath)}`,
-    `- App Store: ${storeLink(app)}`,
-    `- Requires: iPhone with ${entity.requirements.minimumIos} or later`,
-    `- Download size: ${entity.requirements.downloadSize}`,
+    ...storeLinks(app).map((link) => `- ${link.name}: ${link.url}`),
+    `- Requires: ${requirementText(app)}`,
+    `- Download size on iPhone: ${entity.requirements.downloadSize}`,
     '',
     `Prices on the ${PRICE_STOREFRONT} App Store, checked on ${PRICES_CHECKED_ON}:`,
     '',
@@ -170,7 +181,7 @@ function pricingSection(app: AppKey): readonly string[] {
     '',
     ...tierTable(app),
     '',
-    `Requires an iPhone with ${entity.requirements.minimumIos} or later. [App Store](${storeLink(app)}). [App page](${absoluteUrl(entity.pagePath)}).`,
+    `Requires: ${requirementText(app)}. ${storeLinkText(app)}. [App page](${absoluteUrl(entity.pagePath)}).`,
     '',
   ];
 }

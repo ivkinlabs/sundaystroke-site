@@ -1,12 +1,16 @@
-import type { AppKey, AppListing, Campaign, StoreTarget } from '../types/apps';
+import type { AppKey, AppListing, Campaign, GooglePlayListing, StoreTarget } from '../types/apps';
 
 export const APP_STORE_PROVIDER_TOKEN: string = '128684569';
 
+const GOOGLE_PLAY_SOURCE: string = 'sundaystroke.com';
+
 export const APP_KEYS: readonly AppKey[] = ['tracer', 'golfGps'];
 
+export const TRACER_ANDROID: GooglePlayListing = { packageName: 'com.sundaystroke.app', minimumAndroid: 'Android 10' };
+
 export const APPS: Readonly<Record<AppKey, AppListing>> = {
-  tracer: { name: 'SundayStroke Tracer', appStoreId: '6821717424' },
-  golfGps: { name: 'SundayStroke Golf GPS', appStoreId: '6762449303' },
+  tracer: { name: 'SundayStroke Tracer', appStoreId: '6821717424', googlePlay: TRACER_ANDROID },
+  golfGps: { name: 'SundayStroke Golf GPS', appStoreId: '6762449303', googlePlay: null },
 };
 
 const CUSTOM_PRODUCT_PAGES: Readonly<Partial<Record<Campaign, string>>> = {
@@ -27,6 +31,20 @@ export function appStoreUrl(target: StoreTarget, providerToken: string): string 
   const productPage = CUSTOM_PRODUCT_PAGES[target.campaign];
   if (productPage !== undefined) params.set('ppid', productPage);
   return `https://apps.apple.com/app/apple-store/id${APPS[target.app].appStoreId}?${params.toString()}`;
+}
+
+export function googlePlayUrl(target: StoreTarget): string | null {
+  const listing = APPS[target.app].googlePlay;
+  if (listing === null) return null;
+  const referrer = new URLSearchParams({ utm_source: GOOGLE_PLAY_SOURCE, utm_medium: 'web', utm_campaign: target.campaign });
+  const params = new URLSearchParams({ id: listing.packageName, referrer: referrer.toString() });
+  return `https://play.google.com/store/apps/details?${params.toString()}`;
+}
+
+export function requireGooglePlayUrl(target: StoreTarget): string {
+  const url = googlePlayUrl(target);
+  if (url === null) throw new Error(`${APPS[target.app].name} is not on Google Play`);
+  return url;
 }
 
 export function smartAppBannerContent(target: StoreTarget, providerToken: string, pageUrl: string): string {

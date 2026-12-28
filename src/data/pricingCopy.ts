@@ -1,6 +1,7 @@
 import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, cheapestPerMonth, formatUsd, monthlyEquivalent, periodAdjective, planSummary, pricePerPeriod, priciestPerMonth, trialText, yearlyCost } from './pricing';
 import { GOLF_GPS_FREE_FAQ } from './golfGps';
 import { MAC_REQUIREMENTS } from './mac';
+import { CANCEL_ON_ANDROID } from './android';
 import { APP_TIERS, freeLimit } from './tiers';
 import type { AppPricing, FreeTrial, PricePlan } from '../types/pricing';
 import type { FaqItem } from '../types/tutorial';
@@ -98,10 +99,10 @@ export const PRICING_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'How do I cancel?',
-    answer: 'On your iPhone, open Settings, tap your name, then Subscriptions, pick the app and tap Cancel Subscription. Cancel at least 24 hours before the period ends to stop the next renewal. Deleting the app does not cancel a subscription.',
+    answer: `On your iPhone, open Settings, tap your name, then Subscriptions, pick the app and tap Cancel Subscription. On Android: ${CANCEL_ON_ANDROID} Cancel at least 24 hours before the period ends to stop the next renewal. Deleting the app does not cancel a subscription.`,
   },
   {
     question: 'Are prices the same in every country?',
-    answer: `No. Apple sets local prices for each storefront, so outside the ${PRICE_STOREFRONT} you see a different amount. The App Store shows your price before you confirm.`,
+    answer: `No. Apple and Google Play set local prices for each country, so outside the ${PRICE_STOREFRONT} you see a different amount. The store shows your price before you confirm.`,
   },
 ];

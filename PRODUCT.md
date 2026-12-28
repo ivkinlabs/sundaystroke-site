@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Club golfers and disc golfers who play on weekends and carry an iPhone on the course. Two jobs bring them here:
+Club golfers and disc golfers who play on weekends and carry a phone on the course. Two jobs bring them here:
 
 - During the round: know the yardage before they swing and keep the score without paper (Golf GPS).
 - After the round: turn a clip of their swing or throw into something worth sharing, with the flight drawn on it (Tracer).
@@ -17,9 +17,9 @@ Most visitors arrive from search on a guide, comparison, handicap or Sunday post
 
 ## Product Purpose
 
-sundaystroke.com is the home of the SundayStroke brand, a family of two separate iPhone apps:
+sundaystroke.com is the home of the SundayStroke brand, a family of two separate phone apps (Tracer for iPhone and Android, Golf GPS for iPhone):
 
-- **SundayStroke Tracer** (App Store name "SundayStroke: Golf Ball Tracer", id 6821717424). Draws the flight of a golf ball or disc onto a video. It finds the strike and follows the ball on its own; the Disc golf shot type follows a disc from the frame where it is marked. No tripod needed: the line stays anchored when the phone moves. Looks, motion effects and landing effects; manual correction when tracking misses. Free with limited watermarked saves; Premium removes the watermark and unlocks more looks and effects.
+- **SundayStroke Tracer** (App Store name "SundayStroke: Golf Ball Tracer", id 6821717424). Draws the flight of a golf ball or disc onto a video. It finds the strike and follows the ball on its own; the Disc golf shot type follows a disc from the frame where it is marked. No tripod needed: the line stays anchored when the phone moves. Looks, motion effects and landing effects; manual correction when tracking misses. On Android it is `com.sundaystroke.app` on Google Play, with the same features. Free with limited watermarked saves; Premium removes the watermark and unlocks more looks and effects.
 - **SundayStroke Golf GPS** (App Store name "SundayStroke: GPS & Scorecard", id 6762449303, home-screen name "Golf GPS"). Yardages to the Target and the pin on a satellite map of each hole, a movable Target for layups, a scorecard that adds up, saved rounds. Free with no ads. Golf GPS Pro adds an estimated handicap, stats and shot tracking. Also has its own site at golfgps.ai.
 
 Success: a visitor understands which app does what within seconds, sees each app working, and taps through to the right App Store listing. Search readers get a clear, trustworthy answer and find the app that does the job.

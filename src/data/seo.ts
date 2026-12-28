@@ -25,6 +25,7 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/': DEFAULT_IMAGE,
   '/tracer/': TRACER_IMAGE,
   '/tracer/disc-golf/': DISC_IMAGE,
+  '/android/': shareCard('android', 'SundayStroke Tracer draws the flight of a golf ball or disc on your Android videos'),
   '/mac/': shareCard('mac', 'SundayStroke Tracer for Mac draws the flight of a golf ball or disc on your Mac videos'),
   '/golf-gps/': GOLF_GPS_IMAGE,
   '/golf-gps/scorecard/': shareCard('scorecard', 'Keep score and save the round in SundayStroke Golf GPS'),
@@ -58,7 +59,7 @@ export const APP_IMAGES: Readonly<Record<AppKey, SocialImage>> = {
 export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
   tracer: {
     name: 'SundayStroke Tracer',
-    description: 'A golf ball tracer app for iPhone. Draws a TV-style tracer line along the flight of a golf ball or disc on the videos you film, with automatic golf ball tracking, a Disc golf shot type that follows a disc and an Other sport shot type for putts.',
+    description: 'A golf ball tracer app for iPhone and Android. Draws a TV-style tracer line along the flight of a golf ball or disc on the videos you film, with automatic golf ball tracking, a Disc golf shot type that follows a disc and an Other sport shot type for putts.',
     category: 'MultimediaApplication',
     pagePath: '/tracer/',
     image: TRACER_IMAGE,
@@ -77,6 +78,7 @@ export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
 export const CRUMB_LABELS: Readonly<Record<string, string>> = {
   '/tracer/': 'Tracer',
   '/tracer/disc-golf/': 'Disc golf',
+  '/android/': 'Tracer for Android',
   '/mac/': 'Tracer for Mac',
   '/golf-gps/': 'Golf GPS',
   '/golf-gps/scorecard/': 'Scorecard',

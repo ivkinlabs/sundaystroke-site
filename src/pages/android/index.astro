@@ -1,0 +1,54 @@
+---
+import FeaturePage from '../../components/FeaturePage.astro';
+import PageSection from '../../components/PageSection.astro';
+import Prose from '../../components/Prose.astro';
+import HeroVideo from '../../components/HeroVideo.astro';
+import PhoneSteps from '../../components/PhoneSteps.astro';
+import TracerFaqList from '../../components/TracerFaqList.astro';
+import { sitePath } from '../../utils/paths';
+import { TRACER_ANDROID_STEPS } from '../../data/tracerScreens';
+import { TRACER_HIGHLIGHTS, TRACER_PREVIEW } from '../../data/tracerShowcase';
+import { ANDROID_FAQS, ANDROID_REQUIREMENT } from '../../data/android';
+import { APP_TIERS, planColumns } from '../../data/tiers';
+import { APP_PRICING } from '../../data/pricing';
+---
+<FeaturePage
+  pageTitle="Golf Shot Tracer App for Android | SundayStroke Tracer"
+  description="A golf shot tracer app for Android. Automatic ball tracking draws a TV-style tracer line on your golf shots, no tripod needed. Disc golf and putts too. Free to try."
+  eyebrow="SundayStroke Tracer · Android"
+  headline="Golf ball tracer"
+  accent="for your Android phone."
+  lead="Film your swing or your throw, pick it in Tracer, and it draws a TV-style tracer along the shot on your video. Everything the iPhone app does, on Android."
+  target={{ app: 'tracer', campaign: 'web-tracer-android' }}
+  firstStore="googlePlay"
+  highlights={TRACER_HIGHLIGHTS}
+  plans={planColumns(APP_PRICING.tracer, APP_TIERS.tracer)}
+  media={[]}
+  faqs={ANDROID_FAQS}
+>
+  <HeroVideo slot="hero-media" name="Tracer" loop={TRACER_PREVIEW} />
+  <PhoneSteps slot="showcase" heading="How to add a tracer to a golf shot on Android" steps={TRACER_ANDROID_STEPS} />
+
+  <PageSection heading="What you need">
+    <Prose>
+      <ul>
+        <li>A phone with {ANDROID_REQUIREMENT}.</li>
+        <li>A video of the shot, filmed from behind the golfer with the whole flight in the frame. Any video in your gallery works, or record it in the app.</li>
+      </ul>
+      <p>
+        The menus and tools have the same names as on iPhone, so every tutorial works for both. Where one says Photos, open your gallery. Start with
+        <a href={sitePath('/learn/film-a-golf-ball-flight/')}>how to trace a golf shot</a> or
+        <a href={sitePath('/learn/film-a-disc-flight/')}>how to trace a disc golf throw</a>.
+      </p>
+    </Prose>
+  </PageSection>
+
+  <PageSection heading="Questions">
+    <Prose>
+      <TracerFaqList faqs={ANDROID_FAQS} />
+      <p>
+        On another device? See <a href={sitePath('/tracer/')}>Tracer for iPhone</a> and <a href={sitePath('/mac/')}>Tracer for Mac</a>.
+      </p>
+    </Prose>
+  </PageSection>
+</FeaturePage>

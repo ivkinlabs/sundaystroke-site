@@ -11,7 +11,7 @@ const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
 const FROZEN_PAGES = ['privacy', 'terms', 'support', 'community', 'manual-tracing', 'survey'];
 const OUR_APP_IDS = ['6821717424', '6762449303'];
-const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/', 'mac/'];
+const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/', 'mac/', 'android/'];
 const COPY_RULES = [
   { name: 'baseball', pattern: /baseball/i },
 ];
@@ -23,11 +23,11 @@ const MOVED_PAGE = /<meta http-equiv="refresh" content="0; url=([^"]+)"/;
 const ARTICLE = /<article\b[^>]*>([\s\S]*?)<\/article>/;
 const TRACER_UI_STRINGS = new Set(TRACER_STRINGS.strings);
 const HUB_PAGES = ['index.html'];
-const TRACER_PAGES = ['learn/', 'tracer/', 'compare/tracer/', 'manual-tracing.html', 'support.html', 'community.html'];
+const TRACER_PAGES = ['learn/', 'tracer/', 'android/', 'compare/tracer/', 'manual-tracing.html', 'support.html', 'community.html'];
 const KEY_POINT_PAGES = ['tracer/disc-golf/', 'learn/film-a-disc-flight/'];
 const GOLF_ONLY_HANDLES = /\b(?:apex|diamond)\b/i;
 const TRACER_DISTANCE = /\b(?:measures?|calculates?|tracks?)\b[^.]{0,40}\bdistance/i;
-const SHOWCASE_PAGES = ['index.html', 'tracer/index.html', 'tracer/disc-golf/index.html'];
+const SHOWCASE_PAGES = ['index.html', 'android/index.html', 'tracer/index.html', 'tracer/disc-golf/index.html'];
 const RETIRED_LOOK_MEDIA = ['/media/learn/golf-result.', '/media/learn/disc-golf-flight.'];
 const HERO_VIDEO_PAGE = 'tracer/index.html';
 const HERO_VIDEO = '/media/tracer/app-preview.mp4';
@@ -178,7 +178,7 @@ for (const file of files) {
   if (HUB_PAGES.includes(page)) problems.push(...retiredNameProblems(page, decodeEntities(text)));
   if (isUnder(page, KEY_POINT_PAGES) && GOLF_ONLY_HANDLES.test(text)) problems.push(`${page}: names the apex or the diamond, which only a golf trace has`);
   if (page.startsWith(GUIDE_PREFIX)) problems.push(...guideProblems(page, html));
-  if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
+  if (isUnder(page, ['tracer/', 'android/']) && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
   if (page.startsWith('compare/') && !CHECKED_ON.test(text)) problems.push(`${page}: no "Checked on" date`);
   if (!html.includes('static.cloudflareinsights.com/beacon.min.js') || !html.includes('data-cf-beacon')) problems.push(`${page}: no analytics beacon`);
   if (!html.includes('name="google-site-verification"')) problems.push(`${page}: no verification meta`);
@@ -188,6 +188,7 @@ for (const file of files) {
     if (ourStoreLink && (!/[?&]pt=\d+/.test(href) || !/[?&](?:amp;)?ct=web-[a-z-]+/.test(href) || !href.includes('mt=8'))) {
       problems.push(`${page}: untagged App Store link ${href}`);
     }
+    if (href.includes('play.google.com/store/apps') && !/[?&](?:amp;)?referrer=[^"]*utm_campaign%3Dweb-[a-z-]+/.test(href)) problems.push(`${page}: untagged Google Play link ${href}`);
     if (href.startsWith('/') && !href.startsWith('//') && !resolveInternal(href)) problems.push(`${page}: broken link ${href}`);
     if (href.startsWith(`https://${SITE_HOST}/`) && !resolveInternal(new URL(href).pathname)) problems.push(`${page}: broken link ${href}`);
   }
@@ -199,6 +200,9 @@ for (const file of files) {
 const endCardPage = readFileSync(join(DIST, 'get.html'), 'utf8');
 if (!/href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6821717424\?pt=\d+&(?:amp;)?ct=endcard&(?:amp;)?mt=8"/.test(endCardPage)) {
   problems.push('get.html: no Tracer App Store link with the endcard campaign');
+}
+if (!/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.sundaystroke\.app&(?:amp;)?referrer=[^"]*utm_campaign%3Dendcard"/.test(endCardPage)) {
+  problems.push('get.html: no Tracer Google Play link with the endcard campaign');
 }
 if (!endCardPage.includes('name="robots" content="noindex"')) problems.push('get.html: the redirect page is indexable');
 

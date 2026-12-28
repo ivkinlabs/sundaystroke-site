@@ -24,7 +24,7 @@ const { card, priority } = Astro.props;
     </div>
     <p class="ss-soft text-subhead">{card.loop.caption}</p>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-      <StoreButtons target={card.target} surface="stage" />
+      <StoreButtons target={card.target} surface="stage" first="appStore" />
       <a href={card.href} class="group inline-flex items-center gap-1.5 rounded-sm text-subhead font-semibold text-on-stage">{card.linkLabel}<Arrow direction="right" /></a>
     </div>
   </figcaption>

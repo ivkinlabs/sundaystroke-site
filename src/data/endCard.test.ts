@@ -25,7 +25,9 @@ describe('endCardDestination', () => {
     expect(endCardDestination(IPAD_DESKTOP_MODE, 0, '123456')).toBe('/tracer/');
   });
 
-  it('sends an Android phone to the Tracer page', () => {
-    expect(endCardDestination(ANDROID, 5, '123456')).toBe('/tracer/');
+  it('sends an Android phone to the Google Play listing with the endcard campaign', () => {
+    expect(endCardDestination(ANDROID, 5, '123456')).toBe(
+      'https://play.google.com/store/apps/details?id=com.sundaystroke.app&referrer=utm_source%3Dsundaystroke.com%26utm_medium%3Dweb%26utm_campaign%3Dendcard',
+    );
   });
 });

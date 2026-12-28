@@ -112,8 +112,8 @@ const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight =
         <ul>
           {MAC_NOT_YET.map((line) => <li>{line}</li>)}
         </ul>
-        <p>These are on the iPhone today. For them, get Tracer for iPhone:</p>
-        <StoreButtons target={{ app: 'tracer', campaign: 'web-tracer-mac' }} surface="ground" />
+        <p>These are in the phone app today. For them, get Tracer for iPhone or Android:</p>
+        <StoreButtons target={{ app: 'tracer', campaign: 'web-tracer-mac' }} surface="ground" first="appStore" />
       </Prose>
     </PageSection>
 
