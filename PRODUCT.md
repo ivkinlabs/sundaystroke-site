@@ -52,7 +52,7 @@ Visitors read on a phone more than a desktop, often from a search result, someti
 
 - Traced clips and stills: `public/media/learn/`, `public/media/home/`, `public/media/tracer/app-preview.mp4` (approved preview video v7), `public/media/tracer/screens/*.webp` (App Store screenshots), `public/media/tracer/{steps,features,effects}/*.webp` (app captures and effect tiles from the tracer repo), `public/media/golf-gps/features/*.webp`.
 - Golf GPS app captures: `public/media/golf-gps/`.
-- Final Tracer store screenshots (1320x2868): `~/my/sundaystroke-factory-1697-before/store/screenshots/export/` (golf and disc golf sets).
+- Final Tracer store screenshots (1320x2868): `store/screenshots/export/{iphone-6.9,disc-golf/iphone-6.9}` in the tracer repo; raw app captures: `store/screenshots/public/screenshots/apple/iphone/en`. Read both from its `origin/main`, because the local checkout is usually stale.
 - Cleared raw footage: `~/my/store-footage/` (see its README for rights).
 - No testimonials, ratings, press or user counts may be invented. The legacy "Ace Trace" ratings belong to a different listing and must not be shown as this app's.
 

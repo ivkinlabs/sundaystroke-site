@@ -5,14 +5,14 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { CARD_HEIGHT, CARD_WIDTH } from '../src/data/cardSize.ts';
+import { chromePath } from './chromePath.ts';
 import { cardHtml } from './share-cards/cardHtml.ts';
 import { SHARE_CARDS } from './share-cards/cards.ts';
 import { JPEG, cardFingerprint, cardImagePath } from './share-cards/fingerprint.ts';
 
 const CHROME_TIMEOUT_MS = 40_000;
 
-const chrome: string | undefined = process.env['CHROME_PATH'];
-if (chrome === undefined || chrome === '') throw new Error('Set CHROME_PATH to a Chrome or Chromium binary');
+const chrome: string = chromePath();
 
 const workDir: string = mkdtempSync(join(tmpdir(), 'share-cards-'));
 try {
