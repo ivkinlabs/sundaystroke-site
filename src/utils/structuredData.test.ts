@@ -69,7 +69,7 @@ describe('pricing structured data', () => {
         name: 'Premium Yearly',
         description: 'Starts with a 7-day free trial',
         url: 'https://sundaystroke.com/pricing/#tracer',
-        price: 39.99,
+        price: 49.99,
         priceCurrency: 'USD',
         priceSpecification: expect.objectContaining({ billingDuration: 'P1Y' }),
       }),

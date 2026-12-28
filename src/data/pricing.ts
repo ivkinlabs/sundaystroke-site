@@ -1,7 +1,7 @@
 import type { AppKey } from '../types/apps';
 import type { AppPricing, BillingPeriod, FreeTrial, PricePlan, PriceRow } from '../types/pricing';
 
-export const PRICES_CHECKED_ON: string = '20 December 2026';
+export const PRICES_CHECKED_ON: string = '28 December 2026';
 export const PRICE_STOREFRONT: string = 'US';
 export const PRICE_CURRENCY: string = 'USD';
 export const PRICING_PATH: string = '/pricing/';
@@ -25,9 +25,9 @@ export const APP_PRICING: Readonly<Record<AppKey, AppPricing>> = {
     appName: 'SundayStroke Tracer',
     paidTierName: 'Premium',
     plans: [
-      { listingName: 'Sunday Stroke Premium', label: 'Yearly', period: 'P1Y', priceUsd: 39.99, trial: { kind: 'days', days: 7 } },
-      { listingName: 'Premium 6 Months', label: '6 months', period: 'P6M', priceUsd: 24.99, trial: { kind: 'none' } },
-      { listingName: 'Premium Weekly', label: 'Weekly', period: 'P1W', priceUsd: 4.99, trial: { kind: 'none' } },
+      { listingName: 'Sunday Stroke Premium', label: 'Yearly', period: 'P1Y', priceUsd: 49.99, trial: { kind: 'days', days: 7 } },
+      { listingName: 'Premium 6 Months', label: '6 months', period: 'P6M', priceUsd: 29.99, trial: { kind: 'none' } },
+      { listingName: 'Premium Weekly', label: 'Weekly', period: 'P1W', priceUsd: 5.99, trial: { kind: 'none' } },
     ],
   },
   golfGps: {
