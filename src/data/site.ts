@@ -5,6 +5,7 @@ export const APP_NAME: string = 'SundayStroke Tracer';
 export const PUBLISHER: string = 'Ivkin Labs LLC';
 export const APPLE_EULA_URL: string = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 export const APPLE_SUBSCRIPTIONS_HELP_URL: string = 'https://support.apple.com/en-us/118428';
+export const GOOGLE_PLAY_TERMS_URL: string = 'https://play.google.com/about/play-terms/';
 export const SUPPORT_EMAIL: string = 'support@sundaystroke.com';
 export const PRIVACY_EMAIL: string = 'privacy@sundaystroke.com';
 export const LEGAL_EFFECTIVE_DATE: string = '25 October 2026';

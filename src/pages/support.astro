@@ -1,6 +1,7 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
 import { APP_NAME, GOLF_GPS_SITE_URL, PRIVACY_EMAIL, SUPPORT_EMAIL } from '../data/site';
+import { ANDROID_REQUIREMENT } from '../data/android';
 import { sitePath } from '../utils/paths';
 import { pricingPath } from '../data/pricing';
 import { APP_TIERS, freeLimit } from '../data/tiers';
@@ -23,12 +24,12 @@ import { APP_TIERS, freeLimit } from '../data/tiers';
     To help us find your data, include your user ID: in Settings, tap the version number and the app copies it to
     your clipboard.
   </p>
-  <p>Tell us which iPhone you have, what you were tracing and what happened. A screenshot helps.</p>
+  <p>Tell us which phone you have, what you were tracing and what happened. A screenshot helps.</p>
 
   <h2 id="faq">FAQ</h2>
   <h3>How do I trace a golf ball?</h3>
   <p>
-    Open Tracer, tap Trace a shot and pick the swing from Photos. Tracer finds the strike and follows the ball. If the line
+    Open Tracer, tap Trace a shot and pick the swing from your videos. Tracer finds the strike and follows the ball. If the line
     starts in the wrong place, tap Start, then Change start frame. Check the landing, then play it back before you save.
     The <a href={sitePath('/learn/film-a-golf-ball-flight/')}>golf guide</a> goes through it on a real drive.
   </p>
@@ -74,13 +75,15 @@ import { APP_TIERS, freeLimit } from '../data/tiers';
     No. The app creates an anonymous account for you, and you can use everything without signing in. Sign in with Apple in Settings is
     optional: it lets your plan follow you to your other iPhones and iPads. The Mac app has no sign-in yet.
   </p>
+  <h3>Is there an Android version?</h3>
+  <p>Yes, for phones with {ANDROID_REQUIREMENT}. See <a href={sitePath('/android/')}>Tracer for Android</a>.</p>
   <h3>Is there a Mac version?</h3>
   <p>Yes, for Apple silicon Macs on macOS 26 or later. See <a href={sitePath('/mac/')}>Tracer for Mac</a>.</p>
 
   <h2 id="saving">Saving and sharing</h2>
   <h3>How do I save a video?</h3>
   <p>
-    In the effects editor, tap the Export chip. Save puts the video in Photos, and Share sends it to a chat or another app.
+    In the effects editor, tap the Export chip. Save puts the video in Photos, or in your gallery on Android, and Share sends it to a chat or another app.
   </p>
   <h3>Why can't I save yet?</h3>
   <p>
@@ -89,7 +92,7 @@ import { APP_TIERS, freeLimit } from '../data/tiers';
   </p>
   <h3>The app can't save to Photos</h3>
   <p>
-    Open the iPhone's own Settings, find SundayStroke in the list of apps and allow access to Photos. Then go back to the app and save again.
+    On iPhone, open the phone's own Settings, find SundayStroke in the list of apps and allow access to Photos. Then go back to the app and save again.
     If the phone is almost full, free up some space first.
   </p>
   <h3>How do I remove the watermark?</h3>
@@ -109,21 +112,27 @@ import { APP_TIERS, freeLimit } from '../data/tiers';
 
   <h2 id="restore">Restore purchases</h2>
   <ol>
-    <li>Make sure you are signed in with the Apple ID you used to subscribe.</li>
+    <li>Make sure you are signed in with the Apple ID, or the Google account on Android, you used to subscribe.</li>
     <li>Open the app's Settings.</li>
     <li>Tap "Restore purchases".</li>
   </ol>
   <p>
-    If the app says it found no subscription, check in your Apple ID settings that it has not expired, and that you bought it with the same
-    Apple ID. If both look right, email us with your user ID.
+    If the app says it found no subscription, check in your Apple ID settings or in Google Play that it has not expired, and that you bought it with the same
+    account. If both look right, email us with your user ID.
   </p>
 
   <h2 id="cancel">Cancel a subscription</h2>
-  <p>Subscriptions are managed by Apple, in your Apple ID settings:</p>
+  <p>On iPhone, subscriptions are managed in your Apple ID settings:</p>
   <ol>
     <li>Open the Settings app on your iPhone.</li>
     <li>Tap your name, then Subscriptions.</li>
     <li>Tap SundayStroke Tracer, then Cancel Subscription.</li>
+  </ol>
+  <p>On Android, they are managed in Google Play:</p>
+  <ol>
+    <li>Open Google Play and tap your profile picture.</li>
+    <li>Tap Payments &amp; subscriptions, then Subscriptions.</li>
+    <li>Tap SundayStroke, then Cancel subscription.</li>
   </ol>
   <p>Cancel at least 24 hours before the current period ends to avoid the next renewal. Deleting the app does not cancel a subscription.</p>
 
