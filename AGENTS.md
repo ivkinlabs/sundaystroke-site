@@ -2,6 +2,15 @@
 
 What this repository is and how to build it: [README.md](README.md).
 
+## Working on this site
+
+- Before writing or changing copy, read [PRODUCT.md](PRODUCT.md): it holds the copy rules, including the search phrases the site targets and the pages whose text only the owner approves.
+- Before changing how a page looks, read [DESIGN.md](DESIGN.md).
+- Reviewers check a diff against [CODING_STANDARDS.md](CODING_STANDARDS.md).
+- Tracer screenshots and app captures come from the tracer repo's `origin/main`; the paths are in PRODUCT.md, "Evidence on Hand".
+- Merging to `main` publishes the site. "Deploy to GitHub Pages" is the workflow that does it; "Factory PR check" passing on `main` does not mean the page is live.
+- After `npm run build`, run `CHROME_PATH=<chrome binary> npm run check:layout`. For before and after pictures add `-- --shots <dir> <paths>`, and `--site https://sundaystroke.com` for the live side; use a separate `<dir>` for each side. Look at the `sheet-*.jpg` files, which show each whole page at half size in columns, and open a full-size PNG only for a detail a sheet cannot settle.
+
 ## Test it yourself, Codex looks and draws
 
 Owner's rule, 2026-12-28, for every repository.

@@ -4,7 +4,7 @@ import { STORE_LINK, promotionReasons } from '../sunday/promotion.ts';
 import { decodeEntities } from '../src/lib/html.ts';
 import { isRetiredName, missingUiNames, retiredNamesIn } from '../src/lib/tracerUi.ts';
 import { TRACER_STRINGS } from '../src/data/tracerStrings.ts';
-import { aiTellsIn } from '../src/utils/aiTells.ts';
+import { aiTellsIn, siteTellsIn } from '../src/utils/aiTells.ts';
 import { APP_PRICING, formatUsd } from '../src/data/pricing.ts';
 
 const DIST = 'dist';
@@ -18,6 +18,7 @@ const COPY_RULES = [
 const CURRENCY = /[$€£¥]\s?\d|\d\s?(?:USD|EUR|GBP)\b/;
 const CHECKED_ON = /Checked on \d{1,2} [A-Z][a-z]+ \d{4}/;
 const NEWS_PREFIX = 'sunday/';
+const NEWS_INDEX = 'sunday/index.html';
 const GUIDE_PREFIX = 'learn/';
 const MOVED_PAGE = /<meta http-equiv="refresh" content="0; url=([^"]+)"/;
 const ARTICLE = /<article\b[^>]*>([\s\S]*?)<\/article>/;
@@ -32,6 +33,8 @@ const RETIRED_LOOK_MEDIA = ['/media/learn/golf-result.', '/media/learn/disc-golf
 const HERO_VIDEO_PAGE = 'tracer/index.html';
 const HERO_VIDEO = '/media/tracer/app-preview.mp4';
 const HERO_VIDEO_MAX_BYTES = 3 * 1024 * 1024;
+const IMAGE_MAX_BYTES = 250_000;
+const RASTER_IMAGE = /\.(?:jpe?g|png|webp|avif|gif)$/i;
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -131,6 +134,19 @@ function guideProblems(page, html) {
   return aiTellsIn(decodedText(article[1])).map((tell) => `${page}: the guide keeps ${tell}`);
 }
 
+function pageCopyProblems(page, html) {
+  const description = metaContent(html, 'name', 'description') ?? '';
+  return siteTellsIn(decodedText(`${html} ${description}`)).map((tell) => `${page}: the copy keeps ${tell}`);
+}
+
+function imageProblems() {
+  return readdirSync(DIST, { recursive: true })
+    .filter((name) => RASTER_IMAGE.test(name))
+    .map((name) => ({ name, bytes: statSync(join(DIST, name)).size }))
+    .filter(({ bytes }) => bytes > IMAGE_MAX_BYTES)
+    .map(({ name, bytes }) => `${name}: the image is ${bytes} bytes, over ${IMAGE_MAX_BYTES}`);
+}
+
 function movedProblems(page, html, target) {
   const found = [];
   if (!resolveInternal(target)) found.push(`${page}: moves to a missing page ${target}`);
@@ -178,6 +194,7 @@ for (const file of files) {
   if (HUB_PAGES.includes(page)) problems.push(...retiredNameProblems(page, decodeEntities(text)));
   if (isUnder(page, KEY_POINT_PAGES) && GOLF_ONLY_HANDLES.test(text)) problems.push(`${page}: names the apex or the diamond, which only a golf trace has`);
   if (page.startsWith(GUIDE_PREFIX)) problems.push(...guideProblems(page, html));
+  if (!frozen && (!page.startsWith(NEWS_PREFIX) || page === NEWS_INDEX)) problems.push(...pageCopyProblems(page, html));
   if (page.startsWith('tracer/') && TRACER_DISTANCE.test(text)) problems.push(`${page}: says Tracer measures distance`);
   if (page.startsWith('compare/') && !CHECKED_ON.test(text)) problems.push(`${page}: no "Checked on" date`);
   if (!html.includes('static.cloudflareinsights.com/beacon.min.js') || !html.includes('data-cf-beacon')) problems.push(`${page}: no analytics beacon`);
@@ -195,6 +212,9 @@ for (const file of files) {
     if (!resolveInternal(src)) problems.push(`${page}: missing media ${src}`);
   }
 }
+
+problems.push(...imageProblems());
+problems.push(...pageCopyProblems('404.html', readFileSync(join(DIST, '404.html'), 'utf8')));
 
 const endCardPage = readFileSync(join(DIST, 'get.html'), 'utf8');
 if (!/href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6821717424\?pt=\d+&(?:amp;)?ct=endcard&(?:amp;)?mt=8"/.test(endCardPage)) {

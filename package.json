@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && vitest run && astro build && node scripts/check-dist.mjs",
+    "check:layout": "node scripts/check-layout.ts",
     "preview": "astro preview",
     "astro": "astro",
     "check": "npm run build",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@types/node": "^22.5.5",
+    "playwright-core": "1.66.1",
     "typescript": "^5.5.3",
     "vitest": "^2.1.9"
   },
