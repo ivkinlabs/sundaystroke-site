@@ -1,19 +1,26 @@
+import { displayDay } from '../utils/dates';
+import { CARD_HEIGHT, CARD_WIDTH } from './cardSize';
+import { TEXT_CARDS, sundayCard, textCardPath } from './textCards';
 import type { AppKey } from '../types/apps';
+import type { TextCard } from '../types/textCard';
 import type { AppEntity, SocialImage, SocialImageType } from '../types/seo';
 
-const OG_WIDTH = 1200;
-const OG_HEIGHT = 630;
-
 function ogImage(path: string, type: SocialImageType, alt: string): SocialImage {
-  return { path, type, alt, width: OG_WIDTH, height: OG_HEIGHT };
+  return { path, type, alt, width: CARD_WIDTH, height: CARD_HEIGHT };
 }
 
 function shareCard(file: string, alt: string): SocialImage {
   return ogImage(`/og/${file}.jpg`, 'image/jpeg', alt);
 }
 
+function drawnCard(card: TextCard, alt: string): SocialImage {
+  return ogImage(textCardPath(card), 'image/png', alt);
+}
+
 function textCard(file: string, alt: string): SocialImage {
-  return ogImage(`/og/${file}.png`, 'image/png', alt);
+  const card = TEXT_CARDS.find((candidate) => candidate.file === file);
+  if (card === undefined) throw new Error(`src/data/textCards.ts has no card "${file}"`);
+  return drawnCard(card, alt);
 }
 
 export const TRACER_IMAGE: SocialImage = shareCard('tracer', 'SundayStroke Tracer draws the flight of a golf ball onto an iPhone video');
@@ -39,10 +46,8 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/compare/golf-gps/': shareCard('compare-gps', 'Free golf GPS apps for iPhone compared'),
   '/pricing/': shareCard('pricing', 'SundayStroke Tracer Premium and Golf GPS Pro prices'),
   '/sunday/': textCard('sunday', 'The Sunday post, a short weekly golf read from SundayStroke'),
-  '/sunday/2026-11-01/': textCard('sunday-2026-11-01', 'The Sunday post, issue 1, 1 November 2026'),
-  '/sunday/2026-11-22/': textCard('sunday-2026-11-22', 'The Sunday post, issue 2, 22 November 2026'),
-  '/sunday/2026-11-29/': textCard('sunday-2026-11-29', 'The Sunday post, issue 3, 29 November 2026'),
-  '/sunday/2026-12-06/': textCard('sunday-2026-12-06', 'The Sunday post, issue 4, 6 December 2026'),
+  '/survey': textCard('survey', 'A short survey about the SundayStroke apps'),
+  '/404': DEFAULT_IMAGE,
   '/support': textCard('support', 'Support for SundayStroke Tracer'),
   '/manual-tracing': textCard('manual', 'How to trace a golf ball or disc by hand in SundayStroke Tracer'),
   '/community': textCard('community', 'Share a video traced with SundayStroke Tracer'),
@@ -50,10 +55,16 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/terms': textCard('terms', 'SundayStroke terms of use'),
 };
 
-export const APP_IMAGES: Readonly<Record<AppKey, SocialImage>> = {
-  tracer: TRACER_IMAGE,
-  golfGps: GOLF_GPS_IMAGE,
-};
+const SUNDAY_ISSUE_PATH: RegExp = /^\/sunday\/(\d{4}-\d{2}-\d{2})\/$/;
+
+export function pageImage(path: string): SocialImage {
+  const withSlash = path.endsWith('/') ? path : `${path}/`;
+  const listed = PAGE_IMAGES[path] ?? PAGE_IMAGES[withSlash];
+  if (listed !== undefined) return listed;
+  const slug = SUNDAY_ISSUE_PATH.exec(withSlash)?.[1];
+  if (slug !== undefined) return drawnCard(sundayCard(slug), `The Sunday post, ${displayDay(slug)}`);
+  throw new Error(`${path} has no link preview card. Add one to PAGE_IMAGES in src/data/seo.ts; README.md says how to make it.`);
+}
 
 export const APP_ENTITIES: Readonly<Record<AppKey, AppEntity>> = {
   tracer: {
