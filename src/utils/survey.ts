@@ -1,7 +1,7 @@
 import { SURVEY_FOUND, SURVEY_HONEYPOT, SURVEY_SCALES, SURVEY_SPORT } from '../data/survey';
 import type { SurveyPlatform, SurveyQuestion, SurveyReading, SurveyScale } from '../types/survey';
 
-const APPS: readonly SurveyPlatform[] = ['ios', 'mac'];
+const APPS: readonly SurveyPlatform[] = ['ios', 'android', 'mac'];
 
 type Picked<Value extends string> = { ok: true; value: Value } | { ok: false; missing: string };
 

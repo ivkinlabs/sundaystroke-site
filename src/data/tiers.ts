@@ -65,7 +65,7 @@ export const APP_TIERS: Readonly<Record<AppKey, readonly TierGroup[]>> = {
         { feature: 'Saves and shares', free: limited('one a week, starting 7 days after you begin'), paid: includedWith('unlimited') },
         paidOnly('Saves without a watermark or end card'),
         paidOnly('Full-resolution export, up to 4K'),
-        inBoth('Frame rate and HDR kept on export'),
+        inBoth('Frame rate and HDR kept on export (on Android, HDR needs a phone that can save it)'),
       ],
     },
   ],

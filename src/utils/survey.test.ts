@@ -6,11 +6,12 @@ describe('surveyPlatform', () => {
   it('takes the app named in ?from', () => {
     expect(surveyPlatform('?from=mac')).toBe('mac');
     expect(surveyPlatform('?from=ios')).toBe('ios');
+    expect(surveyPlatform('?from=android')).toBe('android');
   });
 
   it('counts anything else as the web', () => {
     expect(surveyPlatform('')).toBe('web');
-    expect(surveyPlatform('?from=android')).toBe('web');
+    expect(surveyPlatform('?from=windows')).toBe('web');
   });
 });
 
