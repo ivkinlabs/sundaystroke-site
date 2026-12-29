@@ -6,10 +6,10 @@ describe('pricing math', () => {
   it('turns each plan into a monthly and a yearly cost', () => {
     const [yearly, sixMonths, weekly] = APP_PRICING.tracer.plans;
     if (yearly === undefined || sixMonths === undefined || weekly === undefined) throw new Error('Tracer needs three plans');
-    expect(monthlyEquivalent(yearly)).toBe(3.33);
-    expect(monthlyEquivalent(sixMonths)).toBe(4.17);
-    expect(monthlyEquivalent(weekly)).toBe(21.62);
-    expect(yearlyCost(weekly)).toBe(259.48);
+    expect(monthlyEquivalent(yearly)).toBe(4.17);
+    expect(monthlyEquivalent(sixMonths)).toBe(5);
+    expect(monthlyEquivalent(weekly)).toBe(25.96);
+    expect(yearlyCost(weekly)).toBe(311.48);
   });
 
   it('picks the plan with the lowest monthly cost', () => {
@@ -18,7 +18,7 @@ describe('pricing math', () => {
   });
 
   it('works out the saving of the cheapest plan against the priciest', () => {
-    expect(savingSentence(APP_PRICING.tracer)).toBe('That is 85% less than a year on the weekly plan.');
+    expect(savingSentence(APP_PRICING.tracer)).toBe('That is 84% less than a year on the weekly plan.');
     expect(savingSentence(APP_PRICING.golfGps)).toBe('That is 50% less than a year on the monthly plan.');
   });
 
@@ -35,16 +35,16 @@ describe('pricing math', () => {
     expect(trialText({ kind: 'days', days: 7 })).toBe('7-day free trial');
     const [yearly] = APP_PRICING.tracer.plans;
     if (yearly === undefined) throw new Error('Tracer needs a yearly plan');
-    expect(planSummary(yearly)).toBe('$39.99 a year with a 7-day free trial');
+    expect(planSummary(yearly)).toBe('$49.99 a year with a 7-day free trial');
   });
 });
 
 describe('price rows', () => {
   it('gives a Tracer plan its cost per week, month and year and when it first charges', () => {
     const yearly = priceRows(APP_PRICING.tracer).find((row) => row.plan === 'Premium Yearly');
-    expect(yearly).toMatchObject({ perWeek: '$0.77', perMonth: '$3.33', perYear: '$39.99', firstCharge: 'After the 7-day free trial' });
+    expect(yearly).toMatchObject({ perWeek: '$0.96', perMonth: '$4.17', perYear: '$49.99', firstCharge: 'After the 7-day free trial' });
     const weekly = priceRows(APP_PRICING.tracer).find((row) => row.plan === 'Premium Weekly');
-    expect(weekly).toMatchObject({ perWeek: '$4.99', perYear: '$259.48', firstCharge: 'At purchase' });
+    expect(weekly).toMatchObject({ perWeek: '$5.99', perYear: '$311.48', firstCharge: 'At purchase' });
   });
 
   it('starts Golf GPS with a free row that never charges', () => {
@@ -57,7 +57,7 @@ describe('price rows', () => {
 describe('pricing copy', () => {
   it('names every Tracer price in one sentence', () => {
     expect(pricingAnswer(APP_PRICING.tracer)).toBe(
-      'SundayStroke Tracer is free to download. Premium costs $39.99 a year with a 7-day free trial, $24.99 for 6 months or $4.99 a week on the US App Store, checked on 20 December 2026.',
+      'SundayStroke Tracer is free to download. Premium costs $49.99 a year with a 7-day free trial, $29.99 for 6 months or $5.99 a week on the US App Store, checked on 29 December 2026.',
     );
   });
 

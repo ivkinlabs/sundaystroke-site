@@ -4,7 +4,7 @@ import { sitePath } from '../utils/paths';
 import { APP_STORE_PROVIDER_TOKEN, smartAppBannerContent } from '../data/campaigns';
 import { FROZEN_PATHS, BRAND_NAME } from '../data/site';
 import { ANALYTICS_BEACON_TOKEN, SEARCH_CONSOLE_VERIFICATION } from '../data/measurement';
-import { APP_IMAGES, DEFAULT_IMAGE, PAGE_IMAGES } from '../data/seo';
+import { pageImage } from '../data/seo';
 import { absoluteUrl, serializeJsonLd, structuredData } from '../utils/structuredData';
 import type { StoreTarget } from '../types/apps';
 import type { FaqItem } from '../types/tutorial';
@@ -24,19 +24,10 @@ const beaconConfig: string = JSON.stringify({ token: ANALYTICS_BEACON_TOKEN });
 const path: string = Astro.url.pathname;
 const slashless: string = path.replace(/\/$/, '');
 const frozen: boolean = FROZEN_PATHS.includes(slashless);
-const canonicalUrl: string = absoluteUrl(frozen ? slashless : path);
+const pagePath: string = frozen ? slashless : path;
+const canonicalUrl: string = absoluteUrl(pagePath);
 
-function pageImage(): SocialImage {
-  const withSlash = path.endsWith('/') ? path : `${path}/`;
-  const slashless = path.replace(/\/$/, '');
-  const byPath = PAGE_IMAGES[path] ?? PAGE_IMAGES[withSlash] ?? PAGE_IMAGES[slashless];
-  if (byPath !== undefined) return byPath;
-  if (seo.kind === 'app') return APP_IMAGES[seo.app];
-  if (banner !== null) return APP_IMAGES[banner.app];
-  return DEFAULT_IMAGE;
-}
-
-const image: SocialImage = pageImage();
+const image: SocialImage = pageImage(seo.kind === 'notFound' ? '/404' : pagePath);
 const imageUrl: string = absoluteUrl(image.path);
 const facts: PageFacts = { path, title, description, image, seo, faqs };
 const jsonLd: string = serializeJsonLd(structuredData(facts, canonicalUrl));

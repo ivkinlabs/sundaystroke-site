@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { APP_ICONS } from '../../src/data/appBrand.ts';
+import { CARD_HEIGHT, CARD_WIDTH } from '../../src/data/cardSize.ts';
 import type { AppKey } from '../../src/types/apps.ts';
 import type { CardArt, Screen, ShareCard } from './types.ts';
 
@@ -17,7 +18,7 @@ const STYLE = `
 @font-face { font-family: Display; src: url(${fileUrl('public/fonts/funnel-display-latin.woff2')}); font-weight: 300 800; }
 @font-face { font-family: Body; src: url(${fileUrl('public/fonts/funnel-sans-latin.woff2')}); font-weight: 300 800; }
 * { box-sizing: border-box; margin: 0; }
-body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #060709; color: #f3f5f8; font-family: Body; }
+body { position: relative; width: ${CARD_WIDTH}px; height: ${CARD_HEIGHT}px; overflow: hidden; background: #060709; color: #f3f5f8; font-family: Body; }
 .copy { position: absolute; left: 64px; top: 0; height: 630px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
 h1 { font: 600 78px/1.02 Display; letter-spacing: -0.035em; }
 .detail { margin-top: 24px; font-size: 33px; line-height: 1.25; color: #a3abb8; }

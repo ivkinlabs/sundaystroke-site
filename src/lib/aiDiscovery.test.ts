@@ -48,7 +48,7 @@ describe('llmsTxt', () => {
 describe('llmsFullTxt', () => {
   it('carries a price table per app, requirements and the pricing questions', () => {
     const text = llmsFullTxt();
-    expect(text).toContain('| Premium Yearly | Sunday Stroke Premium | $39.99 | Every year | $0.77 | $3.33 | $39.99 | 7-day free trial | After the 7-day free trial |');
+    expect(text).toContain('| Premium Yearly | Sunday Stroke Premium | $49.99 | Every year | $0.96 | $4.17 | $49.99 | 7-day free trial | After the 7-day free trial |');
     expect(text).toContain(
       '| Golf GPS Pro Monthly | Golf GPS Pro Monthly | $4.99 | Every month | $1.15 | $4.99 | $59.88 | Not on the App Store listing | At purchase, or after any trial the app shows |',
     );
@@ -74,8 +74,8 @@ describe('llmsFullTxt', () => {
 describe('pricingMarkdown', () => {
   it('states each plan in a sentence that stands on its own', () => {
     const text = pricingMarkdown();
-    expect(text).toContain('- The yearly Premium plan in SundayStroke Tracer costs $39.99 a year, which works out to $3.33 a month. It starts with a 7-day free trial.');
-    expect(text).toContain('- The weekly Premium plan in SundayStroke Tracer costs $4.99 a week, which works out to $21.62 a month. It has no free trial.');
+    expect(text).toContain('- The yearly Premium plan in SundayStroke Tracer costs $49.99 a year, which works out to $4.17 a month. It starts with a 7-day free trial.');
+    expect(text).toContain('- The weekly Premium plan in SundayStroke Tracer costs $5.99 a week, which works out to $25.96 a month. It has no free trial.');
     expect(text).toContain('- The monthly Golf GPS Pro plan in SundayStroke Golf GPS costs $4.99 a month. Any free trial is shown in the app before you buy.');
   });
 
