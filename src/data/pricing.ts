@@ -1,7 +1,7 @@
 import type { AppKey } from '../types/apps';
 import type { AppPricing, BillingPeriod, FreeTrial, PricePlan, PriceRow } from '../types/pricing';
 
-export const PRICES_CHECKED_ON: string = '28 December 2026';
+export const PRICES_CHECKED_ON: string = '29 December 2026';
 export const PRICE_STOREFRONT: string = 'US';
 export const PRICE_CURRENCY: string = 'USD';
 export const PRICING_PATH: string = '/pricing/';

@@ -57,7 +57,7 @@ describe('price rows', () => {
 describe('pricing copy', () => {
   it('names every Tracer price in one sentence', () => {
     expect(pricingAnswer(APP_PRICING.tracer)).toBe(
-      'SundayStroke Tracer is free to download. Premium costs $49.99 a year with a 7-day free trial, $29.99 for 6 months or $5.99 a week on the US App Store, checked on 28 December 2026.',
+      'SundayStroke Tracer is free to download. Premium costs $49.99 a year with a 7-day free trial, $29.99 for 6 months or $5.99 a week on the US App Store, checked on 29 December 2026.',
     );
   });
 
