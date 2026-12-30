@@ -29,12 +29,24 @@ export const MAC_FEATURES: readonly MacFeature[] = [
     body: 'Find Shots in Recording (⇧⌘O) lists every shot in a long range video. Review them in a grid, save each as its own traced shot, export them as separate movies or join them into one highlight video.',
   },
   {
+    title: 'From Photos or a file',
+    body: 'Import a video straight from your Photos library with ⇧⌘I, and slow-motion clips keep their full frame rate. In a long range video, Choose Part to Trace (⇧⌘R) lets you pick the stretch you want to trace.',
+  },
+  {
     title: 'Shape the flight',
-    body: 'Drag the apex and the curve handles, set where and when the ball lands, pick the strike frame and trim the end of the clip. Undo brings back any change, and Reset Trace (⌥⌘R) returns to the tracked line.',
+    body: 'Drag the apex and the curve handles, set where and when the ball lands, pick the strike frame and trim the end of the clip. Zoom in with ⌘= or a pinch to place a point on a ball a few pixels wide, and ⌘0 fits the picture again. On a golf line you drew by hand, the Ball Speed slider sets how fast the ball flies. Undo brings back any change, and Reset Trace (⌥⌘R) returns to the tracked line.',
   },
   {
     title: 'Style it and share it',
     body: 'Line styles and a custom gradient, width, fade, light, depth and tail, motion and landing effects, slow motion at impact, colour segments and a distance label with the number you type. Then Export Video (⌥⌘E), Share Video or Add Video to Photos.',
+  },
+  {
+    title: 'A library you can tidy',
+    body: 'Right-click a project in the library to duplicate it (⌘D) or delete it (⌥⌘⌫). Edit › Undo brings a deleted project back.',
+  },
+  {
+    title: 'Settings and help',
+    body: 'In SundayStroke › Settings, pick Smart, Fast or Off stabilization, turn the sound off in exports, or export 4K videos at 1080p. The Help menu reports an issue, suggests a feature, and opens the tutorials, the FAQ, the Privacy Policy and the Terms of Service.',
   },
 ];
 
@@ -42,10 +54,15 @@ export const MAC_SHORTCUTS: readonly MacShortcut[] = [
   { action: 'Open a golf video', keys: '⌘O' },
   { action: 'Open a disc golf video', keys: '⌥⌘O' },
   { action: 'Open a video of another sport', keys: '⌃⌘O' },
+  { action: 'Import a golf video from Photos', keys: '⇧⌘I' },
   { action: 'Find every shot in a long recording', keys: '⇧⌘O' },
+  { action: 'Choose the part of a long video to trace', keys: '⇧⌘R' },
   { action: 'Track the golf ball again from the playhead', keys: '⇧⌘T' },
   { action: 'Track the disc again from the point at the playhead', keys: '⌘T' },
   { action: 'Reset the trace', keys: '⌥⌘R' },
+  { action: 'Zoom in, zoom out, fit the picture', keys: '⌘=, ⌘-, ⌘0' },
+  { action: 'Duplicate the project', keys: '⌘D' },
+  { action: 'Delete the project', keys: '⌥⌘⌫' },
   { action: 'Export the video', keys: '⌥⌘E' },
 ];
 
