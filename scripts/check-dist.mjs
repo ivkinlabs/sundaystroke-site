@@ -166,7 +166,7 @@ function resolveInternal(href) {
 
 const problems = [];
 const movedFiles = new Set();
-const REDIRECT_PAGES = ['404.html', 'faq.html', 'get.html'];
+const REDIRECT_PAGES = ['404.html', 'faq.html', 'get.html', 'mac/sign-in/index.html'];
 const files = htmlFiles(DIST).filter((file) => !REDIRECT_PAGES.some((name) => relative(DIST, file) === name));
 
 for (const file of files) {
@@ -221,6 +221,10 @@ if (!/href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6821717424\?pt=\d+&(
   problems.push('get.html: no Tracer App Store link with the endcard campaign');
 }
 if (!endCardPage.includes('name="robots" content="noindex"')) problems.push('get.html: the redirect page is indexable');
+
+const macSignInPage = readFileSync(join(DIST, 'mac/sign-in/index.html'), 'utf8');
+if (!macSignInPage.includes('name="robots" content="noindex"')) problems.push('mac/sign-in: the sign-in return page is indexable');
+if (macSignInPage.includes('cloudflareinsights')) problems.push('mac/sign-in: the sign-in return page loads analytics');
 
 for (const page of FROZEN_PAGES) {
   if (!existsSync(join(DIST, `${page}.html`))) problems.push(`frozen page /${page} is not served at its exact URL`);
