@@ -22,7 +22,7 @@ export const MAC_FEATURES: readonly MacFeature[] = [
   },
   {
     title: 'Any other sport by hand',
-    body: 'Open the video with ⌃⌘O and place points along the flight. Step frame by frame with the arrow keys, and add or delete a point at the playhead.',
+    body: 'Open the video with ⌃⌘O and place points along the flight. Step frame by frame with the arrow keys, and add or delete a point at the playhead. Zoom in with ⌘= or a pinch to put a point right on a small ball, and ⌘0 fits the picture again.',
   },
   {
     title: 'A whole range session at once',
@@ -30,11 +30,11 @@ export const MAC_FEATURES: readonly MacFeature[] = [
   },
   {
     title: 'From Photos or a file',
-    body: 'Import a video straight from your Photos library with ⇧⌘I, and slow-motion clips keep their full frame rate. In a long range video, Choose Part to Trace (⇧⌘R) lets you pick the stretch you want to trace.',
+    body: 'Import a golf video straight from your Photos library with ⇧⌘I, or a disc golf one with ⌥⇧⌘I. With Photos access, an unedited slow-motion clip keeps its full frame rate. In a long range video, Choose Part to Trace (⇧⌘R) lets you pick the stretch you want to trace.',
   },
   {
     title: 'Shape the flight',
-    body: 'Drag the apex and the curve handles, set where and when the ball lands, pick the strike frame and trim the end of the clip. Zoom in with ⌘= or a pinch to place a point on a ball a few pixels wide, and ⌘0 fits the picture again. On a golf line you drew by hand, the Ball Speed slider sets how fast the ball flies. Undo brings back any change, and Reset Trace (⌥⌘R) returns to the tracked line.',
+    body: 'Drag the apex and the curve handles, set where and when the ball lands, pick the strike frame and trim the end of the clip. On a golf line you drew by hand, the Ball Speed slider sets how fast the ball flies. Undo brings back any change, and Reset Trace (⌥⌘R) returns to the tracked line.',
   },
   {
     title: 'Style it and share it',
@@ -42,7 +42,7 @@ export const MAC_FEATURES: readonly MacFeature[] = [
   },
   {
     title: 'A library you can tidy',
-    body: 'Right-click a project in the library to duplicate it (⌘D) or delete it (⌥⌘⌫). Edit › Undo brings a deleted project back.',
+    body: 'Right-click a project in the library to duplicate it (⌘D) or delete it (⌥⌘⌫). Until you quit the app, Edit › Undo brings a deleted project back.',
   },
   {
     title: 'Settings and help',
