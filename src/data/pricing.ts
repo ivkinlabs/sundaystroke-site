@@ -40,6 +40,8 @@ export const APP_PRICING: Readonly<Record<AppKey, AppPricing>> = {
   },
 };
 
+export const MAC_PRO_PLAN: PricePlan = { listingName: 'SundayStroke Pro', label: 'Yearly', period: 'P1Y', priceUsd: 79, trial: { kind: 'none' } };
+
 const WEEKS_IN_YEAR: number = 52;
 
 const MONTHS_IN_PERIOD: Readonly<Record<BillingPeriod, number>> = {

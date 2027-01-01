@@ -1,4 +1,4 @@
-import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, cheapestPerMonth, formatUsd, monthlyEquivalent, periodAdjective, planSummary, pricePerPeriod, priciestPerMonth, trialText, yearlyCost } from './pricing';
+import { APP_PRICING, MAC_PRO_PLAN, PRICES_CHECKED_ON, PRICE_STOREFRONT, cheapestPerMonth, formatUsd, monthlyEquivalent, periodAdjective, planSummary, pricePerPeriod, priciestPerMonth, trialText, yearlyCost } from './pricing';
 import { GOLF_GPS_FREE_FAQ } from './golfGps';
 import { MAC_REQUIREMENTS } from './mac';
 import { APP_TIERS, freeLimit } from './tiers';
@@ -70,6 +70,8 @@ export function cheapestAnswer(pricing: AppPricing): string {
   return `The ${plan.label.toLowerCase()} plan: ${formatUsd(plan.priceUsd)} works out to ${formatUsd(monthlyEquivalent(plan))} a month.`;
 }
 
+export const MAC_PRO_ANSWER: string = `SundayStroke Pro costs ${pricePerPeriod(MAC_PRO_PLAN)}, plus any sales tax. ${planTrialSentence(MAC_PRO_PLAN.trial)} It saves every video on the Mac with every look, up to 4K and without the logo and the end card, and includes everything Premium has on iPhone and iPad. We are preparing to sell it on sundaystroke.com; it is not on sale yet.`;
+
 export const PRICING_FAQS: readonly FaqItem[] = [
   {
     question: `How much does ${TRACER.appName} cost?`,
@@ -95,6 +97,10 @@ export const PRICING_FAQS: readonly FaqItem[] = [
   {
     question: 'How much does SundayStroke Tracer for Mac cost?',
     answer: `It is a free download from sundaystroke.com, and you can use it without an account. Free saves are ${freeLimit(APP_TIERS.tracer, 'Saves and shares')}, with the logo and an end card. ${TRACER.paidTierName} bought on an iPhone saves one video a week on the Mac without them, once you sign in with Apple. The Mac app does not sell a plan yet. Requirements: ${MAC_REQUIREMENTS.chip}, ${MAC_REQUIREMENTS.minimumMacos}.`,
+  },
+  {
+    question: 'How much does SundayStroke Pro for the Mac cost?',
+    answer: MAC_PRO_ANSWER,
   },
   {
     question: 'How do I cancel?',
