@@ -4,12 +4,14 @@ import {
   APP_NAME,
   APPLE_EULA_URL,
   APPLE_SUBSCRIPTIONS_HELP_URL,
+  GOOGLE_PLAY_TERMS_URL,
   PADDLE_BUYER_SUPPORT_URL,
   PADDLE_BUYER_TERMS_URL,
   LEGAL_EFFECTIVE_DATE,
   PUBLISHER,
   SUPPORT_EMAIL,
 } from '../data/site';
+import { GOOGLE_PLAY_SUBSCRIPTIONS_HELP_URL } from '../data/android';
 import { sitePath } from '../utils/paths';
 ---
 <ContentPage
@@ -20,11 +22,12 @@ import { sitePath } from '../utils/paths';
 >
   <p><strong>Effective date: {LEGAL_EFFECTIVE_DATE}</strong></p>
   <p>
-    These terms govern your use of the {APP_NAME} apps for iPhone, iPad and Mac ("Tracer", "the app"), published by {PUBLISHER}
-    ("we", "us"). By downloading or using the app you agree to these terms and to Apple's
+    These terms govern your use of the {APP_NAME} apps for iPhone, iPad, Mac and Android ("Tracer", "the app"), published by {PUBLISHER}
+    ("we", "us"). By downloading or using the app you agree to these terms. On iPhone, iPad and Mac you also agree to Apple's
     <a href={APPLE_EULA_URL}>Licensed Application End User License Agreement</a> (the "Apple standard EULA"),
     which applies to the app together with these terms. If the two conflict, the Apple standard EULA wins. For the Mac app downloaded from our website,
-    the same licence terms apply between you and us, and Apple is not a party to them.
+    the same licence terms apply between you and us, and Apple is not a party to them. On Android,
+    <a href={GOOGLE_PLAY_TERMS_URL}>Google Play's Terms of Service</a> also apply to your download and purchases.
   </p>
 
   <h2>The app</h2>
@@ -34,7 +37,7 @@ import { sitePath } from '../utils/paths';
   </p>
 
   <h2>Premium subscription</h2>
-  <p>Premium is an auto-renewable subscription, sold through the App Store, with these plans:</p>
+  <p>Premium is an auto-renewable subscription, sold through the App Store on iPhone and Google Play on Android, with these plans:</p>
   <ul>
     <li><strong>Yearly</strong>: renews every year.</li>
     <li><strong>6 months</strong>: renews every 6 months.</li>
@@ -52,24 +55,26 @@ import { sitePath } from '../utils/paths';
   </p>
   <h3>Payment and renewal</h3>
   <ul>
-    <li>Payment is charged to your Apple ID account when you confirm the purchase.</li>
+    <li>Payment is charged to your Apple ID account, or your Google Play account on Android, when you confirm the purchase.</li>
     <li>
       The subscription renews automatically for the same length and price unless you cancel it at least 24 hours before
       the end of the current period.
     </li>
-    <li>Your Apple ID account is charged for renewal within 24 hours before the end of the current period.</li>
+    <li>The same account is charged for renewal within 24 hours before the end of the current period.</li>
   </ul>
   <h3>Managing and cancelling</h3>
   <p>
-    You manage and cancel your subscription in your Apple ID account settings: on your iPhone, open Settings, tap your
-    name, then Subscriptions (<a href={APPLE_SUBSCRIPTIONS_HELP_URL}>Apple's instructions</a>). Cancelling stops the next
+    You manage and cancel your subscription where you bought it. On your iPhone, open Settings, tap your
+    name, then Subscriptions (<a href={APPLE_SUBSCRIPTIONS_HELP_URL}>Apple's instructions</a>). On Android, open Google Play, tap your
+    profile picture, then Payments &amp; subscriptions, then Subscriptions
+    (<a href={GOOGLE_PLAY_SUBSCRIPTIONS_HELP_URL}>Google's instructions</a>). Cancelling stops the next
     renewal; Premium stays active until the end of the period you paid for. Deleting the app or your account in the app
     does not cancel a subscription.
   </p>
   <h3>Refunds and restoring</h3>
   <p>
-    Purchases are processed by Apple, and refunds are handled by Apple under its policies. If you reinstall the app or
-    move to a new iPhone with the same Apple ID, tap "Restore purchases" in the app's Settings to get Premium back.
+    Purchases are processed by the store you bought from, Apple or Google, and refunds are handled by that store under its
+    policies. If you reinstall the app or move to a new phone with the same Apple ID or Google account, tap "Restore purchases" in the app's Settings to get Premium back.
   </p>
 
   <h2>Pro bought on our website</h2>
@@ -119,7 +124,8 @@ import { sitePath } from '../utils/paths';
   <h2>Disclaimers and liability</h2>
   <p>
     The app is provided "as is". Automatic ball tracking may miss or misplace a ball or disc, and you can always adjust a
-    trace by hand. To the extent the law allows, our liability is limited as set out in the Apple standard EULA.
+    trace by hand. To the extent the law allows, our liability is limited as set out in the Apple standard EULA, and the same limits
+    apply on Android.
     Nothing in these terms limits rights you have under consumer law that cannot be waived.
   </p>
 

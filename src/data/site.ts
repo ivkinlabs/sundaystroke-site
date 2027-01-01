@@ -5,6 +5,7 @@ export const APP_NAME: string = 'SundayStroke Tracer';
 export const PUBLISHER: string = 'Ivkin Labs LLC';
 export const APPLE_EULA_URL: string = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 export const APPLE_SUBSCRIPTIONS_HELP_URL: string = 'https://support.apple.com/en-us/118428';
+export const GOOGLE_PLAY_TERMS_URL: string = 'https://play.google.com/about/play-terms/';
 export const APPLE_REFUNDS_URL: string = 'https://reportaproblem.apple.com';
 export const PADDLE_BUYER_SUPPORT_URL: string = 'https://paddle.net';
 export const PADDLE_BUYER_TERMS_URL: string = 'https://www.paddle.com/legal/checkout-buyer-terms';
