@@ -94,7 +94,7 @@ export const PRICING_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'How much does SundayStroke Tracer for Mac cost?',
-    answer: `Nothing today. The Mac app is a free download from sundaystroke.com, needs no account and has no paid plan. Requirements: ${MAC_REQUIREMENTS.chip}, ${MAC_REQUIREMENTS.minimumMacos}.`,
+    answer: `It is a free download from sundaystroke.com, and you can use it without an account. Free saves are ${freeLimit(APP_TIERS.tracer, 'Saves and shares')}, with the logo and an end card. ${TRACER.paidTierName} bought on an iPhone saves one video a week on the Mac without them, once you sign in with Apple. The Mac app does not sell a plan yet. Requirements: ${MAC_REQUIREMENTS.chip}, ${MAC_REQUIREMENTS.minimumMacos}.`,
   },
   {
     question: 'How do I cancel?',

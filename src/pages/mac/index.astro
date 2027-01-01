@@ -9,7 +9,7 @@ import Prose from '../../components/Prose.astro';
 import TracerFaqList from '../../components/TracerFaqList.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { sitePath } from '../../utils/paths';
-import { MAC_DOWNLOAD_URL, MAC_FAQS, MAC_FEATURES, MAC_NOT_YET, MAC_REQUIREMENTS, MAC_SHORTCUTS } from '../../data/mac';
+import { MAC_DOWNLOAD_URL, MAC_FAQS, MAC_FEATURES, MAC_REQUIREMENTS, MAC_SHORTCUTS } from '../../data/mac';
 import type { Highlight } from '../../types/feature';
 
 const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight => ({ tag: 'On the Mac today', title: feature.title, body: feature.body }));
@@ -33,7 +33,7 @@ const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight =
             Tracer for Mac. <span class="ss-accent">Your flights, on the big screen.</span>
           </h1>
           <p class="ss-soft ss-rise max-w-2xl text-body-lg [--delay:160ms]">
-            Drop in a golf, disc golf or range video and draw its flight on your Mac. No account, no sign-in.
+            Drop in a golf, disc golf or range video and draw its flight on your Mac. No account needed.
           </p>
           <div class="ss-rise flex flex-col items-center gap-3 [--delay:240ms]">
             <a href={MAC_DOWNLOAD_URL} class="ss-btn ss-btn--primary" data-mac-download>Download for Mac</a>
@@ -105,18 +105,18 @@ const HIGHLIGHTS: readonly Highlight[] = MAC_FEATURES.map((feature): Highlight =
       </Prose>
     </PageSection>
 
-    <PageSection heading="Without an account">
+    <PageSection heading="Account and plans">
       <Prose>
         <p>
-          The Mac app has no sign-in yet. Everything above works without an account, and nothing in it is locked behind Premium.
-          It keeps its own library on your Mac and does not open projects made on your iPhone.
+          You can trace, edit and save without an account. Free saves carry the SundayStroke logo and an end card, and the looks and effects
+          marked PRO need a plan to save. The <a href={sitePath('/pricing/')}>pricing page</a> lists what each plan includes.
         </p>
-        <h3>Not on the Mac yet</h3>
-        <ul>
-          {MAC_NOT_YET.map((line) => <li>{line}</li>)}
-        </ul>
-        <p>These are on the iPhone today. For them, get Tracer for iPhone:</p>
+        <p>
+          Premium from your iPhone works here too. Sign in with Apple in Settings, with the same Apple Account, and it saves one video a week
+          on the Mac without the logo and the end card. The Mac app does not sell a plan yet, so get Premium in Tracer for iPhone:
+        </p>
         <StoreButtons target={{ app: 'tracer', campaign: 'web-tracer-mac' }} surface="ground" />
+        <p>The Mac app keeps its own library and does not open projects made on your iPhone.</p>
       </Prose>
     </PageSection>
 

@@ -66,22 +66,18 @@ export const MAC_SHORTCUTS: readonly MacShortcut[] = [
   { action: 'Export the video', keys: '⌥⌘E' },
 ];
 
-export const MAC_NOT_YET: readonly string[] = [
-  'Correcting the camera tilt by hand, and the hang time card',
-  'Cancelling a golf track while it runs',
-  'Picking up the unfinished project when you open the app',
-  'One video that draws the line of every shot in it together',
-  'Sign in, Premium and deleting an account',
-];
-
 export const MAC_FAQS: readonly FaqItem[] = [
   {
     question: 'Do I need an account on the Mac?',
-    answer: 'No. The Mac app has no sign-in yet, and everything it does today works without an account. Nothing in it is locked behind Premium.',
+    answer: 'No. You can trace, edit and save without one. If you have Premium on your iPhone, sign in with Apple in the Mac app to use it there.',
   },
   {
     question: 'Does my iPhone Premium carry over to the Mac?',
-    answer: 'There is nothing for it to unlock yet: the Mac app has no Premium and no sign-in, so it is not linked to your iPhone subscription.',
+    answer: 'Yes. Sign in with Apple in Settings, with the same Apple Account as on your iPhone. On the Mac, Premium saves one video a week, with every look and without the logo and the end card.',
+  },
+  {
+    question: 'Can I buy a plan in the Mac app?',
+    answer: 'Not yet. Premium is sold in Tracer for iPhone. Effects and looks marked PRO in the Mac app need a plan to save.',
   },
   {
     question: 'How do I install it?',

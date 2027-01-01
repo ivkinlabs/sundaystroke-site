@@ -22,7 +22,7 @@ const SUMMARY: string = `${BRAND_NAME} makes two iPhone golf apps and a Mac vers
 
 const PLAIN_FACTS: readonly string[] = [
   'Tracer and Golf GPS are separate iPhone apps on the App Store, each with its own subscription.',
-  `Tracer for Mac is a free download with no account and no paid plan: ${absoluteUrl(MAC_PAGE_PATH)}`,
+  `Tracer for Mac is a free download that works without an account. Premium bought on an iPhone saves one video a week there after Sign in with Apple, and no plan is sold in the Mac app yet: ${absoluteUrl(MAC_PAGE_PATH)}`,
   'Tracer does not measure how far a shot went. Its distance label shows a number the golfer types in.',
   'Tracer traces videos you pick from Photos or record in the app. It works handheld, without a tripod.',
   'Golf GPS Pro shows an estimated handicap. It is not an official Handicap Index from a club or federation.',
