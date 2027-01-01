@@ -1,0 +1,74 @@
+---
+import { sitePath } from '../../../utils/paths';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Buy SundayStroke Pro for Mac</title>
+    <script is:inline src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script>
+      import { macCheckout, type MacCheckout } from '../../../data/macCheckout';
+
+      interface PaddleEvent {
+        name?: string;
+      }
+
+      interface PaddleJS {
+        Environment: { set(environment: string): void };
+        Initialize(options: { token: string; eventCallback: (event: PaddleEvent) => void }): void;
+        Checkout: {
+          open(options: {
+            items: { priceId: string; quantity: number }[];
+            customData: { customer_user_id: string };
+            settings: { displayMode: string; theme: string; allowLogout: boolean };
+          }): void;
+        };
+      }
+
+      function show(id: string): void {
+        for (const part of document.querySelectorAll<HTMLElement>('[data-part]')) {
+          part.hidden = part.dataset.part !== id;
+        }
+      }
+
+      const checkout: MacCheckout | null = macCheckout(window.location.search);
+      const paddle: PaddleJS | undefined = (window as unknown as { Paddle?: PaddleJS }).Paddle;
+      if (checkout === null) {
+        show('unknown');
+      } else if (paddle === undefined) {
+        show('unavailable');
+      } else {
+        show('paying');
+        paddle.Environment.set(checkout.setup.environment);
+        paddle.Initialize({
+          token: checkout.setup.clientToken,
+          eventCallback: (event: PaddleEvent) => {
+            if (event.name === 'checkout.completed') show('paid');
+          },
+        });
+        paddle.Checkout.open({
+          items: [{ priceId: checkout.setup.proPriceID, quantity: 1 }],
+          customData: { customer_user_id: checkout.customerUserID },
+          settings: { displayMode: 'overlay', theme: 'dark', allowLogout: false },
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <p data-part="paying" hidden>Pay for Pro in the window on this page. When you have paid, go back to SundayStroke on your Mac.</p>
+    <p data-part="paid" hidden>
+      Thank you. Go back to SundayStroke on your Mac: Pro turns on there in a minute, and on your iPhone or iPad when you
+      sign in with the same Apple Account.
+    </p>
+    <p data-part="unknown" hidden>Open this page from Settings in SundayStroke on your Mac, after you sign in with Apple.</p>
+    <p data-part="unavailable" hidden>The payment window did not load. Check your connection and open this page again.</p>
+    <p>
+      <a href={sitePath('/terms')}>Terms of Service</a> · <a href={sitePath('/privacy')}>Privacy Policy</a> ·
+      <a href={sitePath('/refunds')}>Refund Policy</a>
+    </p>
+  </body>
+</html>
