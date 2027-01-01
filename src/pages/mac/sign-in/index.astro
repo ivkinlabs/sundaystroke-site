@@ -1,0 +1,23 @@
+---
+import { sitePath } from '../../../utils/paths';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Signing in to SundayStroke for Mac</title>
+    <script>
+      import { macSignInReturn } from '../../../data/macSignIn';
+
+      const destination: string | null = macSignInReturn(window.location.hash);
+      if (destination !== null) window.location.replace(destination);
+    </script>
+  </head>
+  <body>
+    <p>Signing you in to SundayStroke on your Mac. If the app does not open, go back to it and choose Sign in with Apple again.</p>
+    <p><a href={sitePath('/mac/')}>SundayStroke Tracer for Mac</a></p>
+  </body>
+</html>

@@ -55,4 +55,5 @@ export const REFERENCE_PAGES: readonly PageLink[] = [
   { path: '/manual-tracing', title: 'Manual tracing', summary: 'Trace a golf ball or disc by hand when automatic tracking misses.' },
   { path: '/privacy', title: 'Privacy policy', summary: 'What the apps collect and why.' },
   { path: '/terms', title: 'Terms of use', summary: 'Subscription and renewal terms.' },
+  { path: '/refunds', title: 'Refund policy', summary: 'Who refunds a purchase and when.' },
 ];

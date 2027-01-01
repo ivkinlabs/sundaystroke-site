@@ -9,7 +9,7 @@ import { APP_PRICING, formatUsd } from '../src/data/pricing.ts';
 
 const DIST = 'dist';
 const SITE_HOST = 'sundaystroke.com';
-const FROZEN_PAGES = ['privacy', 'terms', 'support', 'community', 'manual-tracing', 'survey'];
+const FROZEN_PAGES = ['privacy', 'terms', 'refunds', 'support', 'community', 'manual-tracing', 'survey'];
 const OUR_APP_IDS = ['6821717424', '6762449303'];
 const PRODUCT_PREFIXES = ['index.html', 'tracer/', 'golf-gps/', 'mac/', 'android/'];
 const COPY_RULES = [
@@ -166,7 +166,7 @@ function resolveInternal(href) {
 
 const problems = [];
 const movedFiles = new Set();
-const REDIRECT_PAGES = ['404.html', 'faq.html', 'get.html'];
+const REDIRECT_PAGES = ['404.html', 'faq.html', 'get.html', 'mac/sign-in/index.html', 'mac/checkout/index.html'];
 const files = htmlFiles(DIST).filter((file) => !REDIRECT_PAGES.some((name) => relative(DIST, file) === name));
 
 for (const file of files) {
@@ -225,6 +225,15 @@ if (!/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.sundaystr
   problems.push('get.html: no Tracer Google Play link with the endcard campaign');
 }
 if (!endCardPage.includes('name="robots" content="noindex"')) problems.push('get.html: the redirect page is indexable');
+
+const macSignInPage = readFileSync(join(DIST, 'mac/sign-in/index.html'), 'utf8');
+if (!macSignInPage.includes('name="robots" content="noindex"')) problems.push('mac/sign-in: the sign-in return page is indexable');
+if (macSignInPage.includes('cloudflareinsights')) problems.push('mac/sign-in: the sign-in return page loads analytics');
+
+const macCheckoutPage = readFileSync(join(DIST, 'mac/checkout/index.html'), 'utf8');
+if (!macCheckoutPage.includes('name="robots" content="noindex"')) problems.push('mac/checkout: the checkout page is indexable');
+if (macCheckoutPage.includes('cloudflareinsights')) problems.push('mac/checkout: the checkout page loads analytics');
+if (!macCheckoutPage.includes('src="https://cdn.paddle.com/paddle/v2/paddle.js"')) problems.push('mac/checkout: the checkout page does not load Paddle.js');
 
 for (const page of FROZEN_PAGES) {
   if (!existsSync(join(DIST, `${page}.html`))) problems.push(`frozen page /${page} is not served at its exact URL`);

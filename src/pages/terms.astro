@@ -5,6 +5,8 @@ import {
   APPLE_EULA_URL,
   APPLE_SUBSCRIPTIONS_HELP_URL,
   GOOGLE_PLAY_TERMS_URL,
+  PADDLE_BUYER_SUPPORT_URL,
+  PADDLE_BUYER_TERMS_URL,
   LEGAL_EFFECTIVE_DATE,
   PUBLISHER,
   SUPPORT_EMAIL,
@@ -14,23 +16,24 @@ import { sitePath } from '../utils/paths';
 ---
 <ContentPage
   pageTitle={`Terms of Use · ${APP_NAME}`}
-  description={`The terms of use of ${APP_NAME}, including the Premium subscription terms.`}
+  description={`The terms of use of ${APP_NAME}, including the Premium and Pro subscription terms.`}
   heading="Terms of Use"
   banner={null}
 >
   <p><strong>Effective date: {LEGAL_EFFECTIVE_DATE}</strong></p>
   <p>
-    These terms govern your use of the {APP_NAME} apps for iPhone and Android ("Tracer", "the app"), published by {PUBLISHER}
-    ("we", "us"). By downloading or using the app you agree to these terms. On iPhone you also agree to Apple's
+    These terms govern your use of the {APP_NAME} apps for iPhone, iPad, Mac and Android ("Tracer", "the app"), published by {PUBLISHER}
+    ("we", "us"). By downloading or using the app you agree to these terms. On iPhone, iPad and Mac you also agree to Apple's
     <a href={APPLE_EULA_URL}>Licensed Application End User License Agreement</a> (the "Apple standard EULA"),
-    which applies together with these terms. If the two conflict, the Apple standard EULA wins. On Android,
+    which applies to the app together with these terms. If the two conflict, the Apple standard EULA wins. For the Mac app downloaded from our website,
+    the same licence terms apply between you and us, and Apple is not a party to them. On Android,
     <a href={GOOGLE_PLAY_TERMS_URL}>Google Play's Terms of Service</a> also apply to your download and purchases.
   </p>
 
   <h2>The app</h2>
   <p>
-    Tracer lets you draw the flight of a golf ball or disc onto videos on your phone. You can use parts of the app for
-    free; other features need a Premium subscription. The app shows which features are Premium.
+    Tracer lets you draw the flight of a golf ball or disc onto your videos. You can use parts of the app for free;
+    other features need a Premium or Pro subscription. The app shows which features need one.
   </p>
 
   <h2>Premium subscription</h2>
@@ -74,6 +77,33 @@ import { sitePath } from '../utils/paths';
     policies. If you reinstall the app or move to a new phone with the same Apple ID or Google account, tap "Restore purchases" in the app's Settings to get Premium back.
   </p>
 
+  <h2>Pro bought on our website</h2>
+  <p>
+    Pro is an auto-renewable yearly subscription for Mac, iPhone and iPad. This section covers Pro bought on
+    sundaystroke.com. A subscription bought through the App Store follows Apple's payment, cancelling and refund rules.
+  </p>
+  <h3>Who sells it</h3>
+  <p>
+    Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all orders
+    made on our website. Paddle handles payment, tax, invoices and refunds, and its
+    <a href={PADDLE_BUYER_TERMS_URL}>buyer terms</a> apply to the purchase.
+  </p>
+  <h3>Price and renewal</h3>
+  <p>
+    The price, with any tax, is shown before you pay. You are charged when you buy, and there is no free trial. Pro renews
+    every year until you cancel.
+  </p>
+  <h3>Cancelling</h3>
+  <p>
+    Cancel at any time with the link in your Paddle receipt or at <a href={PADDLE_BUYER_SUPPORT_URL}>paddle.net</a>. Pro
+    stays active until the end of the year you paid for. Deleting the app or your account in the app does not cancel the
+    subscription.
+  </p>
+  <h3>Using Pro on your devices</h3>
+  <p>Sign in with the same Apple Account on each device to use Pro there.</p>
+  <h3>Refunds</h3>
+  <p>Our <a href={sitePath('/refunds')}>Refund Policy</a> says when you can get your money back.</p>
+
   <h2>Your videos</h2>
   <p>
     Your videos stay yours. You are responsible for the videos you trace and share, and for having the right to use the
@@ -101,8 +131,7 @@ import { sitePath } from '../utils/paths';
 
   <h2>Changes</h2>
   <p>
-    We may update these terms. We post changes on this page and update the effective date; if a change is material,
-    we tell you in the app before it takes effect.
+    We may update these terms. We post changes on this page and update the effective date.
   </p>
 
   <h2>Contact</h2>

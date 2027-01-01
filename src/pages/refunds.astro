@@ -1,0 +1,66 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import {
+  APPLE_REFUNDS_URL,
+  APP_NAME,
+  LEGAL_EFFECTIVE_DATE,
+  PADDLE_BUYER_SUPPORT_URL,
+  PADDLE_REFUND_POLICY_URL,
+  PUBLISHER,
+  SUPPORT_EMAIL,
+} from '../data/site';
+---
+<ContentPage
+  pageTitle={`Refund Policy · ${APP_NAME}`}
+  description={`When a purchase of ${APP_NAME} can be refunded, and who to ask.`}
+  heading="Refund Policy"
+  banner={null}
+>
+  <p><strong>Effective date: {LEGAL_EFFECTIVE_DATE}</strong></p>
+
+  <h2>Bought on our website</h2>
+  <p>
+    Pro bought on sundaystroke.com is sold by our reseller, Paddle. Payments are not refundable, except where the law
+    gives you the right to a refund.
+  </p>
+  <p>In these places you can ask for a full refund, for any reason, within this time after you buy:</p>
+  <table>
+    <thead><tr><th scope="col">Where you live</th><th scope="col">Time to ask</th></tr></thead>
+    <tbody>
+      <tr><td>European Union, EEA, Switzerland, United Kingdom</td><td>14 days</td></tr>
+      <tr><td>Turkey, Israel</td><td>14 days</td></tr>
+      <tr><td>South Korea, Brazil, China, Canada</td><td>7 days</td></tr>
+      <tr><td>Singapore</td><td>5 days</td></tr>
+    </tbody>
+  </table>
+  <p>
+    In the United Kingdom, the 14 days start again each time a yearly plan renews. In some places the right ends when you
+    start using Pro, if you agreed to that when you paid. <a href={PADDLE_REFUND_POLICY_URL}>Paddle's refund policy</a>
+    has the details for each country.
+  </p>
+  <p>
+    If Pro is faulty or is not what we described, you keep the rights your local law gives you. Nothing on this page limits
+    them.
+  </p>
+
+  <h3>How to ask</h3>
+  <p>
+    Use the support link in your Paddle receipt, or go to <a href={PADDLE_BUYER_SUPPORT_URL}>paddle.net</a> and choose
+    Request refund. The money goes back to the payment method you used where possible, and Pro ends when the refund is made.
+  </p>
+
+  <h3>Cancelling instead</h3>
+  <p>
+    You can cancel at any time from the same receipt or at paddle.net. There are no more charges, and Pro works until the
+    end of the year you paid for.
+  </p>
+
+  <h2>Bought in the App Store</h2>
+  <p>
+    Apple handles these payments and refunds under its own policies. Ask for a refund at
+    <a href={APPLE_REFUNDS_URL}>reportaproblem.apple.com</a>.
+  </p>
+
+  <h2>Contact</h2>
+  <p>{PUBLISHER} · <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+</ContentPage>
