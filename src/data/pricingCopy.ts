@@ -104,7 +104,7 @@ export const PRICING_FAQS: readonly FaqItem[] = [
   },
   {
     question: 'How do I cancel?',
-    answer: 'On your iPhone, open Settings, tap your name, then Subscriptions, pick the app and tap Cancel Subscription. Cancel at least 24 hours before the period ends to stop the next renewal. Deleting the app does not cancel a subscription.',
+    answer: 'For a plan from the App Store, open Settings on your iPhone, tap your name, then Subscriptions, pick the app and tap Cancel Subscription. Cancel at least 24 hours before the period ends to stop the next renewal. Cancel Pro bought on sundaystroke.com with the link in your Paddle receipt or at paddle.net. Deleting the app does not cancel a subscription.',
   },
   {
     question: 'Are prices the same in every country?',
