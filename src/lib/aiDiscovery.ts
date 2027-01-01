@@ -25,7 +25,7 @@ const SUMMARY: string = `${BRAND_NAME} makes two golf apps, SundayStroke Tracer 
 const PLAIN_FACTS: readonly string[] = [
   'Tracer and Golf GPS are separate apps, each with its own subscription. Tracer is on the App Store and Google Play; Golf GPS is on the App Store only.',
   `Tracer for Android needs ${ANDROID_REQUIREMENT} and has the same features as the iPhone app: ${absoluteUrl(ANDROID_PAGE_PATH)}`,
-  `Tracer for Mac is a free download with no account and no paid plan: ${absoluteUrl(MAC_PAGE_PATH)}`,
+  `Tracer for Mac is a free download that works without an account. Premium bought on an iPhone saves one video a week there after Sign in with Apple, and no plan is sold in the Mac app yet: ${absoluteUrl(MAC_PAGE_PATH)}`,
   'Tracer does not measure how far a shot went. Its distance label shows a number the golfer types in.',
   'Tracer traces videos you pick from Photos or record in the app. It works handheld, without a tripod.',
   'Golf GPS Pro shows an estimated handicap. It is not an official Handicap Index from a club or federation.',
