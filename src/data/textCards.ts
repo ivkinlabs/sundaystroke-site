@@ -11,6 +11,7 @@ export const TEXT_CARDS: readonly TextCard[] = [
   { file: 'survey', title: ['Help us shape', 'SundayStroke.'], detail: 'Survey' },
   { file: 'privacy', title: ['Privacy policy.'], detail: 'SundayStroke apps' },
   { file: 'terms', title: ['Terms of use.'], detail: 'SundayStroke apps' },
+  { file: 'refunds', title: ['Refund policy.'], detail: 'SundayStroke apps' },
 ];
 
 export function sundayCard(slug: string): TextCard {

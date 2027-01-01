@@ -27,6 +27,7 @@ const STATIC_PAGES: readonly string[] = [
   '/sunday/',
   '/privacy',
   '/terms',
+  '/refunds',
   '/support',
   '/community',
   '/manual-tracing',

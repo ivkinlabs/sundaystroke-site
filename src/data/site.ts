@@ -5,9 +5,13 @@ export const APP_NAME: string = 'SundayStroke Tracer';
 export const PUBLISHER: string = 'Ivkin Labs LLC';
 export const APPLE_EULA_URL: string = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 export const APPLE_SUBSCRIPTIONS_HELP_URL: string = 'https://support.apple.com/en-us/118428';
+export const APPLE_REFUNDS_URL: string = 'https://reportaproblem.apple.com';
+export const PADDLE_BUYER_SUPPORT_URL: string = 'https://paddle.net';
+export const PADDLE_BUYER_TERMS_URL: string = 'https://www.paddle.com/legal/checkout-buyer-terms';
+export const PADDLE_REFUND_POLICY_URL: string = 'https://www.paddle.com/legal/refund-policy';
 export const SUPPORT_EMAIL: string = 'support@sundaystroke.com';
 export const PRIVACY_EMAIL: string = 'privacy@sundaystroke.com';
-export const LEGAL_EFFECTIVE_DATE: string = '25 October 2026';
+export const LEGAL_EFFECTIVE_DATE: string = '1 January 2027';
 export const PRIVACY_EFFECTIVE_DATE: string = '28 December 2026';
 export const GOLF_GPS_SITE_URL: string = 'https://golfgps.ai';
 export const AI_ASSISTED_NOTE: string = 'AI-assisted, checked by a person';
@@ -22,6 +26,7 @@ export const HELP_LINKS: readonly NavLink[] = [
 export const LEGAL_LINKS: readonly NavLink[] = [
   { href: sitePath('/privacy'), label: 'Privacy policy' },
   { href: sitePath('/terms'), label: 'Terms of use' },
+  { href: sitePath('/refunds'), label: 'Refund policy' },
 ];
 
 export const APP_LINKS: readonly NavLink[] = [
@@ -46,7 +51,7 @@ export const MORE_LINKS: readonly NavLink[] = [
 
 export const NAV_LINKS: readonly NavLink[] = [...APP_LINKS, ...CONTENT_LINKS, { href: sitePath('/support'), label: 'Support' }];
 
-export const FROZEN_PATHS: readonly string[] = ['/privacy', '/terms', '/support', '/community', '/manual-tracing', '/survey'];
+export const FROZEN_PATHS: readonly string[] = ['/privacy', '/terms', '/refunds', '/support', '/community', '/manual-tracing', '/survey'];
 
 export const SITE_URL: string = 'https://sundaystroke.com';
 export const BRAND_NAME: string = 'SundayStroke';

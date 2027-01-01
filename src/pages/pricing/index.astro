@@ -16,7 +16,7 @@ import { APP_PRICING, PRICES_CHECKED_ON, PRICE_STOREFRONT, PRICING_MARKDOWN_PATH
 import { APP_ENTITIES } from '../../data/seo';
 import { PRICING_TARGETS } from '../../data/storeCalls';
 import { APP_KEYS } from '../../data/campaigns';
-import { PRICING_FAQS, cheapestAnswer, pricingAnswer, savingSentence, trialSentence } from '../../data/pricingCopy';
+import { MAC_PRO_ANSWER, PRICING_FAQS, cheapestAnswer, pricingAnswer, savingSentence, trialSentence } from '../../data/pricingCopy';
 import { APP_TIERS } from '../../data/tiers';
 
 const tracer = APP_PRICING.tracer;
@@ -63,6 +63,12 @@ const golfGps = APP_PRICING.golfGps;
       <div class="mt-8"><StoreButtons target={PRICING_TARGETS.tracer} surface="ground" /></div>
 
       <Prose>
+        <h2 id="mac-pro">SundayStroke Pro for Mac, iPhone and iPad</h2>
+        <p>{MAC_PRO_ANSWER}</p>
+        <p>
+          <a href={sitePath('/mac/')}>What Tracer for Mac does</a> · <a href={sitePath('/refunds')}>Refund policy</a>
+        </p>
+
         <h2 id={pricingAnchor('golfGps')}>Golf GPS Pro</h2>
         <p>
           Golf GPS gives you yardages on a satellite map of every hole and a scorecard, free and with no ads.
@@ -94,8 +100,8 @@ const golfGps = APP_PRICING.golfGps;
 
         <h2>Subscribe, restore and cancel</h2>
         <ul>
-          <li>Subscriptions are sold and billed by Apple, and renew automatically until you cancel.</li>
-          <li>Cancel at least 24 hours before the period ends to stop the next renewal (<a href={APPLE_SUBSCRIPTIONS_HELP_URL}>Apple's instructions</a>).</li>
+          <li>Premium and Golf GPS Pro are sold and billed by Apple, and renew automatically until you cancel.</li>
+          <li>Cancel an App Store plan at least 24 hours before the period ends to stop the next renewal (<a href={APPLE_SUBSCRIPTIONS_HELP_URL}>Apple's instructions</a>).</li>
           <li>Moving Tracer to a new iPhone with the same Apple ID? Tap Restore purchases in its Settings.</li>
           <li>Full terms are in the <a href={sitePath('/terms')}>terms of use</a>.</li>
         </ul>

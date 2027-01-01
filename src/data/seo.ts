@@ -53,6 +53,7 @@ export const PAGE_IMAGES: Readonly<Record<string, SocialImage>> = {
   '/community': textCard('community', 'Share a video traced with SundayStroke Tracer'),
   '/privacy': textCard('privacy', 'SundayStroke privacy policy'),
   '/terms': textCard('terms', 'SundayStroke terms of use'),
+  '/refunds': textCard('refunds', 'SundayStroke refund policy'),
 };
 
 const SUNDAY_ISSUE_PATH: RegExp = /^\/sunday\/(\d{4}-\d{2}-\d{2})\/$/;
