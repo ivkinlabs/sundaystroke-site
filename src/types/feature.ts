@@ -1,4 +1,4 @@
-import type { StoreTarget } from './apps';
+import type { StoreKey, StoreTarget } from './apps';
 import type { FaqItem } from './tutorial';
 
 export interface Highlight {
@@ -49,6 +49,7 @@ export interface FeaturePageProps {
   accent: string;
   lead: string;
   target: StoreTarget;
+  firstStore: StoreKey;
   highlights: readonly PictureCard[];
   plans: readonly PlanColumn[];
   media: readonly MediaItem[];

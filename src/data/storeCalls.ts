@@ -20,7 +20,7 @@ export const TRACER_HOWTO_CALLS: readonly StoreCall[] = [
   {
     target: TRACER_HOWTO_TARGET,
     heading: 'Try it on your own video',
-    body: 'SundayStroke Tracer traces your golf shots and is free to try on iPhone.',
+    body: 'SundayStroke Tracer traces your golf shots and is free to try on iPhone and Android.',
   },
 ];
 
@@ -33,7 +33,7 @@ export const HANDICAP_CALLS: readonly StoreCall[] = [
 ];
 
 export const TRACER_COMPARE_CALLS: readonly StoreCall[] = [
-  { target: { app: 'tracer', campaign: 'web-compare' }, heading: 'Try Tracer', body: 'Traces golf and disc golf shots, free to try on iPhone.' },
+  { target: { app: 'tracer', campaign: 'web-compare' }, heading: 'Try Tracer', body: 'Traces golf and disc golf shots, free to try on iPhone and Android.' },
 ];
 
 export const GOLF_GPS_COMPARE_CALLS: readonly StoreCall[] = [

@@ -1,4 +1,4 @@
-export type SurveyPlatform = 'ios' | 'mac' | 'web';
+export type SurveyPlatform = 'ios' | 'android' | 'mac' | 'web';
 
 export type SurveyFound = 'app_store' | 'search' | 'friend' | 'social' | 'video' | 'other';
 

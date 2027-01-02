@@ -33,6 +33,7 @@ export const SHARE_CARDS: readonly ShareCard[] = [
   },
   { file: 'tracer', title: ['Trace every', 'golf shot.'], detail: ['Your iPhone video,', 'with a TV-style line.'], apps: ['tracer'], art: photo('golf-dusk', 'center 55%') },
   { file: 'disc', title: ['Every disc golf', 'shot, traced.'], detail: ['On the videos you film', 'with your iPhone.'], apps: ['tracer'], art: photo('disc-forest', 'center 30%') },
+  { file: 'android', title: ['Trace every', 'golf shot', 'on Android.'], detail: ['Your video, with', 'a TV-style line.'], apps: ['tracer'], art: photo('golf-sunny', 'center 28%') },
   { file: 'mac', title: ['Trace your', 'flights on', 'your Mac.'], detail: ['Golf, disc golf', 'and range videos.'], apps: ['tracer'], art: { kind: 'mac', image: `${FOOTAGE}/mac-editor.jpg` } },
   { file: 'gps', title: ['Free GPS for', 'every hole.'], detail: ['Yardages on a satellite map,', 'and your score.'], apps: ['golfGps'], art: phonePair(`${GPS_SCREENS}/03-map-distance.jpg`, `${GPS_SCREENS}/04-round-summary.jpg`) },
   { file: 'scorecard', title: ['Keep score', 'and save', 'the round.'], detail: ['Free golf scorecard.'], apps: ['golfGps'], art: phonePair(`${GPS_SCREENS}/04-round-summary.jpg`, `${GPS_SCREENS}/06-round-history.jpg`) },

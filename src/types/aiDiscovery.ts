@@ -10,3 +10,8 @@ export interface PageLink {
   title: string;
   summary: string;
 }
+
+export interface StoreLink {
+  name: string;
+  url: string;
+}

@@ -5,12 +5,14 @@ import type {
   EventStamp,
   SiteEvent,
   SiteEventName,
+  StoreTap,
   VisitContext,
 } from '../types/siteAnalytics';
 
 const CAMPAIGN_PARAMS: readonly string[] = ['utm_source', 'utm_medium', 'utm_campaign'];
 const CAMPAIGN_VALUE_LIMIT = 100;
-const STORE_HOST = 'apps.apple.com';
+const APP_STORE_HOST = 'apps.apple.com';
+const GOOGLE_PLAY_HOST = 'play.google.com';
 
 export function shouldMeasure(siteUrl: string, signals: BrowserSignals): boolean {
   return signals.hostname === new URL(siteUrl).hostname && !signals.webdriver && !signals.optedOut;
@@ -43,14 +45,26 @@ export function visitProps(visit: VisitContext): EventProps {
   return props;
 }
 
+function appStoreTap(url: URL): StoreTap {
+  return { store: 'app_store', appId: /\/id(\d+)$/.exec(url.pathname)?.[1] ?? null, campaign: url.searchParams.get('ct') };
+}
+
+function googlePlayTap(url: URL): StoreTap {
+  const referrer = new URLSearchParams(url.searchParams.get('referrer') ?? '');
+  return { store: 'google_play', appId: url.searchParams.get('id'), campaign: referrer.get('utm_campaign') };
+}
+
+const STORE_TAPS: Readonly<Record<string, (url: URL) => StoreTap>> = {
+  [APP_STORE_HOST]: appStoreTap,
+  [GOOGLE_PLAY_HOST]: googlePlayTap,
+};
+
 export function storeTapProps(href: string, appNames: Readonly<Record<string, string>>): EventProps | null {
   const url = new URL(href);
-  const appId = /\/id(\d+)$/.exec(url.pathname)?.[1];
-  if (url.hostname !== STORE_HOST || appId === undefined) return null;
-  const app = appNames[appId];
-  const campaign = url.searchParams.get('ct');
-  if (app === undefined || campaign === null) return null;
-  return { app, store_campaign: campaign };
+  const tap = STORE_TAPS[url.hostname]?.(url);
+  if (tap === undefined || tap.appId === null || tap.campaign === null) return null;
+  const app = appNames[tap.appId];
+  return app === undefined ? null : { app, store: tap.store, store_campaign: tap.campaign };
 }
 
 export function siteEvent(event: SiteEventName, props: EventProps, token: string, stamp: EventStamp): SiteEvent {

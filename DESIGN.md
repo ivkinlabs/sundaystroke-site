@@ -266,7 +266,7 @@ Soft and generous. Pills (999px) for every button, chip, nav bar and video contr
 
 **Buttons.** Pills, 48px tall, 22px side padding, Funnel Sans 600 16px. Primary is Ink on ground and On-Stage White on stage. Secondary is Chip Grey on ground and Raised Stage with a 12% white inset hairline on stage. Compact is 40px / 16px / 15px. Pressing scales to 0.97 over 200ms; a trailing arrow nudges 3px right on link hover.
 
-**App Store badge.** Apple's badge at 150 × 50, black on the ground and white on the stage, chosen by the `surface` prop and never mixed. It is the only call to download.
+**Store badges.** Apple's badge at 150 × 50, black on the ground and white on the stage, chosen by the `surface` prop and never mixed. For an app that is on Google Play, Google's badge follows at 169 × 50; Google ships it only in black with a grey outline, so it is the same on both grounds. On the Android page Google's comes first. The badges are the only calls to download.
 
 **Cards.** White with a 20px radius and an inset hairline on the ground; Raised Stage on the stage. Guide cards put a 4:5 image on a stage letterbox that scales 1.03 over 700ms on hover while the card gains the Lift shadow.
 

@@ -61,20 +61,25 @@ export const DISC_EFFECTS: readonly EffectTile[] = [
   premiumEffect('Sparkle', 'disc-sparkle', 'A disc drive through the woods drawn as a thin line of stars'),
 ];
 
-export const TRACER_GOLF_STEPS: readonly PictureCard[] = [
-  {
-    title: 'Pick your swing',
-    body: 'In Settings, check that Shot type says Golf. On the home screen, tap Trace a shot and pick the video from Photos. Tracer finds the strike and follows the ball.',
-    picture: { src: '/media/tracer/steps/track.webp', alt: 'Tracer drawing a pink line along a tee shot over a lake, with 4.4 seconds on the counter' },
-  },
-  {
-    title: 'Check the line',
-    body: 'Play it back. If the line starts wrong, tap Start and move it onto the ball. If the end is off, tap Landing and move the pin to where the ball lands.',
-    picture: { src: '/media/tracer/steps/fix.webp', alt: 'The start of a blue line being moved onto the ball, with the Start, Landing and Camera tilt tools below' },
-  },
-  {
-    title: 'Style it and save',
-    body: 'Tap Next, pick a look in Style, then add an effect in Motion if you want one. Tap the Export chip: Save puts the video in Photos and Share sends it on.',
-    picture: { src: '/media/tracer/steps/style.webp', alt: 'The Motion sheet with Electricity and Sparks turned up, and the Export chip above the video' },
-  },
-];
+function golfSteps(videoLibrary: string): readonly PictureCard[] {
+  return [
+    {
+      title: 'Pick your swing',
+      body: `In Settings, check that Shot type says Golf. On the home screen, tap Trace a shot and pick the video from ${videoLibrary}. Tracer finds the strike and follows the ball.`,
+      picture: { src: '/media/tracer/steps/track.webp', alt: 'Tracer drawing a pink line along a tee shot over a lake, with 4.4 seconds on the counter' },
+    },
+    {
+      title: 'Check the line',
+      body: 'Play it back. If the line starts wrong, tap Start and move it onto the ball. If the end is off, tap Landing and move the pin to where the ball lands.',
+      picture: { src: '/media/tracer/steps/fix.webp', alt: 'The start of a blue line being moved onto the ball, with the Start, Landing and Camera tilt tools below' },
+    },
+    {
+      title: 'Style it and save',
+      body: `Tap Next, pick a look in Style, then add an effect in Motion if you want one. Tap the Export chip: Save puts the video in ${videoLibrary} and Share sends it on.`,
+      picture: { src: '/media/tracer/steps/style.webp', alt: 'The Motion sheet with Electricity and Sparks turned up, and the Export chip above the video' },
+    },
+  ];
+}
+
+export const TRACER_GOLF_STEPS: readonly PictureCard[] = golfSteps('Photos');
+export const TRACER_ANDROID_STEPS: readonly PictureCard[] = golfSteps('your gallery');

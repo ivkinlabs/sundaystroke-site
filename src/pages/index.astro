@@ -65,13 +65,13 @@ const TASKS: readonly (readonly [string, string, string])[] = [
 ];
 
 const HOME_FAQS: readonly FaqItem[] = [
-  { question: 'Are Tracer and Golf GPS one app?', answer: 'No. Tracer edits your videos; Golf GPS helps you during a round. Each has its own App Store download.' },
+  { question: 'Are Tracer and Golf GPS one app?', answer: 'No. Tracer edits your videos; Golf GPS helps you during a round. Each is its own download.' },
   {
     question: 'Are they free?',
     answer: 'Both are free to download. Tracer is free to try, with Premium for unlimited saves without a watermark. Golf GPS gives you yardages and the scorecard for free, with no ads; Golf GPS Pro adds an estimated handicap, stats and shot tracking.',
   },
   { question: 'Do they work for disc golf?', answer: 'Tracer does: with the Disc golf shot type it follows a disc once you mark it at the release. Golf GPS is for golf courses.' },
-  { question: 'Who makes SundayStroke?', answer: 'SundayStroke apps are made by Ivkin Labs LLC for iPhone.' },
+  { question: 'Who makes SundayStroke?', answer: 'SundayStroke apps are made by Ivkin Labs LLC. Tracer runs on iPhone, Android and Mac; Golf GPS runs on iPhone.' },
 ];
 
 const GUIDES: readonly NavLink[] = [
@@ -100,7 +100,7 @@ const GUIDES: readonly NavLink[] = [
             See the yardage before you swing <span class="ss-accent">and the ball flight after.</span>
           </h1>
           <p class="ss-soft ss-rise mt-5 max-w-2xl sm:mt-7 text-body sm:text-body-lg [--delay:120ms]">Golf GPS shows the yardage to your Target and to the pin on a satellite map of each hole, and keeps your score as you play.
-            Tracer draws the flight of your ball or disc onto the video you filmed. Both are free downloads on the App Store.</p>
+            Tracer draws the flight of your ball or disc onto the video you filmed. Both are free downloads for iPhone, and Tracer is on Android too.</p>
         </div>
         <div id="apps" class="mt-8 grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-6">
           {HERO_CARDS.map((card, index) => (
@@ -124,7 +124,7 @@ const GUIDES: readonly NavLink[] = [
           <div class="flex flex-col items-start gap-7">
             <p class="ss-soft max-w-[60ch] text-body-lg">{TRACER_CARD.body}</p>
             <div class="flex flex-wrap items-center gap-4">
-              <StoreButtons target={TRACER_CARD.target} surface="ground" />
+              <StoreButtons target={TRACER_CARD.target} surface="ground" first="appStore" />
               <a href={TRACER_CARD.href} class="ss-btn ss-btn--secondary">{TRACER_CARD.linkLabel}<Arrow direction="right" /></a>
             </div>
           </div>
@@ -157,7 +157,7 @@ const GUIDES: readonly NavLink[] = [
           </h2>
           <p class="ss-soft max-w-[56ch] text-body-lg">{GOLF_GPS_CARD.body}</p>
           <div class="flex flex-wrap items-center gap-4">
-            <StoreButtons target={GOLF_GPS_CARD.target} surface="stage" />
+            <StoreButtons target={GOLF_GPS_CARD.target} surface="stage" first="appStore" />
             <a href={GOLF_GPS_CARD.href} class="ss-btn ss-btn--secondary">{GOLF_GPS_CARD.linkLabel}<Arrow direction="right" /></a>
           </div>
         </div>
@@ -224,13 +224,13 @@ const GUIDES: readonly NavLink[] = [
 
     <section class="px-3 pb-3 md:px-5 md:pb-5">
       <div class="ss-stage mx-auto flex max-w-[88rem] flex-col items-center gap-10 rounded-lg px-6 py-20 text-center md:py-28">
-        <h2 class="ss-display max-w-3xl text-[40px] md:text-[64px]">Both are free downloads <span class="ss-accent">on the App Store.</span></h2>
+        <h2 class="ss-display max-w-3xl text-[40px] md:text-[64px]">Both are <span class="ss-accent">free downloads.</span></h2>
         <div class="flex flex-col gap-4 sm:flex-row sm:gap-6">
           {APP_CARDS.map((card) => (
             <div class="flex items-center gap-4 rounded-lg bg-stage-raised p-3 pr-4 ring-1 ring-white/10">
               <AppIcon app={card.target.app} size={56} />
               <span class="min-w-[5.5rem] text-left font-display text-[20px] font-semibold tracking-[-0.02em]">{card.title}</span>
-              <StoreButtons target={card.target} surface="stage" />
+              <StoreButtons target={card.target} surface="stage" first="appStore" />
             </div>
           ))}
         </div>

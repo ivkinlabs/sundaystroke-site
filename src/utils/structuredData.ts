@@ -1,4 +1,4 @@
-import { appStoreUrl, APP_STORE_PROVIDER_TOKEN } from '../data/campaigns';
+import { APPS, appStoreUrl, APP_STORE_PROVIDER_TOKEN, googlePlayUrl } from '../data/campaigns';
 import { BRAND_NAME, PUBLISHER, SITE_URL, SUPPORT_EMAIL, CONTENT_BYLINE } from '../data/site';
 import { APP_ENTITIES, CRUMB_LABELS } from '../data/seo';
 import { APP_PRICING, PRICE_CURRENCY, PRICE_STOREFRONT, pricingPath, trialText } from '../data/pricing';
@@ -47,18 +47,20 @@ function website(): JsonLdObject {
 export function softwareApplication(app: AppKey, withPlans: boolean): JsonLdObject {
   const entity = APP_ENTITIES[app];
   const installUrl = appStoreUrl(APP_TARGETS[app], APP_STORE_PROVIDER_TOKEN);
+  const playUrl = googlePlayUrl(APP_TARGETS[app]);
+  const android = APPS[app].googlePlay;
   return {
     '@type': 'SoftwareApplication',
     '@id': appId(app),
     name: entity.name,
     description: entity.description,
-    operatingSystem: 'iOS',
+    operatingSystem: android === null ? 'iOS' : 'iOS, Android',
     applicationCategory: entity.category,
     url: absoluteUrl(entity.pagePath),
     installUrl,
-    downloadUrl: installUrl,
+    downloadUrl: playUrl === null ? installUrl : [installUrl, playUrl],
     offers: appOffers(app, withPlans),
-    softwareRequirements: entity.requirements.minimumIos,
+    softwareRequirements: android === null ? entity.requirements.minimumIos : `${entity.requirements.minimumIos} or ${android.minimumAndroid}`,
     fileSize: entity.requirements.downloadSize,
     image: imageObject(entity.image),
     publisher: { '@id': ORGANIZATION_ID },

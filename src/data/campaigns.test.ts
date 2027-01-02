@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_STORE_PROVIDER_TOKEN, appStoreUrl, smartAppBannerContent } from './campaigns';
+import { APP_STORE_PROVIDER_TOKEN, appStoreUrl, googlePlayUrl, requireGooglePlayUrl, smartAppBannerContent } from './campaigns';
 import type { GolfGpsCampaign, StoreTarget, TracerCampaign } from '../types/apps';
 
 const TRACER_CAMPAIGNS: Readonly<Record<TracerCampaign, true>> = {
@@ -9,6 +9,7 @@ const TRACER_CAMPAIGNS: Readonly<Record<TracerCampaign, true>> = {
   'web-tracer-discgolf': true,
   'web-tracer-howto': true,
   'web-tracer-mac': true,
+  'web-tracer-android': true,
   'web-compare': true,
   'web-pricing': true,
   'web-llms': true,
@@ -78,5 +79,20 @@ describe('smartAppBannerContent', () => {
   it('refuses an empty provider token or a non-https argument', () => {
     expect(() => smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '', 'https://sundaystroke.com/')).toThrow();
     expect(() => smartAppBannerContent({ app: 'golfGps', campaign: 'web-gps-home' }, '123456', 'http://sundaystroke.com/')).toThrow();
+  });
+});
+
+describe('googlePlayUrl', () => {
+  it('carries the campaign in the referrer Play Console reads', () => {
+    const params = new URL(requireGooglePlayUrl({ app: 'tracer', campaign: 'web-tracer-android' })).searchParams;
+    const referrer = new URLSearchParams(params.get('referrer') ?? '');
+    expect(params.get('id')).toBe('com.sundaystroke.app');
+    expect(referrer.get('utm_source')).toBe('sundaystroke.com');
+    expect(referrer.get('utm_campaign')).toBe('web-tracer-android');
+  });
+
+  it('has no link for an app that is not on Google Play', () => {
+    expect(googlePlayUrl({ app: 'golfGps', campaign: 'web-gps-home' })).toBeNull();
+    expect(() => requireGooglePlayUrl({ app: 'golfGps', campaign: 'web-gps-home' })).toThrow('not on Google Play');
   });
 });

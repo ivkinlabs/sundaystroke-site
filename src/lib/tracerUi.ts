@@ -3,7 +3,7 @@ import type { UiNameMatch } from '../types/tracerUi';
 const UI_NOUNS: readonly string[] = [
   'bar', 'button', 'chip', 'dialog', 'editor', 'menu', 'mode', 'option', 'panel', 'row', 'screen', 'sheet', 'step', 'switch', 'tab', 'tile', 'tool',
 ];
-const NAMES_OUTSIDE_THE_APP: ReadonlySet<string> = new Set(['Photos', 'Tracer', 'SundayStroke', 'SundayStroke Tracer', 'iPhone', 'App Store', 'Subscriptions', 'Cancel Subscription']);
+const NAMES_OUTSIDE_THE_APP: ReadonlySet<string> = new Set(['Photos', 'Tracer', 'SundayStroke', 'SundayStroke Tracer', 'iPhone', 'App Store', 'Subscriptions', 'Cancel Subscription', 'Google Play', 'Payments & subscriptions', 'Cancel subscription']);
 const LONGEST_NAME_WORDS = 6;
 const NAME_CHARS = String.raw`[^.;:!?()"“”‘’→<>—–/]`;
 const NAME_CHARS_NO_COMMA = String.raw`[^.;:!?()"“”‘’→<>—–/,]`;

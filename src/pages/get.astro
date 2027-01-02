@@ -1,10 +1,11 @@
 ---
 import { sitePath } from '../utils/paths';
-import { APP_STORE_PROVIDER_TOKEN, appStoreUrl } from '../data/campaigns';
+import { APP_STORE_PROVIDER_TOKEN, appStoreUrl, requireGooglePlayUrl } from '../data/campaigns';
 import { END_CARD_DESKTOP_PATH, END_CARD_TARGET } from '../data/endCard';
 import { SITE_URL } from '../data/site';
 
 const storeUrl: string = appStoreUrl(END_CARD_TARGET, APP_STORE_PROVIDER_TOKEN);
+const playUrl: string = requireGooglePlayUrl(END_CARD_TARGET);
 const desktopPath: string = sitePath(END_CARD_DESKTOP_PATH);
 const canonical: string = new URL(desktopPath, SITE_URL).href;
 ---
@@ -29,6 +30,6 @@ const canonical: string = new URL(desktopPath, SITE_URL).href;
     </script>
   </head>
   <body>
-    <p>Get <a href={storeUrl}>SundayStroke Tracer on the App Store</a>, or see <a href={desktopPath}>what Tracer does</a>.</p>
+    <p>Get <a href={storeUrl}>SundayStroke Tracer on the App Store</a> or <a href={playUrl}>on Google Play</a>, or see <a href={desktopPath}>what Tracer does</a>.</p>
   </body>
 </html>

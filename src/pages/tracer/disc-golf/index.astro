@@ -63,7 +63,7 @@ const FIXES: readonly TroubleshootingItem[] = [
 const FAQS: readonly FaqItem[] = [
   {
     question: 'Is there a shot tracer for disc golf?',
-    answer: 'Yes. SundayStroke Tracer has a Disc golf shot type on iPhone. You pick a throw from Photos, tap the disc at the release and tap Track the disc, and the app draws the flight on your video.',
+    answer: 'Yes. SundayStroke Tracer has a Disc golf shot type on iPhone and Android. You pick a throw from your videos, tap the disc at the release and tap Track the disc, and the app draws the flight on your video.',
   },
   {
     question: 'Does Tracer follow a disc automatically?',
@@ -111,6 +111,7 @@ const FAQS: readonly FaqItem[] = [
   accent="for your iPhone videos."
   lead="Film your throw, tap the disc at release, and Tracer follows it through the flight and draws the line on your video. Works on drives, approaches and putts, with no tripod."
   target={{ app: 'tracer', campaign: 'web-tracer-discgolf' }}
+  firstStore="appStore"
   highlights={HIGHLIGHTS}
   plans={planColumns(APP_PRICING.tracer, APP_TIERS.tracer)}
   media={TRACER_DISC_SCREENS}

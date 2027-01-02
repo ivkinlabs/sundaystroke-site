@@ -258,7 +258,7 @@
 
   .ss-store-badge img {
     display: block;
-    width: 150px;
+    width: auto;
     height: 50px;
   }
 

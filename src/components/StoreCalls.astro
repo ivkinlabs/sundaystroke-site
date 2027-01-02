@@ -17,7 +17,7 @@ const { calls } = Astro.props;
         <h2 class="ss-display text-[24px] md:text-[28px]">{call.heading}</h2>
       </div>
       <p class="ss-soft text-body">{call.body}</p>
-      <StoreButtons target={call.target} surface="stage" />
+      <StoreButtons target={call.target} surface="stage" first="appStore" />
     </aside>
   ))}
 </div>

@@ -1,7 +1,7 @@
 ---
 import BrandMark from './BrandMark.astro';
 import FooterColumn from './FooterColumn.astro';
-import { APP_LINKS, CONTENT_LINKS, HELP_LINKS, LEGAL_LINKS, MAC_LINK, MORE_LINKS, PUBLISHER, SUPPORT_EMAIL } from '../data/site';
+import { ANDROID_LINK, APP_LINKS, CONTENT_LINKS, HELP_LINKS, LEGAL_LINKS, MAC_LINK, MORE_LINKS, PUBLISHER, SUPPORT_EMAIL } from '../data/site';
 import { sitePath } from '../utils/paths';
 
 const currentYear = new Date().getFullYear();
@@ -15,13 +15,13 @@ const currentYear = new Date().getFullYear();
           SundayStroke
         </a>
         <p class="ss-soft max-w-sm text-subhead">
-          Golf apps for iPhone. Tracer draws the flight of your golf ball or disc onto your videos. Golf GPS gives you
-          yardages and a scorecard that adds up every hole.
+          Golf apps for your phone. Tracer, for iPhone and Android, draws the flight of your golf ball or disc onto your videos.
+          Golf GPS, for iPhone, gives you yardages and a scorecard that adds up every hole.
         </p>
         <a href={`mailto:${SUPPORT_EMAIL}`} class="ss-link self-start rounded-sm text-subhead underline decoration-[var(--stage-line)] underline-offset-4">{SUPPORT_EMAIL}</a>
       </div>
 
-      <FooterColumn heading="Apps" links={[...APP_LINKS, MAC_LINK]} />
+      <FooterColumn heading="Apps" links={[...APP_LINKS, ANDROID_LINK, MAC_LINK]} />
       <FooterColumn heading="Read" links={[...CONTENT_LINKS, ...MORE_LINKS]} />
       <FooterColumn heading="Help" links={HELP_LINKS} />
       <FooterColumn heading="Legal" links={LEGAL_LINKS} />
@@ -29,7 +29,7 @@ const currentYear = new Date().getFullYear();
 
     <div class="ss-soft flex flex-col gap-3 border-t border-line pt-6 text-caption md:flex-row md:justify-between">
       <p>© {currentYear} {PUBLISHER}</p>
-      <p>This site counts visits and App Store taps without cookies or personal data.</p>
+      <p>This site counts visits and app store taps without cookies or personal data.</p>
     </div>
   </div>
 </footer>

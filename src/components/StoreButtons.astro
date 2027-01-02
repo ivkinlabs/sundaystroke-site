@@ -1,18 +1,28 @@
 ---
-import { APPS, APP_STORE_PROVIDER_TOKEN, appStoreUrl } from '../data/campaigns';
+import { APPS, APP_STORE_PROVIDER_TOKEN, appStoreUrl, googlePlayUrl } from '../data/campaigns';
 import { sitePath } from '../utils/paths';
-import type { StoreTarget } from '../types/apps';
+import type { StoreButton, StoreKey, StoreTarget } from '../types/apps';
 import type { Surface } from '../types/surface';
 
 interface Props {
   target: StoreTarget;
   surface: Surface;
+  first: StoreKey;
 }
 
-const { target, surface } = Astro.props;
+const { target, surface, first } = Astro.props;
 const name: string = APPS[target.app].name;
 const badge: string = surface === 'stage' ? '/badges/app-store-white.svg' : '/badges/app-store-black.svg';
+const playUrl: string | null = googlePlayUrl(target);
+const appStore: StoreButton = { href: appStoreUrl(target, APP_STORE_PROVIDER_TOKEN), badge, alt: `Download ${name} on the App Store`, width: 150 };
+const googlePlay: readonly StoreButton[] =
+  playUrl === null ? [] : [{ href: playUrl, badge: '/badges/google-play.svg', alt: `Get ${name} on Google Play`, width: 169 }];
+const buttons: readonly StoreButton[] = first === 'googlePlay' ? [...googlePlay, appStore] : [appStore, ...googlePlay];
 ---
-<a href={appStoreUrl(target, APP_STORE_PROVIDER_TOKEN)} class="ss-store-badge">
-  <img src={sitePath(badge)} alt={`Download ${name} on the App Store`} width="150" height="50" />
-</a>
+<div class="flex flex-wrap items-center gap-3">
+  {buttons.map((button) => (
+    <a href={button.href} class="ss-store-badge">
+      <img src={sitePath(button.badge)} alt={button.alt} width={button.width} height="50" />
+    </a>
+  ))}
+</div>

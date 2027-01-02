@@ -12,7 +12,7 @@ import type { FeaturePageProps } from '../types/feature';
 type Props = FeaturePageProps;
 
 const hasHeroMedia = Astro.slots.has('hero-media');
-const { pageTitle, description, eyebrow, headline, accent, lead, target, highlights, plans, media, faqs } = Astro.props;
+const { pageTitle, description, eyebrow, headline, accent, lead, target, firstStore, highlights, plans, media, faqs } = Astro.props;
 ---
 <Layout title={pageTitle} description={description} banner={target} seo={{ kind: 'app', app: target.app }} faqs={faqs}>
   <NavBar />
@@ -29,7 +29,7 @@ const { pageTitle, description, eyebrow, headline, accent, lead, target, highlig
           </h1>
           <p class="ss-soft ss-rise max-w-2xl text-body-lg [--delay:160ms]">{lead}</p>
           <div class="ss-rise [--delay:240ms]">
-            <StoreButtons target={target} surface="stage" />
+            <StoreButtons target={target} surface="stage" first={firstStore} />
           </div>
           <slot name="hero" />
         </div>
