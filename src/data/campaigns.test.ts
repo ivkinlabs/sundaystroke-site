@@ -52,7 +52,7 @@ describe('appStoreUrl', () => {
 
   it('opens the Disc golf custom product page from the disc golf page', () => {
     const params = new URL(appStoreUrl({ app: 'tracer', campaign: 'web-tracer-discgolf' }, '123456')).searchParams;
-    expect(params.get('ppid')).toBe('12db2d05-b290-480e-9965-d5b008e0a484');
+    expect(params.get('ppid')).toBe('56c765f8-a172-4c6c-8e85-f765311b4600');
     expect(params.get('ct')).toBe('web-tracer-discgolf');
   });
 

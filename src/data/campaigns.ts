@@ -10,7 +10,7 @@ export const APPS: Readonly<Record<AppKey, AppListing>> = {
 };
 
 const CUSTOM_PRODUCT_PAGES: Readonly<Partial<Record<Campaign, string>>> = {
-  'web-tracer-discgolf': '12db2d05-b290-480e-9965-d5b008e0a484',
+  'web-tracer-discgolf': '56c765f8-a172-4c6c-8e85-f765311b4600',
 };
 
 function campaignParams(campaign: Campaign, providerToken: string): URLSearchParams {
